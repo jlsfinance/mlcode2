@@ -1,0 +1,11 @@
+/* A restrained headline arrival; body copy stays immediately readable. */
+html.js [data-scroll-surface]{opacity:1;transform:none;transition:none}
+.scroll-text{opacity:1;translate:none}
+.scroll-text[data-scroll-state="waiting"]{opacity:.48;translate:0 12px}
+.scroll-text[data-scroll-state="complete"]{opacity:1;translate:none}
+@media(prefers-reduced-motion:reduce){
+  .scroll-text{opacity:1!important;translate:none!important}
+}
+@media print{
+  .scroll-text{opacity:1!important;translate:none!important}
+}

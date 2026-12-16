@@ -1,0 +1,102 @@
+/* Full-width phones and tablets; an adaptive textile stage preserves the garden proportions. */
+html{scrollbar-gutter:auto;overflow-x:hidden}
+body{background:var(--ivory);padding:0}
+#invitation{width:100%;max-width:1080px;margin-inline:auto;container:invitation / inline-size;overflow-x:clip;box-shadow:none}
+.intro{height:auto;min-height:100vh;min-height:var(--visible-height,100dvh);max-height:none;aspect-ratio:1080/1500;background:var(--ivory);isolation:isolate}
+.opening-stage{isolation:isolate;overflow:visible}
+.opening-stage,.hero-art,.curtain-canvas{height:var(--scene-native-height,1920px)}
+.door-panel{top:-1px;bottom:auto;height:calc(var(--cover-native-height,1920px) + 2px);width:540px}
+.door--left{left:0;background-position:left top}
+.door--right{left:540px;background-position:-540px top}
+.seal-holder{top:var(--seal-top,984px)}
+/* Lock the root scroller as well as the body, including mobile browser chrome changes. */
+html.opening-locked{height:100%;overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}
+html.opening-locked body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+html.opening-locked #invitation>section:not(#intro),html.opening-locked .invitation-footer{visibility:hidden;pointer-events:none}
+/* No rear curtain layer can peek through the closed cover during first paint. */
+.intro:not(.has-started) .opening-stage>.hero-art,.intro:not(.has-started) .curtain-canvas,.intro:not(.has-started) .curtain-pearls,.intro:not(.has-started) .curtain-valance,.intro:not(.has-started) .scene-shade{visibility:hidden}
+.intro:not(.has-started) .door-panel{filter:none;will-change:auto}
+.intro:not(.has-started){background:#979d86 url('./assets/recreated/sage-linen-v9.webp') center/cover}
+.intro:not([data-opening-state]) .opening-stage,.intro:not([data-opening-ready]) .seal-holder{visibility:hidden}
+#open-invitation{position:absolute;inset:0;width:100%;height:var(--cover-visible-height,100vh);background:transparent}
+.names-on-scene{inset:auto;left:calc(230px * var(--projection-scale));top:calc(var(--names-top,500px) * var(--projection-scale));width:calc(620px * var(--projection-scale));height:calc(var(--names-height,700px) * var(--projection-scale));padding:0;justify-content:center;transform:translateY(-50%);--name-fit:1}
+.names-on-scene h1{max-width:100%;font-size:calc(90px * var(--projection-scale) * var(--name-fit) * var(--name-height-fit,1));white-space:nowrap;line-height:1.08}
+.names-on-scene>p{font-size:calc(42px * var(--projection-scale) * var(--name-height-fit,1));margin-top:calc(24px * var(--projection-scale));letter-spacing:.15em}
+.tap-label{bottom:6.7%;font-size:11px;font-size:clamp(9px,calc(28px * var(--projection-scale)),28px);letter-spacing:.4em}
+.skip-opening:focus{bottom:12px;right:12px}
+.welcome-plate,.countdown-frame,.ceremony-frame,.gift-frame{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.welcome-copy{padding:0 13%}.welcome-copy h2{font-size:29px;font-size:clamp(26px,7.4cqi,38px)}
+.welcome-copy p{max-width:260px;font-size:14px;font-size:clamp(12px,3.7cqi,17px);letter-spacing:.05em;line-height:1.65;margin-top:12px}
+.countdown-panel{display:grid;min-height:0;padding:0;overflow:visible}
+.countdown-frame{position:static;grid-area:1/1;max-width:100%}
+.countdown-copy{grid-area:1/1;align-self:center;min-width:0;padding:0 5%}
+.countdown-heading{font-size:34px;font-size:clamp(28px,8.6cqi,44px);margin-bottom:24px}
+.counters{transform:none;gap:0;min-width:0}.counter{flex:1;min-width:0;margin:0}
+.medallion{width:100%;max-width:none}.medallion [data-count]{font-size:40px;font-size:clamp(22px,calc(13cqi * var(--counter-text-scale,1)),68px);font-feature-settings:'lnum' 1}
+.counter-label{font-size:10px;margin-top:4px}
+.families-panel{padding:16px 24px 48px}.couple-names h3{font-size:36px;font-size:clamp(30px,9cqi,44px)}
+.family-names,.body-copy,.event-detail,.reception-address,.guest-note{overflow-wrap:anywhere}
+.festivities-panel{padding:56px 24px 64px}.festivity-grid{grid-template-columns:1fr;gap:28px}
+.festivity-card{padding:30px 24px 32px}.function-title{font-size:36px}.function-note{font-size:15px}
+.festivity-card .event-action{font-size:12px;min-height:44px}
+.events-panel{background:var(--ivory);overflow-x:clip}
+.event-outer{padding:0;display:grid;isolation:isolate}
+.ceremony-frame{grid-area:1/1;align-self:start;pointer-events:none}
+.event-content{grid-area:1/1;align-self:center;justify-self:center;width:70%;max-width:none;padding:0;margin:0;min-width:0}
+.event-content h2{font-size:30px;font-size:clamp(25px,7.5cqi,36px);padding:0 0 6px}
+.event-eyebrow{font-size:10px;letter-spacing:.15em;white-space:normal}
+.event-city{font-size:10px;letter-spacing:.22em;white-space:normal}
+.event-content .event-action{font-size:12px;letter-spacing:.09em;min-height:44px}
+.event-actions{gap:8px}.event-action{min-height:44px;white-space:normal;text-align:center}
+.hanging-garland{position:relative;top:auto;left:auto;width:100%;max-width:100%;margin:-5% auto 0;transform:none}
+.hanging-garland img{transform:none;animation:none}
+.dress-panel{padding:40px 24px 64px}.dress-main{font-size:30px}
+.story-panel{padding:48px 0}.story-inner{padding-inline:8px}
+.timeline-panel{padding:64px 20px}.timeline-time{font-size:18px;letter-spacing:.02em}.timeline-text{padding-left:20px;min-width:0}
+.timeline-label{font-size:12px;letter-spacing:.08em;overflow-wrap:anywhere}
+.timeline-line img{width:42px;height:42px}.timeline-panel .section-heading{font-size:36px}
+.recovery-inner{padding:0 24px 56px}.recovery-copy .event-actions{flex-direction:column;gap:12px}
+.venue-name{font-size:30px}.hospitality-panel{padding:40px 24px 56px}
+.gift-panel{padding-top:24px}.gift-inner{padding:0}
+.gift-copy{inset:18% 18% auto;height:51%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gift-copy h2{font-size:30px;font-size:clamp(28px,8cqi,42px);line-height:1.08;margin:0 0 20px;overflow-wrap:anywhere;flex:none}
+.gift-copy p{font-size:14px;font-size:clamp(13px,3.7cqi,16px);line-height:1.7;overflow-wrap:anywhere;flex:none}
+.rsvp-panel{padding:4px 24px 56px}.rsvp-topiary{right:0;width:40%;max-width:180px}
+.attending fieldset{max-width:64%}#rsvp-form,#rsvp-form label,#rsvp-form fieldset{min-width:0}
+#rsvp-form input:not([type=checkbox]):not([type=radio]),#rsvp-form textarea,#rsvp-form select{font-size:16px;min-width:0;max-width:100%;min-height:44px}
+#rsvp-form fieldset label,#rsvp-form .check-label{min-height:44px;align-items:center;margin-top:4px;line-height:1.5}
+#rsvp-form input[type=checkbox],#rsvp-form input[type=radio]{flex-shrink:0;width:18px;height:18px}
+#rsvp-functions{gap:4px 12px}#rsvp-form .guest-details{gap:24px}.send-button{min-height:48px}
+.footer-title>p:first-child{font-size:42px;font-size:clamp(34px,10cqi,50px)}
+.studio-controls{width:100%;max-width:1080px;margin-inline:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.studio-controls button{min-height:44px;min-width:44px}
+.welcome-panel.flow-copy .welcome-copy,.countdown-panel.flow-copy .countdown-copy,.event-outer.flow-copy .event-content,.gift-inner.flow-copy .gift-copy{position:relative;inset:auto;grid-area:auto;width:auto;height:auto;max-width:100%;margin:0;padding:32px 24px;transform:none}
+.welcome-panel.flow-copy .welcome-copy{mix-blend-mode:normal}
+.countdown-panel.flow-copy .countdown-copy{grid-row:2}
+.event-outer.flow-copy .event-content{grid-row:2;justify-self:stretch}
+.gift-inner.flow-copy .gift-copy{display:flex}
+/* The editor follows the visible viewport when a phone keyboard is open. */
+.editor-open{overflow:hidden}
+dialog{top:var(--visible-top,0px);bottom:auto;left:auto;right:0;width:min(100%,520px);height:100vh;height:var(--visible-height,100dvh);max-height:var(--visible-height,100dvh);padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;scroll-padding-block:24px;-webkit-overflow-scrolling:touch}
+dialog:not([open]){display:none}dialog[open]{display:block}
+#editor-form input:not([type=checkbox]),#editor-form textarea,#editor-form select{font-size:16px;min-height:44px}
+#editor-form input[type=file]{max-width:100%;font-size:13px}
+#editor-form button,#close-editor{min-height:44px;min-width:44px}
+#guest-link{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+#toast{bottom:calc(20px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere;max-width:min(90vw,480px)}
+@container invitation (max-width:340px){.section-heading{font-size:31px}.event-detail{font-size:11px}.event-content .event-action{font-size:11px;letter-spacing:.06em}.rsvp-panel{padding-inline:18px}.timeline-panel{padding-inline:14px}.timeline-text{padding-left:14px}.timeline-time{font-size:16px}#rsvp-functions{grid-template-columns:1fr}}
+@media(max-width:360px){#editor-fields,.event-editor-grid,#timeline-fields{grid-template-columns:1fr}dialog{padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@supports not (aspect-ratio:1){.intro{height:100vh}.medallion{height:0;padding-top:100%}}
+@container invitation (min-width:600px){
+ .welcome-copy h2{font-size:7.4cqi}.welcome-copy p{font-size:3.7cqi;max-width:60%}
+ .countdown-heading{font-size:8.6cqi}.medallion [data-count]{font-size:calc(13cqi * var(--counter-text-scale,1))}.counter-label{font-size:2.4cqi}
+ .event-content h2{font-size:7.5cqi}.event-venue{font-size:5.5cqi}.event-eyebrow,.event-city{font-size:2.6cqi}.event-date,.event-detail{font-size:3.1cqi}.event-content .event-action{font-size:3.1cqi}
+ .event-rule{width:10cqi}.event-content .event-actions{gap:1.5cqi}.event-details{gap:1.6cqi;margin-bottom:3cqi}
+ .gift-copy h2{font-size:8cqi}.gift-copy p{font-size:3.7cqi}
+ .story-copy{max-width:none}.story-copy .section-heading{font-size:7.2cqi}.story-copy .body-copy{font-size:3.9cqi}
+ .families-inner{max-width:760px}.couple-names h3{font-size:8cqi}.overline,.blessing-copy,.invitation-copy,.wedding-date,.family-names{font-size:clamp(18px,3.3cqi,32px)}
+ .section-copy,.recovery-copy,.hospitality-panel .body-copy{max-width:740px}.body-copy{font-size:clamp(18px,3.2cqi,30px)}
+ .dress-main,.venue-name{font-size:clamp(36px,6.5cqi,64px)}.section-heading{font-size:clamp(40px,7cqi,72px)}
+ .rsvp-inner{max-width:720px}.rsvp-topiary{max-width:220px}.footer-title>p:first-child{font-size:8cqi}
+}

@@ -1,0 +1,178 @@
+/* Evergreen builder and guest states around the authored scenes. */
+[hidden] { display: none !important; }
+[data-samaa-bind], [data-samaa-layer] { white-space: pre-line; overflow-wrap: anywhere; }
+
+.clasp-monogram > [data-samaa-bind] { font-size: inherit; margin: 0; }
+.couple-names > span, .door-names > span {
+  max-inline-size: 100%;
+  font-size: calc(1em * var(--samaa-name-fit, 1));
+  overflow-wrap: anywhere;
+}
+.family-copy h2 { white-space: normal; overflow-wrap: anywhere; }
+.family-copy, .event-copy { justify-content: safe center; }
+.promise-copy { max-block-size: 38%; }
+.promise-illustration { display: contents; }
+.nikah-illustration { display: contents; }
+.event-footnote { max-block-size: 21%; }
+
+.nikah-vows {
+  position: absolute;
+  inset-inline: -3%;
+  top: calc(100% + 12px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12%;
+  color: #734b4c;
+  text-align: center;
+  text-shadow: 0 1px 5px #fff3d8, 0 0 10px #fff0d3;
+  line-height: 1.15;
+  pointer-events: none;
+}
+.nikah-vow > span {
+  font-size: calc(clamp(25px, 7.5cqw, 33px) * var(--samaa-name-fit, 1));
+  margin-bottom: 2px;
+}
+.nikah-vow > p { font-size: clamp(15px, 4.2cqw, 18px); }
+.nikah-vow > span[hidden] + p { display: none; }
+
+@container (max-width: 450px) {
+  .promise-illustration {
+    --vow-figure-width: 45cqw;
+    --vow-figure-baseline: 11%;
+  }
+  .promise-illustration .vow-figure {
+    width: var(--vow-figure-width);
+    bottom: var(--vow-figure-baseline);
+  }
+  .promise-illustration .vow-whisper {
+    top: auto;
+    bottom: calc(var(--vow-figure-baseline) + 1.5 * var(--vow-figure-width));
+  }
+  @media (max-width: 359px) {
+    .promise-illustration { --vow-figure-width: 46cqw; --vow-figure-baseline: 12%; }
+  }
+  @media (max-height: 700px) and (min-width: 360px) {
+    .promise-illustration { --vow-figure-width: 42cqw; --vow-figure-baseline: 10%; }
+  }
+}
+
+/* Keep the authored scene for short wording and let longer wording extend the page. */
+.reading-flow.letter-section, .reading-flow.promise-section, .reading-flow.event-section {
+  height: auto;
+  min-height: 0;
+}
+.reading-flow .letter-stage, .reading-flow .promise-stage {
+  position: relative;
+  height: auto;
+  max-height: none;
+}
+.reading-flow .letter-stage { padding-block: clamp(32px, 6svh, 64px); }
+.reading-flow .family-paper { aspect-ratio: auto; display: flow-root; }
+.reading-flow .paper-art { object-fit: fill; }
+.reading-flow .family-copy {
+  position: relative;
+  inset: auto;
+  margin: 25% 12% 19%;
+}
+.reading-flow .promise-stage { min-height: 0; }
+.reading-flow .promise-copy {
+  position: relative;
+  inset: auto;
+  max-block-size: none;
+  padding: clamp(35px, 8svh, 76px) 9% 30px;
+  background: #f4eddf;
+}
+.text-reveals .reading-flow .promise-note .sentence-ink {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+.reading-flow .promise-illustration {
+  display: block;
+  position: relative;
+  height: clamp(460px, 78svh, 900px);
+  isolation: isolate;
+}
+.reading-flow .promise-illustration::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34px;
+  background: linear-gradient(#f4eddf, transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.reading-flow.event-section .event-stage {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding-block: clamp(32px, 7svh, 76px) 52px;
+}
+.reading-flow.event-section:not(.nikah-section) .event-stage { min-height: min(100svh, 1150px); }
+@media (min-height: 521px) and (prefers-reduced-motion: no-preference) {
+  /* Keep the scroll track while readable cards take the room they need. */
+  body:not(.gentle) .reading-flow.letter-section { min-height: max(155svh, 1080px); }
+  body:not(.gentle) .reading-flow.letter-section .letter-stage { position: sticky; min-height: 100svh; }
+  body:not(.gentle) .reading-flow.event-section { min-height: max(160svh, 1100px); }
+  body:not(.gentle) .reading-flow.event-section .event-stage { position: sticky; }
+}
+.reading-flow .event-object {
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+.reading-flow :is(.scroll-paper, .nikah-paper, .walima-paper) { position: relative; }
+.reading-flow :is(.event-object, .nikah-object) .event-copy {
+  position: relative;
+  inset: auto;
+  padding: 28px 6% 24px;
+}
+.reading-flow .nikah-vows {
+  position: relative;
+  top: auto;
+  margin-block: 12px 0;
+}
+.reading-flow .nikah-illustration {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: calc(66cqw + 12px);
+}
+.reading-flow .ceremony-figures :is(.vow-figure, .vow-screen) { bottom: 0; }
+.reading-flow .event-footnote {
+  position: static;
+  width: 82%;
+  max-block-size: none;
+  margin-top: 24px;
+}
+.reading-flow.nikah-section .event-footnote { margin-top: 10px; }
+@media (max-height: 520px) {
+  .motion-section, .promise-section { height: auto; min-height: 0; }
+  .scene-stage, .promise-stage { position: relative; }
+}
+.family-paper .paper-fold { background-image: var(--samaa-letter-texture, url('assets/paper.webp')); }
+.threshold-rig .jamb-extension { background-image: var(--samaa-frame-texture, url('assets/frame.webp')); }
+.family-line [data-samaa-family]:nth-of-type(1)[hidden] + br,
+.family-line:has([data-samaa-family]:last-of-type[hidden]) br,
+.letter-location:has([data-samaa-bind][hidden]) br,
+.promise-note:has([data-samaa-bind][hidden]) br { display: none; }
+
+#contents-events { display: contents; }
+#contents-open { margin-left: auto; }
+.samaa-event-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; }
+.samaa-event-actions .calendar-link { display: inline-grid; place-items: center; }
+.samaa-rsvp-deadline, .samaa-attire-guidance { font-style: italic; }
+#reply-event-choices { display: grid; gap: 8px; }
+#reply-event-choices label { display: flex; align-items: center; gap: 9px; margin: 0; }
+#reply-event-choices input { width: auto; padding: 0; flex: none; }
+
+html[data-ea-music-suppressed] [data-ea-music-control] {
+  right: auto !important;
+  left: max(16px, calc((100vw - 568px) / 2)) !important;
+}
+.at-the-door [data-ea-music-control] { bottom: calc(7px + env(safe-area-inset-bottom)) !important; }

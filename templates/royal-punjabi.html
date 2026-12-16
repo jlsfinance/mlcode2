@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en" class="royal-pending">
+<head>
+
+  <meta charset="UTF-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#560b15">
+  <meta name="description" content="A royal Punjabi wedding invitation from EverAfter.">
+  <title>Royal Punjabi Wedding Invitation · EverAfter</title>
+  <link rel="preload" as="image" href="./assets/gate-plate-v2.webp" media="(orientation: landscape)" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/gate-portrait-plate-v11.webp" media="(orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/gate-arch-v2.webp" media="(orientation: landscape)" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/gate-portrait-couple-v13.webp" media="(orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/courtyard-v2.webp" media="(orientation: landscape)">
+  <link rel="preload" as="image" href="./assets/courtyard-portrait-v3.webp" media="(orientation: portrait)">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body class="sealed">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<style>
+    html.royal-pending body { visibility: hidden; }
+    html.royal-load-failed .royal-load-message { margin: 20vh auto; padding: 2rem; max-width: 30rem; text-align: center; }
+  </style>
+<script>
+    function showRoyalLoadFailure() {
+      var root = document.documentElement;
+      if (!root.classList.contains('royal-pending')) return;
+      if (!document.body) {
+        document.addEventListener('DOMContentLoaded', showRoyalLoadFailure, { once: true });
+        return;
+      }
+      var message = document.createElement('p');
+      message.className = 'royal-load-message';
+      message.setAttribute('role', 'status');
+      message.textContent = 'This invitation could not load. Please refresh or check the link with the couple.';
+      document.body.replaceChildren(message);
+      document.body.classList.remove('sealed');
+      root.dataset.invitationReady = 'error';
+      root.classList.add('royal-load-failed');
+      root.classList.remove('royal-pending');
+      window.EA_PUBLIC_RENDER_FAILED?.();
+    }
+    window.__royalLoadTimeout = setTimeout(showRoyalLoadFailure, 15000);
+  </script>
+<link rel="stylesheet" href="./fonts.css?v=5.0">
+<link rel="stylesheet" href="./style.css?v=12.0">
+<link rel="stylesheet" href="./match.css?v=13.0">
+<link rel="stylesheet" href="./precision.css?v=5.0">
+<link rel="stylesheet" href="./motion.css?v=12.0">
+<link rel="stylesheet" href="./gate.css?v=13.0">
+<link rel="stylesheet" href="./hero-text.css?v=8.3">
+<link rel="stylesheet" href="./card-motion.css?v=12.0">
+<link rel="stylesheet" href="./scene-effects.css?v=12.0">
+<link rel="stylesheet" href="./interactions.css?v=13.0">
+<link rel="stylesheet" href="./scroll-prompt.css?v=11.0">
+<link rel="stylesheet" href="./integration.css">
+<script defer src="../../../lib/music-config.js"></script>
+<script defer src="../../../lib/template-music.js"></script>
+<script defer src="../shared/music-controller.js?v=customer-music-1"></script>
+<script src="editor/definition.js" defer></script>
+<script defer src="../../../config/wedding-keepsake-defaults.js"></script>
+<script defer src="../../../lib/template-options.js"></script>
+<script defer src="../../../lib/wedding-keepsake-model.js"></script>
+<script defer src="./vendor/confetti-1.9.3.min.js"></script>
+<script type="module" src="./app.js?v=13.0"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="royal-punjabi"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Royal%20Punjabi/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="royal-punjabi"></script>
+  <div hidden aria-hidden="true">
+    <img data-punjabi-art="gate-plate-desktop" src="./assets/gate-plate-v2.webp" alt="">
+    <img data-punjabi-art="gate-plate-phone" src="./assets/gate-portrait-plate-v11.webp" alt="">
+    <img data-punjabi-art="gate-valance" src="./assets/gate-valance-v13.webp" alt="">
+    <img data-punjabi-art="rsvp-paper" src="./assets/rsvp-paper-v2.webp" alt="">
+  </div>
+  <a class="skip-link" href="#invitation">Skip to invitation</a>
+  <div id="gate" class="gate gate-loading" aria-label="Wedding invitation cover">
+    <div class="gate-loader" aria-hidden="true">❖</div><div class="gate-projection"><div class="gate-tilt"><div class="gate-scene">
+      <div class="gate-light" aria-hidden="true"></div>
+      <div class="gate-panel gate-left"></div><div class="gate-panel gate-right"></div><div class="gate-seam"></div>
+      <div class="gate-depth gate-arch-depth"><div class="gate-arch"><div class="responsive-art"><img data-punjabi-art="gate-arch-desktop" class="wide-art" src="./assets/gate-arch-v2.webp" alt="" width="1254" height="1254"><img data-punjabi-art="gate-arch-phone" class="phone-art" src="./assets/gate-portrait-couple-v13.webp" alt=""></div><span class="gate-sheen arch-sheen"></span></div></div>
+      <div class="gate-depth gate-banner-depth"><div class="gate-banner"><div class="banner-art"><div class="responsive-art"><img data-punjabi-art="gate-banner-desktop" class="wide-art" src="./assets/gate-banner-v2.webp" alt="" width="2172" height="724"><img data-punjabi-art="gate-banner-phone" class="phone-art" src="./assets/gate-portrait-scroll-v13.webp" alt=""></div><span>Tap To Open</span><i class="gate-sheen banner-sheen" aria-hidden="true"></i></div></div></div>
+      <div class="gate-depth gate-names-depth">
+      <div class="gate-name name-left"><small>THE GROOM</small><span>Rahul Verma</span><i>❖</i></div>
+      <div class="gate-name name-right"><small>THE BRIDE</small><span>Priya Sharma</span><i>❖</i></div>
+      <div class="gate-mobile-names"><small>THE WEDDING OF</small><span><span data-punjabi-layer="gate-mobile-groom" data-punjabi-bind="couple.groom">Rahul Verma</span> <span data-punjabi-layer="gate-mobile-separator">&amp;</span> <span data-punjabi-layer="gate-mobile-bride" data-punjabi-bind="couple.bride">Priya Sharma</span></span></div>
+      </div>
+      <div class="gate-dust" aria-hidden="true"></div>
+    </div></div></div>
+    <div class="gate-vignette" aria-hidden="true"></div><div class="gate-flood" aria-hidden="true"></div>
+    <button id="open-gate" class="open-gate" disabled aria-label="Open the wedding invitation of Rahul Verma and Priya Sharma"></button>
+  </div>
+
+  <main id="invitation" inert>
+    <div class="page-wash" aria-hidden="true"></div>
+    <section class="hero" id="home" aria-label="The wedding of Rahul and Priya">
+      <div class="hero-scene"><div class="hero-world"><div class="hero-art"><div class="responsive-art"><img id="hero-image" class="hero-image wide-art" src="./assets/courtyard-v2.webp" alt="A golden-hour Anand Karaj in a white marble palace courtyard" width="1672" height="941"><img data-punjabi-art="hero-art-phone" class="hero-image phone-art" src="./assets/courtyard-portrait-v3.webp" alt="A golden-hour Anand Karaj in a white marble palace courtyard"></div><div class="sun-rays"></div><div class="sun-glow"></div></div></div></div>
+      <div class="hero-shade"></div>
+      <div class="hero-names">
+        <p class="hero-script"><span>✦ · ❁ · ✦</span><em>Shubh Vivah</em><span>✦ · ❁ · ✦</span></p>
+        <h1><span>Rahul Verma</span><i>&</i><span>Priya Sharma</span></h1>
+      </div>
+      <div class="petals" aria-hidden="true"></div>
+    </section>
+
+    <section id="royal-card" class="card-section themed" data-theme="#ffe6b4">
+      <div class="ornament card-ornament" aria-hidden="true">❖</div>
+      <div class="book-stage book-enter">
+        <div class="book-arrival">
+        <div id="book" class="book">
+          <svg class="card-layer-defs" width="0" height="0" aria-hidden="true"><defs><clipPath id="spine-shape" clipPathUnits="objectBoundingBox"><rect width="0.209" height="1"/><ellipse cx="0.1914" cy="0.5195" rx="0.1055" ry="0.070333"/></clipPath></defs></svg>
+          <img class="paper-art" src="./assets/card-paper-v2.webp" alt="" width="1024" height="1536">
+          <div class="book-paper-light" aria-hidden="true"><span class="paper-light-sweep" hidden></span></div>
+          <div class="paper-prayer"><strong>ੴ</strong><span lang="pa">ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</span><small>॥ SATNAM WAHEGURU ॥</small><div class="ornament small">❖</div></div>
+          <div class="invitation-paper">
+            <div class="paper-border">
+              <div class="paper-intro"><p class="eyebrow"><span data-punjabi-layer="invite-blessing-first">WITH THE BLESSINGS</span><br><span data-punjabi-layer="invite-blessing-second">OF OUR ELDERS</span></p><p><span data-punjabi-layer="invite-intro-first">cordially invite you to</span><br><span data-punjabi-layer="invite-intro-second">celebrate the</span> <em>Shubh Vivah</em> <span data-punjabi-layer="invite-intro-ending">of</span></p></div>
+              <div class="paper-couple"><h2>Rahul Verma</h2><p class="parent-line">Son of Suresh Verma &amp; Anita Verma</p><p class="weds">weds</p><h2>Priya Sharma</h2><p class="parent-line">Daughter of Rakesh Sharma &amp; Sunita Sharma</p></div>
+              <div class="paper-footer"><div class="ornament small">❖</div><p class="paper-date scratch-date-label" hidden>Wednesday, 30 December 2026</p><p class="paper-venue">Shubh Vivah Banquet Hall</p></div>
+            </div>
+          </div>
+          <button id="book-cover" class="book-cover" aria-expanded="false" aria-label="Open the invitation card">
+            <img src="./assets/card-cover-v2.webp" alt="" width="720" height="1440">
+            <span class="cover-title"><small>THE WEDDING OF</small><span class="cover-names"><strong>Rahul Verma</strong><i>&</i><strong>Priya Sharma</strong></span></span>
+            <span class="cover-bottom"><span class="cover-date scratch-date-label" hidden>WEDNESDAY, 30 DECEMBER 2026</span><span class="cover-greeting">SHUBH VIVAH</span></span>
+          </button>
+          <span class="cover-roll" aria-hidden="true"></span>
+          <div class="book-spine" aria-hidden="true"><img src="./assets/card-paper-v2.webp" alt="" width="1024" height="1536"></div>
+          <span class="book-seal-light" aria-hidden="true" hidden></span>
+          <button id="cord" class="cord" aria-label="Pull the golden cord to open the invitation"><span class="cord-line"></span><img src="./assets/tassel-v2.webp" alt="" width="400" height="1200"></button>
+        </div>
+        </div>
+        <p class="cord-pull-hint" aria-hidden="true"><span>↓</span><b data-punjabi-layer="invite-cord-hint">PULL THE GOLDEN CORD</b></p>
+      </div>
+      <p class="pull-hint" id="pull-hint" aria-hidden="true"><span>⌄</span></p>
+    </section>
+
+    <section id="blessing" class="blessing-section themed" data-theme="#fff0d4">
+      <div class="blessing-copy reveal">
+      <p class="script">Together with their families</p>
+      <p class="word-reveal">request the honour of your presence to celebrate the union of two souls and the joining of two families.</p>
+      <div class="ornament" aria-hidden="true">❖</div>
+      <p class="eyebrow">Counting the moments</p>
+      <div id="countdown" class="countdown" aria-label="Countdown to the wedding"><div><strong id="days">00</strong><span>DAYS</span></div><i>:</i><div><strong id="hours">00</strong><span>HOURS</span></div><i>:</i><div><strong id="minutes">00</strong><span>MINUTES</span></div><i>:</i><div><strong id="seconds">00</strong><span>SECONDS</span></div></div>
+      </div>
+    </section>
+
+    <div class="date-shell"><div class="date-border"><section class="date-section themed" data-theme="#ffe6b4" id="date">
+      <div class="section-heading date-enter"><h2>Save the Date</h2><p>Scratch the card below to reveal it</p><div class="ornament" aria-hidden="true">❖</div></div>
+      <div class="scratch-card date-enter" id="scratch-card">
+        <div class="date-content" tabindex="-1"><p class="script">We're Getting Married!</p><h3>30 December 2026</h3><p><span data-punjabi-layer="date-time">7:00 PM</span> <span data-punjabi-layer="date-time-suffix">onwards</span></p><small>Save the date and join us in celebration</small></div>
+        <canvas id="scratch-canvas" role="img" aria-label="Scratch card hiding the wedding date. Use the Reveal date button below if you cannot scratch."></canvas>
+        <p class="scratch-hint">👆 Scratch to reveal our date</p><button id="reveal-date" class="outline-button">Reveal</button>
+      </div>
+      <p id="date-status" class="sr-only" role="status"></p>
+    </section>
+
+    </div></div>
+    <section class="couple-section themed" data-theme="#ffe3e5" id="couple">
+      <div class="section-heading reveal"><p class="script">With the blessings of our elders</p><h2>The Royal Couple</h2><div class="ornament" aria-hidden="true">❖</div></div>
+      <div class="couple-grid">
+        <article class="couple-portrait reveal"><div class="portrait-tilt"><div class="portrait-window"><img src="./assets/groom-v2.webp" alt="Rahul Verma" loading="lazy" width="900" height="1200"></div><img class="portrait-frame" src="./assets/jewel-frame-v2.webp" alt="" loading="lazy" width="1113" height="1414"></div><p class="script">The Groom</p><h3>Rahul Verma</h3><p>Son of Suresh Verma & Anita Verma</p></article>
+        <article class="couple-portrait reveal"><div class="portrait-tilt"><div class="portrait-window"><img src="./assets/bride-v2.webp" alt="Priya Sharma" loading="lazy" width="900" height="1200"></div><img class="portrait-frame" src="./assets/jewel-frame-v2.webp" alt="" loading="lazy" width="1113" height="1414"></div><p class="script">The Bride</p><h3>Priya Sharma</h3><p>Daughter of Rakesh Sharma & Sunita Sharma</p></article>
+      </div>
+    </section>
+
+    <section class="story-section themed" data-theme="#fff0d4" id="story">
+      <div class="section-heading reveal"><p class="script">Saadi Kahani</p><h2>Our Love Story</h2><div class="ornament" aria-hidden="true">❖</div></div>
+      <ol class="story-timeline">
+        <li class="reveal" data-punjabi-story="1"><span class="story-dot">✧</span><small><span class="story-chapter">CHAPTER 01</span> · <span class="story-year">MARCH 2019</span></small><h3>We First Met</h3><p>A mutual friend's birthday party in Delhi — Rahul spilled chai on Priya's dupatta.</p></li>
+        <li class="reveal" data-punjabi-story="2"><span class="story-dot">❖</span><small><span class="story-chapter">CHAPTER 02</span> · <span class="story-year">JUNE 2021</span></small><h3>First Trip Together</h3><p>A weekend in Manali that turned into a week — neither of us wanted to come back.</p></li>
+        <li class="reveal" data-punjabi-story="3"><span class="story-dot">♡</span><small><span class="story-chapter">CHAPTER 03</span> · <span class="story-year">DECEMBER 2025</span></small><h3>The Proposal</h3><p>On a rooftop in Udaipur, under fairy lights, with both families secretly watching.</p></li>
+      </ol>
+    </section>
+
+    <section class="family-section themed" data-theme="#dcf0df" id="family">
+      <div class="section-heading reveal"><p class="script">With love and blessings</p><h2>Our Family</h2><div class="ornament" aria-hidden="true">❖</div></div>
+      <h3 class="family-title reveal">The Groom's Family</h3><div class="family-grid" id="groom-family"></div>
+      <h3 class="family-title reveal">The Bride's Family</h3><div class="family-grid" id="bride-family"></div>
+    </section>
+
+    <section class="events-section" id="festivities">
+      <div class="section-heading reveal"><p class="script">Five ceremonies of celebration</p><h2>The Royal Festivities</h2><div class="ornament" aria-hidden="true">❖</div></div>
+      <div id="events-grid" class="events-grid"></div>
+    </section>
+
+    <section class="gallery-section themed" data-theme="#fff0d4" id="gallery">
+      <div class="section-heading reveal"><p class="punjabi" lang="pa">ਯਾਦਾਂ ਦੇ ਪਲ</p><p class="script">Little pieces of forever</p><h2>The Gallery</h2><div class="gallery-underline" aria-hidden="true"></div></div><p class="gallery-description reveal">A glimpse into the celebrations, traditions and love that bring us together.</p>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <button id="gallery-more" class="outline-button" aria-expanded="false"><b data-punjabi-layer="gallery-more-label">VIEW 7 MORE</b> <span>⌄</span></button>
+    </section>
+
+    <section class="venues-section themed" data-theme="#fff0d4" id="venues">
+      <div class="section-heading reveal"><p class="script">Where hearts unite</p><h2>The Venues</h2><div class="ornament" aria-hidden="true">❖</div></div>
+      <div id="venue-list" class="venue-list"></div>
+    </section>
+
+    <section class="rsvp-section themed" data-theme="#ffe3e5" id="rsvp">
+      <div class="section-heading reveal"><p class="script">Kindly respond</p><h2>RSVP</h2><div class="ornament" aria-hidden="true">❖</div></div>
+      <div class="rsvp-frame reveal"><form id="rsvp-form" class="rsvp-form">
+        <div class="form-group rsvp-header"><h3 class="rsvp-form-title">Will you join us?</h3><p class="eyebrow"><span data-punjabi-layer="rsvp-groom" data-punjabi-bind="couple.groom">RAHUL VERMA</span> <span data-punjabi-layer="rsvp-names-separator">&amp;</span> <span data-punjabi-layer="rsvp-bride" data-punjabi-bind="couple.bride">PRIYA SHARMA</span></p><p id="rsvp-description" data-punjabi-layer="rsvp-note" hidden></p><p id="rsvp-deadline" data-punjabi-layer="rsvp-deadline" hidden></p><div class="ornament" aria-hidden="true">❁</div></div>
+        <div class="form-group"><label for="guest-name">YOUR NAME</label><div class="royal-field name-field"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3Z"/></svg><input id="guest-name" name="name" type="text" autocomplete="name" placeholder="Full name" maxlength="100" required></div></div>
+        <fieldset class="form-group"><legend>WILL YOU ATTEND?</legend><div class="attendance-options"><label class="attendance-choice"><input type="radio" name="attendance" value="accept" checked><span><strong data-punjabi-layer="attendance-label">JOYFULLY ACCEPT</strong><small>We will be there</small></span></label><label class="attendance-choice"><input type="radio" name="attendance" value="decline"><span><strong data-punjabi-layer="attendance-decline-label">REGRETFULLY DECLINE</strong><small>With you in spirit</small></span></label></div></fieldset>
+        <div class="form-group" id="guest-count-group"><label>NUMBER OF GUESTS</label><div class="guest-stepper"><span>Including you</span><div><button type="button" id="fewer-guests" aria-label="Fewer guests" disabled>−</button><output id="guest-count" aria-live="polite">1</output><button type="button" id="more-guests" aria-label="More guests">+</button></div></div></div>
+        <div class="form-group"><label for="guest-blessing">BLESSINGS FOR THE COUPLE</label><div class="royal-field"><textarea id="guest-blessing" name="blessing" rows="3" maxlength="1000" placeholder="Write your wishes…"></textarea></div></div>
+        <div class="form-group submit-group"><button class="gold-button" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg><span id="rsvp-submit-label" data-punjabi-layer="rsvp-submit-label">SEND RSVP</span></button></div>
+        <p id="rsvp-preview-note" class="form-status" hidden></p>
+        <p id="rsvp-status" class="form-status" role="status" aria-live="polite"></p>
+        <div id="rsvp-confirmation" class="rsvp-confirmation" role="status" tabindex="-1" hidden><div class="rsvp-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></div><p class="rsvp-thanks">Dhanyavaad!</p><p class="rsvp-receipt"></p><p class="rsvp-personal"></p></div>
+      </form></div>
+    </section>
+
+    <div class="wishes-shell"><div class="wishes-border"><section class="wishes-section themed" data-theme="#fff0d4" id="wishes">
+      <div class="section-heading reveal"><h2>Wishes Wall</h2><div class="ornament" aria-hidden="true">❖</div></div><div id="wishes-list" class="wishes-list"></div>
+    </section>
+
+    </div></div>
+    <section class="contact-section themed" data-theme="#ffe6b4" id="contact">
+      <div class="section-heading reveal" data-punjabi-contact-part><p class="script">For any help or directions</p><h2>Get in Touch</h2><div class="ornament" aria-hidden="true">❖</div></div>
+      <div class="contact-copy reveal" data-punjabi-contact-part>
+      <p class="contact-intro">Have a question, need directions or help with travel? Our families are just a call away.</p>
+      <div class="contact-grid">
+        <article data-punjabi-contact="groom"><h3>The Groom's Family</h3><div class="contact-person"><span class="contact-avatar" aria-hidden="true">RV</span><div class="contact-person-copy"><p data-punjabi-bind="contact.groomName">Rohan Verma</p><small data-punjabi-bind="contact.groomRole">Groom's Brother</small><a data-punjabi-bind="contact.groomPhone" data-punjabi-phone-action="call">+91 98765 43210</a></div><div class="contact-actions"><a data-punjabi-phone-action="call" aria-label="Call contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 3 4-1 3 6-3 2c2 4 3 5 7 7l2-3 5 3-1 4c-1 3-6 1-10-2S2 9 2 6c0-2 1-3 3-3Z"/></svg></a><a class="whatsapp" data-punjabi-phone-action="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Message contact on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.5 8L2 21l1.5-5.5A9 9 0 1 1 21 11.5Z"/><path d="m8 7 2 3-1 1c1 2 2 3 4 4l1-2 3 2c0 2-2 3-5 1s-6-5-5-8Z"/></svg></a></div></div></article>
+        <article data-punjabi-contact="bride"><h3>The Bride's Family</h3><div class="contact-person"><span class="contact-avatar" aria-hidden="true">NS</span><div class="contact-person-copy"><p data-punjabi-bind="contact.brideName">Nisha Sharma</p><small data-punjabi-bind="contact.brideRole">Bride's Sister</small><a data-punjabi-bind="contact.bridePhone" data-punjabi-phone-action="call">+91 91234 56789</a></div><div class="contact-actions"><a data-punjabi-phone-action="call" aria-label="Call contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 3 4-1 3 6-3 2c2 4 3 5 7 7l2-3 5 3-1 4c-1 3-6 1-10-2S2 9 2 6c0-2 1-3 3-3Z"/></svg></a><a class="whatsapp" data-punjabi-phone-action="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Message contact on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.5 8L2 21l1.5-5.5A9 9 0 1 1 21 11.5Z"/><path d="m8 7 2 3-1 1c1 2 2 3 4 4l1-2 3 2c0 2-2 3-5 1s-6-5-5-8Z"/></svg></a></div></div></article>
+      </div>
+      </div>
+      <footer id="closing" class="footer-enter"><div class="ornament" aria-hidden="true">❖</div><p class="footer-names"><span data-punjabi-layer="closing-groom" data-punjabi-bind="couple.groom">Rahul Verma</span> <span data-punjabi-layer="closing-separator">&amp;</span> <span data-punjabi-layer="closing-bride" data-punjabi-bind="couple.bride">Priya Sharma</span></p><p class="eyebrow">WEDNESDAY, 30 DECEMBER 2026</p><button id="copy-hashtag" class="text-button" aria-label="Copy wedding hashtag"><b data-punjabi-layer="hashtag-text">#RahulWedsPriya</b> <span aria-hidden="true">⧉</span></button><p class="made-with" data-punjabi-layer="closing-line">Made with <span aria-hidden="true">♥</span> by our families</p><button id="replay" class="text-button"><span data-punjabi-layer="replay-label">REPLAY THE INVITATION</span> <span aria-hidden="true">↻</span></button></footer>
+    </section>
+  </main>
+  <button id="hero-scroll-prompt" class="scroll-prompt" type="button" aria-label="Scroll down to see the invitation" aria-hidden="true" tabindex="-1" hidden><span>Scroll now</span><span class="scroll-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+  <button class="floating-button music-button" id="music-toggle" aria-label="Enable music" aria-pressed="false" hidden>♫</button>
+  <button class="floating-button back-top" id="back-top" aria-label="Back to the top" hidden>
+    <svg class="reading-ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-track" cx="24" cy="24" r="22"/><circle class="ring-fill" cx="24" cy="24" r="22" pathLength="100"/></svg>
+    <span class="back-top-face" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span></button>
+  <dialog id="lightbox" class="lightbox" aria-label="Photo viewer" aria-describedby="lightbox-caption"><button class="lightbox-close" id="lightbox-close" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><button class="lightbox-arrow prev" id="lightbox-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><figure><div id="lightbox-image" role="img" aria-label="Wedding gallery image"></div><figcaption class="lightbox-captions"><span id="lightbox-caption"></span><span id="lightbox-count" class="lightbox-count"></span></figcaption></figure><button class="lightbox-arrow next" id="lightbox-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><style>html.royal-pending body{visibility:visible;overflow:auto!important}body > :not(noscript){display:none!important}</style><p class="noscript-note">Please enable JavaScript to open this invitation.</p></noscript>
+</body>
+</html>

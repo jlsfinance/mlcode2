@@ -1,0 +1,157 @@
+.ch-plate > picture { display: block; width: 100%; height: 100%; }
+.ch-garden-plane {
+  position: absolute;
+  pointer-events: none;
+  --garden-play: running;
+}
+html[data-chiraag-state="cover"] .ch-courtyard .ch-garden-plane,
+html[data-chiraag-state="portrait"] .ch-alcove .ch-garden-plane,
+html[data-page-hidden] .ch-garden-plane { --garden-play: paused; }
+.ch-walled-lamp {
+  position: absolute;
+  width: var(--lamp-diameter);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+.ch-walled-lamp::before {
+  content: "";
+  display: block;
+  width: 100%; height: 100%;
+  background: radial-gradient(ellipse at center, #fff4c2b3 0 4%, #ffbe5185 12%, #ff931e55 32%, #ed841123 47%, transparent 73%);
+  animation: ch-lamp-breath var(--lamp-beat) var(--lamp-phase) ease-in-out infinite;
+  animation-play-state: var(--garden-play);
+}
+@keyframes ch-lamp-breath {
+  0%,100% { opacity: .24; transform: scale(.78,.8); }
+  25% { opacity: .76; transform: scale(1.05,1.12); }
+  43% { opacity: .53; transform: scale(.98,.91); }
+  61% { opacity: .88; transform: scale(1.11,1.19); }
+  83% { opacity: .38; transform: scale(.85,.88); }
+}
+.ch-firefly-lane {
+  display: block;
+  position: absolute; width: 0; height: 0;
+  --fly-size: 7px;
+  --flight-scale: .78;
+  --peak: .86;
+  transform: scale(var(--flight-scale));
+}
+.ch-firefly-lane[data-depth="near"] { --fly-size: 10px; --flight-scale: 1.03; --peak: 1; }
+.ch-firefly-lane[data-depth="far"] { --fly-size: 5.5px; --flight-scale: .55; --peak: .86; }
+.ch-firefly-lane i {
+  display: block; position: absolute;
+  width: var(--fly-size); height: var(--fly-size);
+  offset-path: var(--orbit); offset-anchor: center; offset-rotate: 0deg;
+  animation: ch-firefly-flight var(--pace) var(--start) linear infinite;
+  animation-play-state: var(--garden-play);
+}
+.ch-firefly-lane i::before {
+  content: ""; display: block; position: absolute; inset: -64%;
+  background: radial-gradient(ellipse at 50% 50%, #fffad1 0 3.2%, #fff3a5 5%, #f9d266b5 11%, #e4b54c64 24%, #e8ba4129 39%, transparent 68%);
+  animation: ch-firefly-signal var(--signal) var(--pulse-start) ease-in-out infinite;
+  animation-play-state: var(--garden-play);
+}
+.ch-firefly-lane[data-depth="near"] i::after {
+  content: ""; position: absolute; width: 38%; height: 22%; left: 28%; top: 39%;
+  background: #ffffcf; border-radius: 72% 55% 80% 48%;
+  animation: ch-firefly-signal var(--signal) var(--pulse-start) ease-in-out infinite;
+  animation-play-state: var(--garden-play);
+}
+@keyframes ch-firefly-flight { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes ch-firefly-signal {
+  0%,100% { opacity: .1; transform: scale(.68) rotate(-17deg); }
+  22% { opacity: var(--peak); transform: scale(1.06) rotate(-8deg); }
+  43% { opacity: .52; transform: scale(.85) rotate(13deg); }
+  58% { opacity: var(--peak); transform: scale(1) rotate(19deg); }
+  79%,90% { opacity: .045; transform: scale(.63) rotate(4deg); }
+}
+@media (min-width: 900px) {
+  .ch-firefly-lane { --flight-scale: 1.05; }
+  .ch-firefly-lane[data-depth="near"] { --flight-scale: 1.44; }
+  .ch-firefly-lane[data-depth="far"] { --flight-scale: .79; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-garden-plane { display: none; }
+}
+
+/* The outermost vine moves with the arch on the way in. The courtyard has
+   a second attachment point, above the photographic portrait. */
+.ch-breeze {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ch-sprig {
+  position: absolute;
+  top: -4px;
+  left: -7px;
+  height: clamp(104px, 22vh, 210px);
+  width: auto;
+  transform-origin: 7% 1%;
+  animation: ch-jasmine-sway 7.8s ease-in-out -1.5s infinite;
+}
+.ch-portrait-matte .ch-breeze {
+  transform: scaleX(-1);
+}
+.ch-portrait-matte .ch-sprig {
+  height: clamp(100px, 19vh, 184px);
+  left: -5px;
+  animation-delay: -4.25s;
+}
+@keyframes ch-jasmine-sway {
+  0%, 100% { transform: rotate(-1.4deg); }
+  25% { transform: rotate(2.8deg) scaleX(.982); }
+  53% { transform: rotate(-2.6deg) scaleX(1.018); }
+  76% { transform: rotate(.5deg) scaleX(.996); }
+}
+.ch-shed-flower {
+  --veer: 20px;
+  position: absolute;
+  top: 17%;
+  left: 4%;
+  opacity: 0;
+  width: clamp(13px, 2.8vw, 19px);
+  aspect-ratio: 1;
+  background: url("assets/jasmine-blossom.webp") center / contain no-repeat;
+  animation: ch-blossom-fall 14.3s linear -4.5s infinite;
+}
+.ch-shed-flower.ch-distant {
+  --veer: -13px;
+  top: 22%;
+  left: auto;
+  right: 7%;
+  width: clamp(8px, 1.5vw, 12px);
+  filter: brightness(.84);
+  animation-duration: 18.4s;
+  animation-delay: -12.3s;
+}
+.ch-portrait-matte .ch-shed-flower {
+  animation-delay: -2.5s;
+}
+.ch-portrait-matte .ch-shed-flower.ch-distant {
+  animation-delay: -13.2s;
+}
+@keyframes ch-blossom-fall {
+  0%, 17% { opacity: 0; transform: translate(0,0) rotate(-21deg) rotateY(-38deg); }
+  23% { opacity: .75; transform: translate(calc(var(--veer) * .43),4vh) rotate(10deg) rotateY(6deg); }
+  38% { opacity: .94; transform: translate(var(--veer),15vh) rotate(67deg) rotateY(54deg); }
+  49% { opacity: .84; transform: translate(calc(var(--veer) * .58),24vh) rotate(102deg) rotateY(16deg); }
+  64% { opacity: .7; transform: translate(calc(var(--veer) * -.3),34vh) rotate(151deg) rotateY(-42deg); }
+  78%, 100% { opacity: 0; transform: translate(calc(var(--veer) * .2),42vh) rotate(176deg) rotateY(-67deg); }
+}
+@media (min-aspect-ratio: 6/5) {
+  .ch-approach .ch-breeze { transform: scaleX(-1); }
+  .ch-approach .ch-sprig { height: clamp(120px,29vh,265px); }
+  .ch-portrait-matte .ch-sprig { height: clamp(115px,24vh,235px); }
+  .ch-shed-flower { left: 2.8%; }
+  .ch-shed-flower.ch-distant { left: auto; right: 42%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-breeze .ch-shed-flower { display:none; }
+}
+@media (max-width: 360px) {
+  .ch-shed-flower { left: 1%; --veer: 7px; }
+  .ch-shed-flower.ch-distant { left: auto; right: 2%; --veer: -6px; }
+}

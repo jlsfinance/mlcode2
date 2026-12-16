@@ -1,0 +1,31 @@
+/* An album of complete photographs, with each paper cover on its own clock. */
+#moments{--surface:#f6eddd;--previous:#3f303b;color:#6f5144}
+#moments .section-heading .kicker{color:#886a49}
+#moments .section-heading h2 em{color:#946a61}
+#guest-guide{--previous:#f6eddd}
+#moments .memory-album{max-width:1020px;margin:0 auto}
+#moments .memory-leaves{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.1fr);gap:42px 65px;align-items:start}
+#moments .memory-leaf{width:100%;min-width:0;margin:0;text-align:center;position:relative}
+#moments .memory-portrait{grid-row:span 2;align-self:center;max-width:365px;justify-self:center}
+#moments .memory-window{position:relative;perspective:1400px;isolation:isolate;overflow:clip}
+#moments .memory-photo{position:relative;display:block;width:100%;height:auto;max-width:none;min-width:0;flex:none;margin:0;padding:10px;background:#fffaee;border:1px solid #c3a87b66;box-shadow:0 16px 34px #70513218;text-align:left;scroll-snap-align:none;transform:none;transform-origin:initial}
+#moments .memory-photo:focus-visible{outline:none;box-shadow:inset 0 0 0 3px #9e7c48,0 16px 34px #70513218}
+#moments .memory-photo>img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;transform:none}
+#moments .memory-cover{position:absolute;inset:10px;z-index:2;display:grid;place-items:center;width:auto;height:auto;margin:0;padding:0;pointer-events:none;transform-origin:left center;backface-visibility:hidden;background:linear-gradient(105deg,#eadcc0 0%,#fff6e4 8%,#f4e8cf 74%,#e6d3b1 100%);box-shadow:inset -8px 0 12px #8c6b3920;border:1px solid #bea06b66}
+#moments .memory-cover::before{content:'';position:absolute;inset:12px;border:1px solid #ba9b614a;background:repeating-linear-gradient(0deg,#a2814a06 0 1px,transparent 1px 4px)}
+#moments .memory-cover>.thread-mark{width:44px;height:44px;color:#b18f58;opacity:.65}
+#moments .memory-window:not(.motion-enhanced) .memory-cover{display:none}
+#moments .memory-window.motion-enhanced .memory-cover{transform:perspective(1400px) rotateY(0deg);opacity:1}
+#moments .memory-window.is-settled .memory-cover{transform:perspective(1400px) rotateY(-168deg);opacity:1}
+#moments .memory-photo::after{content:'';position:absolute;inset:10px;z-index:1;pointer-events:none;border:0;background:linear-gradient(112deg,transparent 35%,#fff2 50%,transparent 65%);background-size:260% 100%;animation:fabric-light 13s ease-in-out infinite alternate paused}
+#moments .memory-window.is-active .memory-photo::after{animation-play-state:running}
+#moments .memory-leaf:nth-child(2) .memory-photo::after{animation-delay:-4s}
+#moments .memory-leaf:nth-child(3) .memory-photo::after{animation-delay:-8s}
+#moments .photo-view-mark{position:absolute;top:19px;right:19px;z-index:3;display:grid;place-items:center;width:33px;height:33px;margin:0;padding:0;background:#fff8e5ed;border:1px solid #bb9b655c;border-radius:50%;box-shadow:0 2px 8px #664b2720;color:#927445;pointer-events:none}
+#moments .photo-view-mark>svg{width:19px;height:19px;stroke-width:1.2}
+#moments figcaption{display:block;max-width:100%;margin:0;padding:18px 12px 0;font:italic 1.45rem/1.3 var(--serif);color:#7e5b4a}
+#moments figcaption>span{display:block}
+@media(max-width:900px){#moments .memory-leaves{display:flex;flex-direction:column;gap:46px;align-items:center;max-width:520px;margin:auto}#moments .memory-portrait{max-width:390px;align-self:auto}#moments .memory-leaf{flex:none}#moments .memory-photo{padding:9px}#moments .memory-cover,#moments .memory-photo::after{inset:9px}#moments figcaption{font-size:1.4rem;padding-top:17px}#moments .photo-view-mark{top:17px;right:17px}}
+@media(max-width:359px){#moments .memory-leaves{gap:38px}#moments .memory-photo{padding:8px}#moments .memory-cover,#moments .memory-photo::after{inset:8px}#moments figcaption{font-size:1.25rem;padding:15px 6px 0}#moments .photo-view-mark{top:15px;right:15px;width:31px;height:31px}}
+@media(orientation:landscape) and (max-height:560px){#moments .memory-leaves{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:28px 32px;max-width:900px;align-items:start}#moments .memory-portrait{grid-row:span 2;align-self:center;max-width:290px}#moments figcaption{font-size:1.3rem;padding-top:13px}}
+@media(prefers-reduced-motion:reduce){#moments .memory-photo::after{animation:none!important}}

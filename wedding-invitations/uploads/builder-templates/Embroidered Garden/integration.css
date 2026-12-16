@@ -1,0 +1,49 @@
+/* Keep the spacing of the native family scene when its two sections are enabled. */
+#blessings { padding-block-end: 0; }
+#blessings:not([hidden]) + #welcome { padding-block-start: 0; }
+
+.event-content h2, .event-content .event-venue, .function-title, .function-venue,
+.venue-name, .couple-names h3, #couple-photo p {
+  overflow-wrap: anywhere;
+}
+
+.event-content .event-action > span { min-width: 0; overflow-wrap: anywhere; }
+
+@container invitation (max-width: 340px) {
+  .event-content .event-actions { flex-flow: row wrap; justify-content: center; }
+}
+
+/* Long copy gets a floral header and room to flow instead of leaving an empty full-page frame. */
+.event-outer.flow-copy .ceremony-frame,
+.welcome-panel.flow-copy .welcome-plate,
+.countdown-panel.flow-copy .countdown-frame,
+.gift-inner.flow-copy .gift-frame {
+  height: clamp(118px, 34cqi, 280px);
+  object-fit: cover;
+  object-position: center top;
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+
+.event-outer.flow-copy .event-content,
+.welcome-panel.flow-copy .welcome-copy,
+.countdown-panel.flow-copy .countdown-copy,
+.gift-inner.flow-copy .gift-copy {
+  padding-block-start: 12px;
+}
+
+.story-inner.flow-copy .story-arch {
+  width: min(100%, 600px);
+  height: clamp(115px, 34cqi, 275px);
+  justify-self: center;
+  object-fit: cover;
+  object-position: center top;
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+
+.story-inner.flow-copy .story-overlay { grid-area: 2 / 1; padding: 12px 16px 24px; }
+.story-inner.flow-copy .story-copy { width: 100%; max-width: 640px; }
+.story-copy .body-copy { white-space: pre-line; }
+
+#rsvp-status:empty { display: none; }
+#rsvp-status:not(:empty) { margin-top: 1rem; }
+#invitation-footer #replay { margin-top: 1rem; }

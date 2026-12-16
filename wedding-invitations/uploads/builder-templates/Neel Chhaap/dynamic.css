@@ -1,0 +1,27 @@
+/* Match the size of the original two-colour motif when an event uses a photo. */
+img.nc-occasion-mark { aspect-ratio: 200 / 98; object-fit: cover; }
+.nc-event-description, .nc-event-dress {
+  margin-top: .85rem;
+  font: .875rem/1.55 var(--sans);
+  white-space: pre-line;
+}
+.nc-event-dress { font: italic 1.25rem/1.2 var(--serif); }
+.nc-event-map {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin: .38rem auto 0;
+  font: 500 .8rem/1.4 var(--sans);
+  text-underline-offset: .3rem;
+}
+.nc-event-map:not([hidden]) + .nc-calendar-link { margin-top: 0; }
+a.nc-calendar-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  text-decoration: none;
+}
+.nc-occasion-copy, .nc-date-keepsake, #moments figcaption, #print-title { overflow-wrap: anywhere; }
+.nc-occasion-copy [hidden], .nc-calendar-link[hidden], #print-lightbox nav[hidden] { display: none !important; }

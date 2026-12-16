@@ -1,0 +1,32 @@
+.invitation-help .help-guide,.invitation-help .landing-faq-layout { max-width:1160px; }
+.invitation-help .help-guide { padding-block:clamp(28px,4vw,56px) clamp(40px,6vw,80px); }
+.help-intro { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:clamp(28px,6vw,80px); margin:32px 0 clamp(36px,5vw,64px); }
+.help-intro h1 { margin:0; font:400 clamp(42px,4.8vw,72px)/1.05 var(--font-serif); letter-spacing:-.035em; text-wrap:balance; }
+.help-intro h1 em { color:#75484b; }
+.help-intro p,.help-steps p { font:400 16px/1.7 var(--font-sans); color:#604e45; }
+.help-intro p { max-width:46ch; margin:20px 0 24px; }
+.help-intro .help-messenger { justify-self:center; width:min(76%,300px); height:auto; }
+.help-steps { counter-reset:step; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,3vw,44px); margin:0; padding:0; list-style:none; }
+.help-steps li { counter-increment:step; border-top:1px solid #bda29a; padding-top:15px; }
+.help-steps li::before { content:counter(step,decimal-leading-zero); color:#82534b; font:500 13px var(--font-sans); }
+.help-steps h2 { margin:13px 0 8px; font:400 clamp(25px,2.4vw,34px)/1.15 var(--font-serif); }
+.help-steps p { margin:0; }
+.invitation-help .landing-faq { padding-block:clamp(42px,6vw,80px); border-top:1px solid #dbc8ba; }
+.storefront-page .landing-faq-layout h2 { margin:0 0 18px; font:400 clamp(36px,4vw,56px)/1.1 var(--font-serif); letter-spacing:-.025em; }
+.landing-faq-layout .store-link { display:inline-block; margin-top:8px; }
+.invitation-faq-list { min-width:0; }
+.invitation-faq-list .MuiAccordion-root { border-bottom:1px solid #d8c4b7; background:transparent; color:#493c35; }
+.invitation-faq-list .MuiAccordion-root::before { display:none; }
+.invitation-faq-list .MuiAccordionSummary-root { min-height:56px; padding:4px 5px; font:500 16px/1.5 var(--font-sans); }
+.invitation-faq-list .MuiAccordionSummary-content { margin:12px 10px 12px 0; }
+.invitation-faq-list .MuiAccordionSummary-expandIconWrapper.Mui-expanded { transform:rotate(45deg); }
+.faq-plus { color:#79514c; font:400 24px/1 var(--font-sans); }
+.invitation-faq-list .MuiAccordionDetails-root { padding:0 8px 19px 5px; }
+.invitation-faq-list p { margin:0; max-width:65ch; font:400 15px/1.75 var(--font-sans); color:#604e45; }
+@media (max-width:700px) {
+  .help-intro,.help-steps { grid-template-columns:1fr; }
+  .help-intro .help-messenger { width:clamp(136px,36vw,184px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .invitation-faq-list .MuiCollapse-root,.invitation-faq-list .MuiAccordionSummary-expandIconWrapper { transition-duration:0s !important; }
+}

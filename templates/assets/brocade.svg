@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#ffda85" opacity=".5">
+    <path d="M0 0Q47 11 50 50T100 100M100 0Q53 11 50 50T0 100M0 38q32 12 0 24M100 38q-32 12 0 24M38 0q12 32 24 0M38 100q12-32 24 0"/>
+    <path id="stem" d="M50 49Q36 33 50 18Q64 33 50 49M50 48Q31 46 30 30Q46 30 50 48" fill="#ffd68a" fill-opacity=".28"/>
+    <use href="#stem" transform="rotate(90 50 50)"/><use href="#stem" transform="rotate(180 50 50)"/>
+    <use href="#stem" transform="rotate(270 50 50)"/>
+    <circle cx="50" cy="50" r="5" fill="#ffdf94"/><circle cx="50" cy="50" r="26" stroke-dasharray="1 5"/>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+/* The opening and portrait retain their original lettering for short names. */
+.chandni-lines { white-space: pre-line; }
+.opening-copy, .hero-copy, .family-writing, .moon-date, .guest-constellation, .place-writing,
+.places-footer, #places-heading, .farewell-copy, #guide-title { overflow-wrap: anywhere; }
+[data-bride], [data-groom], .places-footer > a, .moon-date > p { max-width: 100%; }
+.family-names > p, .parents > p, .palette > div, .place-writing, .place dl > div { min-width: 0; }
+#opening-title.chandni-long {
+  font-size: max(1.3rem, calc(min(17vw, 9svh, 6.4rem) * var(--name-scale)));
+  line-height: 1.05;
+}
+#hero-heading.chandni-long {
+  font-size: max(1.6rem, calc(min(18vw, 7rem) * var(--name-scale)));
+  line-height: 1.05;
+}
+.family-names.chandni-long > p { font-size: max(1.1rem, calc(min(11vw, 3rem) * var(--name-scale))); }
+.family-names.chandni-long > .script-name { font-size: max(1.25rem, calc(min(12vw, 3.8rem) * var(--name-scale))); }
+.farewell-names.chandni-long { font-size: max(1.5rem, calc(min(13vw, 5.5rem) * var(--name-scale))); }
+#guide-title.chandni-long { font-size: max(1.35rem, calc(3rem * var(--name-scale))); }
+.parents > p:has(+ [hidden]), .parents > [hidden] + p { grid-column: 1 / -1; border: 0; padding: 0; }
+.family-names:has([data-join][hidden]) { grid-template-columns: 1fr 1fr; }
+
+/* Extended addresses can flow below the orbit without touching the countdown. */
+.moon-keepsake.chandni-extended {
+  aspect-ratio: auto;
+  display: grid;
+  align-items: center;
+  min-height: min(100vw, 480px);
+}
+.chandni-extended .moon-date { position: relative; inset: auto; padding: 2rem 10%; }
+.chandni-extended .moon-orbits { aspect-ratio: 1; bottom: auto; }
+.guest-notes:has(> [hidden]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.places-footer [data-map="night"] { display: flex; width: fit-content; margin: 14px auto 0; }
+@media (orientation: landscape) and (max-height: 560px) {
+  #opening-title.chandni-long { font-size: max(1rem, calc(8vw * var(--name-scale))); }
+}
+
+/* Long content repeats in full on the scrollable pages. The fixed-size opening
+   keeps the entire tap target and its prompt clear of the lettering. */
+#opening-title.chandni-extended > :is([data-bride], [data-groom]),
+.opening-date.chandni-extended {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #opening-title.chandni-extended > :is([data-bride], [data-groom]),
+  .opening-date.chandni-extended { -webkit-line-clamp: 1; }
+}
+@media (orientation: landscape) and (max-height: 385px) {
+  .opening-copy { top: 4%; }
+  #opening-title { font-size: 13svh; margin-top: 8px; }
+  #opening-title > i { margin: 3px 0; }
+  .opening-date { margin-top: 9px; }
+}
+
+@media (orientation: portrait) and (max-height: 700px) {
+  .hero-line[data-inspecting] { display: block; margin-top: 8px; font-size: 1rem; }
+}

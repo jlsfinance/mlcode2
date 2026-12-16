@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <g id="leaf" stroke="currentColor" stroke-width=".95" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M0 0C0-10 5-16 12-19C13-9 9-3 0 0Z" fill="currentColor" fill-opacity=".17"/>
+   <path d="M1-1L10-16M3-5l-.6-5M5-8l4-3M7-12v-3" fill="none"/>
+  </g>
+  <g id="sprig" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1">
+   <path d="M0 0C21-5 37-21 52-47M20-9C17-19 17-28 9-39M28-16C32-9 45-7 56-10M41-31C40-37 37-43 39-50"/>
+   <use xlink:href="#leaf" transform="translate(9 -38) rotate(-42) scale(.65)"/><use xlink:href="#leaf" transform="translate(14 -28) rotate(-73) scale(.64)"/>
+   <use xlink:href="#leaf" transform="translate(17 -23) rotate(9) scale(.67)"/><use xlink:href="#leaf" transform="translate(19 -12) rotate(58) scale(.6)"/>
+   <use xlink:href="#leaf" transform="translate(30 -18) rotate(-31) scale(.85)"/><use xlink:href="#leaf" transform="translate(40 -30) rotate(32) scale(.72)"/>
+   <use xlink:href="#leaf" transform="translate(39 -49) rotate(-22) scale(.55)"/><use xlink:href="#leaf" transform="translate(51 -46) rotate(8) scale(.8)"/>
+   <use xlink:href="#leaf" transform="translate(47 -9) rotate(75) scale(.52)"/><use xlink:href="#leaf" transform="translate(54 -10) rotate(60) scale(.55)"/>
+  </g>
+  <g id="rosette" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+   <path d="M0-5C-7-8-6-15 0-15S7-8 0-5ZM4-3C5-11 13-13 15-7S9 0 4-3ZM4 2C12-1 17 5 13 9S4 9 4 2ZM1 5C8 9 7 16 1 16S-5 9 1 5ZM-4 3C-5 11-12 13-15 7S-9 0-4 3ZM-4-2C-12 1-17-5-13-9S-4-9-4-2Z" fill="currentColor" fill-opacity=".14"/>
+   <circle r="3.4" fill="currentColor"/><circle r="1.2" fill="#f7dfad" stroke="none"/>
+  </g>
+  <g id="star" fill="currentColor"><path d="M0-5L1.3-1.3 5 0 1.3 1.3 0 5-1.3 1.3-5 0-1.3-1.3Z"/></g>
+  <g id="flame" fill="currentColor"><path d="M0 0C-5-4-1-9 0-13C2-9 6-4 0 0Z"/><path d="M-5 1Q0 6 5 1Z"/></g>
+  <g id="pendant" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+   <path d="M-16-7Q-8-11-5-18Q0-19 0-24Q0-19 5-18Q8-11 16-7ZM-18-5H18L14-1H-14ZM-13 1H13L16 27L8 36H-8L-16 27ZM-15 28H15M-8 35Q0 45 8 35M0 39v10"/>
+   <path d="M-5 1L-8 28L-4 35M5 1L8 28L4 35M-13 7H13M-14 22H14" opacity=".8"/>
+   <path d="M0 8C-4 13-5 16 0 20C5 16 4 13 0 8Z" fill="currentColor" fill-opacity=".62"/>
+   <path d="M-11 2L-12 24M11 2l1 22M-7-10Q0-6 7-10M-3 41Q0 47 3 41" stroke-width=".55"/>
+   <circle cy="51" r="1.6" fill="currentColor"/>
+  </g>
+ </defs>
+ <symbol id="mehndi-print" viewBox="0 0 320 145">
+  <g color="#456148" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M36 118Q82 125 126 96M284 118Q238 125 194 96" opacity=".55"/>
+   <use xlink:href="#sprig" transform="translate(124 99) rotate(-117) scale(1.04)"/><use xlink:href="#sprig" transform="translate(196 99) scale(-1 1) rotate(-117) scale(1.04)"/>
+   <use xlink:href="#sprig" transform="translate(106 105) rotate(-92) scale(.78)"/><use xlink:href="#sprig" transform="translate(214 105) scale(-1 1) rotate(-92) scale(.78)"/>
+   <g transform="translate(158 76) rotate(11)">
+    <path d="M-23 34C-51 11-42-24-11-34C10-41 21-52 16-64C37-48 34-23 17-12C3-2 10 9 23 9C39 9 45-8 37-16C59-8 51 21 30 34C12 46-7 47-23 34Z" fill="#93a371"/>
+    <path d="M-19 30C-44 10-35-20-10-29C12-37 22-45 21-53C30-39 24-25 13-17C-6-5 2 16 22 15C34 15 41 9 44 1C43 23 12 50-19 30Z" stroke-dasharray="1 3" stroke-width="2.4"/>
+    <path d="M-15 27C-34 13-28-12-8-22C5-29 14-33 19-40C19-33 15-28 7-23C-15-8-6 22 21 22C24 22 28 21 32 20C18 35-1 38-15 27Z" fill="#edd6a3"/>
+    <g transform="translate(-10 4) scale(.72)" color="#8b4d38"><use xlink:href="#rosette"/></g>
+    <path d="M-16 18Q-4 32 11 27M-15-11Q-9-16 0-19M-8 21l2 3m4-2 2 3m3-2 2 2m3-2 3 1" stroke-width=".75"/>
+   </g>
+   <g color="#a16349"><use xlink:href="#rosette" transform="translate(90 103) scale(.42)"/><use xlink:href="#rosette" transform="translate(234 102) scale(.46)"/><circle cx="56" cy="97" r="2" fill="currentColor"/><circle cx="264" cy="97" r="2" fill="currentColor"/></g>
+  </g>
+ </symbol>
+ <symbol id="jaggo-print" viewBox="0 0 320 145">
+  <g color="#e9c779" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+   <path d="M64 23Q73 40 95 32Q85 44 71 39Q58 35 64 23Z" fill="#edcf93" stroke="none"/>
+   <use xlink:href="#star" transform="translate(99 53) scale(.75)"/><use xlink:href="#star" transform="translate(225 25) scale(.8)"/><use xlink:href="#star" transform="translate(247 73) scale(.55)"/><use xlink:href="#star" transform="translate(81 91) scale(.5)"/><use xlink:href="#star" transform="translate(191 13) scale(.4)"/>
+   <path d="M95 124Q157 129 225 124M125 130Q161 133 199 130" opacity=".64"/>
+   <g transform="translate(160 16)">
+    <path d="M-30 34Q-27 51-36 58C-53 72-41 100-22 103Q0 107 22 103C41 100 53 72 36 58Q27 51 30 34Z" fill="#6e4f54" stroke-width="1.8"/>
+    <path d="M-32 34Q0 39 32 34M-31 38Q0 44 31 38M-31 50Q0 55 31 50M-37 58Q0 65 37 58M-42 71Q0 77 42 71M-40 86Q0 91 40 86M-34 96Q0 101 34 96M-24 104Q0 109 24 104" stroke-width="1.1"/>
+    <path d="M-32 47l4-5 4 6 4-5 4 6 4-5 4 6 4-5 4 6 4-5 4 5 4-5 4 5 4-6 4 4 4-6 4 4M-39 81l5-6 5 7 5-6 5 7 5-6 5 7 5-6 5 6 5-6 5 6 5-7 5 5 5-7 5 5 5-7" stroke-width=".8"/>
+    <path d="M-26 26Q0 14 26 26L30 33Q0 37-30 33ZM-21 24Q0 27 21 24" fill="#78534e"/>
+    <path d="M-18 22Q0 8 18 22M-8 15Q0 8 8 15"/>
+    <use xlink:href="#flame" transform="translate(0 12) scale(.97)"/><use xlink:href="#flame" transform="translate(-15 19) scale(.71)"/><use xlink:href="#flame" transform="translate(15 19) scale(.71)"/><use xlink:href="#flame" transform="translate(-27 27) scale(.58)"/><use xlink:href="#flame" transform="translate(27 27) scale(.58)"/>
+    <path d="M-26 59Q-38 79-23 97M-17 60Q-26 82-14 98M26 59Q38 79 23 97M17 60Q26 82 14 98" opacity=".35"/>
+    <g color="#e3a385"><circle cx="-29" cy="66" r="1.7"/><circle cx="-15" cy="68" r="1.7"/><circle cy="69" r="1.7"/><circle cx="15" cy="68" r="1.7"/><circle cx="29" cy="66" r="1.7"/></g>
+   </g>
+  </g>
+ </symbol>
+ <symbol id="anand-print" viewBox="0 0 320 145">
+  <g color="#997038" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+   <circle cx="160" cy="52" r="30" fill="#e8ba77" fill-opacity=".65" stroke="none"/>
+   <path d="M81 120v-13h12V84h9v-5h6v5h10v22h9m66 0h9V84h9v-5h6v5h10v23h12v13" fill="#edddbd"/>
+   <path d="M124 115V62h72v53M120 62h80l-5-5h-70ZM123 55q11-3 14-12q16 0 23-17q8 17 23 17q3 9 14 12Z" fill="#f8ebce"/>
+   <path d="M128 54q10-4 12-9q14-1 20-14q7 13 20 14q2 5 12 9ZM160 27V18m-3 9h6M130 64v46m4-46v45m52-45v45m4-45v46"/>
+   <path d="M138 112V80q4-1 5-6q9 1 17-10q8 11 17 10q1 5 5 6v32M142 111V83q6-1 7-6q6 0 11-7q5 7 11 7q1 5 7 6v28" fill="#f2d7a5"/>
+   <path d="M151 109V89q4-1 9-8q5 7 9 8v20" fill="#b58c57" fill-opacity=".52"/>
+   <path d="M118 113h84v4h-84zm-7 7h98m-104 4h111M137 49l-3 3m9-5-5 5m11-8-5 6m12-10-5 7m11-6 6 7m0-4 7 7m0-4 6 6"/>
+   <g color="#738360"><use xlink:href="#sprig" transform="translate(121 124) rotate(-97) scale(.78)"/><use xlink:href="#sprig" transform="translate(199 124) scale(-1 1) rotate(-97) scale(.78)"/></g>
+   <g color="#b38455"><use xlink:href="#rosette" transform="translate(76 107) scale(.33)"/><use xlink:href="#rosette" transform="translate(244 107) scale(.33)"/></g>
+  </g>
+ </symbol>
+ <symbol id="reception-print" viewBox="0 0 320 145">
+  <g color="#f3c98a" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M26 4Q160 46 294 4M42 9Q162 42 281 8" opacity=".8"/>
+   <path d="M106 22v23m54-16v37m54-44v24" stroke-dasharray="2 2"/>
+   <use xlink:href="#pendant" transform="translate(106 54) scale(.71)"/><use xlink:href="#pendant" transform="translate(160 78) scale(1.08)"/><use xlink:href="#pendant" transform="translate(214 56) scale(.73)"/>
+   <use xlink:href="#star" transform="translate(68 48) scale(.6)"/><use xlink:href="#star" transform="translate(254 56) scale(.75)"/><use xlink:href="#star" transform="translate(193 103) scale(.35)"/><use xlink:href="#star" transform="translate(125 119) scale(.45)"/>
+   <g color="#d99283"><use xlink:href="#sprig" transform="translate(34 7) rotate(82) scale(.73)"/><use xlink:href="#sprig" transform="translate(287 7) scale(-1 1) rotate(82) scale(.73)"/>
+    <use xlink:href="#rosette" transform="translate(58 30) scale(.4)"/><use xlink:href="#rosette" transform="translate(261 30) scale(.4)"/></g>
+  </g>
+ </symbol>
+ <symbol id="cover-print" viewBox="0 0 300 400">
+   <g stroke="currentColor" stroke-width=".7" fill="none" stroke-linejoin="round">
+    <path d="M15 36V15h21m228 0h21v21M15 364v21h21m228 0h21v-21" stroke-width="1.2"/>
+    <path d="M11 55q15 0 14-16q15 0 20-15m244 31q-15 0-14-16q-15 0-20-15M11 345q15 0 14 16q15 0 20 15m244-31q-15 0-14 16q-15 0-20 15"/>
+    <path d="M150 109Q155 124 166 129Q168 141 181 145Q185 156 201 163Q200 184 215 200Q200 216 201 237Q185 244 181 255Q168 259 166 271Q155 276 150 291Q145 276 134 271Q132 259 119 255Q115 244 99 237Q100 216 85 200Q100 184 99 163Q115 156 119 145Q132 141 134 129Q145 124 150 109Z" stroke-width="1.6"/>
+    <path d="M150 119Q157 139 175 149Q181 165 195 168Q194 190 207 200Q194 210 195 232Q181 235 175 251Q157 261 150 281Q143 261 125 251Q119 235 105 232Q106 210 93 200Q106 190 105 168Q119 165 125 149Q143 139 150 119Z" stroke-dasharray="1 3"/>
+    <use xlink:href="#sprig" transform="translate(150 241) rotate(-42) scale(.75)"/><use xlink:href="#sprig" transform="translate(150 241) scale(-1 1) rotate(-42) scale(.75)"/>
+    <path d="M150 242v-76"/><use xlink:href="#rosette" transform="translate(150 165) scale(.95)"/>
+    <use xlink:href="#sprig" transform="translate(21 137) rotate(-27) scale(.94)"/><use xlink:href="#sprig" transform="translate(279 263) rotate(153) scale(.94)"/>
+    <use xlink:href="#rosette" transform="translate(31 79) scale(.46)"/><use xlink:href="#rosette" transform="translate(269 321) scale(.46)"/>
+    <path d="M150 83v12m0 210v12m-85-117h12m146 0h12"/><use xlink:href="#star" transform="translate(150 74) scale(.65)"/><use xlink:href="#star" transform="translate(150 326) scale(.65)"/>
+   </g>
+ </symbol>
+ <symbol id="mehndi-frame" viewBox="0 0 300 410">
+  <g fill="none" stroke="currentColor" stroke-width=".65">
+   <path d="M10 42V10h48m184 0h48v32m0 326v32h-48m-184 0H10v-32" stroke-width="1.4"/>
+   <path d="M15 21v-6h12m246 380h12v-7"/>
+   <use xlink:href="#sprig" transform="translate(12 92) rotate(-22) scale(.44)"/><use xlink:href="#sprig" transform="translate(288 319) rotate(158) scale(.44)"/>
+  </g>
+ </symbol>
+ <symbol id="jaggo-frame" viewBox="0 0 300 410">
+  <g fill="none" stroke="currentColor" stroke-width=".8">
+   <path d="M12 35q16-2 20-23h236q4 21 20 23v340q-16 2-20 23H32q-4-21-20-23Z"/>
+   <path d="M16 45q19-6 22-26m224 0q3 20 22 26m0 319q-19 6-22 26m-224 0q-3-20-22-26"/>
+   <use xlink:href="#star" transform="translate(14 15) scale(.46)"/><use xlink:href="#star" transform="translate(286 15) scale(.46)"/><use xlink:href="#star" transform="translate(14 395) scale(.46)"/><use xlink:href="#star" transform="translate(286 395) scale(.46)"/>
+  </g>
+ </symbol>
+ <symbol id="anand-frame" viewBox="0 0 300 410">
+  <g fill="none" stroke="currentColor" stroke-width=".8">
+   <path d="M12 394V86q24-1 27-19q18-2 21-19q27 2 35-14q31 3 55-19q24 22 55 19q8 16 35 14q3 17 21 19q3 18 27 19v308Z"/>
+   <path d="M17 390V90q24-2 27-19q18-2 21-18q27 2 35-14q27 2 50-18q23 20 50 18q8 16 35 14q3 16 21 18q3 17 27 19v300Z" stroke-width=".45"/>
+   <path d="M12 18v20m0-20h20m236 0h20v20M150 5l2.5 3.5-2.5 3.5-2.5-3.5Z"/>
+  </g>
+ </symbol>
+ <symbol id="reception-frame" viewBox="0 0 300 410">
+  <g fill="none" stroke="currentColor" stroke-width=".75">
+   <path d="M12 34v342q14 1 17 18h242q3-17 17-18V34M23 15q42 13 71 5M277 15q-42 13-71 5M11 383q8 2 12 13m254 0q4-11 12-13"/>
+   <path d="M40 389h79m62 0h79"/><path d="M124 389q14 0 26-6q12 6 26 6q-14 0-26 5q-12-5-26-5Z" fill="currentColor" fill-opacity=".33"/>
+  </g>
+ </symbol></svg>

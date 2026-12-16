@@ -1,0 +1,130 @@
+/* The calendar is embroidered on a separate square of handwoven khaddar. */
+.sa-date-chapter {
+  color:#f8edcd;background:#11403e;position:relative;isolation:isolate;
+  padding:clamp(68px,10vw,132px) max(18px,5vw);
+  background-image:radial-gradient(ellipse at 76% 34%,#24524a80,transparent 64%),repeating-linear-gradient(0deg,#d0cd9e07 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#071c1d24 0 1px,transparent 1px 3px);
+}
+.sa-date-chapter::before,.sa-date-chapter::after{
+  content:'';position:absolute;left:0;right:0;height:5px;pointer-events:none;
+  background:repeating-linear-gradient(115deg,#d6a55a 0 2px,transparent 2px 7px);
+  border-block:1px solid #cba16780;opacity:.65;
+}
+.sa-date-chapter::before{top:5px}.sa-date-chapter::after{bottom:5px}
+.sa-date-composition{max-width:950px;margin:auto;display:grid;gap:clamp(26px,5vw,69px);align-items:center}
+@media(prefers-reduced-motion:no-preference){
+  .sa-date-chapter[data-reading-room]{
+    min-height:calc(var(--sa-panel-height) + var(--sa-reading-runway,0px) + 2 * clamp(68px,10vw,132px));
+    overflow-anchor:none;
+  }
+  .sa-date-chapter[data-reading-room] .sa-date-composition{position:sticky;top:var(--sa-panel-top);}
+}
+.sa-date-intro,.sa-keepsake-head{text-align:center}
+.sa-date-intro h2,.sa-keepsake-head h2{
+  margin:0;font:500 clamp(42px,7vw,77px)/.98 var(--serif);letter-spacing:-.042em;
+}
+.sa-date-intro h2 em,.sa-keepsake-head h2 em{font-weight:400;color:#f4bc75}
+.sa-date-intro p{margin:16px 0 0;font:500 clamp(19px,2.8vw,25px)/1.3 var(--serif);color:#f3deb7}
+.sa-date-piece{width:min(100%,430px);margin:auto;text-align:center}
+.sa-date-intro{position:relative;z-index:1}
+.sa-date-composition::before{
+  content:'';position:absolute;z-index:-1;left:0;bottom:0;width:clamp(80px,18vw,245px);height:42%;opacity:.20;
+  background:url('assets/mustard-sprig.webp') left bottom/contain no-repeat;pointer-events:none;
+}
+.sa-calendar{
+  position:relative;text-align:left;isolation:isolate;margin:0 5px;padding:clamp(23px,6vw,36px) clamp(13px,3.5vw,25px) clamp(23px,5vw,34px);
+  color:#452d26;background-color:#f0d7a5;
+  background-image:repeating-linear-gradient(0deg,#664b230e 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#fff7d62e 0 1px,transparent 1px 3px),linear-gradient(120deg,#fbebc9 3%,#eed4a7 60%,#e1bd88 100%);
+  border:1px solid #dbb78b;box-shadow:2px 4px 0 #986d43,5px 7px 0 -1px #e6c28b,7px 13px 23px -8px #001717b3;
+}
+.sa-calendar::before,.sa-calendar::after{content:'';position:absolute;pointer-events:none;inset:6px;border:1px dashed #a17145a1}
+.sa-calendar::after{inset:10px;border:1px solid #d4a56f94}
+.sa-calendar-tacking{position:absolute;left:9%;right:9%;top:-4px;height:9px;pointer-events:none}
+.sa-calendar-tacking::before,.sa-calendar-tacking::after{
+  content:'';width:15px;height:100%;position:absolute;left:0;filter:drop-shadow(1px 1px .5px #573818);
+  background:repeating-linear-gradient(111deg,transparent 0 2px,#975f2c 2px 3px,#ddb775 3px 5px,transparent 5px 6px);
+}
+.sa-calendar-tacking::after{left:auto;right:0;transform:scaleX(-1)}
+.sa-calendar-month{display:flex;align-items:center;gap:10px;margin:1px 5px 16px;font:500 15px/1.2 var(--sans);color:#714536}
+.sa-calendar-month span{font:500 italic clamp(31px,5.8vw,46px)/1 var(--serif);color:#60392c}
+.sa-calendar-month i{flex:1;height:3px;border-block:1px solid #aa784ba3}
+.sa-calendar-week,.sa-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.sa-calendar-week{color:#714234;font:600 clamp(12px,3.4vw,14px)/1.5 var(--sans);border-bottom:1px solid #b9805469;padding-bottom:7px}
+.sa-calendar-week abbr{border:0;text-decoration:none}
+.sa-calendar-days{list-style:none;padding:0;margin:6px 0 0;font:500 clamp(19px,4.8vw,26px)/1 var(--serif)}
+.sa-calendar-days li{display:grid;place-items:center;min-width:0;height:clamp(33px,8.3vw,43px)}
+.sa-calendar-days li:first-child{grid-column:6}
+.sa-calendar-days time{font-weight:700;color:#6e2929;text-decoration:underline;text-decoration-color:#8e4b3e;text-underline-offset:3px}
+.sa-calendar[data-live] .sa-calendar-days time{text-decoration:none}
+.sa-calendar[data-live]:not([data-date-revealed]) .sa-calendar-days time{color:inherit;font-weight:inherit}
+.sa-calendar-hem{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 7px 0;text-align:center;font:500 italic clamp(17px,4.5vw,21px)/1.18 var(--serif);color:#733d33}
+.sa-calendar-hem::before,.sa-calendar-hem::after{content:'';height:4px;flex:1;max-width:70px;background:repeating-linear-gradient(115deg,transparent 0 2px,#ad7648 2px 3px,transparent 3px 5px);border-block:1px solid #bd925a9e}
+.sa-calendar-hem time{transition:opacity .4s ease}
+.sa-calendar[data-live]:not([data-date-revealed]) .sa-calendar-hem time{opacity:0}
+.sa-date-stamp{display:none;position:absolute;left:0;top:0;width:clamp(33px,9vw,46px);pointer-events:none;color:#a33e37;will-change:transform;}
+.sa-calendar[data-live] .sa-date-stamp{display:block;opacity:0}
+.sa-calendar[data-visible-row] .sa-date-stamp{opacity:var(--sa-stitch-ink,1)}
+.sa-date-stamp svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 1px .4px #dcb98c)}
+.sa-date-stamp path{fill:none;stroke:currentColor;stroke-width:3.3;stroke-linejoin:round;stroke-linecap:round}
+.sa-date-stamp .sa-stamp-stitch{stroke:#f1ab89;stroke-width:1.05;stroke-dasharray:1.8 3}
+.sa-calendar[data-held] .sa-date-stamp svg{animation:sa-stitched-pulse 3.4s ease-in-out infinite}
+.sa-calendar[data-sleep] .sa-date-stamp svg{animation-play-state:paused}
+@keyframes sa-stitched-pulse{0%,60%,100%{transform:scale(1)}18%{transform:scale(1.055)}33%{transform:scale(1.01)}44%{transform:scale(1.032)}}
+.sa-date-download{display:inline-flex;align-items:center;min-height:44px;margin-top:15px;color:#ffe0aa;font:600 14px/1.5 var(--sans);text-decoration-thickness:1px;text-underline-offset:5px}
+.sa-date-download:focus-visible{outline:2px solid #ffd988;outline-offset:4px}
+
+/* Each keepsake sits under a thin guard of gold-edged lawn stitched at its top. */
+.sa-keepsakes{
+  position:relative;isolation:isolate;overflow:clip;color:#4a2c2b;background:#f1e0c5;
+  background-image:repeating-linear-gradient(90deg,#af785e0a 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,#fff4de45 0 1px,transparent 1px 4px);
+  padding:clamp(57px,8vw,116px) max(15px,4vw) clamp(67px,9vw,126px);
+}
+.sa-keepsake-head{margin:0 auto clamp(30px,5vw,59px)}
+.sa-keepsake-head h2 em{color:#8c483f}
+.sa-keepsake-leaves{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(26px,5.8vw,50px);max-width:1090px;margin:auto}
+.sa-keepsake{margin:0 auto;width:100%;max-width:475px;min-width:0;position:relative}
+.sa-keepsake-track{min-width:0;}
+@media(max-width:759px) and (min-height:420px) and (prefers-reduced-motion:no-preference){
+  .sa-motion .sa-keepsake-track:not([data-too-tall])::after{content:'';display:block;height:var(--sa-cloth-travel);}
+  .sa-motion .sa-keepsake-track:not([data-too-tall])>.sa-keepsake{
+    position:sticky;top:max(22px,calc((100svh - var(--sa-piece-height,55svh)) / 2));
+  }
+}
+.sa-keepsake-photo{
+  position:relative;overflow:hidden;isolation:isolate;perspective:780px;aspect-ratio:1.37;
+  border:1px solid #986c43;background:#916944;box-shadow:0 3px 0 -1px #d2ad84,0 4px 0 -1px #a78159,0 10px 15px -9px #613f2790
+}
+.sa-keepsake-art{display:block;width:100%;height:100%;object-fit:cover}
+.sa-keepsake-photo::after{content:'';position:absolute;inset:5px;border:1px solid #f4d9a24f;pointer-events:none}
+.sa-keepsake figcaption{padding:clamp(12px,2vw,17px) 2px 0;display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.sa-keepsake figcaption span{font:600 clamp(10px,2.9vw,12px)/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#794f37}
+.sa-keepsake figcaption strong{font:500 italic clamp(23px,4vw,32px)/1 var(--serif);color:#5e352f;text-align:right;letter-spacing:-.025em}
+.sa-keepsake-veil{display:none}
+.sa-motion .sa-keepsake-veil{
+  display:block;position:absolute;inset:-1px;pointer-events:none;backface-visibility:hidden;transform-origin:50% 0%;
+  transform:rotateX(calc(88deg - var(--fold-angle,0deg)));
+  opacity:clamp(0,calc(var(--cover,0) * 2.8),1);
+  background:repeating-linear-gradient(2deg,#ddd0a95e 0 1px,transparent 1px 4px),repeating-linear-gradient(91deg,#8b735e36 0 1px,transparent 1px 3px),linear-gradient(to bottom,#d7bb91f5 0%,#f5e8ccdb 3%,#f6e9cccb 71%,#dfc5a2f2 100%);
+  border-bottom:3px double #a97643;box-shadow:0 7px 13px #402a2370;
+}
+.sa-keepsake-veil span{position:absolute;bottom:7%;left:10%;right:10%;height:1px;background:repeating-linear-gradient(90deg,#b48752 0 4px,transparent 4px 7px)}
+.sa-keepsake-veil::after{
+  content:'';position:absolute;right:8%;bottom:8%;width:22%;height:47%;opacity:.76;
+  background:url('assets/mustard-sprig.webp') right bottom / contain no-repeat;filter:sepia(.25);
+}
+.sa-leaf-2 .sa-keepsake-veil::after{left:8%;right:auto;transform:scaleX(-1)}
+.sa-keepsake-veil span::before,.sa-keepsake-veil span::after{content:'';position:absolute;top:-3px;width:7px;height:7px;background:#99713f;transform:rotate(45deg)}
+.sa-keepsake-veil span::after{right:0}
+@media(min-width:760px){
+  .sa-date-composition{grid-template-columns:1fr 1.07fr}
+  .sa-date-intro{text-align:left}
+  .sa-keepsake-leaves{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2.5vw,34px)}
+  .sa-keepsake-photo{aspect-ratio:.91}
+  .sa-keepsake-track:nth-child(2){margin-top:clamp(22px,4vw,48px)}
+  .sa-keepsake figcaption{display:block}
+  .sa-keepsake figcaption strong{display:block;text-align:left;margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.sa-calendar[data-held] .sa-date-stamp svg{animation:none}.sa-calendar-hem time{transition:none}.sa-motion .sa-keepsake-veil{display:none}}
+@media(min-width:760px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+  .sa-motion .sa-keepsake-leaves{position:sticky;top:clamp(16px,calc(48svh - min(17vw,198px) - 54px),28svh);}
+  .sa-motion .sa-keepsakes::after{content:'';display:block;height:clamp(460px,67svh,680px);}
+}

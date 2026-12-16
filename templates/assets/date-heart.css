@@ -1,0 +1,94 @@
+/* A stitched leaf from the garden almanac, with a roaming heart of rose ink. */
+#our-day { --date-ink: #344e40; --date-rose: #974b4d; --date-gilt: #ab8751; }
+#our-day .section-heading { padding-bottom: clamp(1.7rem, 4.3vw, 3.15rem); }
+.date-register {
+  position: relative;
+  width: min(100%, 25.75rem);
+  margin: .55rem auto 0;
+  padding: 0 5px 11px;
+  color: var(--date-ink);
+  perspective: 1000px;
+}
+.date-leaves {
+  position: relative;
+  transform-origin: 50% 9%;
+  border: 1px solid #ad9264;
+  border-radius: 5px 6px 3px 3px;
+  background: #fcf6e8;
+  box-shadow: 1px 2px #e5d7b9, 1px 3px #bfa783, 2px 5px #f9efdb, 2px 6px #ba9c78, 3px 9px 0 -1px #b28a7a, 0 16px 22px -17px #725542;
+}
+.date-binding {
+  position: absolute; left: 0; right: 0; top: 0; height: 13px; z-index: 2;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(0deg,#b69b73 0 1px, #49604a 1px 3px, #314e40 3px 9px, #58715b);
+  box-shadow: 0 2px 4px #77613725; pointer-events: none;
+}
+.date-binding i {
+  position: absolute; top: -9px; left: 18%; width: 10px; height: 20px;
+  border: 2px solid #917648; border-radius: 55% 55% 43% 43%;
+  background: linear-gradient(90deg, #8c7856, #fff0bc 49%, #b89a68 74%, #7d6948);
+  box-shadow: 1px 2px 2px #352d1d66, inset -1px 0 #6b5c40;
+}
+.date-binding i + i { left: auto; right: 18%; }
+.date-face {
+  position: relative;
+  padding: clamp(1.75rem, 5vw, 2.15rem) clamp(.8rem, 3.9vw, 1.7rem) 1.1rem;
+  background: radial-gradient(ellipse at 60% 31%,#fffcf4 0%,#fcf5e6 66%,#eee2c8);
+  border-radius: inherit;
+}
+.date-face::before {
+  content: ''; position: absolute; inset: 16px 6px 5px;
+  border: 1px solid #c0a6796b; pointer-events: none;
+  clip-path: polygon(0 0,10% 0,10% 1.3%,90% 1.3%,90% 0,100% 0,100% 100%,0 100%);
+}
+.date-month {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 0 .2rem; padding: 0 .25rem .5rem; border-bottom: 1px solid #ad9674;
+}
+.date-month h3 { font: italic 500 clamp(3rem, 10vw, 4.4rem)/.92 var(--serif); color: var(--date-ink); letter-spacing: -.055em; }
+.date-month span { font: 500 clamp(1.25rem, 4.5vw, 1.65rem)/1 var(--serif); font-variant-numeric: lining-nums; letter-spacing:.055em; color: #775c42; }
+.date-grid {
+  --weekday-height: 1.8rem;
+  --day-height: clamp(1.68rem, 7.8vw, 2.12rem);
+  position: relative; margin: .38rem 0 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.date-grid table { width: 100%; border: 0; border-collapse: collapse; table-layout: fixed; }
+.date-grid th, .date-grid td { box-sizing: border-box; padding: 0; border: 0; vertical-align: middle; text-align: center; }
+.date-grid th { height: var(--weekday-height); color: #796d55; font: 500 .755rem/1 var(--sans); }
+.date-grid td { height: var(--day-height); color: #344a3a; font: 500 clamp(1.13rem, 4.6vw, 1.4rem)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.date-grid tr > td:first-child { color: #8d5f55; }
+.date-grid time { color: inherit; }
+.date-ink-plane { position: absolute; inset: var(--weekday-height) 0 0; pointer-events: none; }
+.date-ink-trail, .date-ink-carriage { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.date-ink-trail { color: #aa6359; opacity: 0; }
+.date-ink-trail path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; }
+.date-ink-carriage { transform: translate(7.142857%,58.333333%); }
+.date-heart-jewel {
+  position: absolute; width: min(13.4%, 2.65rem); height: auto; max-width: none;
+  inset: 0 auto auto 0; translate: -50% -50%; overflow: visible;
+}
+.date-heart-satin { fill: #c06d6714; stroke: #a15151; stroke-width: 2.45; stroke-linejoin: round; }
+.date-heart-glint { fill: none; stroke: #c8a169; stroke-width: 1.5; stroke-linecap: round; }
+.date-colophon { position: relative; border-top: 1px solid #c3ac84aa; margin: .45rem .2rem 0; padding-top: .52rem; }
+.date-flourish { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: .7rem; color: #a88656; opacity: 0; }
+.date-flourish i { height: 1px; width: 14%; background: currentColor; }
+.date-flourish svg { width: 1.85rem; height: 1.85rem; }
+.date-caption time { display: block; font: 500 italic clamp(1.6rem,6.3vw,2.15rem)/1.04 var(--serif); color: var(--date-rose); }
+.date-caption p { font: 1.08rem/1.22 var(--serif); font-variant-numeric: lining-nums; color: #4a5949; margin-top: .32rem; }
+#our-day .keep-date { margin-top: .75rem; }
+#our-day .countdown { margin-top: .9rem; }
+@keyframes gulbagh-ink-pulse {
+  0%, 36%, 100% { transform: scale(1); }
+  11% { transform: scale(1.12); }
+  19% { transform: scale(1.015); }
+  26% { transform: scale(1.07); }
+}
+.date-register[data-heart-state=settled][data-heart-live] .date-heart-jewel { animation: gulbagh-ink-pulse 1.85s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .date-register .date-heart-jewel { animation: none !important; } }
+@media (min-width: 900px) {
+  #our-day { display: grid; grid-template-columns: minmax(16rem,24rem) minmax(20rem,26rem); column-gap: clamp(3rem,7vw,8rem); align-content: center; justify-content: center; padding-block: clamp(5.4rem,8vw,8.2rem); }
+  #our-day .section-heading { grid-column: 1; grid-row: 1; align-self: end; padding: 0; margin: 0; }
+  #our-day .date-register { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+  #our-day .date-keepsake { grid-column: 1; grid-row: 2; align-self: start; margin: .8rem 0 0; }
+}

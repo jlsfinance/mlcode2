@@ -1,0 +1,57 @@
+/* A sprig lies above the velvet. Its diffused shadow travels a little further than its tip. */
+.aa-jasmine-air {
+  position:absolute; inset:0; pointer-events:none; overflow:hidden; isolation:isolate;
+}
+.aa-jasmine-stem {
+  position:absolute; left:clamp(-57px,-9vw,-30px); top:30%;
+  width:clamp(83px,25vw,126px); aspect-ratio:var(--aa-sprig-ratio,.55);
+  transform-origin:10% 0; animation:aa-stem-breeze 6.8s ease-in-out -.9s infinite;
+}
+.aa-fresh-jasmine,.aa-jasmine-shadow { display:block; position:absolute; inset:0; width:100%; height:100%; }
+.aa-fresh-jasmine { object-fit:contain; filter:brightness(.88) saturate(.77); }
+.aa-jasmine-shadow {
+  background:url('assets/velvet-jasmine-shadow.webp') center/100% 100% no-repeat;
+  transform-origin:10% 0; opacity:.94; animation:aa-cast-breeze 6.8s ease-in-out -.9s infinite;
+}
+.aa-sunpool,.aa-leaflight {
+  position:absolute; pointer-events:none; mix-blend-mode:screen;
+}
+.aa-sunpool {
+  top:21%; left:-24%; width:67%; height:40%; opacity:.76;
+  background:radial-gradient(ellipse at 51% 43%,rgba(198,172,105,.17),rgba(159,162,103,.085) 34%,transparent 68%);
+  transform:rotate(-24deg);
+}
+.aa-leaflight {
+  right:-13%; top:27%; width:43%; height:37%; opacity:.58;
+  background: url('assets/velvet-leaflight.webp') center/100% 100% no-repeat;
+  transform-origin:100% 0; animation:aa-leaf-light 9.5s ease-in-out -2.6s infinite alternate;
+}
+@keyframes aa-stem-breeze {
+  0%,100% {transform:rotate(-6deg);}
+  35% {transform:rotate(3.6deg);}
+  59% {transform:rotate(.7deg);}
+  76% {transform:rotate(2.6deg);}
+}
+@keyframes aa-cast-breeze {
+  0%,100% {transform:translate(8px,12px) rotate(3deg) scale(1.09,1.05);}
+  35% {transform:translate(14px,16px) rotate(5.2deg) scale(1.13,1.07);}
+  64% {transform:translate(11px,13px) rotate(4.1deg) scale(1.11,1.06);}
+}
+@keyframes aa-leaf-light {
+  0% {transform:translate(3px,-4px) rotate(-5deg);}
+  60% {transform:translate(-7px,5px) rotate(3deg);}
+  100% {transform:translate(-11px,7px) rotate(4.5deg);}
+}
+@media(min-aspect-ratio:6/5) {
+ .aa-jasmine-stem {left:auto;right:-2.7%;top:19%;width:clamp(103px,12vw,191px); transform-origin:88% 0;}
+ .aa-fresh-jasmine,.aa-jasmine-shadow{scale:-1 1;}
+ .aa-sunpool {left:auto;right:-15%;top:7%;width:43%;height:52%;}
+ .aa-leaflight {left:1%;right:auto;top:-15%;width:32%;height:46%;transform-origin:0% 0;}
+}
+@media(max-height:480px) and (min-aspect-ratio:6/5) {
+ .aa-jasmine-stem { top:20%;width:clamp(80px,11vw,110px);}
+}
+@media(prefers-reduced-motion:reduce) {
+ .aa-jasmine-air .aa-jasmine-stem,.aa-jasmine-air .aa-jasmine-shadow,.aa-jasmine-air .aa-leaflight {animation:none;}
+ .aa-jasmine-shadow { transform:translate(9px,12px) rotate(3deg) scale(1.09,1.05); }
+}

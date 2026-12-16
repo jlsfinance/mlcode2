@@ -1,0 +1,159 @@
+/* Independent artwork planes. Essential words remain live and still. */
+.arrival{--camera-progress:0;--clasp-release:0}
+html{scroll-padding-top:0}
+.door-leaf{background:none;backface-visibility:visible;box-shadow:none}
+.door-leaf::after{display:none}
+.door-face{position:absolute;inset:0;backface-visibility:hidden;background:#43291b url('assets/door.webp') center/cover}
+.door-front{transform:translateZ(9px)}
+.door-back{transform:rotateY(180deg) translateZ(9px);filter:brightness(.63)}
+.door-face::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 22px #160e1166;background:linear-gradient(90deg,#180e0933,transparent 24%,transparent 80%,#150a0755)}
+.door-thickness{position:absolute;top:0;bottom:0;width:18px;background:#5d3a22 url('assets/door.webp') center/200px 100%;transform:rotateY(90deg);backface-visibility:visible;box-shadow:inset 0 0 7px #1f0d0a88}
+.door-left .door-thickness{right:-9px}.door-right .door-thickness{left:-9px}
+.door-top-edge{position:absolute;left:0;right:0;top:-9px;height:18px;transform:rotateX(90deg);background:#5b3823 url('assets/door.webp') center/cover}
+.portal-flowers{position:absolute;inset:0;transform:translateZ(76px);pointer-events:none}
+.portal-flower{position:absolute;width:38%;bottom:-7%;transform-origin:10% 90%;filter:drop-shadow(0 5px 3px #382a2330)}
+.portal-flower.left{left:-19%;rotate:9deg}.portal-flower.right{right:-19%;scale:-1 1;rotate:-9deg}
+.hero-botanicals{opacity:1;transform:translateY(calc((1 - var(--camera-progress)) * 14px)) scale(calc(.84 + var(--camera-progress) * .16));transform-origin:50% 100%}
+.hero-couple{width:46%;left:27%;bottom:5.5%;transform-origin:50% 100%;filter:drop-shadow(0 5px 4px #4b3f2c24)}
+.scroll-cue{bottom:.5%;font-size:15px;gap:5px;line-height:1.2;text-shadow:0 1px 8px #fff4dd}
+.cue-line{height:12px}
+.cover-words{justify-content:initial}
+.cover-kicker{position:absolute;top:calc(50% - 132px);left:50%;width:76%;translate:-50% 0;margin:0;max-width:240px;line-height:1.7}
+.clasp{position:absolute;top:50%;left:50%;translate:-50% -50%;transform:translateY(calc(var(--clasp-release) * -12px)) rotateY(calc(var(--clasp-release) * 78deg)) scale(calc(1 - var(--clasp-release) * .08));opacity:calc(1 - var(--clasp-release));will-change:transform}
+.cover-instruction{position:absolute;top:calc(50% + 66px);left:8%;right:8%;margin:0;text-shadow:0 2px 4px #1d0e08,0 0 12px #241109}
+.cover-love{position:absolute;top:calc(50% + 99px);left:8%;right:8%;margin:0;text-shadow:0 2px 4px #1d0e08,0 0 12px #241109}
+
+/* Each ambient object has an attachment, a path and its own clock. */
+.ambient-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4;contain:layout style}
+.ambient-layer,.ambient-layer *{animation-play-state:paused}
+.ambient-active .ambient-layer,.ambient-active .ambient-layer *{animation-play-state:running}
+.ambient-lanterns{overflow:visible}
+.lantern-anchor{position:absolute;top:0;left:.8%;width:12%;height:65%;pointer-events:none}
+.lantern-anchor.right{left:auto;right:.8%;height:58%}
+.lantern-sway{position:absolute;inset:0;transform-origin:50% 0;animation:lantern-sway var(--sway,8.7s) ease-in-out var(--phase,-2s) infinite alternate}
+.lantern-sway::before{content:'';position:absolute;top:0;bottom:15%;left:calc(50% - 2px);width:4px;background:url('assets/brass-chain.svg') center top/4px 11px repeat-y;opacity:.8}
+.lantern-sway>img{position:absolute;bottom:0;left:0;width:100%;height:auto;filter:drop-shadow(1px 3px 3px #422c2730)}
+.lantern-local-glow{position:absolute;bottom:12%;left:12%;right:12%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse,#ffe4a0a6,#f3ac4b44 38%,transparent 72%);mix-blend-mode:screen;filter:blur(3px);animation:lantern-light var(--glow,4.1s) linear var(--phase,-2s) infinite}
+.portal-lanterns{transform:translateZ(44px)}
+.portal-lanterns .lantern-anchor{height:39%;width:11%;left:.4%}.portal-lanterns .lantern-anchor.right{left:auto;right:.4%;height:35%}
+.ambient-night .lantern-anchor{height:71%;width:14%;left:.1%}.ambient-night .lantern-anchor.right{left:auto;right:.1%;height:65%}
+.ambient-night .lantern-local-glow{filter:blur(5px);opacity:.9}
+.bird-flight{position:absolute;left:-15%;top:1.8%;width:32px;height:32px;opacity:0;animation:dove-crossing var(--route-time,33s) linear var(--flight-phase,-4s) infinite;will-change:transform}
+.bird-flight.return-flight{left:auto;right:-15%;top:3%;width:25px;height:25px;animation-name:dove-return;--route-time:41s;--flight-phase:-23s}
+.bird-sprite{width:100%;height:100%;background:url('assets/dove-flight-v2.webp') 0 0/300% 200% no-repeat;animation:dove-frames .66s steps(1,end) infinite}
+.return-flight .bird-sprite{scale:-1 1;animation-duration:.73s}
+.butterfly-flight{position:absolute;top:49%;left:2.3%;width:23px;height:23px;animation:butterfly-path var(--butterfly-time,19s) ease-in-out var(--phase,-6s) infinite;transform-origin:50% 50%;will-change:transform}
+.butterfly-flight.butterfly-right{left:auto;right:1.6%;top:68%;width:18px;height:18px;animation-name:butterfly-return;--butterfly-time:23s;--phase:-12s}
+.butterfly-body{position:relative;width:100%;height:100%;perspective:90px;rotate:24deg;transform-style:preserve-3d}
+.butterfly-half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;backface-visibility:visible}
+.butterfly-half>img{height:100%;width:200%;max-width:none;object-fit:contain}
+.butterfly-wing-left{left:0;transform-origin:100% 50%;animation:butterfly-left .26s ease-in-out infinite alternate}
+.butterfly-wing-right{right:0;transform-origin:0 50%;animation:butterfly-right .26s ease-in-out infinite alternate}
+.butterfly-wing-right>img{translate:-50% 0}
+.petal{background:url('assets/jasmine-petal-v2.webp') center/contain no-repeat;border-radius:0;filter:drop-shadow(0 1px 1px #704c3815)}
+.firefly{position:absolute;left:var(--firefly-x);top:var(--firefly-y);width:4px;height:5px;animation:firefly-roam var(--firefly-time,17s) ease-in-out var(--phase,-3s) infinite alternate}
+.firefly::after{content:'';position:absolute;inset:0;background:url('assets/jasmine-petal-v2.webp') center/contain no-repeat;filter:sepia(1) saturate(1.8) brightness(2.3) drop-shadow(0 0 5px #ffe29a);animation:firefly-pulse var(--pulse,4.9s) ease-in-out var(--phase,-3s) infinite}
+.ambient-night .bird-flight,.ambient-night .butterfly-flight{display:none}
+.at-the-door .arrival>.ambient-layer .bird-flight,.at-the-door .arrival>.ambient-layer .butterfly-flight{animation-play-state:paused;opacity:0}
+.date-floral{transform-origin:12% 90%;animation:date-branch 13s ease-in-out infinite alternate}
+.rsvp-branch{transform-origin:80% 6%;animation:reply-branch 12s ease-in-out -5s infinite alternate}
+.letter-pattern{animation:paper-light 31s ease-in-out infinite alternate}
+.memories-section,.date-section,.rsvp-section{position:relative}
+.memories-section> :not(.ambient-layer),.rsvp-section> :not(.ambient-layer){position:relative;z-index:5}
+.rsvp-section>.rsvp-branch{position:absolute;z-index:0}
+.date-section>.ambient-layer{z-index:0}
+.date-section> :not(.ambient-layer):not(.date-floral){position:relative;z-index:2}
+
+/* A dimensional Nikah tableau: two separate people, a real lattice and a garden. */
+.promise-section{height:145svh;min-height:1080px;position:relative;background:#f4eddf;--vow-progress:0;--bride-voice:0;--groom-voice:0;--both-voices:0}
+.promise-stage{position:sticky;top:0;height:100svh;min-height:660px;max-height:1150px;overflow:hidden;isolation:isolate}
+.vow-world{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(calc(1.025 + var(--vow-progress) * .018))}
+.vow-light{position:absolute;inset:0;pointer-events:none;background:linear-gradient(117deg,transparent 15%,#ffebc122 44%,transparent 76%);animation:vow-daylight 29s ease-in-out infinite alternate}
+.promise-copy{top:8.3%;left:9%;right:9%;z-index:5}
+.promise-copy h2{margin-top:18px;font-size:clamp(61px,17cqw,94px);line-height:1.15}
+.promise-translation{font-size:26px}.promise-note{margin-top:16px;font-size:19px}
+.nikah-tableau,.ceremony-figures{position:absolute;inset:0;z-index:2;pointer-events:none}
+.vow-figure{position:absolute;width:45%;bottom:11%;transform-origin:50% 100%;filter:drop-shadow(0 5px 4px #69543c1f)}
+.vow-figure>img{width:100%;height:auto}
+.vow-bride{left:1%;transform:translateX(calc((1 - var(--vow-progress,1)) * -12px)) scale(calc(.96 + var(--vow-progress,1) * .04))}
+.vow-groom{right:1%;transform:translateX(calc((1 - var(--vow-progress,1)) * 12px)) scale(calc(.96 + var(--vow-progress,1) * .04))}
+.vow-screen{position:absolute;left:40%;width:20%;bottom:11.4%;filter:drop-shadow(2px 3px 3px #6a503e20)}
+.vow-screen>img{width:100%;height:auto}
+.vow-jasmine{position:absolute;bottom:-5%;width:25%;transform-origin:10% 90%;animation:jasmine-breath 10s ease-in-out infinite alternate}
+.vow-jasmine.left{left:-10%;rotate:12deg}.vow-jasmine.right{right:-11%;scale:-1 1;animation-delay:-4s;rotate:-12deg}
+.vow-whisper{position:absolute;top:46%;width:40%;text-align:center;z-index:6;color:#734b4c;line-height:1.2;pointer-events:none}
+:is(.vow-whisper,.nikah-vow)>span{font-family:'Great Vibes',cursive;font-size:33px;display:block;margin-bottom:5px}
+:is(.vow-whisper,.nikah-vow)>p{font-size:18px;font-style:italic;color:#4c6044}
+.bride-whisper{left:4%;opacity:var(--bride-voice);transform:translateY(calc((1 - var(--bride-voice)) * 6px))}
+.groom-whisper{right:4%;opacity:var(--groom-voice);transform:translateY(calc((1 - var(--groom-voice)) * 6px))}
+.vow-final{position:absolute;top:57%;bottom:auto;left:10%;right:10%;text-align:center;font-size:18px;font-style:italic;color:#586447;z-index:6;opacity:var(--both-voices)}
+.promise-stage .lantern-anchor{height:43%;width:9%}
+.promise-stage .lantern-anchor.right{height:40%}
+.ceremony-figures{--vow-progress:1}
+.ceremony-figures .vow-figure{width:44%;bottom:12%}
+.ceremony-figures .vow-screen{bottom:12.2%;width:19%;left:40.5%}
+.nikah-section .event-world{animation:none;transform:scale(1.025);object-position:50% 63%}
+.scene-stage::after,.promise-stage::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:34px;background:linear-gradient(transparent,var(--next-surface,#f7f0e2));pointer-events:none;z-index:8}
+.letter-stage{--next-surface:#f4eddf}.mehndi-section .scene-stage{--next-surface:#efe7d6}.nikah-section .scene-stage{--next-surface:#203d2b}.walima-section .scene-stage{--next-surface:#f6eee0}
+.event-object{z-index:5}.event-footnote{z-index:7}
+.scene-stage .ambient-layer{z-index:4}
+.promise-stage .ambient-layer{z-index:4}
+#reply-form>label,#reply-form legend{font-size:14px}
+.sample-note,.farewell .farewell-date,.farewell .underlined-button,.memory-hint{font-size:12px!important}
+.menu-options{gap:8px}.contents-dialog{padding-top:34px;padding-bottom:22px}.contents-dialog nav a{min-height:38px}
+
+@keyframes dove-frames{0%{background-position:0 0}16.66%{background-position:50% 0}33.33%{background-position:100% 0}50%{background-position:0 100%}66.66%{background-position:50% 100%}83.33%{background-position:100% 100%}}
+@keyframes dove-crossing{0%{translate:0 6px;rotate:-5deg;opacity:0}2%{opacity:.9}12%{translate:62cqw -2px;rotate:1deg;opacity:.9}24%{translate:130cqw 5px;rotate:5deg;opacity:0}25%,100%{translate:132cqw 5px;opacity:0}}
+@keyframes dove-return{0%,43%{translate:0 0;opacity:0}45%{opacity:.8}55%{translate:-63cqw 8px;rotate:-3deg;opacity:.8}68%{translate:-132cqw 0;opacity:0}69%,100%{translate:-134cqw 0;opacity:0}}
+@keyframes butterfly-left{0%{transform:rotateY(0)}100%{transform:rotateY(72deg)}}
+@keyframes butterfly-right{0%{transform:rotateY(0)}100%{transform:rotateY(-72deg)}}
+@keyframes butterfly-path{0%,100%{translate:0 0;rotate:18deg}20%{translate:8px -28px;rotate:-12deg}48%{translate:19px -11px;rotate:26deg}72%{translate:6px 15px;rotate:-17deg}}
+@keyframes butterfly-return{0%,100%{translate:0 0;rotate:-28deg}25%{translate:-12px -19px;rotate:11deg}55%{translate:-18px 8px;rotate:-18deg}80%{translate:-4px 23px;rotate:17deg}}
+@keyframes lantern-sway{from{rotate:-1.25deg}to{rotate:1.45deg}}
+@keyframes lantern-light{0%,100%{opacity:.43;scale:.96}13%{opacity:.64;scale:1.025}31%{opacity:.5;scale:.98}48%{opacity:.72;scale:1.04}69%{opacity:.48;scale:.97}84%{opacity:.6;scale:1.01}}
+@keyframes firefly-roam{0%{translate:0 0}28%{translate:10px -15px}65%{translate:-7px -28px}100%{translate:13px -7px}}
+@keyframes firefly-pulse{0%,100%{opacity:.12}36%{opacity:.75}57%{opacity:.3}77%{opacity:.85}}
+@keyframes date-branch{from{rotate:15.8deg}to{rotate:18.1deg}}
+@keyframes reply-branch{from{rotate:17deg}to{rotate:19deg}}
+@keyframes paper-light{from{opacity:.23}to{opacity:.39}}
+@keyframes vow-daylight{from{opacity:.35;translate:-3% 0}to{opacity:.68;translate:3% 0}}
+@keyframes jasmine-breath{from{rotate:-1deg}to{rotate:1.2deg}}
+
+/* A focused reader, hidden tab or gentle-motion guest gets a stable scene. */
+body.motion-paused *{animation-play-state:paused!important}
+.gentle .ambient-layer *,.gentle .vow-light,.gentle .vow-jasmine,.gentle .date-floral,.gentle .rsvp-branch,.gentle .letter-pattern{animation:none!important}
+.gentle .bird-flight,.gentle .butterfly-flight,.gentle .firefly{display:none}
+.gentle .promise-section{height:auto;min-height:0}
+.gentle .promise-stage{position:relative}
+.gentle .motion-section{height:auto;min-height:0}
+.gentle .scene-stage{position:relative}
+.gentle .clasp{animation:none!important}
+@media(max-width:359px){.vow-figure{width:46%;bottom:12%}.vow-screen{width:20%;left:40%;bottom:12.5%}.vow-whisper{top:48%}.vow-whisper>span{font-size:29px}.vow-whisper>p{font-size:17px}.promise-copy{top:9%}.promise-copy h2{font-size:59px}.promise-note{font-size:18px}.promise-translation{font-size:24px}.vow-final{font-size:16px;bottom:4.5%}.bird-flight{width:27px;height:27px}.butterfly-flight{width:20px;height:20px}.family-copy{font-size:16px;gap:4px}}
+@media(max-height:700px) and (min-width:360px){.promise-stage{min-height:650px}.promise-copy{top:7%}.promise-copy h2{font-size:62px}.promise-note{font-size:17px}.vow-whisper{top:44%}.vow-figure{width:42%;bottom:10%}.vow-screen{width:18%;left:41%;bottom:10.4%}.vow-final{bottom:3%}}
+@media(orientation:landscape) and (max-height:560px){.cover-words{height:100svh}.cover-kicker{top:calc(50% - 108px);font-size:11px;max-width:270px}.cover-instruction{top:calc(50% + 48px)}.cover-love{top:calc(50% + 76px)}.portal-lanterns .lantern-anchor{height:40%;width:8%}.promise-stage{height:760px;min-height:760px}.promise-section{min-height:1150px}.promise-copy h2{font-size:75px}.vow-whisper{top:45%}.hero-couple{width:39%;left:30.5%;bottom:5%}}
+@media(prefers-reduced-motion:reduce){.ambient-layer *,.vow-light,.vow-jasmine,.date-floral,.rsvp-branch,.letter-pattern{animation:none!important}.bird-flight,.butterfly-flight,.firefly{display:none}.promise-section,.motion-section{height:auto;min-height:0}.promise-stage,.scene-stage{position:relative}}
+@media(max-width:359px){.vow-final{top:58%;bottom:auto}}
+@media(max-height:700px) and (min-width:360px){.vow-final{top:55%;bottom:auto}}
+.walima-flap{background:#1a4938 url('assets/emerald-envelope-v2.webp') center/100% 100%;clip-path:polygon(0 0,100% 0,100% 42%,50% 80%,0 42%)}
+.walima-flap>span{visibility:hidden}
+.envelope-bottom{background:#1a4938 url('assets/emerald-envelope-v2.webp') center bottom/100% 181.82%;transform:translateY(calc(var(--open) * 24%));opacity:1;z-index:var(--pocket-depth,2)}
+.clasp{background:transparent url('assets/pearl-clasp-v2.webp') center/contain no-repeat;border-radius:50%;box-shadow:0 4px 8px #16090566;animation:pearl-breathe 3.6s ease-in-out infinite}
+.clasp-petals{display:none}.clasp-monogram{color:#66503a;text-shadow:0 1px 2px #fff9d4}
+.scroll-rod{width:18px;background:none;border-radius:0;box-shadow:none}
+.scroll-rod::before,.scroll-rod::after,.scroll-rod>i{display:none}
+.scroll-rod>img{position:absolute;height:100%;width:auto;max-width:none;left:50%;translate:-50% 0;filter:drop-shadow(2px 2px 2px #4e411b44)}
+@keyframes pearl-breathe{0%,100%{filter:brightness(1);box-shadow:0 4px 8px #16090566,0 0 0 5px #f8e9bc04}50%{filter:brightness(1.055);box-shadow:0 4px 8px #16090566,0 0 0 9px #f8e9bc16}}
+.walima-flap{background-size:111% 111%}
+.envelope-bottom{background-size:111% 201.82%}
+.petal{animation-play-state:paused}.scene-active .petal,.arrival.ambient-active .petal{animation-play-state:running}
+.gentle .petal{animation:none!important}
+@media(max-height:700px) and (min-width:360px){.vow-final{top:52%;bottom:auto}}
+/* Keep decorative text away from faces and retain only the essential vows on a short screen. */
+.vow-final{color:#2d4734;text-shadow:0 1px 5px #fff3d8,0 0 12px #fff0d3}
+.nikah-section .event-footnote{color:#324a35;text-shadow:0 1px 6px #fff3dd}
+.date-floral,.rsvp-branch{transform:none}
+@media(max-height:700px) and (min-width:360px){.vow-final{display:none}}
+html:has(body.gentle){scroll-behavior:auto}.gentle .cue-line{animation:none!important}
+/* A round spindle keeps its volume while its highlight turns. */
+.rod-left,.rod-right{transform:translateX(-50%)}
+.scroll-rod>img{filter:brightness(var(--roller-light,1)) drop-shadow(2px 2px 2px #4e411b44)}

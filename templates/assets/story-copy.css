@@ -1,0 +1,15 @@
+/* New text wrappers retain the original controls' typography. */
+.closing-buttons .pill>span[data-story]{font-size:inherit;line-height:inherit}
+.tea-pour-section.has-long-story{height:auto;min-height:0}
+.tea-pour-section.has-long-story .tea-pour-sticky{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;padding:65px 25px;overflow:visible}
+.tea-pour-section.has-long-story .tea-pour-copy{width:min(620px,100%);text-align:center;padding:0}
+.tea-pour-section.has-long-story .tea-pour-copy>p:last-child{max-width:560px;margin-inline:auto}
+.tea-pour-section.has-long-story .tea-pour-scene{width:min(640px,100%);height:auto;max-height:none;display:block;margin:25px auto}
+.tea-pour-section.has-long-story .tea-pour-media{height:auto;min-height:0;max-height:none;aspect-ratio:4/3}
+.tea-pour-section.has-long-story .tea-pour-story{width:min(560px,100%);text-align:center}
+.tea-pour-section.has-long-story .tea-pour-note{margin-inline:auto}
+.tea-pour-section.has-long-story .tea-pour-beats{display:block;min-height:0}
+.tea-pour-section.has-long-story .tea-pour-beats>p{opacity:1;transform:none;margin:20px 0}
+.tea-pour-section.has-long-story .tea-pour-cue{display:none}
+.tea-pour-section.has-long-story .tea-pour-still-note{display:block}
+@media(max-width:600px){[data-story="memoriesIntro"]{white-space:normal}}

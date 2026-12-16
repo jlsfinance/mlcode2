@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+
+  
+  
+
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="Lilac Vows — an intimate garden wedding invitation, tied with a little love. An original EverAfter by MakeBiodata design.">
+  <title>Lilac Vows · Shaurya & Kabir</title>
+  
+  <link rel="preload" href="assets/PinyonScript-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/CormorantGaramond-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/opening-poster-v5.webp" as="image">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<script src="../../../lib/music-config.js"></script>
+<script src="../../../lib/template-music.js"></script>
+<script src="../shared/music-controller.js?v=customer-music-1"></script>
+<style>html.keepsake-pending body{visibility:hidden}</style>
+<script>
+    document.documentElement.classList.add('keepsake-pending');
+    window.__keepsakeLoadTimeout = setTimeout(function () {
+      if (!document.documentElement.classList.contains('keepsake-pending')) return;
+      document.documentElement.classList.remove('keepsake-pending', 'opening-locked');
+      document.body.replaceChildren();
+      var message = document.createElement('p');
+      message.textContent = 'This invitation could not load. Please refresh or check the link with the couple.';
+      message.style.cssText = 'margin:20vh auto;padding:2rem;max-width:30rem;text-align:center';
+      document.body.append(message);
+    }, 15000);
+  </script>
+<script>
+    document.documentElement.classList.add('opening-locked');
+    // A failed application download must never leave a guest on a locked page.
+    window.__lilacOpeningFallback = setTimeout(() => {
+      document.documentElement.classList.remove('opening-locked');
+      document.querySelectorAll('[data-opening-gated]').forEach(section => {
+        section.inert = false;
+        section.removeAttribute('data-opening-gated');
+      });
+    }, 15000);
+  </script>
+<link rel="stylesheet" href="style.css?v=date-frame-1">
+<link rel="stylesheet" href="garden-chapters.css?v=celebration-photos-1">
+<link rel="stylesheet" href="guest-cards.css?v=identity-1">
+<link rel="stylesheet" href="scroll-text.css?v=garden-chapters-1">
+<script id="wedding-config" type="application/json">{"bride":"Shaurya","groom":"Kabir","weddingDate":"2027-03-13T17:00:00+05:30","city":"Udaipur","venueName":"The Lilac Courtyard","venueAddress":"Lake Pichola, Udaipur, Rajasthan","mapUrl":"https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur","families":"The Sharma & Mehta families","welcomeMessage":"With full hearts and our favourite people, we are beginning a beautiful new chapter. It would mean the world to have you there.","rsvpDeadline":"2027-02-20","events":[{"name":"Sangeet","date":"12 March 2027","time":"7:00 pm","place":"The garden pavilion","note":"Music, a little mischief, and a dance floor waiting for you.","dress":"Dress in your happiest colours"},{"name":"The wedding","date":"13 March 2027","time":"5:00 pm","place":"The lakeside courtyard","note":"As the light turns golden, join us for the beginning of forever.","dress":"Indian festive · soft pastels welcome"},{"name":"Dinner & dancing","date":"13 March 2027","time":"8:00 pm","place":"The candlelit garden","note":"Stay a little longer. There are stories, dinner and so much to celebrate.","dress":"Come ready to celebrate"}],"story":[{"year":"2022","title":"An ordinary hello.","text":"A shared table. A conversation that neither of us wanted to end."},{"year":"2024","title":"A thousand little things.","text":"Sunday walks, stolen fries, and finding a home in each other."},{"year":"2027","title":"And now, always.","text":"One question. One very happy yes. And a day to share with you."}]}</script>
+<script src="../shared/card-preview.js?v=keepsake-lifecycle-1" defer></script>
+<script src="editor/definition.js" defer></script>
+<script src="../../../config/wedding-keepsake-defaults.js" defer></script>
+<script src="../../../lib/template-options.js" defer></script>
+<script src="../../../lib/wedding-keepsake-model.js" defer></script>
+<script src="keepsake-runtime.js" defer></script>
+<link rel="stylesheet" href="keepsake-runtime.css">
+<link rel="stylesheet" href="adaptive-composition.css?v=two-stage-cloth-7">
+<script src="scroll-text.js?v=garden-chapters-1" defer></script>
+<script src="cloth-opening.js?v=two-stage-cloth-7" defer></script>
+<script src="script.js?v=lilac-customization-1" defer></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="lilac-vows"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Lilac%20Vows/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="lilac-vows"></script>
+<a class="skip-link" href="#welcome">Skip to invitation</a>
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="sprig" viewBox="0 0 100 170"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"><path d="M48 163C61 112 37 64 60 9M51 123C31 115 19 100 21 85M51 106C74 94 81 77 80 61M50 82C32 72 27 57 31 43M51 59C67 48 71 33 69 20"/><path d="M21 85C9 87 11 105 25 109C32 95 32 87 21 85ZM80 61C66 64 64 76 72 85C87 82 90 65 80 61ZM31 43C19 45 20 59 34 66C43 53 42 44 31 43ZM69 20C58 23 56 36 63 43C77 39 80 23 69 20ZM60 9C49 14 49 27 54 32C67 29 72 15 60 9Z"/></g></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="hand" viewBox="0 0 40 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M15 27V11a3 3 0 0 1 6 0v14-5a3 3 0 0 1 6 0v4-2a3 3 0 0 1 6 0v5a3 3 0 0 1 6 0v8c0 5-3 9-6 11H20L7 31c-3-4 1-7 4-4l4 4" transform="translate(-3 -2)"/><path d="M7 13a11 11 0 0 1 22 0M3 13a15 15 0 0 1 30 0" opacity=".5"/></g></symbol>
+<symbol id="lotus" viewBox="0 0 90 40"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M45 34C29 27 31 14 45 3C59 14 61 27 45 34ZM45 34C27 35 16 24 14 13C30 12 39 19 45 34ZM45 34C63 35 74 24 76 13C60 12 51 19 45 34ZM38 35C21 38 10 31 5 25C15 21 23 23 29 26M52 35C69 38 80 31 85 25C75 21 67 23 61 26"/><path d="M36 39H54"/></g></symbol><symbol id="diya" viewBox="0 0 60 66"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 39C10 62 50 62 53 39Z"/><ellipse cx="30" cy="39" rx="23" ry="5"/><path d="M30 35C15 26 30 18 30 6C42 23 44 29 30 35ZM19 57H41M24 61H36M13 43C20 49 40 49 47 43"/><path d="M10 17L7 13M49 17L52 13M4 29H1M56 29H59" opacity=".5"/></g></symbol></defs></svg>
+<main>
+  <section class="scene invitation adaptive-composition" id="invitation" aria-labelledby="couple-title">
+    <div class="garden-scene" aria-hidden="true"><img class="garden-art" src="assets/embroidered-garden.webp" alt="" width="900" height="1599" decoding="async" data-ea-required-art></div>
+    <div class="expanded-canopy" aria-hidden="true"><img src="assets/embroidered-garden.webp" alt="" width="900" height="1599" decoding="async"></div>
+    <div class="invitation-content" id="invitation-content" aria-hidden="true" inert>
+      <p class="eyebrow prelude">TOGETHER WITH OUR FAMILIES</p>
+      <h1 id="couple-title"><span data-config="bride">Shaurya</span><span class="ampersand">&amp;</span><span data-config="groom">Kabir</span></h1>
+      <p class="invitation-line">invite you to celebrate their wedding</p>
+      <div class="hero-date"><p class="date-line" data-date="long">Saturday · 13 March 2027</p><p class="city" data-config="city">Udaipur</p></div>
+    </div>
+    <a class="hero-scroll scroll-cue" href="#welcome"><span class="scroll-line"><i></i></span><span>A beautiful beginning</span></a>
+    <div class="opening-leaves" aria-hidden="true">
+      <div class="cloth-fallback"><div class="inner-curtain inner-curtain-left"></div><div class="inner-curtain inner-curtain-right"></div><div class="cloth-canopy"><img alt="" decoding="async"></div></div>
+      <canvas class="cloth-opening-canvas" aria-hidden="true"></canvas>
+      <div class="cloth-leaf cloth-leaf-left"><div class="cloth-leaf-art">
+        <svg class="cloth-weave" width="100%" height="100%" aria-hidden="true" focusable="false"><defs><pattern id="lilac-weave-left" patternUnits="userSpaceOnUse" width="160" height="240"><svg id="lilac-swatch-left" width="80" height="120" viewBox="230 430 80 120" preserveAspectRatio="none"><image width="700" height="1050"/></svg><use href="#lilac-swatch-left" transform="translate(160 0) scale(-1 1)"/><use href="#lilac-swatch-left" transform="translate(0 240) scale(1 -1)"/><use href="#lilac-swatch-left" transform="translate(160 240) scale(-1 -1)"/></pattern></defs><rect width="100%" height="100%" fill="url(#lilac-weave-left)"/></svg>
+        <i class="leaf-corner top-left"></i><i class="leaf-corner top-right"></i><i class="leaf-corner bottom-left"></i><i class="leaf-corner bottom-right"></i>
+      </div></div>
+      <div class="cloth-leaf cloth-leaf-right"><div class="cloth-leaf-art">
+        <svg class="cloth-weave" width="100%" height="100%" aria-hidden="true" focusable="false"><defs><pattern id="lilac-weave-right" patternUnits="userSpaceOnUse" width="160" height="240"><svg id="lilac-swatch-right" width="80" height="120" viewBox="230 430 80 120" preserveAspectRatio="none"><image width="700" height="1050"/></svg><use href="#lilac-swatch-right" transform="translate(160 0) scale(-1 1)"/><use href="#lilac-swatch-right" transform="translate(0 240) scale(1 -1)"/><use href="#lilac-swatch-right" transform="translate(160 240) scale(-1 -1)"/></pattern></defs><rect width="100%" height="100%" fill="url(#lilac-weave-right)"/></svg>
+        <i class="leaf-corner top-left"></i><i class="leaf-corner top-right"></i><i class="leaf-corner bottom-left"></i><i class="leaf-corner bottom-right"></i>
+      </div></div>
+    </div>
+    <div class="opening-film-stage" aria-hidden="true">
+      <video id="opening-film" muted playsinline preload="none" poster="assets/opening-poster-v5.webp" disablepictureinpicture tabindex="-1" data-ea-required-art><source src="assets/opening-v5.mp4" type="video/mp4"></video>
+    </div>
+    <div class="cover-stage">
+      <div class="cover-labels" aria-hidden="true"><p class="eyebrow">THE WEDDING OF</p><p class="cover-names"><span data-config="bride">Shaurya</span> <i>&amp;</i> <span data-config="groom">Kabir</span></p></div>
+      <button class="clasp-button" id="untie" aria-label="Open Shaurya and Kabir's wedding invitation" aria-expanded="false" aria-controls="invitation-content"><img src="assets/pearl-clasp.webp" alt="" width="300" height="375" data-ea-required-art="opening"><span data-initials>M &amp; K</span></button>
+      <div class="opening-hint" aria-hidden="true"><svg><use href="#hand"/></svg><span>A little touch. A beautiful beginning.</span></div>
+      <p class="opening-status" id="opening-status" role="status"></p>
+    </div>
+  </section>
+
+  <section class="scene welcome" id="welcome" aria-labelledby="welcome-title">
+    <div class="chapter-botany" aria-hidden="true"><span class="chapter-bloom object-motion from-left"><img src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async"></span><span class="chapter-bloom object-motion from-right"><img src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async"></span></div>
+    <img class="section-garland garland-welcome object-motion" src="assets/embroidered-garland.webp" alt="" width="1200" height="400" loading="lazy" decoding="async" aria-hidden="true">
+    <div class="welcome-copy"><p class="eyebrow" data-scroll-text>WITH OUR FAVOURITE PEOPLE</p><h2 id="welcome-title" data-scroll-text><span data-heading-lead>A day made</span><br><em>for love.</em></h2><span class="pearl-flourish" aria-hidden="true"><i></i><i></i><i></i></span><p class="body-copy" data-scroll-text data-config="welcomeMessage">With full hearts and our favourite people, we are beginning a beautiful new chapter. It would mean the world to have you there.</p><p class="family-names" data-scroll-text data-config="families">The Sharma &amp; Mehta families</p></div>
+    <div class="welcome-swans ornament-pair object-motion" aria-hidden="true"><span class="ornament-half from-left"><img src="assets/welcome-swans-v5.webp" alt="" width="1200" height="600" loading="lazy" decoding="async"></span><span class="ornament-half from-right"><img src="assets/welcome-swans-v5.webp" alt="" width="1200" height="600" loading="lazy" decoding="async"></span></div><p class="script footnote" data-scroll-text>All our love. All of you.</p>
+  </section>
+
+  <section class="scene date-section" id="save-our-date" aria-labelledby="date-title">
+    <div class="chapter-botany" aria-hidden="true"><span class="chapter-bloom object-motion from-left"><img src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async"></span><span class="chapter-bloom object-motion from-right"><img src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async"></span></div>
+    <p class="eyebrow section-top" data-scroll-text>OUR BEAUTIFUL BEGINNING</p>
+    <div class="date-keepsake" data-scroll-surface><div class="date-wreath ornament-pair object-motion" aria-hidden="true"><span class="ornament-half from-left"><img src="assets/embroidered-cartouche.webp" alt="" width="760" height="1013" loading="lazy" decoding="async"></span><span class="ornament-half from-right"><img src="assets/embroidered-cartouche.webp" alt="" width="760" height="1013" loading="lazy" decoding="async"></span></div><div class="date-inscription" data-scroll-text><h2 id="date-title">Save our date.</h2><span class="date-month" id="date-month">March</span><strong id="date-day">13</strong><span class="date-year" id="date-year-number">2027</span><span id="date-weekday">Saturday</span><p class="date-time"><span id="date-time">5:00 pm</span> · <span data-config="city">Udaipur</span></p></div></div>
+    <p class="countdown" id="countdown" aria-live="off" data-scroll-text></p>
+    <button class="outline-button" id="save-date">Keep the date <svg aria-hidden="true"><use href="#arrow"/></svg></button><p class="download-status" id="calendar-status" role="status"></p>
+    <img class="pearl-swag object-motion" src="assets/pearl-swag-v5.webp" alt="" width="1500" height="500" loading="lazy" decoding="async" aria-hidden="true">
+  </section>
+
+  <section class="scene celebrations" id="celebrations" aria-labelledby="celebrations-title">
+    <svg class="rangoli-mark" aria-hidden="true"><use href="#lotus"/></svg>
+    <p class="eyebrow section-top" data-scroll-text>ONE BEAUTIFUL CELEBRATION</p><h2 id="celebrations-title" data-scroll-text><span data-heading-lead>The moments</span><br><em>we’ll share.</em></h2>
+    <div class="diya-pair" aria-hidden="true"><svg class="object-motion from-left"><use href="#diya"/></svg><svg class="object-motion from-right"><use href="#diya"/></svg></div>
+    <div class="event-book" id="events">
+      <details class="event object-motion" data-scroll-surface>
+        <summary><span class="event-number">01</span><span class="embroidered-motif motif-music" aria-hidden="true"><img src="assets/embroidered-motifs.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span><span class="event-essential"><span class="event-name">Sangeet</span><span class="event-summary-date">12 March · 7:00 pm</span><span class="event-place">The garden pavilion</span></span><span class="event-toggle" aria-hidden="true">+</span></summary>
+        <div class="event-body">
+          <div class="event-location" hidden><p class="event-address" hidden></p><a class="keepsake-event-map" hidden>Get directions</a></div>
+          <p class="event-note">Music, a little mischief, and a dance floor waiting for you.</p><p class="event-dress">Dress in your happiest colours</p>
+        </div>
+      </details>
+      <details class="event object-motion" data-scroll-surface>
+        <summary><span class="event-number">02</span><span class="embroidered-motif motif-rings" aria-hidden="true"><img src="assets/embroidered-motifs.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span><span class="event-essential"><span class="event-name">The wedding</span><span class="event-summary-date">13 March · 5:00 pm</span><span class="event-place">The lakeside courtyard</span></span><span class="event-toggle" aria-hidden="true">+</span></summary>
+        <div class="event-body">
+          <div class="event-location" hidden><p class="event-address" hidden></p><a class="keepsake-event-map" hidden>Get directions</a></div>
+          <p class="event-note">As the light turns golden, join us for the beginning of forever.</p><p class="event-dress">Indian festive · soft pastels welcome</p>
+        </div>
+      </details>
+      <details class="event object-motion" data-scroll-surface>
+        <summary><span class="event-number">03</span><span class="embroidered-motif motif-toast" aria-hidden="true"><img src="assets/embroidered-motifs.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span><span class="event-essential"><span class="event-name">Dinner &amp; dancing</span><span class="event-summary-date">13 March · 8:00 pm</span><span class="event-place">The candlelit garden</span></span><span class="event-toggle" aria-hidden="true">+</span></summary>
+        <div class="event-body">
+          <div class="event-location" hidden><p class="event-address" hidden></p><a class="keepsake-event-map" hidden>Get directions</a></div>
+          <p class="event-note">Stay a little longer. There are stories, dinner and so much to celebrate.</p><p class="event-dress">Come ready to celebrate</p>
+        </div>
+      </details>
+    </div><p class="interaction-hint" data-scroll-text><svg aria-hidden="true"><use href="#hand"/></svg>A little more about each celebration.</p>
+  </section>
+
+  <section class="scene place" id="venue" aria-labelledby="venue-title">
+    <span class="chapter-thread" aria-hidden="true"></span>
+    <p class="eyebrow section-top" data-scroll-text>MEET US BY THE WATER</p><h2 id="venue-title" data-scroll-text><span data-heading-lead>A place to</span><br><em>remember.</em></h2>
+    <div class="venue-portrait object-motion"><div class="venue-garden"><img src="assets/embroidered-garden.webp" alt="An original embroidered illustration of an imagined lakeside wedding garden" width="900" height="1599" loading="lazy" decoding="async"></div><span class="garden-light" aria-hidden="true"></span></div>
+    <div class="venue-details" data-scroll-surface><p class="eyebrow venue-region" data-scroll-text>Celebrating in Udaipur</p><h3 data-config="venueName" data-scroll-text>The Lilac Courtyard</h3><p data-config="venueAddress" data-scroll-text>Lake Pichola, Udaipur, Rajasthan</p><a class="text-link" id="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Lake+Pichola+Udaipur" target="_blank" rel="noopener noreferrer"><span class="ea-map-label">Get directions</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a><p class="demo-note" data-scroll-text>Illustrative demo venue · map opens the Lake Pichola area</p></div>
+  </section>
+
+  <section class="scene story" id="story" aria-labelledby="story-title">
+    <div class="chapter-botany" aria-hidden="true"><span class="chapter-bloom object-motion from-left"><img src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async"></span><span class="chapter-bloom object-motion from-right"><img src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async"></span></div>
+    <img class="story-botanical object-motion from-right" src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async" aria-hidden="true">
+    <p class="eyebrow section-top" data-scroll-text>A THREAD THAT BECAME A STORY</p><h2 id="story-title" data-scroll-text>Always, <em>you.</em></h2>
+    <div class="story-frame"><span class="story-pearl" aria-hidden="true"></span><div class="story-thread" id="story-moments">
+      <article class="story-moment object-motion" data-scroll-surface><span class="story-year" data-scroll-text>2022</span><h3 data-scroll-text>An ordinary hello.</h3><p data-scroll-text>A shared table. A conversation that neither of us wanted to end.</p></article>
+      <article class="story-moment object-motion" data-scroll-surface><span class="story-year" data-scroll-text>2024</span><h3 data-scroll-text>A thousand little things.</h3><p data-scroll-text>Sunday walks, stolen fries, and finding a home in each other.</p></article>
+      <article class="story-moment object-motion" data-scroll-surface><span class="story-year" data-scroll-text>2027</span><h3 data-scroll-text>And now, always.</h3><p data-scroll-text>One question. One very happy yes. And a day to share with you.</p></article>
+    </div></div><p class="script footnote" data-scroll-text>And this is only the beginning.</p>
+  </section>
+
+  <section class="scene guest-notes" id="guest-notes" aria-labelledby="guest-title">
+    <div class="chapter-botany" aria-hidden="true"><span class="chapter-bloom object-motion from-left"><img src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async"></span><span class="chapter-bloom object-motion from-right"><img src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async"></span></div>
+    <img class="guest-bow object-motion from-left" src="assets/silk-bow.webp" alt="" width="800" height="500" loading="lazy" decoding="async" aria-hidden="true">
+    <p class="eyebrow section-top" data-scroll-text>BEFORE YOU ARRIVE</p><h2 id="guest-title" data-scroll-text>For our guests.</h2>
+    <p class="guest-intro" data-scroll-text>A few little details, thoughtfully gathered.</p>
+    <div class="guest-guide">
+      <article class="guest-detail" data-scroll-surface>
+        <div class="guest-medallion" aria-hidden="true"><div class="embroidered-motif guest-art motif-attire object-motion"><img src="assets/embroidered-motifs.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div></div>
+        <div class="guest-copy"><h3 data-scroll-text>Dress code</h3><span class="guest-rule" aria-hidden="true"></span><p id="guest-attire-text" data-scroll-text>Indian festive wear. Soft pastels are welcome; check each celebration’s dress note.</p></div>
+      </article>
+      <article class="guest-detail" data-scroll-surface>
+        <div class="guest-medallion" aria-hidden="true"><div class="embroidered-motif guest-art motif-travel object-motion"><img src="assets/embroidered-motifs.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div></div>
+        <div class="guest-copy"><h3 data-scroll-text>Getting there</h3><span class="guest-rule" aria-hidden="true"></span><p id="guest-arrival-text" data-scroll-text>Please arrive 30 minutes before the ceremony. Use the directions above to plan your journey.</p></div>
+        <a class="guest-venue-link" href="#venue">View venue <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="guest-detail" data-scroll-surface>
+        <div class="guest-medallion" aria-hidden="true"><div class="embroidered-motif guest-art motif-key object-motion"><img src="assets/embroidered-motifs.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div></div>
+        <div class="guest-copy"><h3 data-scroll-text>Where to stay</h3><span class="guest-rule" aria-hidden="true"></span><p id="guest-stay-text" data-scroll-text>Staying in Udaipur? Contact the hosts for accommodation recommendations.</p></div>
+      </article>
+      <article class="guest-detail" data-scroll-surface>
+        <div class="guest-medallion" aria-hidden="true"><div class="embroidered-motif guest-art motif-rings object-motion"><img src="assets/embroidered-motifs.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div></div>
+        <div class="guest-copy"><h3 data-scroll-text>With love</h3><span class="guest-rule" aria-hidden="true"></span><p id="guest-gifts-text" data-scroll-text>Your presence is our favourite gift. We are simply happy to share this day with you.</p></div>
+      </article>
+    </div>
+    <p class="guest-signoff script" data-scroll-text>All that’s missing is you.</p>
+  </section>
+
+  <section class="scene rsvp" id="rsvp" aria-labelledby="rsvp-title">
+    <div class="chapter-botany" aria-hidden="true"><span class="chapter-bloom object-motion from-left"><img src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async"></span><span class="chapter-bloom object-motion from-right"><img src="assets/pressed-lavender.webp" alt="" width="400" height="600" loading="lazy" decoding="async"></span></div>
+    <img class="reply-envelope object-motion from-right" src="assets/reply-envelope.webp" alt="" width="600" height="400" loading="lazy" decoding="async" aria-hidden="true">
+    <p class="eyebrow section-top" data-scroll-text>A PLACE WITH YOUR NAME ON IT</p><h2 id="rsvp-title" data-scroll-text>Kindly reply.</h2><p class="section-intro" data-scroll-text>We would love to celebrate with you.</p><p class="rsvp-deadline" data-scroll-text>Kindly reply by <span id="reply-date">20 February 2027</span>.</p>
+    <form id="rsvp-form" class="rsvp-form">
+      <label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" maxlength="80" required placeholder="Your full name">
+      <fieldset><legend>Will you be joining us?</legend><div class="attendance-options"><label><input type="radio" name="attendance" value="yes" required><span>Joyfully, yes</span></label><label><input type="radio" name="attendance" value="no"><span>With love, no</span></label></div></fieldset>
+      <div id="guest-count-wrap"><label for="guest-count">Number of guests</label><select id="guest-count" name="guests"><option value="1">Just me</option><option value="2">Two of us</option><option value="3">Three of us</option><option value="4">Four of us</option></select></div>
+      <button type="submit" class="submit-button"><span data-submit-label>Save my demo reply</span> <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <p class="demo-disclosure">This is an invitation preview. Your reply is saved only on this device and is not sent to the couple.</p><p id="rsvp-status" class="rsvp-status" role="status"></p>
+    </form>
+    <div class="closing" data-scroll-surface><div class="closing-seal"><img src="assets/pearl-clasp.webp" alt="" width="300" height="375" loading="lazy" decoding="async"><span data-initials>M &amp; K</span></div><p class="script" data-scroll-text>Until our beautiful day,</p><p class="closing-names" data-scroll-text><span data-config="bride">Shaurya</span> <span>&amp;</span> <span data-config="groom">Kabir</span></p><p class="eyebrow" data-scroll-text>WITH ALL OUR LOVE</p></div>
+    <footer><span>LILAC VOWS</span><a href="https://makebiodata.shop/wedding-invitations" target="_blank" rel="noopener noreferrer">EverAfter <small>by MakeBiodata</small></a></footer>
+  </section>
+</main>
+</body>
+</html>

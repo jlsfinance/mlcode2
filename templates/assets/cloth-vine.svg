@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 46 164" width="46" height="164">
+<defs><g id="bud"><path fill="#a55e59" d="M0 1Q-10-2-12-14Q-6-14-2-9Q-6-19 0-23Q6-18 3-10Q8-15 13-14Q11-2 0 1Z"/><path fill="#344c62" d="M0 4Q-8 3-10-4Q-4-4 0 0Q5-4 9-5Q9 1 0 4Z"/></g><g id="f"><path d="M22 164C43 136 39 112 19 91C0 70 5 41 25 17Q32 6 22 0" fill="none" stroke="#2e4860" stroke-width="2.4"/>
+<g fill="#415b68"><path d="M32 137Q19 128 14 134Q18 145 32 144ZM34 128Q36 115 44 110Q43 124 34 128ZM25 96Q35 89 36 76Q24 81 25 96ZM17 87Q6 80 1 83Q6 94 17 93ZM12 68Q20 64 25 51Q12 54 12 68ZM14 36Q4 29 1 20Q14 21 16 33ZM27 15Q36 14 41 7Q30 6 27 15Z"/></g>
+<use xlink:href="#bud" transform="translate(20 121) rotate(-50) scale(.87)"/><use xlink:href="#bud" transform="translate(25 47) rotate(39) scale(.76)"/>
+<g fill="#ad8856"><circle cx="3" cy="105" r="1.9"/><circle cx="40" cy="43" r="1.7"/><circle cx="8" cy="12" r="1.4"/><circle cx="37" cy="155" r="1.7"/></g></g></defs><use xlink:href="#f"/></svg>

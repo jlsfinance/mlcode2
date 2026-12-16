@@ -1,0 +1,152 @@
+/* A pearl necklace on a warm ivory inset. The hanging lotus opens around
+   a fixed hinge. None of the jewellery participates in the field layout. */
+#reply{
+  --reply-rule:#b57b375e;
+  --reply-label:400 clamp(20px,5.7cqw,28px)/1.22 Caslon,Tiro,Georgia,serif;
+  --reply-small:400 clamp(13px,3.5cqw,17px)/1.45 system-ui,sans-serif;
+  padding:11cqw 5cqw 13cqw;
+  background:linear-gradient(var(--incoming,#d9ebe2),#c0e0d7 26%,#ebead3 68%,#ffefe2);
+  color:var(--deep);text-align:center;overflow-wrap:anywhere;
+}
+.reply-heading{position:relative;margin-bottom:7cqw;text-wrap:balance}
+.reply-heading>*{white-space:pre-line}
+#reply-title{font:400 clamp(32px,10.6cqw,68px)/1.22 Caslon,Tiro,serif;letter-spacing:-.02em}
+#reply-title em{font:400 1.13em/1.1 Vibes,Tiro,cursive;color:var(--rose);letter-spacing:0}
+#reply [data-reply-subtext]{margin-top:2cqw;font:italic clamp(19px,5.2cqw,25px)/1.25 Garamond,Tiro,Georgia,serif}
+#reply [data-deadline]{margin-top:3cqw;font:500 clamp(13px,3.4cqw,16px)/1.4 Cinzel,Tiro,serif;letter-spacing:.026em;color:var(--gold)}
+
+.reply-folio{
+  --reveal:var(--p,1);
+  --thread:clamp(0,calc(var(--reveal)*2.8),1);
+  --bloom:clamp(0,calc((var(--reveal) - .21)*1.72),1);
+  --stone:clamp(0,calc((var(--reveal) - .69)*3.6),1);
+  position:relative;isolation:isolate;
+}
+.reply-folio:focus-within{--reveal:1}
+.reply-folio::before{
+  content:"";position:absolute;inset:-6cqw -5cqw;z-index:-1;
+  background:url(assets/pool.webp) center top/100% auto repeat-y;
+  mask-image:linear-gradient(transparent,#000 14% 72%,transparent);opacity:.46;
+}
+.reply-page{
+  position:relative;isolation:isolate;
+  padding:4cqw 0 7.5cqw;
+  border:1px solid #ad833b;border-radius:50% 50% 45% 45% / 5cqw 5cqw 10cqw 10cqw;
+  background:radial-gradient(100% 25% at 50% 1%,#fff6e7,transparent),
+             linear-gradient(90deg,#f7eed8,#fffdf4 18% 82%,#f7eed8);
+  box-shadow:0 .8cqw 0 -1px #edd4a4,0 1cqw 0 -1px #a97432,0 3cqw 6cqw -2cqw #29544057;
+}
+.reply-page::before{
+  content:"";position:absolute;inset:1.2cqw;border-radius:inherit;
+  border:1px solid #d6b479;outline:1px solid #c8a8715e;outline-offset:3px;pointer-events:none;
+}
+.reply-frontispiece{position:relative;margin-bottom:4cqw}
+.reply-necklace{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 .4cqw .25cqw #7e4d1638)}
+.reply-thread{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--thread))}
+.reply-pearls{opacity:clamp(0,calc((var(--reveal) - .18)*4.8),1)}
+.reply-drop{opacity:var(--bloom);transform:scale(var(--bloom))}
+.reply-pendant{
+  position:absolute;top:15cqw;left:50%;width:0;height:0;pointer-events:none;
+  filter:drop-shadow(0 .7cqw .6cqw #7d452950);opacity:var(--bloom);
+}
+.reply-pendant i{
+  position:absolute;bottom:0;left:-3.5cqw;width:7cqw;height:14cqw;
+  background:url(assets/lotus-rose.webp) center/100% 100% no-repeat;
+  transform-origin:50% 100%;
+  transform:rotate(calc(var(--tilt)*var(--bloom))) scale(calc(.46 + .54*var(--bloom)));
+}
+.reply-pendant i:nth-child(3),.reply-pendant i:nth-child(4),.reply-pendant i:last-of-type{
+  background-image:url(assets/lotus-light.webp);height:12.5cqw;
+}
+.reply-ruby{
+  display:block;width:6.6cqw;aspect-ratio:1;border-radius:50%;
+  overflow:hidden;background:url(assets/ruby.webp) center/contain no-repeat;
+  opacity:var(--stone);transform:translate(-50%,-50%) scale(calc(1.35 - .35*var(--stone)));
+}
+.reply-ruby::after{
+  content:"";display:block;height:100%;background:linear-gradient(115deg,transparent 24%,#ffffd8cc 46%,transparent 64%);
+  transform:translateX(-100%);
+}
+#reply [data-reply-greeting]{
+  font:400 clamp(27px,7.8cqw,45px)/1.23 Vibes,Tiro,cursive;
+  color:var(--rose);margin:-3cqw 6cqw 0;white-space:pre-line;text-wrap:balance;
+  opacity:clamp(0,calc((var(--reveal) - .48)*3.6),1);
+}
+
+/* The outside margins keep the fields clear of both floating tools. */
+#reply-form,#reply-review{padding:0 max(8cqw,34px);min-width:0}
+#reply-form{text-align:left}
+#reply-form fieldset{border:0;margin:0;padding:0;min-width:0}
+#reply-form legend,#reply-form label[for]{display:block;padding:0;font:var(--reply-label)}
+#reply-form small{font:italic .89em Garamond,Tiro,serif}
+#reply-form input,#reply-form textarea{
+  margin:0;min-width:0;border:0;border-radius:0;background:none;color:inherit;
+  font:400 clamp(16px,4.3cqw,20px)/1.4 system-ui,sans-serif;accent-color:var(--rose);
+}
+#reply-form #reply-name,#reply-form textarea{
+  display:block;width:100%;padding:.25em .12em;
+  border-bottom:1px solid #a28252;scroll-margin-block:20vh;
+}
+#reply-form #reply-name{height:40px;margin-bottom:4.5cqw}
+#reply-form textarea{resize:vertical;min-height:62px;margin-top:1.3cqw}
+#reply-form :is(input,textarea):focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.reply-choices,.reply-list{display:flex;flex-wrap:wrap;gap:0 2cqw;margin-top:1cqw}
+.reply-choices label,.reply-list label{
+  display:flex;align-items:center;gap:2cqw;min-height:44px;cursor:pointer;
+  font:400 clamp(14px,3.95cqw,20px)/1.3 system-ui,sans-serif;
+}
+.reply-choices{justify-content:space-between}
+#reply-form input:is([type=radio],[type=checkbox]){flex:none;width:18px;height:18px;cursor:pointer}
+@media(forced-colors:none){
+  #reply-form input:is([type=radio],[type=checkbox]){
+    appearance:none;display:grid;place-content:center;
+    border:1px solid #a5773f;border-radius:4px;background:#fff9ed;
+  }
+  #reply-form input[type=radio]{border-radius:50%}
+  #reply-form input[type=radio]:checked::before{
+    content:"";width:12px;height:12px;border-radius:50%;
+    background:radial-gradient(circle at 30% 22%,#ffacb5,var(--rose) 42%,#6d1233);
+  }
+  #reply-form input[type=checkbox]:checked{background:var(--deep)}
+  #reply-form input[type=checkbox]:checked::before{
+    content:"";width:5px;height:9px;border:solid #fff4cd;border-width:0 2px 2px 0;
+    transform:translateY(-1px) rotate(40deg);
+  }
+}
+.reply-total{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2cqw;margin:3cqw 0 4cqw}
+.reply-total label{flex:1 1 75px}
+#reply-form .reply-total small{display:block;font-size:.8em}
+.reply-count{
+  display:flex;align-items:center;justify-content:center;
+  background:#eff3e4;border-radius:44px;border:1px solid #bc9b61;
+}
+.reply-count button{font:400 21px/1 system-ui,sans-serif;color:var(--rose);width:42px;height:42px;border-radius:50%}
+.reply-count button:disabled{opacity:.38;cursor:default}
+.reply-count button:active:enabled{background:#e3e9d0}
+#reply-form #reply-count{width:2em;padding:0;text-align:center;appearance:textfield}
+#reply-count::-webkit-inner-spin-button,#reply-count::-webkit-outer-spin-button{appearance:none}
+.reply-list{margin-block:2.1cqw 4.5cqw;border-top:1px solid var(--reply-rule)}
+.reply-list label{width:100%;padding:1.2cqw 0;border-bottom:1px solid var(--reply-rule)}
+.reply-list time{margin-left:auto;flex:none;color:var(--gold);font:500 clamp(13px,3.5cqw,17px)/1.35 Cinzel,Tiro,serif}
+#reply-form button[type=submit],#reply-edit{
+  display:block;min-height:48px;max-width:100%;padding:.7em 1.5em;
+  margin:5cqw auto 0;border:1px solid #845022;border-radius:44px;
+  outline-offset:3px;box-shadow:inset 0 0 0 3px #a33448,inset 0 0 0 4px #dba568,0 3px 4px #85342127;
+  background:linear-gradient(#b3344c,var(--rose));color:#fff9df;
+  font:500 clamp(14px,3.95cqw,19px)/1.4 Cinzel,Tiro,serif;letter-spacing:.035em;
+}
+#chapters #reply-form button[type=submit]:focus-visible,#chapters #reply-edit:focus-visible{outline-color:var(--deep)}
+#reply-form[aria-busy]{cursor:progress}
+#reply .reply-instructions{margin:3cqw auto 0;text-align:center;text-wrap:balance;font:var(--reply-small)}
+#reply .reply-text{white-space:pre-line;font-size:var(--book);line-height:1.45}
+#reply-review{outline:none}
+@media(prefers-reduced-motion:no-preference){
+  #reply-title.written{animation:pd-letter 1.1s ease both}
+  .reply-drop{rotate:-5deg;animation:pd-drop 3s ease-in-out infinite alternate}
+  .reply-ruby::after{animation:pd-flash 4.4s 2.65s ease-in-out infinite}
+  .reply-folio[data-inview]::before{animation:pd-tide 10s ease-in-out infinite alternate}
+}
+@keyframes pd-letter{from{opacity:.62;filter:blur(1px)}}
+@keyframes pd-drop{to{rotate:6deg}}
+@keyframes pd-flash{23%,100%{transform:translateX(100%)}}
+@keyframes pd-tide{to{transform:translateY(3cqw);opacity:.68}}

@@ -1,0 +1,168 @@
+/* Inside the embroidered book: one garden, from first light to lanterns.
+   The opening is intentionally independent of this chapter composition. */
+#invitation>.page-edge{display:none}
+#invitation>[class*="cinema-"]{position:relative;isolation:isolate;overflow:hidden;margin:0;border:0;box-shadow:none;--scene-ink:#fff8e7;--scene-muted:#ebdcc2}
+#invitation>.section[class*="cinema-"]:before,#invitation>.section[class*="cinema-"]:after{display:none}
+.scene-camera{position:absolute;inset:-2px;z-index:0;overflow:hidden;pointer-events:none;background:#303824}
+.scene-camera>img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
+.scene-grade{position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--scene-grade,linear-gradient(#15211633,#15211622))}
+.scene-content{position:relative;z-index:3;width:100%;min-width:0}
+.scene-near{position:absolute;z-index:2;pointer-events:none;width:170px;max-width:44%;top:-60px;right:-50px;--scene-breeze-origin:100% 0%;--scene-breeze-duration:10.5s}
+.scene-near img{width:100%;height:auto;max-width:none}
+.scene-light{position:absolute;inset:-5%;z-index:1;background:radial-gradient(ellipse at 95% 6%,#ffe4a677,transparent 48%);mix-blend-mode:screen;pointer-events:none;opacity:.22}
+#invitation>.section[class*="cinema-"] h2{font:400 clamp(43px,11.7vw,64px)/1.06 Garden,Georgia,serif;letter-spacing:-.8px;text-wrap:balance;margin:0 0 24px}
+#invitation>.section[class*="cinema-"] h2 em{font-weight:400;color:inherit}
+#invitation>.section[class*="cinema-"] p{overflow-wrap:anywhere}
+#invitation>.section[class*="cinema-"] .chapter-eyebrow{font:9px/1.8 Georgia,serif;letter-spacing:2px;text-transform:uppercase;margin:0 0 22px;color:inherit}
+/* A welcome spoken in the shade of the garden. */
+#invitation>.cinema-welcome{padding:145px 36px 300px;min-height:930px;background:#303824;text-align:center;color:#fff7e6;--scene-grade:linear-gradient(180deg,#17221780 0%,#172217ab 27%,#172217b0 50%,#17221745 72%,#17221700 90%)}
+.cinema-welcome .album-family-letter{max-width:420px;margin:auto;text-shadow:0 2px 16px #12200f70}
+.cinema-welcome .album-letter-rule{width:42px;height:1px;background:#e1c693;margin:28px auto}
+.cinema-welcome .album-welcome-message{font-size:24px;line-height:1.5;color:#fff4df;margin:0 auto 28px;max-width:360px}
+.cinema-welcome .album-letter-signoff{font-size:23px;line-height:1.35;font-style:italic;color:#eed6b3;margin:0}
+.cinema-welcome .scene-near{top:-65px;right:-34px;width:135px;opacity:.85}
+/* The date lives above the water, leaving the fountain in the foreground. */
+#invitation>.cinema-date{padding:95px 30px 260px;min-height:970px;background:#333b25;color:#fff9e8;--scene-grade:linear-gradient(#182316b8 0%,#182316b0 49%,#18231666 67%,#1823160a 90%)}
+.cinema-date>.scene-content{max-width:390px;margin:auto}
+.cinema-date .album-date-heading h2{margin-bottom:20px!important}
+.cinema-date .album-date-folio{margin:0 auto 17px;padding:0;border:0}
+.cinema-date .album-date-month{font:italic 31px/1.25 Garden,serif;color:#ecd5b1;margin:0}
+.cinema-date .album-date-day{font:155px/1.06 Garden,serif;letter-spacing:-7px;color:#fff8e7;margin:0;padding-right:7px}
+.cinema-date .album-date-year{font:12px/1.5 Georgia,serif;letter-spacing:6px;color:#f3ddbb;margin:7px 0 22px;padding-left:6px}
+.cinema-date .album-date-stitch{display:none}
+.cinema-date .countdown-date{font-size:20px;line-height:1.4;color:#fff0d8;margin:0 auto}
+.cinema-date .album-countdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:275px;gap:0;margin:28px auto 24px}
+.cinema-date .album-countdown>div{width:100%;border:0;padding:0 8px}
+.cinema-date .album-countdown>div+div{border-left:1px solid #dac19866}
+.cinema-date .medallion{width:100%;height:auto;min-height:0;aspect-ratio:auto;background:none;display:block}
+.cinema-date .medallion strong{font:33px/1.1 Garden,serif;color:#fff2d6;padding:0;letter-spacing:0}
+.cinema-date .album-countdown>div>span{display:block;font:8px/1.5 Georgia,serif;letter-spacing:1.8px;text-transform:uppercase;color:#e7d2ae;margin-top:8px}
+.album-calendar-link{display:inline-flex;align-items:center;justify-content:center;gap:28px;font:10px/1.5 Georgia,serif;letter-spacing:1.6px;text-transform:uppercase;text-decoration:none;color:#fff2d8;border-bottom:1px solid #d8bd90;padding:13px 2px;min-height:46px;cursor:pointer}
+/* Two actual settings for the celebration, with room to see each one. */
+#invitation>.cinema-celebration{padding:0;background:#eee4cf;color:#4b5035}
+.cinema-venue-intro{padding:80px 32px 70px;background:radial-gradient(ellipse at 0 0,#a7ac8b33,transparent 60%),#f1e8d5}
+.cinema-venue-intro .event-date{font:italic 23px/1.5 Garden,serif;color:#787457;margin:0}
+.cinema-celebration .cinema-events{display:block;margin:0;border:0}
+.cinema-celebration .event-film-scene{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:850px;min-height:max(850px,100svh);padding:0;border:0;border-radius:0;box-shadow:none;background:#283022;text-align:center;--scene-grade:linear-gradient(180deg,transparent 30%,#141d0f0a 45%,#1e271dc2 73%,#1e271df5 100%)}
+.event-film-scene--ceremony .scene-camera img{object-position:50% 48%}
+.cinema-celebration .event-film-copy{padding:65px 32px 66px;color:#fff3db}
+.cinema-celebration .album-event-mark{display:block;font:10px/1.5 Georgia,serif;letter-spacing:3px;color:#e1be85;margin-bottom:20px}
+.cinema-celebration .event-name{font:42px/1.1 Garden,serif;color:#fff5df;margin:0 auto 18px;max-width:370px;text-wrap:balance}
+.cinema-celebration .event-film-copy .event-time{font:31px/1.3 Garden,serif!important;color:#edd0a3!important;margin:0 0 10px!important}
+.cinema-celebration .event-film-copy .event-place{font:21px/1.4 Garden,serif!important;color:#f3e3c9!important;margin:0}
+.cinema-celebration .event-film-copy .event-note{font-size:20px;color:#e9ddc4;line-height:1.4;margin:15px auto 0;max-width:330px}
+.cinema-celebration .event-film-copy .event-note:empty{display:none}
+.cinema-celebration .cinema-venue-details{padding:62px 36px;background:#1e271d;color:#f4e5c7}
+.cinema-venue-details h3{font-size:36px;line-height:1.15;max-width:400px;margin:0 auto 12px;color:#fff0d5}
+.cinema-celebration .cinema-venue-details .venue-region{font:italic 24px/1.4 Garden,serif;color:#ddc397;margin:0 0 15px}
+.cinema-celebration .cinema-venue-details .address{font:19px/1.45 Garden,serif;max-width:340px;margin:0 auto 28px;color:#d4ccb5}
+.cinema-celebration .event-actions,.cinema-breakfast .event-actions{display:flex;flex-direction:column;gap:10px;width:100%;max-width:370px;margin:25px auto 0}
+.cinema-celebration .link-menu,.cinema-breakfast .link-menu{width:100%}
+.cinema-celebration .link-menu summary,.cinema-breakfast .link-menu summary{border:0;border-bottom:1px solid #bdab8055;background:transparent;border-radius:0;padding:14px 2px;min-height:48px;font:10px/1.5 Georgia,serif;letter-spacing:1.2px;text-transform:uppercase;color:inherit}
+.cinema-celebration .menu-options,.cinema-breakfast .menu-options{position:relative;inset:auto;transform:none;margin:0;padding:10px;border:1px solid #ad9b7544;background:#fcf5e8;color:#46513a;box-shadow:none;border-radius:0;width:100%}
+.cinema-celebration .menu-options a,.cinema-celebration .menu-options button,.cinema-breakfast .menu-options a,.cinema-breakfast .menu-options button{font:14px/1.5 Georgia,serif;min-height:44px}
+.cinema-celebration .demo-note{font:9px/1.5 Georgia,serif;color:#b6b9a3;max-width:290px;margin:27px auto 0}
+/* An evening programme read in one calm column. */
+#invitation>.cinema-programme{padding:85px 34px 90px;background:#1e271d;color:#fff0d5;text-align:left;--scene-grade:linear-gradient(#1e271d,#1e271de8 90px,#1e271de8 65%,#1e271d)}
+.cinema-programme .scene-content{max-width:440px;margin:auto}
+.cinema-programme .album-programme-intro{font:italic 23px/1.4 Garden,serif;color:#d6c49e;max-width:280px;margin:0 0 36px}
+.cinema-programme .timeline-rows{margin:0}
+.cinema-programme .timeline-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:25px;min-height:0;padding:23px 0;align-items:baseline;border-top:1px solid #c4ac7933}
+.cinema-programme .timeline-time{font:22px/1.35 Garden,serif;color:#e7c596;margin:0}
+.cinema-programme .timeline-title{font:25px/1.15 Garden,serif;text-transform:none;letter-spacing:0;color:#fff0d3;margin:0 0 8px}
+.cinema-programme .timeline-note{font:18px/1.45 Garden,serif;color:#d3cbb5;margin:0}
+/* The story is a personal moment, followed by an unhurried reading space. */
+#invitation>.cinema-story{padding:0;background:#f0dfc7;color:#595338;text-align:center}
+.cinema-story-visual{position:relative;height:600px;max-height:78svh;min-height:420px;overflow:hidden;isolation:isolate;--scene-grade:linear-gradient(transparent 65%,#f0dfc799 90%,#f0dfc7)}
+.cinema-story-visual .scene-camera img{object-position:center 44%}
+.cinema-story-copy{padding:25px 36px 85px;max-width:570px;margin:auto}
+.cinema-story .album-story-letter{background:none;border:0;box-shadow:none;transform:none;padding:0}
+.cinema-story .story-copy,.cinema-story.story-expanded .story-copy{position:static;inset:auto;max-width:430px;margin:auto}
+.cinema-story .story-copy p,.cinema-story.story-expanded .story-copy p{font:24px/1.5 Garden,serif;color:#62583e;margin:0}
+.cinema-story .album-story-signoff{font:italic 25px/1.4 Garden,serif;color:#886f4d;margin:30px auto 0}
+/* Four guest notes on the sunlit veranda, with room for personalisation. */
+#invitation>.cinema-guests{padding:115px 24px 100px;background:#eee4cb;color:#505137;--scene-grade:linear-gradient(#f0dfc7,#f3e6c88c 90px,#f3e6c8a8 75%,#f3e6c855)}
+.cinema-guests .scene-camera img{object-position:50% 0}
+.cinema-guests .album-guests-heading{max-width:410px;margin:auto;padding:0 10px}
+.cinema-guests .album-guests-intro{font:22px/1.4 Garden,serif;color:#666249;max-width:330px;margin:0 auto 35px}
+.cinema-guests .album-guest-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;max-width:540px;margin:auto}
+.cinema-guests .guest-card{background:#fffaeeed;border:1px solid #b5a07966;border-radius:64px 64px 4px 4px;box-shadow:0 12px 28px #5d49230d;padding:20px 12px 24px;min-width:0;align-items:center}
+.cinema-guests .guest-card-art{width:108px;max-width:100%;aspect-ratio:1;margin:0 0 12px}
+.cinema-guests .guest-card h3{font:25px/1.08 Garden,serif;min-height:2.16em;color:#4b583b;margin:0 0 14px;display:flex;align-items:center;justify-content:center}
+.cinema-guests .guest-card p{font:18px/1.4 Garden,serif;color:#65654e;margin:0}
+.cinema-guests .guest-card-link{font:9px/1.5 Georgia,serif;letter-spacing:.2px;text-transform:uppercase;color:#786947;margin-top:16px;padding:12px 0 7px;min-height:44px}
+.cinema-guests .palette{margin:20px 0 0;gap:6px}.cinema-guests .palette span{width:11px;height:11px}
+/* The next morning carries the same stone, flowers and light. */
+#invitation>.cinema-breakfast{padding:145px 35px 390px;min-height:1060px;background:#f5ead5;color:#54543a;--scene-grade:linear-gradient(to top,#172016,transparent 75px),linear-gradient(#efe3cc,#fff3d933 85px,#fff3d911 67%,transparent 78%)}
+.cinema-breakfast>.scene-content{max-width:430px;margin:auto}
+.cinema-breakfast .album-breakfast-intro{font:23px/1.4 Garden,serif;color:#666249;max-width:340px;margin:0 auto 18px}
+.cinema-breakfast .brunch-details{padding:25px 0 0;margin:0 auto 24px;max-width:360px}
+.cinema-breakfast h3{font:32px/1.15 Garden,serif;color:#525b3c;margin:0 0 17px}
+.cinema-breakfast .brunch-details p{font:20px/1.4 Garden,serif;color:#67624b;margin:8px 0}
+.cinema-breakfast #brunch-time{font-size:27px;color:#866a41}
+.cinema-breakfast #brunch-address{font-size:18px}
+/* A quiet invitation at night. The reply opens as a real, accessible dialog. */
+#invitation>.cinema-rsvp{padding:185px 32px 300px;min-height:980px;background:#172016;color:#fff4dc;--scene-grade:linear-gradient(#111c1022,#111c10a6 23%,#111c10bb 48%,#111c1011 76%,#172016 100%)}
+.cinema-rsvp .album-rsvp-heading{max-width:410px;margin:auto}
+.cinema-rsvp .rsvp-deadline{font:22px/1.5 Garden,serif;color:#ecddc0;max-width:260px;margin:0 auto 29px}
+.cinema-reply-action{display:inline-flex;justify-content:center;gap:28px;align-items:center;padding:18px 24px;border:1px solid #d8bd8688;background:#f4e9cf;color:#34442c;min-height:56px;border-radius:2px;font:11px/1.5 Georgia,serif;letter-spacing:1px;text-transform:uppercase;box-shadow:0 7px 30px #0a130e33;transition:background .25s,box-shadow .25s}
+.cinema-reply-action:hover{background:#fff5df;box-shadow:0 9px 36px #08100b55}
+#reply-dialog{width:min(440px,calc(100% - 28px));max-height:88dvh;margin:auto;padding:0;background:#fcf5e7;color:#4c563d;border:1px solid #c5ad7c;border-radius:4px;overscroll-behavior:contain;box-shadow:0 20px 100px #0d180f60}
+#reply-dialog:not([open]){display:none}
+#reply-dialog::backdrop{background:#102113b3;backdrop-filter:blur(5px)}
+#reply-dialog .album-reply-paper{position:relative;padding:54px 26px 30px;background:linear-gradient(145deg,#fcf6e9,#f1e6cf);max-width:none;margin:0}
+#reply-dialog .cinema-reply-close{position:absolute;right:9px;top:9px;display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;color:#536043;font:28px/1 Georgia,serif}
+#invitation>.cinema-rsvp #reply-dialog h2{font:38px/1.1 Garden,serif;color:#4a593d;margin:0 0 24px}
+#invitation>.cinema-rsvp #reply-dialog .chapter-eyebrow{color:#897044;font-size:8px;margin:0 0 18px}
+#reply-dialog #rsvp-form{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;max-width:none}
+#reply-dialog #rsvp-form label,#reply-dialog #rsvp-form legend{color:#525e42;font-size:12px}
+#reply-dialog #rsvp-form input:not([type=radio]),#reply-dialog #rsvp-form select,#reply-dialog #rsvp-form textarea{background:#fffaf0;border:1px solid #bead8866;border-radius:2px;color:#4b563b}
+#reply-dialog #rsvp-form .radio-label{font-size:13px;min-height:44px;margin:0}
+#reply-dialog #rsvp-form .reply-button{font:11px/1.5 Georgia,serif;letter-spacing:.6px;background:#4e5c3b;border-color:#4e5c3b;border-radius:2px}
+#reply-dialog .form-status{font-size:18px;line-height:1.4;color:#4d623b;margin:16px 0 0}
+#reply-dialog .form-status:empty{margin:0}
+/* Signed in the same night garden rather than another decorative frame. */
+#invitation>.cinema-closing{background:#172016;padding:40px 34px 40px;color:#f8e8c6}
+.cinema-closing .album-closing-inscription{padding:0}
+.cinema-closing>.album-closing-inscription>.italic{font:italic 24px/1.4 Garden,serif;color:#e0cba4;margin:0 auto 25px;max-width:300px}
+.cinema-closing h2{font:52px/1.1 Garden,serif;color:#f6e4be;margin:0 0 25px;overflow-wrap:anywhere}
+.cinema-closing h2 i{font:italic 25px/1.4 Garden,serif;color:#c5ad7c;margin:4px 0}
+.cinema-closing .small-caps{font-size:9px;letter-spacing:1.5px;color:#bfb695;line-height:1.7;max-width:320px;margin:auto}
+.cinema-closing .maker{color:#d2bc8e;margin:65px auto 0}.cinema-closing .maker small{color:#aaad8d}
+.cinema-closing .collection-back{display:block;color:#a8af91;font:10px/1.5 Georgia,serif;max-width:280px;margin:25px auto 0}
+/* Short matched colour joins keep the photographs continuous while scrolling. */
+#invitation>.cinema-welcome{--scene-grade:linear-gradient(to top,#293422,transparent 75px),linear-gradient(180deg,#17221780 0%,#172217ab 27%,#172217b0 50%,#17221745 72%,#17221700 90%)}
+#invitation>.cinema-date{--scene-grade:linear-gradient(to top,#f1e8d5,transparent 65px),linear-gradient(#293422,#182316b8 65px,#182316b0 49%,#18231666 67%,#1823160a 90%)}
+.cinema-celebration .event-film-scene--ceremony{--scene-grade:linear-gradient(#f1e8d5,transparent 85px,transparent 35%,#1e271dc2 73%,#1e271d)}
+.cinema-celebration .event-film-scene--dinner{--scene-grade:linear-gradient(#1e271d,transparent 85px,transparent 35%,#1e271dc2 73%,#1e271d)}
+.cinema-story-visual{--scene-grade:linear-gradient(#1e271d,transparent 65px,transparent 65%,#f0dfc799 90%,#f0dfc7)}
+#invitation>.cinema-guests{--scene-grade:linear-gradient(to top,#efe3cc,transparent 75px),linear-gradient(#f0dfc7,#f3e6c88c 90px,#f3e6c8a8 75%,#f3e6c855)}
+#invitation>.cinema-rsvp{--scene-grade:linear-gradient(#172016,#111c1022 85px,#111c10a6 23%,#111c10bb 48%,#111c1011 76%,#172016)}
+/* Width changes affect type and spacing, never crop the reading layer. */
+@container woven (min-width: 540px) {
+ #invitation>.cinema-welcome{padding:175px 65px 350px;min-height:1100px}.cinema-welcome .album-welcome-message{font-size:29px;max-width:420px}.cinema-welcome .album-letter-signoff{font-size:28px}
+ #invitation>.cinema-date{padding-top:120px;min-height:1130px;padding-bottom:340px}.cinema-date .album-date-day{font-size:185px}
+ .cinema-celebration .event-film-scene{min-height:1080px}.cinema-celebration .event-film-copy{padding-bottom:85px}.cinema-celebration .event-name{font-size:52px;max-width:500px}
+ .cinema-programme .timeline-row{grid-template-columns:88px 1fr;gap:34px;padding:27px 0}.cinema-programme .timeline-time{font-size:26px}.cinema-programme .timeline-title{font-size:29px}.cinema-programme .timeline-note{font-size:22px}
+ .cinema-story-visual{height:730px;max-height:none}.cinema-story .story-copy p{font-size:28px}
+ #invitation>.cinema-guests{padding-left:48px;padding-right:48px}.cinema-guests .guest-card{padding:25px 22px 30px}.cinema-guests .guest-card-art{width:130px}.cinema-guests .guest-card h3{font-size:30px;min-height:1.2em}.cinema-guests .guest-card p{font-size:22px}
+ #invitation>.cinema-breakfast{padding-top:160px;min-height:1200px;padding-bottom:440px}
+ #invitation>.cinema-rsvp{padding-top:230px;min-height:1160px}.cinema-rsvp .rsvp-deadline{font-size:25px}
+}
+@container woven (max-width: 360px) {
+ #invitation>.section[class*="cinema-"] h2{font-size:39px}
+ #invitation>.cinema-welcome{padding:135px 29px 260px;min-height:900px}.cinema-welcome .album-welcome-message{font-size:22px}
+ #invitation>.cinema-date{padding-left:24px;padding-right:24px;min-height:940px}.cinema-date .album-date-day{font-size:140px}
+ .cinema-venue-intro{padding:70px 26px 60px}.cinema-celebration .event-film-copy{padding-left:26px;padding-right:26px}.cinema-celebration .event-name{font-size:37px}
+ #invitation>.cinema-programme{padding:75px 27px}.cinema-programme .timeline-row{grid-template-columns:60px 1fr;gap:20px}.cinema-programme .timeline-time{font-size:20px}.cinema-programme .timeline-title{font-size:23px}
+ .cinema-story-copy{padding-left:28px;padding-right:28px}.cinema-story .story-copy p{font-size:22px}
+ #invitation>.cinema-guests{padding-left:16px;padding-right:16px}.cinema-guests .album-guest-cards{gap:10px 8px}.cinema-guests .guest-card{padding:17px 10px 22px}.cinema-guests .guest-card h3{font-size:23px}.cinema-guests .guest-card p{font-size:17px}.cinema-guests .guest-card-art{width:96px}
+ #invitation>.cinema-breakfast{padding-left:28px;padding-right:28px}#invitation>.cinema-rsvp{padding-left:27px;padding-right:27px}
+ #reply-dialog .album-reply-paper{padding-left:19px;padding-right:19px}
+}
+@media print{
+ .scene-camera,.scene-near,.scene-light,.scene-petal-field{display:none!important}
+ #invitation>[class*="cinema-"],.cinema-celebration .event-film-scene{min-height:0!important;background:white!important;padding:28px!important;color:#333!important}
+ #invitation [class*="cinema-"] p,#invitation [class*="cinema-"] h2,#invitation [class*="cinema-"] h3{color:#333!important}
+ .cinema-story-visual{display:none}.cinema-reply-action{display:none}
+}

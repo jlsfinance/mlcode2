@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#261823">
+  <meta name="description" content="A Punjabi wedding invitation in a courtyard lit by diyas.">
+  <title>Chiraag · EverAfter</title>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<script>
+    (() => {
+      const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+      const root = document.documentElement;
+      const card = query.has('cardPreview');
+      if (card) root.dataset.ckCard = '';
+      else if (query.has('demo') && !query.has('builder') && !query.has('public') && !window.EA_PUBLIC_PROJECT) root.dataset.ckDemo = '';
+      root.dataset.chiraagState = card ? 'portrait' : 'cover';
+    })();
+    if (location.hash && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+    document.addEventListener('click', function earlyClick(event) {
+      if (document.documentElement.hasAttribute('data-chiraag-ready')) {
+        document.removeEventListener('click', earlyClick);
+        return;
+      }
+      const button = event.target.closest('button');
+      if (button) document.documentElement.dataset.earlyLamp = button.id;
+    });
+  </script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="chiraag.css?v=3">
+<link rel="stylesheet" href="garden.css?v=1">
+<link rel="stylesheet" href="story.css?v=1">
+<link rel="stylesheet" href="family.css?v=1">
+<link rel="stylesheet" href="program.css?v=1">
+<link rel="stylesheet" href="guest.css?v=1">
+<link rel="stylesheet" href="content.css">
+<link rel="stylesheet" href="dynamic.css">
+<link rel="stylesheet" href="guest-actions.css">
+<style>
+    html:not([data-invitation-ready]) body { visibility: hidden; }
+    [data-ea-section-hidden], [hidden] { display: none !important; }
+    .chiraag-failed { margin: 18vh auto; padding: 2rem; max-width: 34rem; color: #213c47; background: #fff4df; }
+    html[data-ck-demo]:not([data-invitation-ready]) #chiraag-cover { visibility: visible; }
+    html[data-ck-card] :is(#ch-story,.ch-breeze,#chiraag-cover,#replay-opening,.ch-to-story,.ck-tools) { display: none !important; }
+    html[data-ck-card] .ch-courtyard { background-image: none !important; }
+    .ch-brass[data-ea-custom-image] { aspect-ratio: 720/434; object-fit: contain; }
+    #reply .cg-binding[data-inspecting-cover] {
+      --cg-tie: 0 !important; display: block !important; opacity: 1 !important; visibility: visible !important;
+    }
+    #places .cg-route-shades[data-inspecting-cover] { --cg-open: 0 !important; display: grid !important; }
+    body.gentle * { animation-play-state: paused !important; }
+    @media (max-height: 520px) and (min-aspect-ratio: 6/5) {
+      #chiraag-cover #skip-opening { left: max(24px, env(safe-area-inset-left)); right: auto; }
+    }
+  </style>
+<script>
+    window.failChiraag = function () {
+      const root = document.documentElement;
+      if (root.hasAttribute('data-invitation-ready')) return;
+      root.dataset.invitationReady = 'error';
+      root.removeAttribute('data-entry');
+      root.removeAttribute('data-chiraag-state');
+      const alert = document.createElement('p');
+      alert.setAttribute('role', 'alert');
+      alert.className = 'chiraag-failed';
+      alert.textContent = 'This invitation could not open. Please refresh or check the link with the couple.';
+      document.body.replaceChildren(alert);
+      window.EA_PUBLIC_RENDER_FAILED?.();
+    };
+  </script>
+<script defer src="../shared/card-preview.js"></script>
+<script defer src="../../../lib/music-config.js"></script>
+<script defer src="../../../lib/template-music.js"></script>
+<script defer src="../shared/music-controller.js"></script>
+<script defer src="../shared/demo-music.js"></script>
+<script defer src="editor/definition.js"></script>
+<script defer src="../../../config/wedding-keepsake-defaults.js"></script>
+<script defer src="../../../lib/template-options.js"></script>
+<script defer src="../../../lib/wedding-keepsake-model.js"></script>
+<script type="module" src="app.js" onerror="window.failChiraag()"></script>
+<link rel="stylesheet" href="../shared/couple-layout.css">
+<script defer src="../shared/couple-layout.js"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="chiraag"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Chiraag/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="chiraag"></script>
+  <main aria-label="Wedding invitation">
+  <div class="ch-stage" id="beginning">
+    <section id="chiraag-cover" aria-labelledby="cover-names">
+      <div class="ch-approach">
+        <div class="ch-plate ch-alcove"><picture>
+          <source media="(min-aspect-ratio:6/5)" data-full-srcset="assets/alcove-wide.webp">
+          <img data-full-src="assets/alcove.webp" width="941" height="1672" alt="" fetchpriority="high" data-ea-required-art="opening">
+        </picture></div>
+        <div class="ch-ambient" aria-hidden="true"></div>
+        <div class="ch-distance-light" aria-hidden="true"></div>
+        <div class="ch-footlight" aria-hidden="true"></div>
+        <div class="ch-breeze" aria-hidden="true">
+          <img class="ch-sprig" data-full-src="assets/jasmine-vine.webp" alt="" width="346" height="620">
+          <i class="ch-shed-flower"></i><i class="ch-shed-flower ch-distant"></i>
+        </div>
+        <button type="button" id="follow-light">
+          <span class="ch-lamp-art" aria-hidden="true">
+            <img class="ch-brass" data-full-src="assets/diya.webp" width="720" height="434" alt="" fetchpriority="high" data-ea-required-art="opening">
+            <span class="ch-bloom"></span>
+            <span class="ch-fire"><span class="ch-flame"></span></span>
+          </span>
+          <span class="ch-lamp-label">Follow the light</span>
+        </button>
+      </div>
+      <div class="ch-cover-ink">
+        <p class="ch-label">The wedding of</p>
+        <h2 id="cover-names" data-name-frame="20" class="ch-names"><span data-bride>Heer</span><i data-join>&amp;</i><em data-groom>Dev</em></h2>
+        <p class="ch-dateline"><time datetime="2027-11-06">6 November 2027</time><b data-separator aria-hidden="true"></b><bdi data-city>Patiala</bdi></p>
+      </div>
+      <button type="button" id="skip-opening" class="ch-secondary">Skip opening</button>
+    </section>
+    <section id="chiraag-portrait" tabindex="-1" aria-labelledby="portrait-names">
+      <div class="ch-portrait-matte">
+        <div class="ch-plate ch-courtyard"><picture>
+          <source media="(min-aspect-ratio:6/5)" srcset="assets/courtyard-wide.webp">
+          <img src="assets/courtyard.webp" alt="Heer and Dev together in a lamplit Patiala courtyard at twilight" fetchpriority="high" data-ea-required-art>
+        </picture></div>
+        <div class="ch-portrait-shade" aria-hidden="true"></div>
+        <div class="ch-breeze" aria-hidden="true">
+          <img class="ch-sprig" data-full-src="assets/jasmine-vine.webp" alt="" width="346" height="620">
+          <i class="ch-shed-flower"></i><i class="ch-shed-flower ch-distant"></i>
+        </div>
+      </div>
+      <div class="ch-portrait-ink">
+        <p class="ch-blessing">With our families’ blessings</p>
+        <h1 id="portrait-names" data-name-frame="21" class="ch-names"><span data-bride>Heer</span><i data-join>&amp;</i><em data-groom>Dev</em></h1>
+        <p id="wedding-date" class="ch-dateline"><time datetime="2027-11-06">6 November 2027</time><b data-separator aria-hidden="true"></b><bdi data-city>Patiala</bdi></p>
+      </div>
+      <a class="ch-to-story" href="#invitation">The invitation</a>
+      <button type="button" id="replay-opening" class="ch-secondary">Replay opening</button>
+    </section>
+  </div>
+  <div id="ch-story">
+<section class="cf-chapter cf-family" id="invitation" aria-labelledby="cf-letter-title">
+  <header class="cf-heading" data-chapter-heading>
+    <h2 id="cf-letter-title"><bdi data-lead>A letter</bdi> <em>for you.</em></h2>
+  </header>
+  <div class="cf-folio" data-scene data-scene-duration="3250" data-return-duration="2050">
+    <div class="cf-folio-back" aria-hidden="true"></div>
+    <div class="cf-paper">
+      <span class="cf-ik" lang="pa">ੴ</span>
+      <p class="cf-greeting">Dear family and friends,</p>
+      <p class="cf-letter-copy">With our families’ blessings, we invite you to our Anand Karaj in Patiala.</p>
+      <div class="cf-families">
+        <div><h3><bdi data-bride>Heer</bdi> <small data-bride-last>Kaur</small></h3><p data-bride-family>Daughter of<br>Gurleen Kaur &amp;<br>Harminder Singh</p></div>
+        <span class="cf-and" data-join aria-hidden="true">&amp;</span>
+        <div><h3><em data-groom>Dev</em> <small data-groom-last>Singh</small></h3><p data-groom-family>Son of<br>Navneet Kaur &amp;<br>Arvinder Singh</p></div>
+      </div>
+    </div>
+    <div class="cf-wings" aria-hidden="true">
+      <div class="cf-wing cf-left"><div class="cf-outer"><div class="cf-foil"><svg viewBox="0 0 260 290" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M130 22c16 20 53 25 63 52 23 8 31 29 31 54 13 11 17 22 17 38 0 37-28 64-65 72-13 17-31 27-46 32-15-5-33-15-46-32-37-8-65-35-65-72 0-16 4-27 17-38 0-25 8-46 31-54 10-27 47-32 63-52Z" stroke-width="1.1"/>
+                <path d="M130 32c16 18 48 23 57 48 24 11 29 29 29 52 13 10 16 23 16 35 0 32-26 56-61 64-13 17-27 24-41 30-14-6-28-13-41-30-35-8-61-32-61-64 0-12 3-25 16-35 0-23 5-41 29-52 9-25 41-30 57-48Z" stroke-width=".8" stroke-dasharray="1.2 4.2"/>
+                <path d="M86 159c15 6 71 6 87-3-4 18-20 30-43 30-23 0-39-10-44-27Zm0 0c17-9 65-10 87-3m-51 31-2 9m18-9 2 9m-29 2q19-7 38 0m-41 3h44" stroke-width="1.7"/>
+                <path d="M94 153c-12-13 7-24 2-38 16 17 8 28 1 37m57-17 3-7m-35-27v-7m-15 8-3-5" stroke-width="1.4"/>
+                <path d="M60 185q2 24 31 37m-25-21q-11-2-12-14 12 1 12 14Zm8 9q-1-14 8-20 4 12-8 20Zm126-25q-2 24-31 37m25-21q11-2 12-14-12 1-12 14Zm-8 9q1-14-8-20-4 12 8 20Z" stroke-width="1"/>
+                <path d="m130 63 3 5-3 5-3-5Zm0 166 3 5-3 5-3-5Z" stroke-width=".85"/>
+              </g>
+            </svg></div></div><div class="cf-lining"></div></div>
+      <div class="cf-wing cf-right"><div class="cf-outer"><div class="cf-foil"><svg viewBox="0 0 260 290" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M130 22c16 20 53 25 63 52 23 8 31 29 31 54 13 11 17 22 17 38 0 37-28 64-65 72-13 17-31 27-46 32-15-5-33-15-46-32-37-8-65-35-65-72 0-16 4-27 17-38 0-25 8-46 31-54 10-27 47-32 63-52Z" stroke-width="1.1"/>
+                <path d="M130 32c16 18 48 23 57 48 24 11 29 29 29 52 13 10 16 23 16 35 0 32-26 56-61 64-13 17-27 24-41 30-14-6-28-13-41-30-35-8-61-32-61-64 0-12 3-25 16-35 0-23 5-41 29-52 9-25 41-30 57-48Z" stroke-width=".8" stroke-dasharray="1.2 4.2"/>
+                <path d="M86 159c15 6 71 6 87-3-4 18-20 30-43 30-23 0-39-10-44-27Zm0 0c17-9 65-10 87-3m-51 31-2 9m18-9 2 9m-29 2q19-7 38 0m-41 3h44" stroke-width="1.7"/>
+                <path d="M94 153c-12-13 7-24 2-38 16 17 8 28 1 37m57-17 3-7m-35-27v-7m-15 8-3-5" stroke-width="1.4"/>
+                <path d="M60 185q2 24 31 37m-25-21q-11-2-12-14 12 1 12 14Zm8 9q-1-14 8-20 4 12-8 20Zm126-25q-2 24-31 37m25-21q11-2 12-14-12 1-12 14Zm-8 9q1-14-8-20-4 12 8 20Z" stroke-width="1"/>
+                <path d="m130 63 3 5-3 5-3-5Zm0 166 3 5-3 5-3-5Z" stroke-width=".85"/>
+              </g>
+            </svg></div></div><div class="cf-lining"></div></div>
+    </div>
+    <div class="cf-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+<section id="our-day" class="cf-chapter cf-date" aria-labelledby="cf-date-title">
+  <div class="cf-date-layout">
+    <header class="cf-heading" data-chapter-heading><h2 id="cf-date-title"><bdi data-lead>Save the</bdi> <em>date.</em></h2></header>
+    <div class="cf-almanac" data-scene data-scene-duration="4250" data-return-duration="2400">
+      <div class="cf-calendar-leaf">
+        <span class="cf-binding" aria-hidden="true"><i></i><i></i></span>
+        <div class="cf-month"><span>November</span><span>2027</span></div>
+        <table class="cf-grid" aria-label="November 2027, wedding calendar">
+          <thead><tr><th scope="col"><abbr title="Monday">Mo</abbr></th><th scope="col"><abbr title="Tuesday">Tu</abbr></th><th scope="col"><abbr title="Wednesday">We</abbr></th><th scope="col"><abbr title="Thursday">Th</abbr></th><th scope="col"><abbr title="Friday">Fr</abbr></th><th scope="col"><abbr title="Saturday">Sa</abbr></th><th scope="col"><abbr title="Sunday">Su</abbr></th></tr></thead>
+          <tbody>
+        <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td class="cf-wedding-day"><time datetime="2027-11-06" aria-label="Saturday, 6 November 2027, wedding day">6</time><span class="cf-heart-traveller" aria-hidden="true"><svg viewBox="0 0 46 43" class="cf-heart-ink"><path d="M23 38C16 32 3 23 3 14c0-6 4-10 10-10 5 0 8 3 10 7 2-4 5-7 10-7 6 0 10 4 10 10 0 9-13 18-20 24Z"/></svg></span></td><td>7</td></tr>
+        <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+        <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+        <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+        <tr><td>29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="cf-chosen"><bdi data-date>Saturday, the sixth</bdi> <span data-separator>·</span> <bdi data-city>Patiala</bdi></p>
+      </div>
+      <a class="cf-calendar-save" data-save-event="anand" download><bdi data-save-label>Add to calendar</bdi> <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="celebrations" class="cl-program" aria-labelledby="cl-program-heading">
+  <svg class="cl-symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="cl-gilding" x1="0" x2="1" y1="0" y2=".8" gradientUnits="objectBoundingBox">
+      <stop stop-color="#5b351e"/><stop offset=".19" stop-color="#c28f47"/><stop offset=".35" stop-color="#f6d88f"/>
+      <stop offset=".49" stop-color="#9d692c"/><stop offset=".7" stop-color="#e6ba72"/><stop offset="1" stop-color="#744622"/>
+    </linearGradient>
+    <pattern id="cl-jaali" patternUnits="userSpaceOnUse" width="27" height="36">
+      <path d="M13.5 0 27 18 13.5 36 0 18Z M13.5 6 22.5 18 13.5 30 4.5 18Z" fill="none" stroke="#e5bc77" stroke-opacity=".64" stroke-width=".75"/>
+      <path d="M13.5 9q.3 5 4.5 9-4.2 3.5-4.5 9-.4-5.5-4.5-9 4.3-4 4.5-9Z" fill="#241c26" stroke="#b9955c" stroke-width=".65"/>
+      <circle cx="0" cy="18" r="1.55" fill="#f0c786"/>
+    </pattern>
+    <symbol id="cl-crown" viewBox="0 0 300 73">
+      <path d="M150 1v7m0 9v5" fill="none" stroke="#c89859" stroke-width="1.4"/>
+      <circle cx="150" cy="12.3" r="4.6" fill="none" stroke="url(#cl-gilding)" stroke-width="2"/>
+      <path d="M24 65c18-3 39-7 59-12 7-10 16-16 32-20 16-4 28-9 35-15 7 6 19 11 35 15 16 4 25 10 32 20 20 5 41 9 59 12l14 5H10Z" fill="url(#cl-gilding)" stroke="#382520" stroke-width="1"/>
+      <path d="M86 53c22-4 36-10 64-30 28 20 42 26 64 30-37-10-91-10-128 0ZM53 62c32-8 69-13 97-13s65 5 97 13c-57-8-137-8-194 0Z" fill="#664123" opacity=".8"/>
+      <path d="M148 25c-8 15-20 22-26 25m31-25c6 14 18 21 25 25M72 59c38-7 61-12 78-20 17 8 40 13 78 20M14 68h272" fill="none" stroke="#f6d997" stroke-width=".9"/>
+      <path d="M7 69h286v3H7z" fill="url(#cl-gilding)"/>
+    </symbol>
+    <symbol id="cl-grille" viewBox="0 0 280 340">
+      <path d="M9 329V76q0-11 9-15l8-4q1-15 16-18l12-2q6-16 22-17l20-1q19 0 44-16 25 16 44 16l20 1q16 1 22 17l12 2q15 3 16 18l8 4q9 4 9 15v253Z" fill="url(#cl-jaali)" stroke="#edd096" stroke-width="1.3"/>
+      <path d="M16 320V81q0-12 12-14 3-16 20-18 8-16 27-17 38 0 65-18 27 18 65 18 19 1 27 17 17 2 20 18 12 2 12 14v239Z" fill="none" stroke="#bf9356" stroke-width=".85"/>
+      <path d="M12 334h256M5 332V8m270 324V8M134 6v329m12-329v329" fill="none" stroke="#ebc788" stroke-width=".9"/>
+      <path d="M140 127c6 11 16 18 28 23 9 4 15 11 15 20s-6 16-15 20c-12 5-22 12-28 23-6-11-16-18-28-23-9-4-15-11-15-20s6-16 15-20c12-5 22-12 28-23Z" fill="#553b2b" stroke="#ebcd89" stroke-width="1.4"/>
+      <path d="M140 135c7 11 16 15 26 20 8 4 10 9 10 15s-2 11-10 15c-10 5-19 9-26 20-7-11-16-15-26-20-8-4-10-9-10-15s2-11 10-15c10-5 19-9 26-20Z" fill="none" stroke="#c29964" stroke-width=".7"/>
+      <path d="M124 174q16 17 32 0Zm16-5c-10-3-1-11 0-18 8 8 9 14 0 18Zm-7 15h14m-18 3h22" fill="none" stroke="#f5dca6" stroke-width="1.35" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cl-mehndi-art" viewBox="0 0 112 70">
+      <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M35 62c15-18 16-35 41-53M47 40c-10-1-18-8-20-18 12 1 19 9 20 18Zm6-11c-7-7-10-15-8-22 8 5 11 13 8 22Zm7-7c2-10 10-15 19-16-1 9-8 15-19 16ZM46 44c8-9 17-12 27-10-5 10-15 14-27 10Zm-7 12c9-4 18-5 25-2-7 7-16 7-25 2Z"/>
+        <path d="M31 28l12 10m21-19 9-7m-23 29 16-5m-17-9-3-12"/>
+        <circle cx="78" cy="32" r="1.5"/><circle cx="74" cy="49" r="1"/><circle cx="22" cy="19" r="1.4"/>
+      </g>
+    </symbol>
+    <symbol id="cl-jaggo-art" viewBox="0 0 112 70">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M35 29q21 6 42 0l-5 7c0 5 10 10 10 16 0 9-13 14-26 14s-26-5-26-14c0-6 10-11 10-16Z"/>
+        <path d="M34 43q22 8 44 0M31 51q25 11 50 0M37 57q19 7 38 0M34 46l6 5 6-3 6 6 6-4 6 3 7-6 6 1M44 65h24M33 27q23 5 46 0"/>
+        <path d="M38 27v-5m11 8v-9m14 9v-9m11 7v-6M38 21c-6-3-1-7 0-10 3 3 5 8 0 10Zm11-2c-5-3-1-8 0-11 4 4 4 8 0 11Zm14 0c-6-3-2-8 0-13 4 4 5 10 0 13Zm11 2c-5-3-1-7 0-10 4 4 4 8 0 10Z"/>
+      </g>
+    </symbol>
+    <symbol id="cl-anand-art" viewBox="0 0 112 70">
+      <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 61h72M23 57h66M29 56V38h54v18M27 37h58M38 35c1-7 3-9 7-11 5-2 9-5 11-10 2 5 6 8 11 10 4 2 6 4 7 11M34 35h44M56 13V6l7 3-7 2M38 31c9 0 16-6 18-10 3 5 9 10 18 10M33 56V43h5v13m6 0v-9q0-4 5-6 5 2 5 6v9m5 0v-9q0-4 5-6 5 2 5 6v9m6 0V43h5v13M25 31q-4-1-3-5l3-4 3 4q1 4-3 5Zm62 0q-4-1-3-5l3-4 3 4q1 4-3 5ZM25 31v24m62-24v24"/>
+      </g>
+    </symbol>
+    <symbol id="cl-reception-art" viewBox="0 0 112 70">
+      <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M56 4v6m0 5v34M53 13a3 3 0 1 0 6 0 3 3 0 1 0-6 0ZM52 23h8m-10 4h12M56 29c-4 13-10 20-19 18-6-1-8-7-4-9 4-2 7 3 4 5m19-14c4 13 10 20 19 18 6-1 8-7 4-9-4-2-7 3-4 5M56 34c-3 17-19 25-32 15-7-5-6-12-2-13 5-1 7 6 3 7m31-9c3 17 19 25 32 15 7-5 6-12 2-13-5-1-7 6-3 7M18 34h10m56 0h10M23 32v-8m66 8v-8M32 36h8m32 0h8m-44-3v-7m40 7v-7M56 49l4 8-4 6-4-6ZM34 53v4m45-4v4"/>
+      </g>
+    </symbol>
+  </defs></svg>
+  <header class="cl-program-head" data-chapter-heading><h2 id="cl-program-heading"><bdi data-lead>Our</bdi> <em>celebrations.</em></h2></header>
+  <div class="cl-program-rail">
+  <article id="mehndi" class="cl-mount cl-mehndi" data-event data-scene data-scene-duration="2350" data-return-duration="1550" aria-labelledby="cl-mehndi-name">
+    <svg class="cl-crown" viewBox="0 0 300 73" aria-hidden="true"><use href="#cl-crown"/></svg>
+    <div class="cl-window">
+      <div class="cl-vellum">
+        <svg class="cl-occasion-art" viewBox="0 0 112 70" aria-hidden="true"><use href="#cl-mehndi-art"/></svg>
+        <h3 id="cl-mehndi-name">Mehndi</h3>
+        <time datetime="2027-11-05T15:00:00+05:30">Friday, 5 November <span>3:00 PM</span></time>
+        <p>Haveli Courtyard <small>Patiala</small></p>
+        <a data-save-event="mehndi" aria-label="Add Mehndi to calendar" download>Add to calendar</a>
+      </div>
+      <div class="cl-shutter cl-west" aria-hidden="true"><svg viewBox="0 0 280 340" preserveAspectRatio="none"><use href="#cl-grille"/></svg></div>
+      <div class="cl-shutter cl-east" aria-hidden="true"><svg viewBox="0 0 280 340" preserveAspectRatio="none"><use href="#cl-grille"/></svg></div>
+    </div>
+    <span class="cl-plinth" aria-hidden="true"></span>
+  </article>
+  <article id="jaggo" class="cl-mount cl-jaggo" data-event data-scene data-scene-duration="2350" data-return-duration="1550" aria-labelledby="cl-jaggo-name">
+    <svg class="cl-crown" viewBox="0 0 300 73" aria-hidden="true"><use href="#cl-crown"/></svg>
+    <div class="cl-window">
+      <div class="cl-vellum">
+        <svg class="cl-occasion-art" viewBox="0 0 112 70" aria-hidden="true"><use href="#cl-jaggo-art"/></svg>
+        <h3 id="cl-jaggo-name">Jaggo</h3>
+        <time datetime="2027-11-05T19:00:00+05:30">Friday, 5 November <span>7:00 PM</span></time>
+        <p>Haveli Courtyard <small>Patiala</small></p>
+        <a data-save-event="jaggo" aria-label="Add Jaggo to calendar" download>Add to calendar</a>
+      </div>
+      <div class="cl-shutter cl-west" aria-hidden="true"><svg viewBox="0 0 280 340" preserveAspectRatio="none"><use href="#cl-grille"/></svg></div>
+      <div class="cl-shutter cl-east" aria-hidden="true"><svg viewBox="0 0 280 340" preserveAspectRatio="none"><use href="#cl-grille"/></svg></div>
+    </div>
+    <span class="cl-plinth" aria-hidden="true"></span>
+  </article>
+  <article id="anand" class="cl-mount cl-anand" data-event data-scene data-scene-duration="2350" data-return-duration="1550" aria-labelledby="cl-anand-name">
+    <svg class="cl-crown" viewBox="0 0 300 73" aria-hidden="true"><use href="#cl-crown"/></svg>
+    <div class="cl-window">
+      <div class="cl-vellum">
+        <svg class="cl-occasion-art" viewBox="0 0 112 70" aria-hidden="true"><use href="#cl-anand-art"/></svg>
+        <h3 id="cl-anand-name">Anand Karaj</h3>
+        <time datetime="2027-11-06T10:00:00+05:30">Saturday, 6 November <span>10:00 AM</span></time>
+        <p>Gurdwara Dukh Nivaran Sahib <small>Patiala</small></p>
+        <a data-save-event="anand" aria-label="Add Anand Karaj to calendar" download>Add to calendar</a>
+      </div>
+      <div class="cl-shutter cl-west" aria-hidden="true"><svg viewBox="0 0 280 340" preserveAspectRatio="none"><use href="#cl-grille"/></svg></div>
+      <div class="cl-shutter cl-east" aria-hidden="true"><svg viewBox="0 0 280 340" preserveAspectRatio="none"><use href="#cl-grille"/></svg></div>
+    </div>
+    <span class="cl-plinth" aria-hidden="true"></span>
+  </article>
+  <article id="reception" class="cl-mount cl-reception" data-event data-scene data-scene-duration="2350" data-return-duration="1550" aria-labelledby="cl-reception-name">
+    <svg class="cl-crown" viewBox="0 0 300 73" aria-hidden="true"><use href="#cl-crown"/></svg>
+    <div class="cl-window">
+      <div class="cl-vellum">
+        <svg class="cl-occasion-art" viewBox="0 0 112 70" aria-hidden="true"><use href="#cl-reception-art"/></svg>
+        <h3 id="cl-reception-name">Reception</h3>
+        <time datetime="2027-11-06T19:00:00+05:30">Saturday, 6 November <span>7:00 PM</span></time>
+        <p>Haveli Terrace <small>Patiala</small></p>
+        <a data-save-event="reception" aria-label="Add Reception to calendar" download>Add to calendar</a>
+      </div>
+      <div class="cl-shutter cl-west" aria-hidden="true"><svg viewBox="0 0 280 340" preserveAspectRatio="none"><use href="#cl-grille"/></svg></div>
+      <div class="cl-shutter cl-east" aria-hidden="true"><svg viewBox="0 0 280 340" preserveAspectRatio="none"><use href="#cl-grille"/></svg></div>
+    </div>
+    <span class="cl-plinth" aria-hidden="true"></span>
+  </article>
+  </div>
+</section>
+
+<section id="moments" class="ck-album" aria-labelledby="ck-album-title">
+  <div class="ck-album-inner">
+    <header class="ck-album-title" data-chapter-heading>
+      <h2 id="ck-album-title"><bdi data-lead>By</bdi> <em>lamplight.</em></h2>
+    </header>
+    <div class="ck-prints">
+      <figure class="ck-print ck-jasmine" data-scene data-scene-duration="1950" data-return-duration="1050">
+        <a class="ck-window" data-full-href="assets/keepsake-jasmine.webp" data-enlarge aria-label="View the jasmine photograph">
+          <img data-full-src="assets/keepsake-jasmine.webp" alt="Jasmine being tucked into Heer's hair beside her gold-embroidered dupatta" loading="lazy" decoding="async" width="750" height="937">
+          <span class="ck-glassine" aria-hidden="true"><i></i></span>
+        </a>
+        <figcaption>A little jasmine.</figcaption>
+      </figure>
+      <figure class="ck-print ck-laughter" data-scene data-scene-duration="1950" data-return-duration="1050">
+        <a class="ck-window" data-full-href="assets/keepsake-laughter.webp" data-enlarge aria-label="View Heer and Dev laughing">
+          <img data-full-src="assets/keepsake-laughter.webp" alt="Heer and Dev laughing together in the courtyard" loading="lazy" decoding="async" width="750" height="937">
+          <span class="ck-glassine" aria-hidden="true"><i></i></span>
+        </a>
+        <figcaption>Just us.</figcaption>
+      </figure>
+      <figure class="ck-print ck-terrace" data-scene data-scene-duration="1950" data-return-duration="1050">
+        <a class="ck-window" data-full-href="assets/keepsake-terrace.webp" data-enlarge aria-label="View the courtyard lamps">
+          <img data-full-src="assets/keepsake-terrace.webp" alt="A row of diyas glowing along the sandstone terrace" loading="lazy" decoding="async" width="980" height="735">
+          <span class="ck-glassine" aria-hidden="true"><i></i></span>
+        </a>
+        <figcaption>When the lamps came on.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="guest-guide" class="cg-chapter cg-wardrobe" aria-labelledby="cg-wardrobe-title">
+  <div class="cg-wrap">
+    <header class="cg-head" data-chapter-heading><h2 id="cg-wardrobe-title"><bdi data-lead>What to</bdi> <em>wear.</em></h2></header>
+    <div class="cg-swatches" data-scene data-scene-duration="1650" data-return-duration="1050">
+      <figure class="cg-swatch"><div class="cg-swatch-pin"><img data-full-src="assets/silk-day.webp" alt="Ivory, sage and apricot silks with a fine gold edge" width="660" height="480" loading="lazy"></div><figcaption><strong>By day</strong><span>Ivory, sage &amp; apricot</span></figcaption></figure>
+      <figure class="cg-swatch"><div class="cg-swatch-pin"><img data-full-src="assets/silk-night.webp" alt="Plum, peacock teal and garnet silks woven with gold thread" width="660" height="480" loading="lazy"></div><figcaption><strong>By lamplight</strong><span>Plum, peacock &amp; garnet</span></figcaption></figure>
+    </div>
+    <p class="cg-ceremony-note">At the gurdwara, please cover your head with a scarf or rumal and leave your shoes at the entrance.</p>
+  </div>
+</section>
+<section id="places" class="cg-chapter cg-arrival" aria-labelledby="cg-places-title">
+  <div class="cg-wrap cg-route-layout">
+    <header class="cg-head" data-chapter-heading><h2 id="cg-places-title"><bdi data-location-intro>Meet us in</bdi> <em><bdi data-city>Patiala</bdi><bdi data-location-stop>.</bdi></em></h2></header>
+    <div class="cg-route" data-scene data-scene-duration="2280" data-return-duration="1420">
+      <ol class="cg-itinerary">
+        <li data-location="prelude"><span class="cg-when"><time datetime="2027-11-05">Fri, 5 Nov</time> · 3 &amp; 7 PM</span><strong data-location-name>Haveli Courtyard</strong><span data-location-address hidden></span><span data-location-ceremony>Mehndi &amp; Jaggo</span><a data-map="prelude" target="_blank" rel="noopener noreferrer" hidden><span data-map-label>Directions</span> <span aria-hidden="true">↗</span></a></li>
+        <li data-location="venue"><span class="cg-when"><time datetime="2027-11-06T10:00:00+05:30">Sat, 6 Nov · 10 AM</time></span><strong data-location-name>Gurdwara Dukh Nivaran Sahib</strong><span data-location-address hidden></span><span data-location-ceremony>Anand Karaj</span><a data-map="venue" href="https://www.google.com/maps/search/?api=1&amp;query=Gurdwara+Dukh+Nivaran+Sahib%2C+Patiala%2C+Punjab%2C+India" target="_blank" rel="noopener noreferrer"><span data-map-label>Gurdwara directions</span> <span aria-hidden="true">↗</span></a></li>
+        <li data-location="evening"><span class="cg-when"><time datetime="2027-11-06T19:00:00+05:30">Sat, 6 Nov · 7 PM</time></span><strong data-location-name>Haveli Terrace</strong><span data-location-address hidden></span><span data-location-ceremony>Reception</span><a data-map="evening" target="_blank" rel="noopener noreferrer" hidden><span data-map-label>Directions</span> <span aria-hidden="true">↗</span></a></li>
+      </ol>
+      <p class="cg-directions-note" data-venue-note>Our families will share directions to the haveli.</p>
+      <div class="cg-route-shades" aria-hidden="true">
+        <i></i><i></i><i></i><div class="cg-route-face"><span>Patiala</span><small>Punjab</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="reply" class="cg-chapter cg-reply" aria-labelledby="cg-reply-title">
+  <div class="cg-wrap cg-reply-layout">
+    <header class="cg-head" data-chapter-heading><h2 id="cg-reply-title">A line <em>from you.</em></h2>
+      <p data-reply-subtext hidden></p><p data-reply-deadline hidden></p></header>
+    <div class="cg-scroll" data-scene data-scene-duration="2940" data-return-duration="1810">
+      <form id="reply-form" class="cg-sheet" hidden>
+        <p class="cg-salutation"><bdi data-greeting>Dear</bdi> <bdi data-bride>Heer</bdi> <bdi data-join>&amp;</bdi> <bdi data-groom>Dev</bdi><bdi data-comma>,</bdi></p>
+        <label class="cg-field" for="guest-name"><span>Your name</span><input id="guest-name" name="name" maxlength="100" autocomplete="name" required></label>
+        <fieldset><legend>Will you join us?</legend><div class="cg-options"><label><input type="radio" name="attending" value="yes" checked> <bdi>Joyfully, yes</bdi></label><label><input type="radio" name="attending" value="no"> <bdi>Sending love</bdi></label></div></fieldset>
+        <div data-joining>
+          <label class="cg-field" for="guest-count"><span>Guests, including you</span><select id="guest-count" name="party"><option value="1">Just me</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></label>
+          <fieldset><legend>Celebrations</legend><div class="cg-options"><label><input type="checkbox" name="occasion" value="mehndi"> Mehndi</label><label><input type="checkbox" name="occasion" value="jaggo"> Jaggo</label><label><input type="checkbox" name="occasion" value="anand" checked> Anand Karaj</label><label><input type="checkbox" name="occasion" value="reception" checked> Reception</label></div></fieldset>
+        </div>
+        <label class="cg-field" for="guest-wish"><span><bdi data-wish-label>A wish</bdi> <small>(optional)</small></span><textarea id="guest-wish" name="wish" maxlength="600" rows="2"></textarea></label>
+        <button type="submit" id="reply-submit-label" class="cg-submit">Save my reply</button>
+        <p id="reply-status" role="status" aria-live="polite"></p>
+        <div class="cg-saved" data-reply-saved hidden><strong data-reply-saved-name></strong><button type="button" data-reply-edit>Edit reply</button></div>
+        <p class="cg-sample-note">Sample invitation · Your reply is saved on this device.</p>
+      </form>
+      <div class="cg-reel" aria-hidden="true"><i></i></div>
+      <div class="cg-binding" aria-hidden="true"><i></i><i></i><b><bdi data-bride-initial>H</bdi> <i data-join>&amp;</i> <bdi data-groom-initial>D</bdi></b></div>
+    </div>
+  </div>
+</section>
+<footer id="with-love" class="cg-chapter cg-farewell" aria-labelledby="cg-farewell-title">
+  <div class="cg-final" data-scene data-scene-duration="1600" data-return-duration="950">
+    <div class="cg-final-flower" aria-hidden="true"><img data-full-src="assets/jasmine-blossom.webp" width="100" height="98" alt="" loading="lazy"></div>
+    <p>With love,</p><h2 id="cg-farewell-title"><bdi data-bride>Heer</bdi> <i data-join>&amp;</i> <em data-groom>Dev</em></h2>
+    <p class="cg-final-date"><time datetime="2027-11-06">6 November 2027</time> <bdi data-separator>·</bdi> <bdi data-city>Patiala</bdi></p>
+  </div>
+</footer>
+
+  </div>
+  </main>
+<div class="ck-tools" aria-label="Invitation controls">
+  <button type="button" id="ck-sound" aria-label="Play instrumental music" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V7l10-2v10M9 10l10-2"/><ellipse cx="6.7" cy="17.5" rx="2.6" ry="1.9"/><ellipse cx="16.6" cy="15.5" rx="2.6" ry="1.9"/></svg>
+  </button>
+  <button type="button" id="ck-menu" aria-label="Open invitation guide" aria-haspopup="dialog" aria-controls="ck-guide">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h16"/></svg>
+  </button>
+</div>
+<audio id="ck-music" preload="none" loop data-full-src="assets/haveli-strings.mp3"></audio>
+<dialog class="ck-dialog ck-guide" id="ck-guide" aria-labelledby="ck-guide-title">
+  <button class="ck-close" type="button" aria-label="Close invitation guide">×</button>
+  <h2 id="ck-guide-title">The invitation</h2>
+  <nav aria-label="Invitation chapters">
+    <a href="#invitation">Our families</a><a href="#our-day">Save the date</a>
+    <a href="#celebrations">Celebrations</a><a href="#moments">Photographs</a>
+    <a href="#guest-guide">What to wear</a><a href="#places">Getting there</a>
+    <a href="#reply">Your reply</a><a href="#with-love">With love</a>
+  </nav>
+  <button type="button" id="ck-guide-replay">Replay the opening</button>
+</dialog>
+<dialog class="ck-dialog ck-viewer" id="ck-viewer" aria-labelledby="ck-view-caption">
+  <button class="ck-close" type="button" aria-label="Close photograph">×</button>
+  <figure><img alt=""><figcaption id="ck-view-caption"></figcaption></figure>
+</dialog>
+
+</body>
+</html>

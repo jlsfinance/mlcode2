@@ -1,0 +1,212 @@
+/* A postcard rises from an enamel-green pocket. The writing surface stays
+   fixed so a guest can start typing during the reveal. */
+#reply {
+  --rp-ink:#144d42;
+  --rp-rose:#942040;
+  --rp-gold:#a86f35;
+  --rp-text:400 clamp(18px,5.35cqw,26px)/1.28 Caslon,Tiro,Georgia,serif;
+  --rp-small:400 clamp(13px,3.5cqw,16px)/1.43 system-ui,sans-serif;
+  overflow-wrap:anywhere;
+}
+#reply .reply-heading {position:relative; text-align:center; margin:0 auto 7cqw; text-wrap:balance}
+#reply .reply-heading h2 {margin-bottom:2cqw}
+#reply [data-reply-subtext],#reply [data-deadline] {
+  white-space:pre-line; max-width:78cqw; margin:1.6cqw auto 0;
+  color:var(--rp-ink); font:italic 500 clamp(19px,5.5cqw,26px)/1.3 Cormorant,Tiro,Georgia,serif;
+}
+#reply [data-deadline] {font:var(--rp-small); letter-spacing:.026em; color:var(--rp-rose)}
+.reply-folio {
+  --slide:clamp(0,(var(--p,1) - .01)*1.42,1);
+  --rise:calc(var(--slide)*var(--slide)*(3 - 2*var(--slide)));
+  --write:clamp(0,(var(--p,1) - .42)*1.77,1);
+  --paper:
+    repeating-linear-gradient(86deg,#98644408 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(8deg,#bb875e0b 0 1px,transparent 1px 3px),
+    linear-gradient(112deg,#faedd3,#fff9ed 33%,#fff5df 80%,#f8e7c9);
+  --trim:repeating-linear-gradient(127deg,#24685c 0 2.5cqw,#fbeccc 2.5cqw 4.2cqw,#b14456 4.2cqw 6.7cqw,#fbeccc 6.7cqw 8.4cqw);
+  color:var(--rp-ink); position:relative; isolation:isolate;
+  background:var(--paper); border:.7px solid #c9915d9c;
+  box-shadow:0 1px #cca76a,0 3px #f1debb,0 4px #a38156,0 2.4cqw 5.4cqw #45310f28;
+}
+.reply-folio:focus-within {--p:1!important}
+.reply-page {position:relative; padding-bottom:8cqw}
+.reply-page::before,.reply-page::after {
+  content:""; position:absolute; pointer-events:none; inset:1.3cqw;
+  border:1px solid #b48a51aa; border-top:none;
+}
+.reply-page::after {inset:auto 1.3cqw 1.3cqw; border:none; height:1.45cqw; background:var(--trim)}
+.reply-frontispiece {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(#205e51,#0a3932 80%,#dcb573 88%,#fff4db);
+}
+.reply-card {
+  display:flex; align-items:center; gap:2.9cqw; position:relative; min-height:34cqw;
+  padding:4.9cqw 6cqw 6cqw; background:var(--paper);
+  transform-origin:50% 100%; transform:translateY(calc(76%*(1 - var(--rise)))) rotate(calc((1 - var(--rise))*-3deg));
+  box-shadow:0 -.6cqw 2.5cqw #06231ebf;
+}
+.reply-card::before,.reply-card::after {
+  content:""; position:absolute; inset:1.3cqw 1.3cqw 0; border:1px solid #b48a51aa;
+  pointer-events:none; border-bottom:none;
+}
+.reply-card::after {inset:1.3cqw 1.3cqw auto; height:1.45cqw; background:var(--trim); border:none}
+#reply [data-reply-greeting] {
+  text-align:left; margin:0 auto 0 0; padding-top:2cqw;
+  color:var(--rp-rose); font:400 clamp(24px,7.4cqw,41px)/1.23 Vibes,Tiro,cursive;
+  clip-path:inset(-18% calc(100% - var(--write)*112%) -19% -7%);
+}
+.reply-stamp {
+  flex:0 0 16cqw; position:relative; margin-left:auto; rotate:5deg;
+  color:#823147; filter:drop-shadow(.28cqw .65cqw .37cqw #79451c46);
+}
+.reply-stamp > svg {
+  display:block; width:100%; padding:1.23cqw; background:
+    linear-gradient(#ffd9c4,#faaba8 56%,#f6949b 71%,#e07a87 72%) content-box,
+    #b4495f;
+  --cut:transparent .51cqw,#000 .58cqw;
+  mask:radial-gradient(circle at 0 50%,var(--cut)) 0 0 / 100% 8.333% repeat-y,
+       radial-gradient(circle at 100% 50%,var(--cut)) 0 0 / 100% 8.333% repeat-y,
+       radial-gradient(circle at 50% 0,var(--cut)) 0 0 / 10% 100% repeat-x,
+       radial-gradient(circle at 50% 100%,var(--cut)) 0 0 / 10% 100% repeat-x;
+  mask-composite:intersect;
+}
+.reply-stamp::after {
+  content:""; position:absolute; inset:1.1cqw; border:1px solid #fcd4b3;
+  box-shadow:inset 0 0 0 .55cqw #ffe9c08a;
+}
+.post-water {animation:jh-ripple 4s ease-in-out infinite alternate}
+@keyframes jh-ripple {from {transform:translate(-3px,0)} to {transform:translate(4px,1px)}}
+.reply-folio:not([data-inview]) .post-water,[data-rest] .post-water {animation-play-state:paused}
+.reply-pocket {
+  position:absolute; inset:0; transform:translateY(calc(var(--rise)*100% - 1.8cqw)); pointer-events:none;
+  filter:drop-shadow(0 -.62cqw 1cqw #28130140);
+}
+.reply-pocket::before,.reply-pocket::after {
+  content:""; position:absolute; inset:0 0 -5cqw;
+  clip-path:polygon(0 0,50% 24%,100% 0,100% 100%,0 100%);
+  background:linear-gradient(92deg,#b57c37,#ffe697,#a55c26 48%,#ffe9ae 80%,#be9044);
+}
+.reply-pocket::after {
+  top:.7cqw;
+  background:
+    linear-gradient(155deg,#25726444 47%,#052d26b0 48%,transparent 49%) 0 0/50% 100% no-repeat,
+    linear-gradient(205deg,#25726444 47%,#052d26b0 48%,transparent 49%) 100% 0/50% 100% no-repeat,
+    radial-gradient(ellipse at 40% 50%,#f7cd774d .34cqw,transparent .45cqw) 0 0/4cqw 4cqw,
+    linear-gradient(115deg,#174035,#276c57 28%,#154b41 64%,#103a32);
+}
+.reply-pocket i {
+  position:absolute; left:50%; top:32%; z-index:1; width:12cqw; aspect-ratio:1;
+  translate:-50% -50%; rotate:calc(var(--rise)*64deg); background:url(assets/jewel.webp) center/contain no-repeat;
+  filter:drop-shadow(0 .45cqw .5cqw #1d2c10ad);
+}
+#reply-form,#reply-review {
+  text-align:left; min-width:0; padding:2cqw 6.6cqw 0;
+}
+#reply-form fieldset {min-width:0; margin:0; padding:0; border:none}
+#reply-form legend,#reply-form label[for] {
+  display:block; padding:0; max-width:100%; font:var(--rp-text); color:var(--rp-ink);
+}
+#reply-form small {font:italic 500 .91em/1.22 Cormorant,Tiro,serif; color:#815330}
+#reply-form input,#reply-form textarea {
+  font:400 clamp(16px,4.45cqw,22px)/1.4 system-ui,sans-serif;
+  background:none; padding:0; min-width:0; border:0; color:inherit; margin:0;
+  accent-color:var(--rp-rose); user-select:text; -webkit-user-select:text;
+}
+#reply-form #reply-name,#reply-form #reply-message {
+  display:block; width:100%; min-height:44px; padding:.32em .16em;
+  border-radius:0; appearance:none; scroll-margin-block:19vh;
+}
+#reply-form #reply-name {
+  margin:0 0 5.3cqw; font:italic 500 clamp(22px,6.5cqw,31px)/1.16 Cormorant,Tiro,serif;
+  background:linear-gradient(transparent,#c7874012); border-bottom:1px solid #b98d51bb;
+}
+#reply-form #reply-message {
+  line-height:1.68; padding-block:0; margin-top:2cqw; resize:vertical;
+  background:repeating-linear-gradient(transparent 0 calc(1.68em - 1px),#c8a07099 calc(1.68em - 1px) 1.68em);
+}
+#reply :is(input,textarea,button):focus-visible {outline:2px solid var(--rp-rose); outline-offset:3px}
+.reply-choices,.reply-list {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.35cqw 3cqw; margin:1.8cqw 0 3cqw;
+}
+.reply-choices label,.reply-list label {
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 1.75cqw; align-items:center;
+  min-height:44px; font:400 clamp(16px,4.55cqw,22px)/1.28 Caslon,Tiro,Georgia,serif;
+  cursor:pointer; text-align:left;
+}
+.reply-choices label:has(:checked),.reply-list label:has(:checked) {color:var(--rp-rose)}
+#reply-form input:is([type=radio],[type=checkbox]) {cursor:pointer; width:18px; height:18px}
+@media (forced-colors:none) {
+  #reply-form input:is([type=radio],[type=checkbox]) {
+    display:grid; place-content:center; appearance:none; border-radius:50%;
+    border:1px solid #a37843; background:#fff9ec;
+  }
+  #reply-form input[type=radio]:checked::before {
+    content:""; width:10px; height:10px; border-radius:50%; background:var(--rp-rose);
+  }
+  #reply-form input[type=checkbox] {border-radius:2px}
+  #reply-form input[type=checkbox]:checked {background:var(--rp-ink); border-color:var(--rp-ink)}
+  #reply-form input[type=checkbox]:checked::before {
+    content:""; width:4px; height:9px; border:solid #ffffe9; border-width:0 2px 2px 0;
+    transform:translateY(-1px) rotate(40deg);
+  }
+}
+.reply-total {
+  display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center;
+  margin:0 0 4.7cqw; padding:1.9cqw 0; border-block:1px solid #b38a585e;
+}
+#reply-form .reply-total label {flex:1 1 35%}
+.reply-total small {display:block}
+.reply-count {display:flex; align-items:center; justify-content:center}
+.reply-count button {
+  width:44px; height:44px; border-radius:50%;
+  color:var(--rp-rose); font:400 22px/1 system-ui,sans-serif;
+  background:radial-gradient(circle,#fce8d4 47%,#b48059 49%,#d5ac78 51%,transparent 52%);
+}
+.reply-count button:disabled {opacity:.47; cursor:default}
+.reply-count button:enabled:active {transform:scale(.94)}
+#reply-form #reply-count {
+  height:42px; width:2em; text-align:center; font:400 21px/1.1 Caslon,Tiro,Georgia,serif;
+  border-bottom:1px solid #b38a585e; border-radius:0; appearance:textfield;
+}
+#reply-count::-webkit-inner-spin-button,#reply-count::-webkit-outer-spin-button {appearance:none}
+.reply-list {margin:3cqw 0 5.5cqw; row-gap:2cqw}
+.reply-list label input {grid-row:1 / 3}
+.reply-list label:has(time) span {align-self:end}
+.reply-list label:not(:has(time)) span {grid-row:1 / 3}
+.reply-list label time {grid-column:2; color:#87512a; align-self:start; font:var(--rp-small)}
+#reply-form button[type=submit],#reply-edit {
+  display:block; min-height:48px; max-width:100%; padding:.7em 2em; margin:5.4cqw auto 0;
+  font:400 clamp(18px,5cqw,24px)/1.3 Caslon,Tiro,Georgia,serif; color:#fff5df;
+  background:linear-gradient(119deg,#1a4e45,#256951 43%,#174e40);
+  border:1px solid #174f44; border-radius:1.8em;
+  box-shadow:inset 0 0 0 2px #194e46,inset 0 0 0 3px #e4bb7a,0 .65cqw 1.35cqw #67402030;
+}
+#reply-form button[type=submit]:enabled:active,#reply-edit:active {transform:translateY(1px)}
+#reply-form[aria-busy] button[type=submit] {cursor:wait; opacity:.83}
+#reply .reply-instructions {
+  margin:3.1cqw auto 0; text-align:center; font:var(--rp-small); text-wrap:balance; color:#68442e;
+}
+#reply-review {outline:none; text-align:center; padding-top:5cqw}
+.reply-text {
+  font:var(--rp-text); line-height:1.45; white-space:pre-wrap; user-select:text; -webkit-user-select:text;
+  padding:2cqw 0 4cqw; border-bottom:1px solid #a5765766;
+}
+.reply-postmark {display:none; position:absolute; z-index:1; right:23%; top:65%; width:133%; color:#39312d}
+.reply-postmark svg {display:block; width:100%}
+.reply-folio[data-stamped] .reply-postmark {
+  display:block; animation:jh-postmark 1.15s cubic-bezier(.2,.74,.25,1) both; transform-origin:76% 50%;
+}
+@keyframes jh-postmark {
+  0%,21% {opacity:0; transform:scale(1.85) rotate(-18deg)}
+  44% {opacity:1; transform:scale(.9) rotate(-9deg)}
+  56% {transform:scale(1.05) rotate(-9deg)}
+  100% {opacity:.82; transform:rotate(-9deg)}
+}
+@container (max-width:319px) {
+  .reply-choices,.reply-list {grid-template-columns:1fr}
+  #reply-form,#reply-review {padding-inline:5.6cqw}
+}
+@media (prefers-reduced-motion:reduce) {
+  .reply-folio {--p:1!important}
+  .post-water,.reply-folio[data-stamped] .reply-postmark {animation:none}
+}

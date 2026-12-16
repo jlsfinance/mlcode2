@@ -1,0 +1,80 @@
+/* One quiet, scroll-led moment. The film keeps its whole frame on every screen. */
+.tea-pour-section{--tea-progress:0;position:relative;height:210svh;min-height:1200px;background:#eeeede;isolation:isolate}
+.tea-pour-section:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 35%,#fff9e4ad,transparent 63%),linear-gradient(180deg,#f5f1e7 0,transparent 9%,transparent 91%,#f5f1e7)}
+.tea-pour-sticky{position:sticky;top:0;height:100svh;max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);grid-template-rows:1fr auto 1fr;align-content:center;align-items:center;column-gap:0;padding:clamp(35px,6vh,80px) clamp(35px,7vw,110px);overflow:hidden}
+.tea-pour-copy{grid-column:1;grid-row:1/3;align-self:end;position:relative;z-index:2;padding:0 0 30px}
+.tea-pour-copy .eyebrow{color:#626d4a;margin-bottom:23px;font-size:11px;font-weight:700;letter-spacing:.14em}
+.tea-pour-copy h2{font-size:clamp(42px,4.7vw,68px);font-weight:600;line-height:1.08;text-shadow:0 2px 0 #fff8;letter-spacing:-.04em}
+.tea-pour-copy h2 em{font-weight:500;color:#a44630}
+.tea-pour-copy>p:last-child{font-size:16px;line-height:1.8;max-width:365px;margin-top:24px;color:#4d5841;font-weight:500}
+.tea-pour-scene{grid-column:2;grid-row:1/4;position:relative;width:125%;margin-left:-6%;align-self:center;min-width:0;filter:drop-shadow(0 18px 22px #8172570a)}
+.tea-pour-media{position:relative;width:100%;aspect-ratio:4/3;mix-blend-mode:multiply}
+/* Feather the intrinsic 4:3 frame, not its taller/wider responsive container.
+   Auto dimensions preserve both cups without an unmasked letterbox rectangle. */
+.tea-pour-poster,.tea-pour-film{position:absolute;left:50%;top:50%;width:auto;height:auto;max-width:100%;max-height:100%;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(0deg,transparent,#000 15%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(0deg,transparent,#000 15%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.tea-pour-poster{transition:opacity .3s}
+.tea-pour-film{opacity:0;transition:opacity .3s}
+.tea-pour-section.has-film .tea-pour-film{opacity:1}
+.tea-pour-section.has-film .tea-pour-poster{opacity:0}
+.tea-pour-note{width:fit-content;max-width:100%;color:#835f3f;font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.25;transform:rotate(-3deg);margin:0 0 20px;padding:6px 0;text-shadow:0 1px 0 #fff9}
+.tea-pour-story{grid-column:1;grid-row:3;align-self:start;position:relative;z-index:2;min-width:0;padding-top:4px}
+.tea-pour-beats{display:grid;min-height:83px}
+.tea-pour-beats>p{grid-area:1/1;font-family:var(--serif,Georgia,serif);font-size:clamp(21px,2vw,27px);font-weight:500;line-height:1.35;color:#596345;opacity:0;transform:translateY(9px);transition:opacity .35s,transform .45s;letter-spacing:-.025em}
+.tea-pour-beats>p.is-current{opacity:1;transform:none}
+.tea-pour-cue{display:flex;align-items:center;gap:13px;font-size:12px;color:#64724d;font-weight:600;margin-top:22px;transition:opacity .3s}
+.tea-pour-cue svg{width:12px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:tea-scroll-cue 2.2s ease-in-out infinite;animation-play-state:paused}
+.tea-pour-section.is-in-view .tea-pour-cue svg{animation-play-state:running}
+.tea-pour-section.is-finished .tea-pour-cue{opacity:0}
+.tea-pour-still-note{display:none;font-family:var(--hand,cursive);font-size:25px;color:#9b4d33;margin-top:15px}
+.tea-pour-section.film-unavailable,.tea-pour-section.is-preview{height:auto;min-height:0}
+:is(.film-unavailable,.is-preview) .tea-pour-sticky{position:relative;height:auto;min-height:700px;padding-block:70px}
+:is(.film-unavailable,.is-preview) .tea-pour-cue,:is(.film-unavailable,.is-preview) .tea-pour-film{display:none}
+:is(.film-unavailable,.is-preview) .tea-pour-still-note{display:block}
+.tea-pour-accessible{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes tea-scroll-cue{0%,100%{transform:translateY(0)}55%{transform:translateY(5px)}}
+@media(max-width:800px){
+  .tea-pour-section{height:210svh;min-height:1100px}
+  .tea-pour-sticky{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:clamp(25px,5svh,48px) 22px max(64px,env(safe-area-inset-bottom));text-align:center}
+  .tea-pour-copy{grid-column:1;grid-row:1;align-self:auto;padding:0;max-width:470px;margin:auto}
+  .tea-pour-copy .eyebrow{margin-bottom:13px;font-size:10px;letter-spacing:.12em}
+  .tea-pour-copy h2{font-size:clamp(36px,8.5vw,55px);line-height:1.06}
+  .tea-pour-copy>p:last-child{font-size:14px;line-height:1.65;margin:17px auto 0;max-width:325px}
+  .tea-desktop-break{display:none}
+  /* Both captions share normal story flow; only the film uses the flexible row. */
+  .tea-pour-scene{grid-column:1;grid-row:2;align-self:center;justify-self:center;width:min(122%,650px);height:100%;min-height:0;max-height:100%;margin:0;padding-block:6px}
+  .tea-pour-media{height:100%;min-height:0;max-height:none;width:100%;aspect-ratio:auto}
+  .tea-pour-note{margin:0 auto 18px;padding:6px 12px;font-size:25px;line-height:1.25;text-align:center}
+  .tea-pour-story{grid-column:1;grid-row:3;align-self:end;padding:10px 0 0}
+  .tea-pour-beats{min-height:61px}
+  .tea-pour-beats>p{font-size:22px;line-height:1.35}
+  .tea-pour-cue{justify-content:center;font-size:11px;margin-top:15px;gap:10px}
+  .tea-pour-cue svg{height:19px;width:10px}
+  :is(.film-unavailable,.is-preview) .tea-pour-sticky{min-height:0;gap:25px;padding-block:60px}
+  :is(.film-unavailable,.is-preview) .tea-pour-scene{height:auto;display:block}
+  :is(.film-unavailable,.is-preview) .tea-pour-media{height:auto;aspect-ratio:4/3;max-height:none;min-height:0}
+}
+@media(max-width:800px) and (max-height:720px){
+  .tea-pour-sticky{padding-top:20px;padding-bottom:64px}
+  .tea-pour-copy .eyebrow{font-size:9px;margin-bottom:10px}
+  .tea-pour-copy h2{font-size:clamp(30px,8.5vw,36px)}
+  .tea-pour-copy>p:last-child{font-size:13px;line-height:1.55;margin-top:12px;max-width:285px}
+  .tea-pour-note{font-size:22px}
+  .tea-pour-beats{min-height:52px}
+  .tea-pour-beats>p{font-size:19px}
+  .tea-pour-cue{margin-top:9px;font-size:10px}
+}
+@media(min-width:801px) and (max-height:640px){.tea-pour-sticky{padding-top:25px;padding-bottom:25px}.tea-pour-copy{padding-bottom:15px}.tea-pour-copy h2{font-size:43px}.tea-pour-copy>p:last-child{font-size:14px;margin-top:16px}.tea-pour-beats>p{font-size:22px}.tea-pour-beats{min-height:64px}.tea-pour-cue{margin-top:10px}.tea-pour-scene{width:110%;margin-left:0}.tea-pour-note{font-size:24px}}
+@media(min-width:560px) and (max-width:800px) and (max-height:520px){
+  .tea-pour-sticky{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;padding:20px 28px 64px;text-align:left;gap:12px}
+  .tea-pour-copy{grid-row:1;align-self:end}.tea-pour-copy h2{font-size:31px}.tea-pour-copy>p:last-child{font-size:12px;margin-top:12px;max-width:none}.tea-pour-copy .eyebrow{font-size:8px}
+  .tea-pour-scene{grid-column:2;grid-row:1/3;width:120%;height:auto;display:block;margin-left:-8%;align-self:center}.tea-pour-media{height:auto;aspect-ratio:4/3;max-height:calc(100svh - 130px);min-height:0}.tea-pour-note{font-size:21px;margin:0 0 12px;padding-inline:0;text-align:left}
+  .tea-pour-story{grid-row:2;align-self:start;padding-top:0}.tea-pour-beats{min-height:48px}.tea-pour-beats>p{font-size:18px}.tea-pour-cue{justify-content:flex-start;font-size:9px;margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tea-pour-section{height:auto;min-height:0}
+  .tea-pour-sticky{position:relative;min-height:700px;height:auto;padding-block:70px}
+  .tea-pour-film,.tea-pour-cue{display:none!important}
+  .tea-pour-still-note{display:block}
+  .tea-pour-beats>p{transition:none;transform:none}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:800px){.tea-pour-sticky{min-height:0;gap:25px;padding-block:60px}.tea-pour-scene{height:auto;display:block}.tea-pour-media{height:auto;aspect-ratio:4/3;max-height:none;min-height:0}.tea-pour-story{padding-top:0}}

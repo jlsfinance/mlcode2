@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Royal Pichwai - Wedding Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  
+
+
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body class="intro-active">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="../../../lib/template-options.js"></script>
+<script src="editor/definition.js"></script>
+<script src="../../../lib/legacy-template-options.js"></script>
+<script src="../../../lib/music-config.js"></script>
+<script src="../../../lib/template-music.js"></script>
+<script src="../shared/music-controller.js?v=customer-music-1"></script>
+<script src="/wedding-invitations/uploads/builder-templates/shared/demo-music.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+  if (!params.has('cardPreview')) return;
+  var root = document.documentElement;
+  root.classList.add('card-preview');
+  root.setAttribute('data-card-template', 'royal-pichwai');
+  if (params.has('staticPreview') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData)) root.classList.add('static-card-preview');
+})();
+</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/legacy-card-preview.css">
+<script src="/wedding-invitations/config/product.js?v=saas-1"></script>
+<script src="../shared/legacy-guest.js?v=saas-1"></script>
+<script type="application/json" id="wedding-config">{"couple":{"bride":"Aanya","groom":"Rohan","date":"2026-12-14","venue":"Peacock Garden Haveli, Jaipur","whatsapp":"","hashtag":"#AanyaRohanRaag"},"invite":{"blessing":"","brideFather":"Mr. Dev Malhotra","brideMother":"Mrs. Naina Malhotra","groomFather":"Mr. Vikram Mehta","groomMother":"Mrs. Leela Mehta","showGrandparents":false,"brideGF":"","brideGM":"","groomGF":"","groomGM":""},"events":[],"story":{"show":true,"customHashtag":"","tags":["chai at sunrise","old city walks","music always"]},"gallery":{"show":true,"layout":"4","photos":["assets/Demo/Arch_Demo2.png","assets/Demo/Arch_demo.png","assets/Demo/landscape_demo.png","assets/Demo/hero-arch_demo.png"]},"thingsToKnow":[],"rsvp":{"mode":"whatsapp","heading":"Celebrate with us?","subtext":"We have kept a place for you beside the lamps, the music, and the people who made this story possible. Come mark the beginning with us.","btnText":"Confirm your wishes","whatsapp":""},"music":{"enabled":false,"src":"","name":"Romantic Lofi"},"calendarUrls":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE\u0026text=Aanya%20weds%20Rohan\u0026dates=20261214/20261215\u0026location=Peacock%20Garden%20Haveli%2C%20Jaipur","apple":"data:text/calendar;charset=utf8,BEGIN:VCALENDAR%0AVERSION:2.0%0ABEGIN:VEVENT%0ADTSTART:20261214%0ADTEND:20261215%0ASUMMARY:Aanya%20weds%20Rohan%0ALOCATION:Peacock%20Garden%20Haveli%2C%20Jaipur%0AEND:VEVENT%0AEND:VCALENDAR"}}</script>
+<script>
+(function () {
+  if (!window.EA_LEGACY) { document.documentElement.style.display = 'none'; return; }
+  var seedEl = document.getElementById('wedding-config');
+  var seed = JSON.parse(seedEl.textContent);
+  if (!Array.isArray(seed.events) || !seed.events.length) {
+    seed.events = [
+      { id: "mehendi", icon: "mehendi", name: "Mehendi Baithak", date: "2026-12-12", time: "4:30 PM", venue: "Neem Garden", desc: "Botanical greens and soft golds", mapsLink: "https://www.google.com/maps/search/?api=1&query=Peacock+Garden+Haveli+Jaipur" },
+      { id: "haldi", icon: "haldi", name: "Haldi", date: "2026-12-13", time: "10:30 AM", venue: "Sunlit Aangan", desc: "Turmeric, ivory and marigold tones", mapsLink: "https://www.google.com/maps/search/?api=1&query=Peacock+Garden+Haveli+Jaipur" },
+      { id: "sangeet", icon: "sangeet", name: "Sangeet Soiree", date: "2026-12-13", time: "7:45 PM", venue: "Mirror Courtyard", desc: "Music, stories and a little drama", mapsLink: "https://www.google.com/maps/search/?api=1&query=Peacock+Garden+Haveli+Jaipur" },
+      { id: "shaadi", icon: "shaadi", name: "Shaadi", date: "2026-12-14", time: "9:45 AM", venue: "Peacock Mandap", desc: "Traditional attire in jewel tones", mapsLink: "https://www.google.com/maps/search/?api=1&query=Peacock+Garden+Haveli+Jaipur" },
+      { id: "reception", icon: "reception", name: "Reception", date: "2026-12-14", time: "8:00 PM", venue: "Moonlit Lawn", desc: "Dinner, blessings and dancing", mapsLink: "https://www.google.com/maps/search/?api=1&query=Peacock+Garden+Haveli+Jaipur" },
+      { id: "vidaai", icon: "vidaai", name: "Vidaai", date: "2026-12-15", time: "9:00 AM", venue: "Haveli Gate", desc: "A gentle farewell with family", mapsLink: "https://www.google.com/maps/search/?api=1&query=Peacock+Garden+Haveli+Jaipur" }
+    ];
+  }
+  var guest = window.EA_LEGACY.init({ templateId: "royal-pichwai", configKey: "everafter-template09-config", defaults: seed, selector: ".rsvp-btn-primary" });
+  document.getElementById("wedding-config").textContent = JSON.stringify(guest.config);
+  window.__WEDDING_CONFIG__ = guest.config;
+})();
+</script>
+<script>
+</script>
+<script>
+(function() {
+  var cfg = window.__WEDDING_CONFIG__ || {};
+  var couple = cfg.couple || {};
+  var bride = couple.bride || 'Aanya';
+  var groom = couple.groom || 'Rohan';
+  var date  = (function(iso) {
+    if (!iso) return '14 December 2026';
+    var p = iso.split('-');
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return parseInt(p[2], 10) + ' ' + (months[parseInt(p[1], 10) - 1] || '') + ' ' + p[0];
+  })(couple.date);
+  function updatePreloader() {
+    // Names in preloader
+    var n1 = document.querySelector('.pl-n1');
+    var n2 = document.querySelector('.pl-n2');
+    if (n1) n1.textContent = bride;
+    if (n2) n2.textContent = groom;
+    // Names in hero copy
+    var hb = document.querySelector('.hc-bride');
+    var hg = document.querySelector('.hc-groom');
+    if (hb) hb.textContent = bride;
+    if (hg) hg.textContent = groom;
+    // Royal Pichwai: patch #introNames .word spans
+    var introNames = document.getElementById('introNames');
+    if (introNames && bride && groom) {
+      var words = Array.from(introNames.querySelectorAll('.word')).filter(function(w) {
+        return !w.classList.contains('amp-wrap');
+      });
+      if (words.length >= 2) { words[0].textContent = bride; words[words.length - 1].textContent = groom; }
+    }
+    // Royal Pichwai: patch intro date and venue
+    var introDate = document.getElementById('introDate');
+    if (introDate && date) introDate.textContent = date;
+
+    // Fallback: replace any leaf text still reading the placeholder names
+    document.querySelectorAll('*').forEach(function(el) {
+      if (el.children.length === 0 && el.textContent.trim() === 'Priya') el.textContent = bride;
+      if (el.children.length === 0 && el.textContent.trim() === 'Arjun') el.textContent = groom;
+    });
+    // Date injection
+    if (date) {
+      var found = false;
+      document.querySelectorAll('*').forEach(function(el) {
+        if (el.children.length === 0) {
+          var txt = el.textContent.trim();
+          if (
+            txt === '14 February 2025' || txt === '14 FEBRUARY 2025' ||
+            el.classList.contains('pre-date') ||
+            el.classList.contains('preloader-date') ||
+            el.classList.contains('pl-date')
+          ) {
+            el.textContent = date;
+            found = true;
+          }
+        }
+      });
+      // No existing date element found � insert one after .pl-names
+      if (!found) {
+        var container = document.querySelector('.pl-names') || document.querySelector('.pl-content');
+        if (container && !container.querySelector('.pl-date-injected')) {
+          var dateEl = document.createElement('span');
+          dateEl.className = 'pl-date-injected';
+          dateEl.textContent = date;
+          dateEl.style.cssText = 'display:block;font-family:"DM Sans",sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(196,152,90,0.75);margin-top:10px;';
+          container.appendChild(dateEl);
+        }
+      }
+    }
+  }
+  updatePreloader();
+  document.addEventListener('DOMContentLoaded', updatePreloader);
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Marcellus&family=Parisienne&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=royal-responsive-fit-20260522">
+<link rel="stylesheet" href="../shared/couple-layout.css">
+<script defer src="../shared/couple-layout.js"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="royal-pichwai"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/Royal%20Pichwai/editor/presentation.js"></script>
+<script defer src="/wedding-invitations/config/template-presentation-classic.js"></script>
+<script defer src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script defer src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="royal-pichwai"></script>
+
+<!-- -----------------------------------
+     INTRO
+----------------------------------- -->
+<section class="intro" id="intro" aria-label="Opening scene">
+
+  <!-- Background layers -->
+  <img class="intro-bg intro-bg-dark" id="introBgDark" alt="" aria-hidden="true" decoding="async" fetchpriority="high" data-ea-required-art="opening">
+  <img class="intro-bg intro-bg-lit"  id="introBgLit"  alt="" aria-hidden="true" decoding="async" data-ea-required-art="opening">
+
+  <!-- Glow system -->
+  <div class="intro-vignette"      aria-hidden="true"></div>
+  <div class="intro-dark-vignette" aria-hidden="true"></div>
+  <div class="intro-warm-glow"     aria-hidden="true"></div>
+  <div class="intro-jhoomer-glow"  aria-hidden="true"></div>
+  <div class="intro-rose-scatter"  aria-hidden="true"></div>
+
+  <!-- Particles (lit only) -->
+  <div class="intro-dust"   id="introDust"   aria-hidden="true"></div>
+  <div class="intro-petals" id="introPetals" aria-hidden="true"></div>
+
+  <!-- Floral clusters � bottom corners, lit only -->
+  <img class="intro-floral-left"  id="introFloralLeft"
+       alt="" aria-hidden="true" decoding="async">
+  <img class="intro-floral-right" id="introFloralRight"
+       alt="" aria-hidden="true" decoding="async">
+
+  <!-- Diyas � arch gate floor, lit only -->
+  <div class="diya-wrap diya-left" id="diyaWrapLeft">
+    <img class="diya-img" id="introDiyaLeft"  alt="" aria-hidden="true" decoding="async">
+    <div class="diya-floor-glow"></div>
+  </div>
+  <div class="diya-wrap diya-right" id="diyaWrapRight">
+    <img class="diya-img" id="introDiyaRight" alt="" aria-hidden="true" decoding="async">
+    <div class="diya-floor-glow"></div>
+  </div>
+
+  <!-- Jhoomer � lit only -->
+  <img class="intro-jhoomer" id="introJhoomer"
+       alt="" aria-hidden="true" decoding="async">
+
+  <!-- Rope anchor glow -->
+  <div class="rope-anchor-glow" aria-hidden="true"></div>
+
+  <!-- ROPE � the hero interaction -->
+  <button class="rope-button" id="ropeButton" type="button"
+          aria-label="Pull the rope to light our celebration">
+    <img class="rope-img" id="ropeImg" alt="" aria-hidden="true" draggable="false" data-ea-required-art="opening">
+    <span class="rope-halo" aria-hidden="true"></span>
+  </button>
+
+  <!-- Instruction (dark state) -->
+  <div class="intro-instruction" id="introInstruction" aria-hidden="true">
+    <div class="pull-ritual-cue"></div>
+    <span class="pull-label">Pull to kindle the night</span>
+  </div>
+  <div class="pull-feedback" id="pullFeedback" aria-hidden="true">A little lower to wake the courtyard</div>
+
+  <!-- Text reveal -->
+  <div class="intro-reveal" id="introReveal" aria-live="polite">
+    <h1 class="names intro-reveal-item" id="introNames" data-name-frame="18">
+      <span class="word" data-bride>Aanya</span> <span class="word amp-wrap" data-join><span class="amp">&amp;</span></span><br><span class="word" data-groom>Rohan</span>
+    </h1>
+    <div class="ornament intro-reveal-item" id="introOrnament">
+      <span></span><i></i><span></span>
+    </div>
+    <p class="date  intro-reveal-item" id="introDate">14 � December � 2026</p>
+    <p class="venue intro-reveal-item" id="introVenue">Peacock Garden Haveli, Jaipur</p>
+  </div>
+
+  <!-- Lotus CTA -->
+  <div class="lotus-cta-group" id="lotusCTAGroup">
+    <button class="lotus-button" id="lotusButton" type="button"
+            aria-label="Touch the lotus to step in">
+      <img class="lotus-glow-burst" id="lotusGlowBurst" alt="" aria-hidden="true" decoding="async">
+      <img class="lotus-icon-img"   id="lotusIconImg"   alt="" aria-hidden="true" draggable="false">
+      <img class="lotus-open-img"   id="lotusOpenImg"   alt="" aria-hidden="true" draggable="false">
+    </button>
+    <p class="lotus-cta-label" id="lotusButtonText" aria-hidden="true">Touch the lotus to step in</p>
+  </div>
+
+  <button class="skip-intro" id="skipIntro" type="button">enter quietly</button>
+</section>
+
+<!-- -----------------------------------
+     PAGE SHELL
+----------------------------------- -->
+<main class="page-shell">
+  <section class="section invite-section" id="invite" aria-labelledby="inviteTitle">
+
+    <!-- Layer 1 � Pichwai background, ken-burns -->
+    <div class="invite-bg" aria-hidden="true"></div>
+
+    <!-- Layer 2 � Dark vignette -->
+    <div class="invite-vignette" aria-hidden="true"></div>
+
+    <!-- Rose petal shower, spawned from bird positions -->
+    <canvas class="invite-petals" id="invitePetals" aria-hidden="true"></canvas>
+
+    <!-- Birds � spritesheet, two birds chasing left?right -->
+    <div class="invite-birds" id="inviteBirds" aria-hidden="true">
+      <div class="inv-bird inv-bird--a" id="invBirdA"></div>
+      <div class="inv-bird inv-bird--b" id="invBirdB"></div>
+    </div>
+
+    <!-- Layer 3 � Arch PNG as floating frame (card-wrap contains ONLY the arch) -->
+    <div class="invite-card-wrap">
+      <img class="invite-arch-frame" data-full-src="assets/invite/pn-inv-fr-card-m-v01.webp"
+           alt="" aria-hidden="true" decoding="async" draggable="false">
+    </div>
+
+    <!-- Layer 4 � Text, absolutely positioned within the section -->
+    <div class="invite-text-content">
+
+      <!-- Grandparents blessing � shown when HAS_GRANDPARENTS = true in script.js -->
+      <div class="inv-blessing">
+        <p class="inv-overline">With the blessings of</p>
+        <p>Late Smt. Kamla Kapoor &amp; Shri Harish Kapoor</p>
+        <p>Smt. Leela Sharma &amp; Shri Mohan Sharma</p>
+      </div>
+
+      <!-- Alternative top block � shown when HAS_GRANDPARENTS = false in script.js -->
+      <div class="inv-blessing-alt">
+        <p class="inv-blessing-alt-line1">With grateful hearts</p>
+        <p class="inv-blessing-alt-line2">and the warmth of both families</p>
+        <p class="inv-blessing-alt-line3">we invite you into this celebration</p>
+      </div>
+
+      <p class="inv-kicker">A wedding evening of music and vows</p>
+
+      <img class="inv-lotus-div" data-full-src="assets/invite/pn-inv-div-lotus-divider-x-v01.webp"
+           alt="" aria-hidden="true" decoding="async">
+
+      <h2 class="inv-names" id="inviteTitle"><span data-presentation-name="bride">Aanya</span> <span class="inv-amp">&amp;</span> <span data-presentation-name="groom">Rohan</span></h2>
+
+      <img class="inv-lotus-div" data-full-src="assets/invite/pn-inv-div-lotus-divider-x-v01.webp"
+           alt="" aria-hidden="true" decoding="async">
+
+      <div class="inv-parents">
+        <p>D/O Mr. Dev Malhotra &amp; Mrs. Naina Malhotra</p>
+        <p>S/O Mr. Vikram Mehta &amp; Mrs. Leela Mehta</p>
+      </div>
+
+      <p class="inv-occasion">request your presence as they begin forever</p>
+
+      <div class="inv-meta">
+        <p class="inv-date">14 December 2026</p>
+        <p class="inv-venue">Peacock Garden Haveli, Jaipur</p>
+      </div>
+
+    </div>
+
+    <!-- CTA outside the arch � floats on the Pichwai background -->
+    <div class="inv-cta">
+      <a class="inv-btn" href="#events">Ceremony Trail</a>
+    </div>
+
+  </section>
+
+  <section class="section events-section" id="events" aria-labelledby="evtTitle">
+
+    <!-- Background gradient -->
+    <div class="evt-bg" aria-hidden="true"></div>
+    <!-- Rose watercolor texture at very low opacity -->
+    <div class="evt-tex-overlay" aria-hidden="true"></div>
+    <!-- Starfield canvas � open night sky feel -->
+    <canvas class="evt-stars" id="evtStars" aria-hidden="true"></canvas>
+    <div class="evt-bg-vignette" aria-hidden="true"></div>
+    <div class="evt-birds" id="evtBirds" aria-hidden="true"></div>
+
+    <!-- Jhoomer � top center, pendulum sway -->
+    <div class="evt-jhoomer-wrap" aria-hidden="true">
+      <div class="evt-jhoomer-inner">
+        <img class="evt-jhoomer-img"
+             data-full-src="assets/shared/pn-shr-mot-jhoomer-hanging-x-v01.webp"
+             alt="" decoding="async" loading="lazy" draggable="false">
+      </div>
+    </div>
+
+    <!-- Floral corners � proper individual assets, no mirror hack -->
+    <img class="evt-corner evt-corner--tl"
+         data-full-src="assets/shared/pn-shr-div-floral-corner-top-left-x-v01.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+    <img class="evt-corner evt-corner--tr"
+         data-full-src="assets/shared/pn-shr-div-floral-corner-top-right-x-v01.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+
+    <!-- Floral border � bottom edge -->
+    <div class="evt-floral-border evt-floral-border--bot" aria-hidden="true">
+      <img data-full-src="assets/shared/pn-shr-div-floral-border-horizontal-x-v01.webp"
+           alt="" decoding="async" loading="lazy" draggable="false">
+    </div>
+
+    <!-- Warm ambient glow -->
+    <div class="evt-glow-mid" aria-hidden="true"></div>
+
+    <!-- -- LEFT COLUMN (top ? bottom) -- -->
+    <!-- Banana leaf � upper left -->
+    <img class="evt-bananaleaf"
+         data-full-src="assets/shared/Banaleaf.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+
+    <!-- Peacock � mid left, faces inward naturally -->
+    <img class="evt-peacock" id="evtPeacock"
+         data-full-src="assets/shared/pn-shr-mot-peacock-main-x-v01.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+
+    <!-- Diya � lower left -->
+    <img class="evt-diya evt-diya--l"
+         data-full-src="assets/shared/Diya.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+
+    <!-- -- RIGHT COLUMN (top ? bottom) -- -->
+    <!-- Chhatri � upper right -->
+    <img class="evt-chhatri"
+         data-full-src="assets/shared/pn-shr-mot-chhatri-ornate-x-v01.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+
+    <!-- Elephant � mid right, mirrored to face inward -->
+    <img class="evt-elephant" id="evtElephant"
+         data-full-src="assets/shared/pn-shr-mot-elephant-main-x-v01.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+
+    <!-- Diya � lower right -->
+    <img class="evt-diya evt-diya--r"
+         data-full-src="assets/shared/Diya.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+
+    <!-- -- BOTTOM CENTRE -- -->
+    <!-- Cow � peeking from below, centred -->
+    <img class="evt-cow"
+         data-full-src="assets/shared/pn-shr-mot-cow-main-x-v01.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+
+    <!-- Floating lotus accents � subtle, two positions only -->
+    <img class="evt-lotus evt-lotus--1"
+         data-full-src="assets/shared/pn-shr-mot-lotus-flower-x-v01.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+    <img class="evt-lotus evt-lotus--2"
+         data-full-src="assets/shared/pn-shr-mot-lotus-flower-x-v01.webp"
+         alt="" aria-hidden="true" decoding="async" loading="lazy" draggable="false">
+
+    <!-- Section header � children animate in when parent enters view -->
+    <div class="evt-header reveal-item" id="evtHeader">
+      <p class="evt-eyebrow">Rituals by lamplight</p>
+      <h2 class="evt-title" id="evtTitle">Ceremony Trail</h2>
+      <img class="evt-divider"
+           data-full-src="assets/event/pn-evt-div-lotus-vine-x-v01.webp"
+           alt="" aria-hidden="true" decoding="async">
+    </div>
+
+    <!-- Ceremonial journey � vine path + event cards -->
+    <div class="evt-journey">
+      <div class="evt-path-wrap" id="evtPathWrap" aria-hidden="true">
+        <img class="evt-path-vine"
+             data-full-src="assets/event/pn-evt-pth-ceremonial-vine-m-v01.webp"
+             alt="" aria-hidden="true" decoding="async">
+      </div>
+      <div class="evt-stops" id="evtStops" role="list"></div>
+    </div>
+
+  </section>
+
+  <!-- -----------------------------------
+       MEET THE COUPLE � Secret Garden Reveal
+  ----------------------------------- -->
+  <section class="section cpl-section" id="couple" aria-labelledby="cplTitle">
+
+    <!-- Background: Secret Garden painting -->
+    <div class="cpl-bg" aria-hidden="true"></div>
+    <!-- Soft vignette to blend top/bottom with adjacent sections -->
+    <div class="cpl-vignette" aria-hidden="true"></div>
+
+    <!-- Tree overlays: these open into the garden reveal -->
+    <div class="cpl-tree cpl-tree--left" id="cplTreeLeft" aria-hidden="true">
+      <img data-full-src="assets/meet_the_couple/pn-cpl-ovl-tree-left-m-v01.webp" alt="" decoding="async" draggable="false">
+    </div>
+    <div class="cpl-tree cpl-tree--right" id="cplTreeRight" aria-hidden="true">
+      <img data-full-src="assets/meet_the_couple/pn-cpl-ovl-tree-right-m-v01.webp" alt="" decoding="async" draggable="false">
+    </div>
+
+    <!-- Content � revealed as trees part -->
+    <div class="cpl-content" id="cplContent">
+
+      <!-- Section header -->
+      <div class="cpl-header reveal-item">
+        <p class="cpl-eyebrow">Two families, one song</p>
+        <h2 class="cpl-title" id="cplTitle">Aanya &amp; Rohan</h2>
+        <div class="cpl-ornament" aria-hidden="true">
+        <span></span>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="11" cy="8"  rx="2.8" ry="5.8" fill="rgba(216,169,87,.78)" transform="rotate(0   11 11)"/>
+          <ellipse cx="11" cy="8"  rx="2.8" ry="5.8" fill="rgba(216,169,87,.58)" transform="rotate(60  11 11)"/>
+          <ellipse cx="11" cy="8"  rx="2.8" ry="5.8" fill="rgba(216,169,87,.58)" transform="rotate(-60 11 11)"/>
+          <ellipse cx="11" cy="8"  rx="2.2" ry="4.8" fill="rgba(216,169,87,.38)" transform="rotate(120 11 11)"/>
+          <ellipse cx="11" cy="8"  rx="2.2" ry="4.8" fill="rgba(216,169,87,.38)" transform="rotate(-120 11 11)"/>
+          <ellipse cx="11" cy="8"  rx="1.8" ry="4.2" fill="rgba(216,169,87,.26)" transform="rotate(180 11 11)"/>
+          <circle  cx="11" cy="11" r="2.0" fill="rgba(216,169,87,.88)"/>
+        </svg>
+        <span></span>
+      </div>
+      </div>
+
+      <!-- Story � one short paragraph -->
+      <div class="cpl-story reveal-item">
+        <p class="cpl-story-body">
+          They first met over a shared cup of masala chai after a music rehearsal in Jaipur. One quiet walk through the old city became many, and somewhere between sunrise ragas, family dinners, and an almost-forgotten umbrella, Aanya &amp; Rohan found home in each other.
+        </p>
+        <!-- Personality tags � rendered by applyConfigPhase2 if story.tags exist -->
+        <div class="cpl-tags" id="cplTags" aria-hidden="true"></div>
+      </div>
+
+    </div><!-- /cpl-content -->
+
+  </section>
+
+  <section class="section gallery-section" id="gallery" aria-labelledby="galTitle">
+
+    <!-- Courtyard background -->
+    <div class="gal-bg" aria-hidden="true"></div>
+    <div class="gal-bg-vignette" aria-hidden="true"></div>
+
+    <!-- Section header -->
+    <div class="gal-header reveal-item">
+      <p class="eyebrow gal-eyebrow">Moments</p>
+      <h2 class="section-title gal-title" id="galTitle">Memory Courtyard</h2>
+    </div>
+
+    <!-- Hanging frames wall � rendered by JS -->
+    <div class="gal-wall" id="galWall" role="list" aria-label="Photo gallery"></div>
+
+    <!-- Lightbox overlay -->
+    <div class="gal-lightbox" id="galLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+      <button class="gal-lb-close" id="galLbClose" aria-label="Close photo viewer">&#x2715;</button>
+      <button class="gal-lb-prev"  id="galLbPrev"  aria-label="Previous photo">&#8249;</button>
+      <button class="gal-lb-next"  id="galLbNext"  aria-label="Next photo">&#8250;</button>
+      <div class="gal-lb-inner">
+        <img class="gal-lb-img" id="galLbImg" alt="" decoding="async">
+        <p  class="gal-lb-caption" id="galLbCaption"></p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="section ttk-section" id="things" aria-labelledby="ttkTitle">
+    <div class="ttk-border-top" aria-hidden="true"></div>
+    <div class="ttk-border-bot" aria-hidden="true"></div>
+
+    <!-- Pichwai animal motif backdrop � purely decorative -->
+    <div class="ttk-motif-layer" aria-hidden="true">
+      <img class="ttk-motif ttk-motif--peacock"
+           data-full-src="assets/shared/pn-shr-mot-peacock-main-x-v01.webp" alt="" draggable="false">
+      <img class="ttk-motif ttk-motif--elephant ttk-motif--elephant-l"
+           data-full-src="assets/shared/pn-shr-mot-elephant-main-x-v01.webp" alt="" draggable="false">
+      <img class="ttk-motif ttk-motif--elephant ttk-motif--elephant-r"
+           data-full-src="assets/shared/pn-shr-mot-elephant-main-x-v01.webp" alt="" draggable="false">
+      <img class="ttk-motif ttk-motif--cow"
+           data-full-src="assets/hero/pn-shr-mot-cow-main-x-v01.webp" alt="" draggable="false">
+    </div>
+
+    <div class="ttk-inner">
+      <div class="ttk-header reveal-item">
+        <span class="ttk-eyebrow">For our guests</span>
+        <h2 class="ttk-heading" id="ttkTitle">Guest Notes</h2>
+        <div class="ttk-ornament" aria-hidden="true">
+          <span></span>
+          <i></i>
+          <img class="ttk-lotus-divider"
+               data-full-src="assets/invite/pn-inv-div-lotus-divider-x-v01.webp"
+               alt="" draggable="false" width="36" height="36">
+          <i></i>
+          <span></span>
+        </div>
+        <p class="ttk-subline">Small details for a smooth, joyful evening.</p>
+      </div>
+      <div class="ttk-grid" id="ttkGrid" role="list" aria-label="Guest information cards"></div>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       RSVP � Royal Night Finale
+  ----------------------------------- -->
+  <section class="section rsvp-section" id="rsvp" aria-labelledby="rsvpHeadline">
+
+    <!-- Background: palace courtyard at night -->
+    <div class="rsvp-bg" aria-hidden="true"></div>
+
+    <!-- Subtle readability veil � central gradient, lets bg breathe -->
+    <div class="rsvp-veil" aria-hidden="true"></div>
+
+    <!-- -- Live animation canvas: fireworks -- -->
+    <canvas class="rsvp-fireworks-canvas" id="rsvpFireworksCanvas" aria-hidden="true"></canvas>
+
+
+    <!-- -- Ambient lamp glows (lower courtyard) -- -->
+    <div class="rsvp-lamp-glows" aria-hidden="true">
+      <span class="rsvp-lamp rsvp-lamp--l"></span>
+      <span class="rsvp-lamp rsvp-lamp--r"></span>
+      <span class="rsvp-lamp rsvp-lamp--cl"></span>
+      <span class="rsvp-lamp rsvp-lamp--cr"></span>
+    </div>
+
+    <!-- -- Lotus divider (from provided asset, top of section) -- -->
+    <div class="rsvp-lotus-top" aria-hidden="true">
+      <img data-full-src="assets/rsvp/pn-rsvp-div-finale-lotus-x-v01.webp" alt="" decoding="async" loading="lazy">
+    </div>
+
+    <!-- -- Content block -- -->
+    <div class="rsvp-content">
+
+      <p  class="rsvp-eyebrow  rsvp-reveal" aria-hidden="true">COME CELEBRATE</p>
+
+      <h2 class="rsvp-headline rsvp-reveal" id="rsvpHeadline">
+        <span class="rsvp-hl-will">Will you</span>
+        <span class="rsvp-hl-join">BE THERE?</span>
+      </h2>
+
+      <p class="rsvp-body rsvp-reveal">
+        We have kept a place for you beside the lamps, the music,
+        and the people who made this story possible. Come mark the
+        beginning with us.
+      </p>
+
+      <!-- Primary CTA -->
+      <div class="rsvp-cta-wrap rsvp-reveal">
+        <a class="rsvp-btn-primary"
+           href="#rsvp"
+           target="_blank" rel="noreferrer"
+           aria-label="Send your RSVP">
+          <span class="rsvp-btn-inner">CONFIRM YOUR WISHES</span>
+        </a>
+        <p class="rsvp-helper">Your reply is saved securely for the couple.</p>
+      </div>
+
+      <!-- Save the Date -->
+      <div class="rsvp-std rsvp-reveal">
+        <p class="rsvp-std-heading">SAVE THE DATE</p>
+        <div class="rsvp-std-btns">
+          <a class="rsvp-cal-btn" id="rsvpGcalBtn" href="#" target="_blank" rel="noreferrer"
+             aria-label="Add to Google Calendar">
+            <svg class="rsvp-cal-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2" y="3" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M7 1v4M13 1v4M2 8h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            Add to Google Calendar
+          </a>
+          <a class="rsvp-cal-btn" id="rsvpIcalBtn" href="#" download="aanya-rohan-wedding.ics"
+             aria-label="Add to Apple Calendar">
+            <svg class="rsvp-cal-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2" y="3" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M7 1v4M13 1v4M2 8h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M10 11v3M8.5 14h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            Add to Apple Calendar
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /rsvp-content -->
+
+  </section>
+
+  <!-- -----------------------------------
+       CLOSING � Love note farewell
+  ----------------------------------- -->
+  <section class="section closing-section" id="closing" aria-labelledby="closingTitle">
+    <div class="closing-bg"  aria-hidden="true"></div>
+    <div class="closing-veil" aria-hidden="true"></div>
+
+    <div class="closing-content reveal-item">
+      <div class="rsvp-closing-frame">
+        <span class="rsvp-corner rsvp-corner--tr" aria-hidden="true"></span>
+        <span class="rsvp-corner rsvp-corner--bl" aria-hidden="true"></span>
+
+        <img class="closing-lotus"
+             data-full-src="assets/invite/pn-inv-div-lotus-divider-x-v01.webp"
+             alt="" aria-hidden="true" decoding="async" loading="lazy">
+
+        <p class="closing-eyebrow">With all our love</p>
+
+        <h2 class="closing-names" id="closingTitle">Aanya &amp; Rohan</h2>
+
+        <div class="closing-ornament" aria-hidden="true">
+          <span></span>
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="11" cy="8"  rx="2.8" ry="5.8" fill="rgba(216,169,87,.72)" transform="rotate(0   11 11)"/>
+            <ellipse cx="11" cy="8"  rx="2.8" ry="5.8" fill="rgba(216,169,87,.52)" transform="rotate(60  11 11)"/>
+            <ellipse cx="11" cy="8"  rx="2.8" ry="5.8" fill="rgba(216,169,87,.52)" transform="rotate(-60 11 11)"/>
+            <ellipse cx="11" cy="8"  rx="2.2" ry="4.8" fill="rgba(216,169,87,.34)" transform="rotate(120 11 11)"/>
+            <ellipse cx="11" cy="8"  rx="2.2" ry="4.8" fill="rgba(216,169,87,.34)" transform="rotate(-120 11 11)"/>
+            <ellipse cx="11" cy="8"  rx="1.8" ry="4.2" fill="rgba(216,169,87,.22)" transform="rotate(180 11 11)"/>
+            <circle  cx="11" cy="11" r="2.0"  fill="rgba(216,169,87,.85)"/>
+          </svg>
+          <span></span>
+        </div>
+
+        <p class="closing-line">Your blessings make the evening whole.</p>
+        <p class="closing-date">14 � December � 2026</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="floating-menu" id="floatingMenu" aria-label="Navigation">
+
+  <!-- Circular Pichwai menu panel -->
+  <div class="menu-panel" id="menuPanel" role="dialog" aria-label="Site navigation">
+    <div class="menu-bg-circle">
+      <img class="menu-bg-img" data-full-src="assets/shared/Menu_background.webp" alt="" aria-hidden="true" draggable="false">
+    </div>
+    <div class="menu-nav-header" aria-hidden="true">Navigation</div>
+    <div class="menu-lotus-top" aria-hidden="true">
+      <svg viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="28">
+        <ellipse cx="16" cy="14" rx="6" ry="5" fill="#d8a957" opacity=".7"/>
+        <ellipse cx="8"  cy="12" rx="5" ry="4" fill="#d8a957" opacity=".5"/>
+        <ellipse cx="24" cy="12" rx="5" ry="4" fill="#d8a957" opacity=".5"/>
+      </svg>
+    </div>
+    <nav class="menu-links" aria-label="Page sections">
+      <a class="menu-link" href="#" id="menuHome">Home</a>
+      <div class="menu-divider" aria-hidden="true"></div>
+      <a class="menu-link" href="#invite">Invite</a>
+      <div class="menu-divider" aria-hidden="true"></div>
+      <a class="menu-link" href="#events">Ceremonies</a>
+      <div class="menu-divider" aria-hidden="true"></div>
+      <a class="menu-link" href="#couple">The Pair</a>
+      <div class="menu-divider" aria-hidden="true"></div>
+      <a class="menu-link" href="#gallery">Gallery</a>
+      <div class="menu-divider" aria-hidden="true"></div>
+      <a class="menu-link" href="#things">Guest Notes</a>
+      <div class="menu-divider" aria-hidden="true"></div>
+      <a class="menu-link" href="#rsvp">RSVP</a>
+    </nav>
+  </div>
+
+  <!-- Compass toggle button -->
+  <button class="menu-toggle" id="menuToggle" type="button"
+          aria-label="Open navigation" aria-expanded="false">
+    <img class="compass-img" data-full-src="assets/shared/compass.webp"
+         alt="Navigation compass" draggable="false">
+  </button>
+</nav>
+
+<button class="music-toggle" id="musicToggle" type="button" style="display:none"
+        aria-label="Play music" aria-pressed="false">
+  <img class="music-icon-img" data-full-src="assets/shared/music_icon.webp"
+       alt="" aria-hidden="true" draggable="false">
+</button>
+
+<!-- Background music � starts on rope pull -->
+<audio id="bgMusic" src="" loop preload="none"></audio>
+
+<script src="/wedding-invitations/uploads/builder-templates/shared/card-preview.js" defer></script>
+  <script src="script.js?v=event-presentation-2" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var cfg = window.__WEDDING_CONFIG__;
+  if (!cfg || !cfg.invite || cfg.invite.parentsOrder !== 'groom_first') return;
+  var bEl = document.getElementById('iBrideParents');
+  var gEl = document.getElementById('iGroomParents');
+  if (bEl) { var em = bEl.closest('.fam-parents') && bEl.closest('.fam-parents').querySelector('em'); if (em) em.textContent = 'Son of'; }
+  if (gEl) { var em2 = gEl.closest('.fam-parents') && gEl.closest('.fam-parents').querySelector('em'); if (em2) em2.textContent = 'Daughter of'; }
+});
+</script>
+<script>
+document.addEventListener('click', function(e) {
+  if (e.defaultPrevented) return;
+  var link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if (!link) return;
+  var href = link.getAttribute('href') || '';
+  if (!href || href === '#') return;
+  var id = href.slice(1);
+  try { id = decodeURIComponent(id); } catch (_) {}
+  var target = document.getElementById(id);
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
+<!-- RSVP is handled by shared/legacy-guest.js. -->
+</body>
+</html>
+

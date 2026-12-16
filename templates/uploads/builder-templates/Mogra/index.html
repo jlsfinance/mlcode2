@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" class="wrapped">
+<head>
+
+<meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fae1cf">
+<title>Mogra · EverAfter</title>
+<meta name="description" content="An embroidered wedding invitation by the sea.">
+<link rel="preload" as="image" data-ea-required-art="opening" href="art/envelope.webp" fetchpriority="high">
+<link rel="preload" as="image" data-ea-required-art="opening" href="art/bow.webp" fetchpriority="high">
+<link rel="preload" as="font" href="fonts/great-vibes-latin-400-normal.woff2" crossorigin>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<link rel="stylesheet" href="silk.css">
+<link rel="stylesheet" href="content.css">
+<link rel="stylesheet" href="dynamic.css">
+<script>
+  function failMogra() {
+    if (document.documentElement.dataset.invitationReady) return;
+    document.documentElement.dataset.invitationReady = 'error';
+    const note = document.createElement('p');
+    note.setAttribute('role','alert');
+    note.textContent = 'This invitation could not open. Please refresh or check the link with the couple.';
+    document.body.replaceChildren(note);
+    window.EA_PUBLIC_RENDER_FAILED?.();
+  }
+  function rememberOpening(e) {
+    if (e.target.closest('#cover')) document.documentElement.dataset.mograTap = 'yes';
+  }
+  document.addEventListener('click',rememberOpening);
+</script>
+<script defer src="../shared/card-preview.js"></script>
+<script defer src="../../../lib/music-config.js"></script>
+<script defer src="../../../lib/template-music.js"></script>
+<script defer src="../shared/music-controller.js"></script>
+<script defer src="../shared/demo-music.js"></script>
+<script defer src="editor/definition.js"></script>
+<script defer src="../../../config/wedding-keepsake-defaults.js"></script>
+<script defer src="../../../lib/template-options.js"></script>
+<script defer src="../../../lib/wedding-keepsake-model.js"></script>
+<script defer src="content.js"></script>
+<script defer src="programme.js"></script>
+<script defer src="reply.js"></script>
+<script defer src="tide.js"></script>
+<script defer src="mogra.js"></script>
+<script defer src="mount.js" onerror="failMogra()"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="mogra"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Mogra/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="mogra"></script>
+<div id="mogra">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lotus" viewBox="0 0 52 28"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M26 26Q13 14 26 1Q39 14 26 26ZM26 26Q10 23 9 7Q24 10 26 26Q28 10 43 7Q42 23 26 26ZM26 26Q8 29 1 15Q13 15 26 26Q39 15 51 15Q44 29 26 26"/></g></symbol>
+<symbol id="hand" viewBox="0 0 40 44"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M13 24V9a2.8 2.8 0 0 1 5.6 0v11-5a2.8 2.8 0 0 1 5.6 0v6-4a2.8 2.8 0 0 1 5.6 0v6-3a2.8 2.8 0 0 1 5.6 0v8c0 6-4 8-4 12H16c0-3-4-6-6-9l-5-7c-1.5-3 1.8-5 4-3l4 3"/><path d="M8 10a8 8 0 0 1 16 0"/></g></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 2.5v6m-3-3h6"/></g></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 5l14 14M19 5L5 19"/></symbol>
+</defs></svg>
+<audio id="music" data-full-src="art/mogra.mp3" loop preload="none"></audio><audio id="bell" src="art/bell.mp3" preload="none"></audio>
+<div id="table" data-ea-required-art="opening" aria-hidden="true"></div>
+<div id="cover" aria-label="Wedding envelope">
+ <div id="mail">
+  <div id="lining"></div>
+  <div id="card" class="stationery">
+   <div class="embroidery" aria-hidden="true"></div>
+   <img data-ea-required-art="opening" src="art/ganesh.webp" alt="Shri Ganesh seated on a lotus" class="deity">
+   <p lang="hi" class="dev">॥ श्री गणेशाय नमः ॥</p>
+   <p class="wish">With the blessings<br>of Lord Ganesha</p>
+   <span class="divider"><svg><use href="#lotus"/></svg></span>
+   <p class="names"> <i>&amp;</i> </p>
+   <p class="caps">Invite you to their wedding</p>
+   <div class="lamps" aria-hidden="true"><i></i><i></i></div>
+  </div>
+  <div id="pocket"><div class="surface"></div></div>
+  <div id="flap">
+   <div class="flap-art"><div class="surface"></div></div>
+   <div class="address"><span class="caps">The wedding of</span><h1><span></span><i>&amp;</i><span></span></h1></div>
+   <div class="shine"></div>
+  <button id="seal" aria-label="Pull a satin ribbon down or tap to open the invitation">
+   <img src="art/bow.webp" alt="A gold Ganesh seal on a satin bow" draggable="false" fetchpriority="high">
+   <canvas id="knot" width="1" height="1" aria-hidden="true"></canvas>
+  </button>
+  </div>
+  <button id="gesture"><svg><use href="#hand"/></svg><span>Pull the ribbon down</span><small>or tap to open</small></button>
+ </div>
+</div>
+<div id="transport"><button id="pause" aria-pressed="false" hidden>Pause</button><button id="skip" hidden>Skip opening</button></div>
+<div id="edge" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
+<button id="sound" class="tool" aria-pressed="true" aria-label="Mute music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v9q0 3 4 .6q1.6-2.3-1-2.7Q3 17 3 19M3 10V7l15-4v12q0 3-4 2.7q-2.5-.6-1-2.8Q16 13 18 15M3 10l15-4"/><path class="off" d="M2 2l20 20" stroke-width="2"/></svg></button>
+<button hidden class="tool" id="jump" aria-label="Invitation menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M2 6H22M5 12H19M2 18H22"/></svg></button>
+<main inert>
+<section id="home" class="scene">
+ <picture><source media="(min-aspect-ratio: 10/9)" srcset="art/wide.webp"><img src="art/couple.webp" alt="A couple at sunset" fetchpriority="high"></picture>
+ <div class="sunpath"></div>
+ <div class="embroidery" aria-hidden="true"></div>
+ <div id="title" tabindex="-1">
+  <p class="caps">We’re getting married</p>
+  <h2 class="names"><span></span> <i>&amp;</i> <span></span></h2>
+  <p class="place">South Goa, India</p>
+ </div>
+ <a class="scroll" href="#invite">Scroll to explore<span></span></a>
+</section>
+<section id="invite" class="scene cream">
+ <div class="page stationery appear">
+  <div class="embroidery" aria-hidden="true"></div>
+  <img class="deity" src="art/ganesh.webp" alt="Shri Ganesh">
+  <p class="dev" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+  <p class="intro">With the blessings of Lord Ganesha,<br>we invite you to the wedding of</p>
+  <h2 class="names"></h2>
+  <p class="parents"></p>
+  <span class="divider"><i>&amp;</i></span>
+  <h2 class="names"></h2>
+  <p class="parents"></p>
+  <p class="welcome">Join us for two days of dancing, laughter<br>and seven vows by the sea.</p>
+  <div class="lamps"><i></i><i></i></div>
+ </div>
+</section>
+<section id="date" class="scene">
+ <div class="coast">
+  <svg class="dateRing" viewBox="0 0 960 1628" preserveAspectRatio="none" aria-hidden="true">
+   <path pathLength="1" d="M480 843 C330 724 28 792 57 975 C69 1115 356 1206 481 1418"/>
+   <path pathLength="1" d="M480 843 C599 725 911 794 899 950 C879 1101 591 1234 481 1418"/>
+  </svg>
+  <div class="dateTitle appear"><p class="caps">Save the date</p><h2>Written in <em>sand</em></h2></div>
+  <div class="inSand">
+   <div id="hiddenDate" aria-live="polite" aria-hidden="true"><span>Sunday</span><strong>14</strong><em>February 2027</em></div>
+   <canvas id="sand" width="1" height="1" aria-hidden="true"></canvas>
+   <button id="brush" aria-label="Reveal our wedding date"><svg><use href="#hand"/></svg><span>Brush the sand</span><small>or tap to reveal</small></button>
+  </div>
+  <button id="touchHint" hidden>Tap to finish revealing</button>
+  <a class="line" id="keep" hidden><svg><use href="#calendar"/></svg><span>Save our wedding date</span></a>
+ </div>
+</section>
+<section id="events" class="scene">
+ <div class="embroidery" aria-hidden="true"></div>
+ <header class="appear"><p class="caps">13 &amp; 14 February · South Goa</p><h2>The <em>celebrations</em></h2><p>Scroll to unfold each invitation.<br>Tap for details.</p></header>
+ <div id="occasions"></div>
+</section>
+<section id="album" class="scene">
+ <header class="appear"><p class="caps">Our little album</p><h2>Just <em>us</em></h2></header>
+ <div id="stack" class="appear" role="group" aria-label="Swipe photographs or tap to enlarge"></div>
+ <div class="photo-nav"><button data-dir="-1" aria-label="Previous photo">Prev</button><div id="dots"></div><button data-dir="1" aria-label="Next photo">Next</button></div>
+ <p class="quiet">Swipe the prints · Tap to enlarge</p>
+</section>
+<section id="attire" class="scene cream" aria-labelledby="guest-heading">
+ <div class="embroidery" aria-hidden="true"></div>
+ <header class="appear"><p class="caps">Before you pack</p><h2 id="guest-heading">A guest’s <em>guide</em></h2></header>
+ <div class="guest-notes appear">
+  <dl>
+   <div><dt>By day</dt><dd>Mint for mehndi,<br>lemon for haldi.</dd></div>
+   <div><dt>After dusk</dt><dd>Try jewel tones for the sangeet.</dd></div>
+   <div><dt>On the sand</dt><dd>Flats or wedges for the beach lawn.</dd></div>
+   <div><dt>For the baraat</dt><dd>Join us by 4.30 pm<br>on 14 February.</dd></div>
+  </dl>
+  <svg aria-hidden="true"><use href="#lotus"/></svg>
+ </div>
+ <div class="appear" id="styles">
+  <h3>What to wear</h3>
+  <p class="palette-cue">Pick a celebration to see its colours.</p>
+  <div class="style-nav" role="group" aria-label="Dress code by celebration"></div>
+  <div class="outfit" aria-live="polite" aria-atomic="true"><div id="fabric" aria-hidden="true"></div><h3 id="hues"></h3><p id="wardrobe"></p></div>
+ </div>
+</section>
+<section id="venue" class="scene">
+ <div class="sunpath"></div>
+ <div class="info appear">
+  <p class="caps">Arossim Beach · South Goa</p>
+  <h2>Meet us <em>by the sea</em></h2>
+  <span class="divider"><svg><use href="#lotus"/></svg></span>
+  <h3>ITC Grand Goa</h3><p>Resort &amp; Spa<br>Arossim, Cansaulim, Goa</p>
+  <a class="action" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=ITC+Grand+Goa+Resort+and+Spa+Arossim+Goa">Get directions</a>
+  <p class="arrival">For the pheras, please join us on the beach lawn by 4.30 pm.</p>
+ </div>
+</section>
+<section id="rsvp" class="scene cream" aria-labelledby="reply-heading">
+ <div class="embroidery" aria-hidden="true"></div>
+ <header class="appear"><p class="caps">RSVP</p><h2 id="reply-heading">Will you <em>join us?</em></h2><p>Kindly reply by 20 January 2027.</p></header>
+ <div class="answer appear">
+  <div class="reply-stitch" aria-hidden="true"></div>
+  <div class="reply-tie" aria-hidden="true"><i></i><i></i><span></span></div>
+  <span class="divider" aria-hidden="true"><svg><use href="#lotus"/></svg></span>
+  <form id="reply">
+   <label class="field"><span>Your name</span><input id="guest" name="guest" required maxlength="80" placeholder="Full name" autocomplete="name"></label>
+   <fieldset><legend>Can you make it?</legend><label><input type="radio" name="yes" value="yes" checked> <span>Happily, yes</span></label><label><input type="radio" name="yes" value="no"> <span>With regrets</span></label></fieldset>
+   <div id="coming">
+    <label class="field"><span>Guests, including you</span><select id="count" name="count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+    <fieldset id="which"><legend>Which celebrations?</legend></fieldset>
+   </div>
+   <label class="field"><span>A note for us <small>(optional)</small></span><textarea id="wish" name="wish" rows="2" maxlength="480" placeholder="With love…"></textarea></label>
+   <button class="action" type="submit">Preview reply</button>
+   <p role="status" class="explain">Preview only. Your reply will not be sent.</p>
+  </form>
+  <div id="message" hidden role="status"><h3>Your reply</h3><p id="draft"></p><p class="explain" id="ack"></p><button class="line" id="edit">Edit reply</button></div>
+ </div>
+</section>
+<footer id="farewell" class="scene"><img src="art/ganesh.webp" alt="Lord Ganesha" class="deity" loading="lazy"><p class="caps">With all our love</p><h2 class="names"> <i>&amp;</i> </h2><p class="dev" lang="hi">॥ शुभ विवाह ॥</p><button class="line" id="again">Open the envelope again</button></footer>
+</main>
+<dialog id="menu" class="stationery"><button class="close" aria-label="Close menu"><svg><use href="#cross"/></svg></button>
+ <img src="art/ganesh.webp" alt="" width="63" height="63">
+ <nav><a href="#home"></a><a href="#invite">Our invitation</a><a href="#date">Save the date</a><a href="#events">The celebrations</a><a href="#album">Our album</a><a href="#attire">Guest guide</a><a href="#venue">Getting there</a><a href="#rsvp">RSVP</a></nav>
+ <label><input type="checkbox" id="gentle"> Reduce motion</label><button class="line" id="repeat">Replay opening</button>
+</dialog>
+<dialog id="eventModal" class="stationery" aria-label="Celebration details">
+ <button class="close" aria-label="Close ceremony details"><svg><use href="#cross"/></svg></button>
+ <template id="ceremony">
+  <div class="sheet" hidden>
+   <img alt="" loading="lazy">
+   <h2></h2><p class="caps"></p><p class="location"></p><p class="address-line"></p>
+   <span class="divider" aria-hidden="true"><svg><use href="#lotus"/></svg></span>
+   <p class="description"></p><p class="detail-palette"></p><p class="detail-look"></p>
+   <div class="event-actions"><a class="line" target="_blank" rel="noopener noreferrer">Directions</a>
+   <a class="line"><svg><use href="#calendar"/></svg> <span>Add to calendar</span></a></div>
+  </div>
+ </template>
+</dialog>
+<dialog id="lightbox"><button class="close" aria-label="Close photo"><svg><use href="#cross"/></svg></button><img id="large" alt=""><div class="photo-nav"><button data-dir="-1">Previous</button><span id="caption"></span><button data-dir="1">Next</button></div></dialog>
+<noscript>Turn on JavaScript to open this wedding invitation.</noscript>
+<div id="shade" aria-hidden="true"></div>
+</div>
+</body>
+</html>

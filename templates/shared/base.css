@@ -1,0 +1,73 @@
+/* Functional foundations only. Template styles define the invitation world. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink,#30251f);background:var(--paper,#faf5ea);font-family:var(--font-body,Georgia,serif);line-height:1.6}
+body.locked,body.menu-open,body.dialog-open{overflow:hidden}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.45}
+a{color:inherit;text-underline-offset:.22em}
+img,video{display:block;max-width:100%}
+figure{margin:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent,#8f5135);outline-offset:5px}
+[tabindex="-1"]:focus{outline:none}
+section{scroll-margin-top:2rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:1rem;left:1rem;z-index:1000;transform:translateY(-200%);padding:.6rem 1rem;background:var(--paper,#faf5ea);color:var(--ink,#30251f)}
+.skip-link:focus{transform:none}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:.8rem 1.4rem;border:1px solid currentColor;background:transparent;text-align:center;text-decoration:none;white-space:normal}
+.small{font-size:.85rem}
+.label{font-size:.7em;letter-spacing:.1em;text-transform:uppercase}
+.ceremony-copy,.guest-note-copy,.memory-caption,[data-bind]{overflow-wrap:anywhere}
+.ceremony-description,.guest-note-copy p,[data-bind="story.text"],[data-bind="rsvp.subtext"]{white-space:pre-line}
+.ceremony-art{overflow:hidden}
+.ceremony-art img{width:100%;height:100%;object-fit:cover}
+#gallery-list{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;gap:var(--memory-gap,1.5rem);padding-block:1rem;scroll-padding-inline:var(--memory-inset,1.5rem)}
+.memory{flex:0 0 var(--memory-width,min(75vw,24rem));min-width:0;scroll-snap-align:center;padding:0;border:0;background:transparent;text-align:inherit}
+.memory img{width:100%;height:auto;aspect-ratio:var(--memory-ratio,3/4);object-fit:cover}
+.memory-caption{display:block;margin-top:.65rem}
+.gallery-controls,.calendar-actions,.photo-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1rem}
+.gallery-controls button,.photo-controls button{min-height:44px;min-width:44px;background:transparent;border:1px solid var(--line,currentColor);padding:.55rem 1rem}
+.controls{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:80;display:flex;gap:.5rem}
+.controls button{min-height:44px;padding:.6rem 1rem;border:1px solid var(--control-line,var(--line,currentColor));border-radius:2rem;background:var(--control-bg,var(--paper,#faf5ea));color:var(--control-ink,var(--ink,#30251f));font-size:.75rem}
+.nav-menu{position:fixed;z-index:79;inset:auto max(1rem,env(safe-area-inset-right)) 4.75rem auto;width:min(25rem,calc(100vw - 2rem));max-height:calc(100dvh - 7rem);overflow-y:auto;padding:1.5rem;background:var(--menu-bg,var(--paper,#faf5ea));color:var(--menu-ink,var(--ink,#30251f));border:1px solid var(--line,currentColor)}
+.nav-menu a{display:flex;align-items:center;gap:1rem;min-height:44px;padding:.5rem 0;text-decoration:none;border-bottom:1px solid var(--line,#d9c9b5)}
+.nav-heading{margin:0 0 1rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.nav-number{font-size:.7rem;opacity:.65}
+.guest-dialog{width:min(38rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;padding:clamp(1rem,4vw,2rem);border:1px solid var(--line,#d9c9b5);background:var(--dialog-bg,var(--paper,#faf5ea));color:var(--dialog-ink,var(--ink,#30251f));overscroll-behavior:contain}
+.guest-dialog::backdrop{background:rgb(15 10 18 / .76)}
+.guest-dialog h2{margin:0;font-family:var(--font-display,Georgia,serif);font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;font-weight:400}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+.dialog-head button{min-height:44px;flex-shrink:0;padding:.5rem;border:0;background:transparent;font-size:.8rem}
+.guest-dialog form,.form-field{display:flex;flex-direction:column;gap:.5rem}
+.guest-dialog form{gap:1rem}
+.form-field{font-size:.85rem;min-width:0}
+.form-row{display:grid;grid-template-columns:1.3fr 1fr;gap:1rem}
+.guest-dialog input:not([type="checkbox"]),.guest-dialog select,.guest-dialog textarea{width:100%;min-height:44px;padding:.7rem .8rem;border:1px solid var(--line,#b6a38c);border-radius:0;background:var(--field-bg,transparent);color:inherit;font-size:16px}
+.guest-dialog textarea{resize:vertical}
+.guest-dialog fieldset{margin:0;padding:.8rem 1rem;border:1px solid var(--line,#b6a38c)}
+.guest-dialog legend{padding:0 .4rem;font-size:.85rem}
+.event-choice{display:flex;align-items:center;gap:.65rem;min-height:44px;font-size:.85rem}
+.event-choice input{width:1.15rem;height:1.15rem;flex-shrink:0;accent-color:var(--accent,#8f5135)}
+.form-status{min-height:1.5em;font-size:.85rem;margin:0;white-space:pre-line}
+.photo-dialog{width:min(68rem,calc(100vw - 2rem));text-align:center}
+.photo-dialog figure{margin:0}
+#lightbox-photo{width:100%;max-height:65dvh;object-fit:contain}
+#photo-caption{margin:1rem 0}
+.load-error,#load-message.load-error{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;padding:2rem;background:var(--paper,#faf5ea);color:var(--ink,#30251f);font-size:1rem;text-align:center}
+.load-error p{max-width:32rem}
+.card-preview .controls,.card-preview #replay-opening{display:none!important}
+@media(max-width:420px){.form-row{grid-template-columns:1fr}.guest-dialog{width:calc(100vw - 1rem);max-height:calc(100dvh - 1rem)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* A single family name may be wider than the phone even at the minimum heading size. */
+#home #hero-title > span[data-bind^="couple."] {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  line-height: 1.1;
+}

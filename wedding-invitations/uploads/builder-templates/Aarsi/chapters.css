@@ -1,0 +1,76 @@
+#ac-story { overflow:clip; background:#eeeadc; }
+html[data-ac-paused] #ac-story *,html[data-ac-paused] #ac-story *::before,html[data-ac-paused] #ac-story *::after { animation-play-state:paused!important; }
+html[data-aarsi-state]:not([data-aarsi-state="portrait"]) #ac-story { display:none; }
+.ac-section, .ac-farewell { position:relative; isolation:isolate; scroll-margin-top:.75rem; }
+.ac-section:focus, .ac-farewell:focus { outline:none; }
+.ac-motion .ac-ink-heading { transition:opacity .7s ease,clip-path .92s cubic-bezier(.19,.66,.24,1); clip-path:inset(-.23em -.25em -.33em); }
+.ac-motion .ac-ink-heading:not([data-open]) { opacity:.05; clip-path:inset(0 -.25em 98%); }
+#ac-story #date::after { background:linear-gradient(to top,#1d4841 0,transparent 65px),radial-gradient(ellipse at 50% 55%,#63977824,transparent 66%); }
+#ac-story #family .af-family-inner::after { content:""; pointer-events:none; position:absolute; bottom:7px; left:12%; right:12%; height:1px; background:linear-gradient(90deg,transparent,#b2a37c99,transparent); }
+#ac-story :focus-visible, .ac-guide :focus-visible, .ac-tools :focus-visible, .ac-enter:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.ac-enter {
+  position:absolute; bottom:max(3px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  z-index:6; min-height:44px; display:inline-flex; align-items:center; gap:.5em; padding:.25rem .45rem;
+  color:#fff5dd; font:italic 500 clamp(16px,2vw,20px)/1.2 var(--serif); text-decoration:none; text-shadow:0 1px 4px #142a25;
+}
+.ac-enter i { display:inline-block; width:7px; height:7px; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg); }
+html[data-aarsi-state]:not([data-aarsi-state="portrait"]) .ac-enter { display:none; }
+.ac-tools[hidden], .ac-tools > [hidden] { display:none; }
+.ac-tools { position:fixed; inset:auto 0 max(10px,env(safe-area-inset-bottom)); z-index:15; display:flex; justify-content:space-between; padding:0 max(11px,env(safe-area-inset-right)) 0 max(11px,env(safe-area-inset-left)); pointer-events:none; }
+.ac-tool, .ac-close {
+  display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%;
+  border:1px solid #8b8c73; background:#f4f1e6; color:#25453f; box-shadow:0 2px 9px #15312d29; pointer-events:auto;
+}
+.ac-tool svg { width:19px; height:19px; stroke:currentColor; stroke-width:1.4; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.ac-tool[aria-pressed="true"] { color:#fff4dc; background:#285952; border-color:#c9b99e; }
+.ac-tool:active,.ac-close:active { transform:translateY(1px); }
+.ac-guide {
+  max-height:min(86dvh,47rem); width:min(23rem,calc(100% - 30px)); padding:2.2rem 1.7rem 1.6rem;
+  border:1px solid #c2b79f; color:#21413c; background:linear-gradient(120deg,#eee9d9,#fcf9ee 65%,#eee5d1);
+  box-shadow:0 24px 88px #071e1ab3,inset 0 0 0 5px #f4efdf,inset 0 0 0 6px #b9ae91; border-radius:11rem 11rem 4px 4px / 2.4rem 2.4rem 4px 4px;
+}
+.ac-guide::backdrop { background:#0b2522b8; }
+.ac-guide h2 { margin:.65rem 0 1rem; text-align:center; font:500 2.5rem/.98 var(--serif); }
+.ac-close { margin-left:auto; width:44px;height:44px; background:transparent;box-shadow:none;font:400 1.4rem var(--sans); }
+.ac-guide nav { display:grid; }
+.ac-agenda { display:grid; gap:.46rem; margin:.45rem 0 .65rem; color:#40574e; font:400 .82rem/1.42 var(--sans); }
+.ac-agenda>div { display:grid; grid-template-columns:6.9rem 1fr; gap:.15rem .5rem; }
+.ac-agenda dt { grid-column:1; grid-row:1; align-self:start; font-weight:600; }
+.ac-agenda dd { grid-column:2; margin:0; }
+.ac-agenda time { white-space:nowrap; }
+.ac-guide nav a,.ac-guide .ac-rewind {
+  display:block; padding:.64rem .25rem; border:0; border-bottom:1px solid #b3ad96a6;
+  font:500 1.13rem/1.25 var(--serif); text-align:left; text-decoration:none; color:inherit; background:transparent;
+}
+.ac-guide nav a[aria-current="location"] { color:#785139; font-style:italic; }
+.ac-guide .ac-rewind { font:500 .86rem var(--sans); margin:1rem auto 0; border:0; text-decoration:underline; text-underline-offset:4px; }
+.ac-farewell {
+  overflow:hidden; min-height:69svh; padding:clamp(5rem,16vh,10rem) 1rem clamp(6rem,14vh,9rem);
+  display:grid; place-items:center; text-align:center; color:#f6f0dc; background:#143c36;
+}
+.ac-farewell::before,.ac-farewell::after { content:"";position:absolute;pointer-events:none;z-index:-1;inset:0; }
+.ac-farewell::before { background:linear-gradient(180deg,#193c36 0%,#153a34bf 30%,#0c2e2ad1 100%),url('assets/velvet-wide.webp') center 64%/cover; }
+.ac-farewell::after { inset:12px; margin:auto; border:1px solid #c1b49245; border-radius:50% 50% 1px 1px / 32px 32px 1px 1px; }
+.ac-farewell-inner { position:relative; }
+.ac-farewell .ac-emblem { display:block; margin:0 auto 1.8rem; width:clamp(72px,18vw,102px);height:auto; filter:drop-shadow(0 4px 3px #031f1a); }
+.ac-farewell p { margin:0; font:italic 500 clamp(20px,5vw,29px)/1.35 var(--serif); }
+.ac-farewell h2 { margin:.4rem 0 .9rem; font:500 clamp(47px,11vw,85px)/1.08 var(--serif); letter-spacing:-.04em; }
+.ac-farewell h2 small { color:#d7bf91;font:italic .44em var(--serif); }
+.ac-farewell h2 em { font:400 1.05em/.95 var(--script); color:#eed2a0; }
+.ac-farewell .ac-home-date { font:500 .82rem/1.6 var(--sans);letter-spacing:.07em; }
+.ac-credit { color:#e4dac3; font:400 .78rem/1.5 var(--sans); text-underline-offset:4px; margin-top:2.6rem; display:inline-block; }
+.ac-motion .ac-farewell-inner { transition:opacity .85s,transform 1.15s cubic-bezier(.19,.67,.24,1); }
+.ac-motion .ac-farewell-inner:not([data-open]) { opacity:.12; transform:translateY(14px); }
+@media(max-width:350px) { .ac-enter { left:40%; } }
+@media(prefers-reduced-motion:reduce) { .ac-farewell-inner { transform:none!important; opacity:1!important; transition:none!important; } }
+@media(prefers-reduced-motion:no-preference) {
+  .ac-motion .ap-binding { overflow:hidden; }
+  .ac-motion .ap-binding::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(175deg,transparent 39%,#fff8d5b3 47%,#fffde8 50%,transparent 58%) center/100% 45% no-repeat;
+    animation:ac-silver-reflection 7.6s ease-in-out infinite paused; }
+  .ac-motion .ap-binding[data-in-view]::after { animation-play-state:running; }
+  @keyframes ac-silver-reflection {
+    0%,18% { opacity:0; transform:translateY(-44%); } 38% { opacity:.55; }
+    76%,100% { opacity:0; transform:translateY(44%); }
+  }
+}

@@ -1,0 +1,116 @@
+.cinema { --opening-scroll: 0; }
+
+.cinema-viewport > .opening-ornaments {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: calc(1 - var(--opening-scroll) * .75);
+  transform: translateY(calc(var(--opening-scroll) * -22px));
+}
+
+.opening-ornaments .chanwar {
+  position: absolute;
+  top: 39%;
+  width: min(36vw, 340px);
+  left: -11%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(17px);
+  transition: opacity 2.4s ease .45s, transform 3s cubic-bezier(.2,.7,.2,1) .45s;
+  mask-image: linear-gradient(0deg, transparent 0%, #000 13%, #000 100%);
+}
+
+.opening-ornaments .chanwar.right {
+  left: auto;
+  right: -11%;
+  scale: -1 1;
+}
+
+.opening-ornaments .chanwar-art { display: block; width: 100%; height: auto; }
+[data-entry="arrived"] .opening-ornaments .chanwar {
+  opacity: .88;
+  visibility: visible;
+  transform: translateY(calc(var(--opening-scroll) * -18px));
+}
+
+.opening-ornaments .floral-corner {
+  position: absolute;
+  top: 1%;
+  left: 2%;
+  width: min(24vw, 270px);
+}
+
+.opening-ornaments .floral-corner.right {
+  left: auto;
+  right: 2%;
+  scale: -1 1;
+}
+
+.opening-ornaments .edge-flowers {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: .85;
+  transform-origin: 4% 0;
+  animation: opening-branch 8s ease-in-out infinite;
+  mask-image: linear-gradient(90deg, #000 0%, #000 56%, transparent 82%);
+}
+
+.opening-ornaments .floral-corner.right .edge-flowers {
+  animation-delay: -3s;
+}
+
+[data-entry="travelling"] .opening-ornaments .edge-flowers { opacity: .42; transition: opacity .8s ease; }
+[data-entry="arrived"] .opening-ornaments .edge-flowers { opacity: .7; transition: opacity 2s ease; }
+.cinema-viewport > .ambient > .bough { display: none; }
+[data-entry="arrived"] .cinema-viewport > .ambient { opacity: .5; }
+
+.opening-controls .door-butterfly {
+  position: absolute;
+  top: 60%;
+  left: -5%;
+  width: 110%;
+  height: auto;
+  pointer-events: none;
+  opacity: .9;
+  transition: opacity .3s ease;
+}
+[data-entry="travelling"] .opening-controls .door-butterfly { opacity: 0; visibility: hidden; }
+
+@keyframes opening-branch {
+  0%, 100% { rotate: -1deg; }
+  50% { rotate: 1.3deg; }
+}
+
+@media (min-width: 761px) {
+  .opening-ornaments .chanwar { left: -9%; top: 31%; width: min(29vw, 390px); }
+  .opening-ornaments .chanwar.right { left: auto; right: -9%; }
+  .opening-ornaments .floral-corner { left: 1%; width: min(20vw, 290px); }
+  .opening-ornaments .floral-corner.right { left: auto; right: 1%; }
+  .opening-controls .door-butterfly { left: 0; width: 100%; top: 54%; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .opening-ornaments .chanwar { width: 29vw; top: 24%; left: -11%; }
+  .opening-ornaments .chanwar.right { right: -11%; left: auto; }
+  .opening-ornaments .floral-corner { width: 16vw; left: 1%; top: 1%; }
+  .opening-ornaments .floral-corner.right { left: auto; right: 1%; }
+  .opening-controls .door-butterfly { top: 48%; left: 14%; width: 72%; }
+}
+
+.motion-paused .opening-ornaments .edge-flowers { animation-play-state: paused; }
+@media (max-width: 360px) {
+  .cinema .wander { bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
+@media (orientation: portrait) and (max-height: 650px) {
+  .cinema-copy { top: 2.5svh; gap: 3px; }
+  .cinema-copy h1 { font-size: 2.45rem; }
+  .cinema-copy > .invocation { font-size: 1.2rem; }
+  .cinema-subtitle { font-size: 1.125rem; }
+}
+.gentle .opening-ornaments :is(.edge-flowers, .chanwar) { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .opening-ornaments :is(.edge-flowers, .chanwar) { animation: none; transition: none; }
+}

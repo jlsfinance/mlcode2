@@ -1,0 +1,202 @@
+/* A thin ivory lifafa opens into a readable invitation. All motion is automatic. */
+#invitation.family-invitation {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  padding: clamp(65px, 9svh, 105px) 0 80px;
+  min-height: 0;
+  overflow: visible;
+  color: #68464a;
+  background: radial-gradient(ellipse at 50% 25%, #fffaf0 0%, #f7eee4 52%, #f0e1da 100%);
+  text-align: center;
+}
+#invitation::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: 54px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, #f7eee48c 52%, #f7eee4);
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+#invitation:not(.family-inactive)::before { opacity: 1; }
+#invitation > .ambient { display: none; }
+#invitation > .family-prologue {
+  position: relative;
+  z-index: 7;
+  width: calc(100% - 46px);
+  max-width: 700px;
+  margin: 0 auto;
+}
+.family-prologue .family-overline { max-width: 560px; margin: 0 auto 19px; color: #81634f; font: 500 .875rem/1.6 Manrope, sans-serif; letter-spacing: .08em; }
+#invitation .family-prologue h2 { margin: 0; color: #65464b; font: 400 clamp(2.7rem, 9.6vw, 4.7rem)/1.04 'Cormorant Garamond', serif; letter-spacing: -.025em; }
+#invitation .family-prologue h2 em { color: #a56f79; font-weight: 400; }
+
+#invitation > .family-stage {
+  --envelope-overlap: 140px;
+  --envelope-air: 150px;
+  --letter-air: 48px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(90%, 560px);
+  margin: 0 auto;
+  padding: var(--letter-air) 0 0;
+}
+.letter-window { position: relative; z-index: 3; display: grid; grid-template-rows: 1fr; width: calc(100% - 24px); }
+.letter-window-inner { min-height: 0; overflow: clip; }
+.family-paper {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin: 0;
+  padding: 42px 24px 175px;
+  border: 1px solid #d7bea0;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 24% 0%, #fffdf6, transparent 65%), linear-gradient(104deg, #fcf4e5, #fff9ed 44%, #f8ecd7);
+  color: #68464a;
+  box-shadow: inset 0 0 0 5px #fff9ed, inset 0 0 0 6px #c9ab764f;
+  transform-origin: 50% 100%;
+}
+.family-paper::before { content: ''; position: absolute; inset: 13px; border: 1px solid #c2a16c52; border-radius: 1px; pointer-events: none; }
+.family-paper::after { content: ''; position: absolute; inset: 7px; border: 1px solid #fffdf7; border-radius: 2px; pointer-events: none; }
+.paper-flowers { position: absolute; z-index: 0; width: 30%; bottom: 19px; left: 13px; opacity: .65; pointer-events: none; rotate: -15deg; }
+.paper-flowers.right { left: auto; right: 13px; bottom: 45px; scale: -1 1; rotate: 8deg; opacity: .47; }
+.paper-flowers img { display: block; width: 100%; height: auto; transform-origin: 10% 0; animation: letter-flowers 9s ease-in-out infinite; }
+.paper-flowers.right img { animation-delay: -4s; }
+.family-message { position: relative; z-index: 1; width: 100%; max-width: 460px; margin: 0 auto; }
+.family-message p { margin: 0; }
+.family-invocation { font-size: 2rem; line-height: 1.3; color: #a17b43; margin-bottom: 17px!important; }
+.family-greeting { font: 400 1.125rem/1.45 'Cormorant Garamond', serif; }
+#invitation .family-names {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  margin: 23px auto 25px;
+  color: #75474f;
+  font-weight: 400;
+}
+.family-person { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.family-given { font: italic 400 clamp(2.65rem, 11.3vw, 4rem)/1.12 'Cormorant Garamond', serif; }
+.family-given.second-name { font-family: var(--calligraphy); font-size: clamp(3.15rem, 13.1vw, 4.6rem); font-style: normal; line-height: 1.06; padding-top: .08em; }
+.family-person small { display: block; font: 500 .875rem/1.6 Manrope, sans-serif; letter-spacing: .1em; color: #8b6848; margin-top: 6px; }
+.family-names > i { font: italic 400 1.4rem/1 'Cormorant Garamond', serif; color: #a17b43; padding-bottom: 24px; }
+.family-parentage { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin: 0 auto; }
+.family-parentage p { font: 400 1.0625rem/1.45 'Cormorant Garamond', serif; padding: 0 6px; }
+.family-parentage p + p { border-left: 1px solid #c5a87559; }
+.family-parentage p > span { display: block; margin-bottom: 7px; font: 500 .875rem/1.5 Manrope, sans-serif; letter-spacing: .015em; color: #80603f; }
+.family-wedding-day { margin: 25px auto 0!important; font: 500 1.125rem/1.5 'Cormorant Garamond', serif; }
+.family-wedding-day > time, .family-wedding-day > span { display: block; }
+.family-wedding-day > span { margin-top: 2px; }
+.family-blessing { margin-top: 28px; }
+.blessing-heading { color: #987040; font: italic 400 1.25rem/1.4 'Cormorant Garamond', serif; }
+.blessing-note { margin-top: 16px; padding-top: 19px; border-top: 1px solid #c2a5715e; font: 400 1.125rem/1.45 'Cormorant Garamond', serif; }
+.blessing-note .blessing-salutation { font-style: italic; color: #98636c; margin-bottom: 9px; }
+.blessing-note .blessing-signature { font: 400 1.9rem/1.15 var(--calligraphy); color: #98636c; margin-top: 16px; }
+
+/* The envelope itself remains thin. Its planes share the stage's stacking context. */
+.family-envelope { position: relative; width: 100%; aspect-ratio: 1.7; margin-top: calc(-1 * var(--envelope-overlap)); }
+.envelope-back { position: absolute; z-index: 1; inset: 0; border: 1px solid #c9ad87; border-radius: 4px; background: linear-gradient(120deg, #f9efdc, #e9d6b6); box-shadow: 0 16px 26px -17px #7d544a78, 0 4px 10px #7d544a1c; }
+.envelope-back::before { content: ''; position: absolute; inset: 6px 8px auto; height: 13px; border-radius: 2px; background: #fff9ed; border-top: 1px solid #d2b891; }
+.envelope-liner { position: absolute; z-index: 1; inset: 4px 4px 7px; background: repeating-linear-gradient(135deg, #e4c4c7 0px, #e4c4c7 1px, #ead1d2 1px, #ead1d2 5px); border-radius: 2px; }
+.envelope-flap { position: absolute; z-index: 2; inset: 0 0 auto; height: 62%; transform-origin: 50% 0; transform-style: preserve-3d; transform: perspective(1000px) rotateX(-178deg); }
+.envelope-flap > div { position: absolute; inset: 0; backface-visibility: hidden; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.flap-front { background: linear-gradient(170deg, #fff8e9 15%, #f3e1c4 82%, #c4a275 100%); filter: drop-shadow(0 2px 2px #7d594b35); }
+.flap-front::before { content: ''; position: absolute; inset: 4px 9px 9px; clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(172deg, #fffbef 15%, #f6e8d3 90%, #d1b087); }
+.flap-back { transform: rotateY(180deg); background: repeating-linear-gradient(135deg, #e0bfc2 0px, #e0bfc2 1px, #ead0d1 1px, #ead0d1 5px); }
+.flap-back::before { content: ''; position: absolute; inset: 5px 12px 10px; clip-path: polygon(0 0, 100% 0, 50% 100%); border-top: 1px solid #c69a9a8f; }
+.envelope-left-fold, .envelope-right-fold { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.envelope-left-fold { clip-path: polygon(0 0, 52% 51%, 0 100%); background: linear-gradient(48deg, #f4e5cc 30%, #fff8e9 84%, #c7a982); }
+.envelope-right-fold { clip-path: polygon(100% 0, 48% 51%, 100% 100%); background: linear-gradient(-48deg, #f0ddbf 30%, #fcf0db 84%, #bd9b74); }
+.envelope-pocket { position: absolute; inset: 0; }
+.envelope-front-paper {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(0 0, 50% 43%, 100% 0, 100% 100%, 0 100%);
+  border: 1px solid #c5a67d;
+  border-radius: 3px;
+  background: linear-gradient(125deg, #fcf1df 0%, #f5e4c9 55%, #ead2af);
+}
+.envelope-front-paper::before { content: ''; position: absolute; inset: 8px; border: 1px solid #fff8e77d; border-radius: 1px; }
+.envelope-botanical { position: absolute; width: 28%; height: auto; bottom: -8%; left: 2%; opacity: .73; rotate: -14deg; pointer-events: none; }
+.envelope-address { position: absolute; margin: 0; bottom: 9%; inset-inline: 22%; color: #8b6167; font: 400 clamp(1.4rem, 6vw, 2rem)/1.05 var(--calligraphy); }
+.envelope-address i { font-family: 'Cormorant Garamond', serif; font-size: .6em; }
+.envelope-address small { display: block; margin-top: 5px; color: #9b7b54; font: 500 .75rem/1.2 Manrope, sans-serif; letter-spacing: .14em; }
+.blessing-seal {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 58%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 49px;
+  height: 49px;
+  border: 1px solid #9b783e;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 29% 22%, #f9e8b9, #c9a96c 43%, #af8a4a 73%, #dec18c);
+  box-shadow: inset 0 0 0 3px #f0d7a4, inset 0 0 0 4px #a37b3d, 0 3px 7px #7d562b2b;
+  color: #6c4e29;
+  text-shadow: 0 1px 0 #fce8c1;
+  font: italic 400 1rem/1 'Cormorant Garamond', serif;
+}
+.blessing-seal i { font-size: .7em; }
+.family-stage > .family-burst { position: absolute; z-index: 8; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#invitation > .family-footnote { position: relative; width: calc(100% - 48px); max-width: 700px; margin: 48px auto 0; color: #87606a; }
+.family-footnote p { font: italic 400 clamp(1.6rem, 6vw, 2.2rem)/1.15 'Cormorant Garamond', serif; }
+.family-footnote > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; color: #79545b; font: 500 .875rem/1.5 Manrope, sans-serif; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.family-footnote > a:focus-visible { outline: 2px solid #8e6740; outline-offset: 7px; }
+
+/* Only the initialized waiting state is folded; static HTML remains readable. */
+.family-enhanced:not(.family-awake) .letter-window { grid-template-rows: 0fr; }
+#invitation.family-enhanced:not(.family-awake) > .family-stage { padding-top: var(--envelope-air); }
+.family-enhanced:not(.family-awake) .family-envelope { margin-top: 0; }
+.family-enhanced:not(.family-awake) .envelope-flap { z-index: 5; transform: perspective(1000px) rotateX(0deg); }
+.family-enhanced:not(.family-settled) [data-family-ink] { opacity: 0; }
+.family-settled [data-family-ink] { opacity: 1; }
+.family-inactive .paper-flowers img, .motion-paused .paper-flowers img { animation-play-state: paused; }
+@keyframes letter-flowers { 0%, 100% { rotate: -1deg; } 50% { rotate: 1.4deg; } }
+
+@media (min-width: 900px) {
+  #invitation > .family-stage { --envelope-overlap: 160px; --envelope-air: 240px; --letter-air: 60px; }
+  .family-paper { padding: 55px 42px 195px; }
+  .family-greeting { font-size: 1.3rem; }
+  .family-parentage p { font-size: 1.25rem; }
+  .family-wedding-day { font-size: 1.25rem; }
+  .blessing-note { font-size: 1.25rem; }
+  #invitation > .family-footnote { margin-top: 65px; }
+}
+@media (max-width: 360px) {
+  #invitation > .family-stage { --envelope-overlap: 120px; --envelope-air: 128px; --letter-air: 40px; width: 92%; }
+  .family-paper { padding-inline: 17px; padding-bottom: 155px; }
+  .family-given { font-size: 2.4rem; }
+  .family-given.second-name { font-size: 2.9rem; }
+  .family-parentage p { font-size: 1rem; padding-inline: 3px; }
+  .family-parentage p > span { font-size: .875rem; letter-spacing: 0; }
+  .family-prologue .family-overline { max-width: 245px; }
+  .envelope-address { bottom: 7%; }
+  .blessing-seal { width: 44px; height: 44px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #invitation > .family-stage { --envelope-air: 235px; --letter-air: 60px; }
+  #invitation .family-prologue h2 { font-size: 3rem; }
+}
+.gentle #invitation::before { transition: none; }
+.gentle #invitation [data-family-ink] { opacity: 1!important; transform: none!important; filter: none!important; }
+.gentle #invitation .paper-flowers img { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  #invitation::before { transition: none; }
+  #invitation [data-family-ink] { opacity: 1!important; transform: none!important; filter: none!important; }
+  #invitation .paper-flowers img { animation: none; }
+}

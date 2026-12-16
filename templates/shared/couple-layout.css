@@ -1,0 +1,75 @@
+/* Fixed illustrated covers. Let the type wrap without changing the art,
+   tap target, reading order, animation transforms or the saved wording. */
+[data-name-frame] :is([data-bride], [data-groom]) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#introNames[data-name-stack],
+[data-name-frame][data-name-stack] {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: auto !important;
+  padding: 0 4%;
+  text-align: center;
+  white-space: normal !important;
+  line-height: 1.12 !important;
+  font-size: var(--ea-name-size) !important;
+  scale: none !important;
+}
+[data-name-stack] > span:has([data-groom]),
+[data-name-stack] > span:has([data-bride]) {
+  display: block !important;
+  width: 100%;
+  padding-inline: 0 !important;
+  margin: 0 !important;
+  font-size: inherit !important;
+}
+[data-name-stack] :is([data-bride], [data-groom]):not([hidden]) {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100% !important;
+  padding: 0 .12em !important;
+  margin: 0 !important;
+  line-height: 1.12 !important;
+  text-align: center;
+  white-space: normal !important;
+  overflow: visible !important;
+  scale: none !important;
+}
+/* A script name can start out at 3.65em inside a tiny ampersand row.
+   Its base changes when the row becomes a full-width line. Keep the
+   editor's multiplier independent of that change of coordinate system. */
+[data-name-stack] [data-bride] { --ea-row-base: 1em; font-size: var(--ea-row-base) !important; }
+[data-name-stack] [data-groom] { --ea-row-base: 1.13em; font-size: var(--ea-row-base) !important; }
+[data-name-stack] :is([data-join], [data-and]):not([hidden]) {
+  display: block !important;
+  text-align: center;
+  --ea-row-base: max(.48em, 11px);
+  font-size: var(--ea-row-base) !important;
+  line-height: 1 !important;
+  margin: .14em 0 !important;
+  transform: none !important;
+}
+[data-name-stack] > span:has(svg + [data-and]) { margin: 0 !important; font-size: inherit !important; }
+/* These headings already have left and right insets in the illustration.
+   Royal Pichwai also has a manual break for its original short title. */
+[data-name-stack][data-name-inset] { width: auto !important; }
+#introNames[data-name-stack] > br { display: none; }
+/* Noor Garden eases every property in gentle motion mode. Let the names
+   measure at their actual size while retaining the entrance choreography. */
+.gentle-motion [data-name-frame], .gentle-motion [data-name-frame] * {
+  transition-property: opacity, transform !important;
+}
+:is(#jhoola, #kaleera) #pair[data-name-stack] { padding-inline: 8%; }
+[data-name-stack][data-name-scroll] {
+  max-height: var(--ea-name-room);
+  overflow: auto;
+  pointer-events: auto;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+}

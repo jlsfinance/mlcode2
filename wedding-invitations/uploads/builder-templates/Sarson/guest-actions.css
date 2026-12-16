@@ -1,0 +1,8 @@
+#reply .sg-options label, #reply .sg-reply-cloth, #reply-form { min-width: 0; overflow-wrap: anywhere; }
+#reply [data-reply-deadline], #reply [data-reply-subtext] { font: 500 .87rem/1.5 var(--sans); text-align: center; }
+#reply [data-reply-subtext] { white-space: pre-line; }
+#reply-form[aria-busy] { cursor: progress; }
+#reply .sg-submit:disabled { cursor: default; opacity: .75; }
+#sa-guide { margin-left: auto; }
+body [data-ea-music-control] { right: auto !important; left: 15px !important; }
+html:not([data-entry=arrived]) [data-ea-music-control] { visibility: hidden; }

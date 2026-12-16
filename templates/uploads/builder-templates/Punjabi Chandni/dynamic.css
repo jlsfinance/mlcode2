@@ -1,0 +1,31 @@
+/* Keep anchors created for calendar downloads the same size as the original controls. */
+a.calendar-link, .occasion-map {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.occasion-map {
+  min-height: 46px;
+  margin: 20px 16px 0 0;
+  padding: 9px 4px;
+  border-bottom: 1px solid #8194ac8c;
+  color: #657f9d;
+  font: .875rem/1.6 Manrope,sans-serif;
+}
+.occasion-writing, .occasion-writing > *, #guide nav [data-event-id],
+.memory-photo > span, #photo-caption, .memory-controls > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.occasion-time time { white-space: nowrap; }
+.occasion-writing > .occasion-intro { margin-bottom: 16px; }
+.memory-track { position: relative; }
+.memory-track.short-album > .memory-photo:first-child { margin-left: auto; }
+.memory-track.short-album > .memory-photo:last-child { margin-right: auto; }
+.memory-photo[data-photo-current]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+#memory-prev[hidden] + span { margin: auto; }
+#photo-dialog > nav { flex-wrap: wrap; }
+#photo-dialog [hidden], .memory-controls [hidden], #guide nav [hidden],
+.occasion-writing [hidden], #save-date[hidden] { display: none !important; }

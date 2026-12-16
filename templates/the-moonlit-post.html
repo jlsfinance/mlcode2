@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142835">
+  <meta name="description" content="A moonlit letter, a watercolor portrait, and a little garden for words worth saying softly.">
+  <title>The Moonlit Post — a letter, just for you</title>
+  
+  
+  <link rel="preload" href="assets/moonlit-garden.webp" as="image">
+  <link rel="preload" href="assets/envelope-open.webp" as="image" fetchpriority="low" data-ea-required-art="opening">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+
+</head>
+<body data-state="waiting">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<script src="../../../lib/music-config.js"></script>
+<script src="../../../lib/template-music.js"></script>
+<script src="../shared/music-controller.js?v=customer-music-1"></script>
+<script>document.documentElement.classList.add('has-js');</script>
+<script src="../shared/card-preview.js"></script>
+<link rel="stylesheet" href="opening.css?v=pencil-1">
+<link rel="stylesheet" href="main-page.css?v=romance-1">
+<link rel="stylesheet" href="romance.css?v=3">
+<link rel="stylesheet" href="hero-painting.css?v=2">
+<link rel="stylesheet" href="typewriter.css?v=1">
+<link rel="stylesheet" href="balloon-notes.css?v=1">
+<link rel="stylesheet" href="petal-rose.css?v=5">
+<link rel="stylesheet" href="after-words.css?v=6">
+<script src="../../../config/apology-moonlit-defaults.js" defer></script>
+<script src="editor/definition.js" defer></script>
+<script src="../../../config/apology-defaults.js" defer></script>
+<script src="../../../lib/template-options.js" defer></script>
+<script src="../../../lib/apology-model.js" defer></script>
+<script src="../../apology-shared/dynamic-content.js" defer></script>
+<script src="../../apology-shared/experience.js" defer></script>
+<script src="builder-content.js" defer></script>
+<script src="pencil-sketch.js?v=1" defer></script>
+<script src="portrait.js?v=pencil-1" defer></script>
+<script src="opening.js?v=always-on-1" defer></script>
+<script src="main-page.js?v=always-on-1" defer></script>
+<script src="romance.js?v=4" defer></script>
+<script src="paint-strokes.js?v=1" defer></script>
+<script src="hero-painting.js?v=2" defer></script>
+<script src="balloon-notes.js?v=1" defer></script>
+<script src="typewriter.js?v=2" defer></script>
+<script src="rose-petals.js?v=1" defer></script>
+<script src="petal-rose.js?v=5" defer></script>
+<script src="after-words.js?v=6" defer></script>
+<script src="cloud-handoff.js?v=smoke-1" defer></script>
+<link rel="stylesheet" href="builder-content.css">
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="the-moonlit-post"></script>
+<script src="/wedding-invitations/config/apology-moonlit-copy.js"></script>
+<script src="/wedding-invitations/uploads/builder-templates/The%20Moonlit%20Post/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-cinematic.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="the-moonlit-post"></script>
+  <main class="world" aria-label="The Moonlit Post" data-world>
+    <img class="garden" src="assets/moonlit-garden.webp" width="1000" height="1500" alt="" fetchpriority="high" aria-hidden="true" data-ea-required-art>
+    <div class="garden-breath" aria-hidden="true"></div>
+    <div class="garden-branches" aria-hidden="true"><img class="garden-rose rose-near" src="assets/garden-rose.webp" alt=""><img class="garden-rose rose-far" src="assets/garden-rose.webp" alt=""></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="night-veil" aria-hidden="true"></div>
+    <div class="atmosphere" aria-hidden="true">
+      <i class="firefly f1"></i><i class="firefly f2"></i><i class="firefly f3"></i><i class="firefly f4"></i><i class="firefly f5"></i><i class="firefly f6"></i><i class="firefly f7"></i>
+      <i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i>
+    </div>
+    <header class="intro">
+      <p class="eyebrow">THE MOONLIT POST</p>
+      <h1>A little letter.<br><em>A lot of feeling.</em></h1>
+      <p class="intro-line">Something made just for you.</p>
+    </header>
+
+    <div class="mail-rig" data-rig>
+      <div class="box-shadow" aria-hidden="true"></div>
+      <div class="slot-light" aria-hidden="true"></div>
+      <img class="box-art" src="assets/letterbox.webp" width="700" height="933" alt="An antique blue letterbox with a brass moon and a letter waiting in its slot." draggable="false" data-ea-required-art>
+      <div class="envelope-carrier" data-carrier>
+        <div class="envelope-rear" data-envelope-rear aria-hidden="true" hidden><div class="envelope-flap"><i></i></div></div>
+        <article class="letter-sheet portrait-paper" data-letter aria-labelledby="letter-title" hidden>
+          <h2 class="sr-only" id="letter-title" tabindex="-1">A portrait, painted just for you.</h2>
+          <div class="cloud-apology" data-cloud hidden>
+            <img class="cloud-bank" src="assets/clouds-header.webp" alt="" aria-hidden="true" draggable="false">
+            <p class="cloud-words">I am really sorry…</p>
+          </div>
+          <section class="paper-panel paper-top" data-fold-top aria-hidden="true"><div class="paper-face"></div><div class="paper-back"></div><span class="fold-shade"></span></section>
+          <section class="paper-panel paper-middle" data-fold-middle aria-hidden="true"><div class="paper-face"></div></section>
+          <section class="paper-panel paper-bottom" data-fold-bottom aria-hidden="true"><div class="paper-face"></div><div class="paper-back"></div><span class="fold-shade"></span></section>
+          <figure class="portrait-stage" data-portrait data-phase="waiting" data-sketch-src="assets/quiet-window.webp" data-paint-src="assets/quiet-window.webp" data-portrait-alt="A quiet illustrated keepsake" aria-label="Aanya's warm smile, painted in watercolor.">
+            <canvas data-sketch-canvas width="450" height="630" aria-hidden="true"></canvas>
+            <canvas data-paint-canvas width="450" height="630" aria-hidden="true"></canvas>
+            <img class="portrait-fallback" data-portrait-fallback src="assets/quiet-window.webp" width="700" height="980" alt="A quiet illustrated keepsake" hidden>
+            <span class="artist-brush" data-brush aria-hidden="true" hidden><img src="assets/paintbrush.webp" width="337" height="600" alt="" draggable="false"></span>
+          </figure>
+        </article>
+        <div class="envelope-body" data-envelope>
+          <div class="envelope-turner" data-turner data-side="front">
+          <div class="envelope-front" aria-hidden="true"></div>
+          <div class="envelope-back">
+            <div class="envelope-pocket" aria-hidden="true"></div>
+            <div class="envelope-flap" data-flap aria-hidden="true"><i></i></div>
+            <div class="seal-carrier" data-strip>
+              <button class="moon-tab" data-open type="button" aria-label="Open your letter. Tap the moon seal, or slide it to the right." hidden><img src="assets/moon-seal.webp" width="256" height="256" alt="" draggable="false" data-ea-required-art="opening"></button>
+            </div>
+          </div>
+          </div>
+        </div>
+        <button class="collect-letter" data-collect type="button" aria-label="Take your letter. Tap, or pull it upwards." aria-describedby="scene-cue"><span class="sr-only">Take your letter</span></button>
+      </div>
+      <img class="slot-foreground" src="assets/letterbox.webp" width="700" height="933" alt="" aria-hidden="true" draggable="false">
+      <div class="post-inscription" aria-hidden="true"><span>Letters for</span><strong>the heart.</strong><svg viewBox="0 0 60 30"><path d="M2 16h17m22 0h17M29 24c-5-4-11-9-9-14 2-5 8-4 10 0 2-5 8-5 10 0 2 5-4 10-11 14Z"/></svg></div>
+      <p class="brass-label" aria-hidden="true">ONE LETTER. ONLY YOURS.</p>
+    </div>
+
+    <div class="object-guide" data-object-guide aria-hidden="true">
+      <svg viewBox="0 0 58 70"><path class="object-guide-arrow" d="M19 21V6m-5 6 5-6 5 6"/><circle class="object-guide-ring" cx="19" cy="30" r="9"/><g class="object-guide-hand"><path d="M16 45V30c0-5 7-5 7 0v11l4-3c3-1 5 1 5 4 5-3 9 0 9 4v8c0 4-3 8-6 11H23l-9-10c-4-4-5-8-2-9 2-1 3 0 4 2Z"/><path d="M24 42v6m8-5v7"/></g></svg>
+    </div>
+
+    <div class="action-guide" data-guide>
+      <p id="scene-cue" data-cue>Pull your letter. <span>Or simply tap.</span></p>
+    </div>
+    <div class="reading-afterword" hidden data-afterword><p data-paint-caption>Some feelings take their time.</p><button class="story-invitation" data-enter-story hidden>There’s a little more for you <span aria-hidden="true">↓</span></button></div>
+    <p class="sr-only" data-status role="status" aria-live="polite"></p>
+    <nav class="scene-controls" aria-label="Opening controls">
+      <button data-skip type="button">Skip to finished portrait <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 18 12-12M6 6h12v12"/></svg></button>
+      <button data-replay type="button" hidden>Once more <span aria-hidden="true">↶</span></button>
+    </nav>
+  </main>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <symbol id="moonlit-tap" viewBox="0 0 38 48"><circle class="tap-ring" cx="16" cy="15" r="9"/><path d="M13 29V15c0-4 6-4 6 0v12l3-3c3-2 6 0 6 3 4-2 7 1 7 5v6c0 4-3 6-5 9H19L9 36c-3-4-1-7 2-5l2 2Z"/></symbol>
+    <symbol id="moonlit-scroll" viewBox="0 0 30 42"><path d="M15 3v23m-6-6 6 6 6-6M9 33l6 6 6-6"/></symbol>
+  </defs></svg>
+  <div class="cloud-curtain" data-cloud-curtain hidden aria-hidden="true"><div class="cloud-mist" data-cloud-mist></div><video class="smoke-film" data-smoke-video data-src="assets/rising-smoke.mp4" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+
+  <script type="application/json" data-painting-list>[
+    {"src":"assets/quiet-window.webp","caption":"My favourite person. Still.","alt":"Aanya smiling by the window, painted in watercolor."},
+    {"src":"assets/moonlit-garden.webp","caption":"Every little colour of you.","alt":"Aanya holding flowers in the garden, painted in watercolor."},
+    {"src":"assets/moonlit-terrace.webp","caption":"The light I keep coming back to.","alt":"Aanya in the sunset, painted in watercolor."}
+  ]</script>
+  <main class="moonlit-story" data-story hidden aria-label="A little place, just for you">
+    <section class="story-scene story-hero" data-story-scene id="our-little-place" aria-labelledby="story-title">
+      <img class="studio-ground" src="assets/studio-linen.webp" width="900" height="1350" alt="" fetchpriority="low">
+      <div class="story-petals" aria-hidden="true"><i></i><i></i><i></i></div>
+      <header class="story-topline"><span>THE MOONLIT POST</span></header>
+      <div class="scene-heading"><p class="hero-dedication">For <span data-to>Aanya</span>, with all my heart.</p><h1 class="story-title" id="story-title" tabindex="-1">Har baat se pehle,<br><em>tum.</em></h1><p class="story-copy">Thoda sa sorry. Aur tumhare liye,<br>bahut saara pyaar.</p></div>
+      <a class="story-scroll hero-first-scroll" href="#little-memories"><svg aria-hidden="true"><use href="#moonlit-scroll"/></svg><span>A little scroll. A little more us.</span></a>
+      <div class="hero-keepsake scene-object"><figure class="hero-portrait"><span class="portrait-tape" aria-hidden="true"></span><div class="hero-painting" data-hero-painting><img data-keepsake-portrait src="assets/quiet-window.webp" width="700" height="980" alt="A quiet illustrated keepsake"><canvas data-paint-surface aria-hidden="true"></canvas><img class="hero-fine-brush" data-hero-brush src="assets/fine-paintbrush.webp" width="186" height="500" alt="" aria-hidden="true" loading="lazy"></div><figcaption><span data-painting-caption>My favourite person. Still.</span><span class="painting-count" data-painting-count aria-label="Painting 1 of 3">01 / 03</span></figcaption></figure><p class="hero-small-note">you, in every little colour.</p></div>
+      <div class="teddy-keepsake"><button class="teddy-touch" data-teddy-touch type="button" aria-label="Tap the teddy to send a little heart balloon"><span class="teddy-contact" aria-hidden="true"></span><span class="teddy-idle"><img class="teddy-body" src="assets/teddy-sage.webp" width="256" height="337" loading="lazy" alt="A cream teddy with a soft sage bow."></span><span class="teddy-heart-flight" aria-hidden="true"><img class="teddy-love-heart" src="assets/heart-balloon-rose.webp" width="300" height="479" loading="lazy" alt=""></span><svg class="story-tap" aria-hidden="true"><use href="#moonlit-tap"/></svg></button><p class="teddy-copy"><span data-teddy-copy role="status" aria-live="polite">For the days<br>you need a hug.</span><small data-teddy-guidance>Tap once. A little heart for you.</small></p></div>
+    </section>
+    <div class="paper-seam" aria-hidden="true">♡</div>
+    <section class="story-scene memory-scene" data-story-scene id="little-memories" aria-labelledby="memories-title">
+      <div class="scene-heading"><p class="story-kicker">01 / my favourite little things</p><h2 class="story-title" id="memories-title">Not big moments.<br><em>Just you.</em></h2><p class="story-copy">Wahi hansi. Wahi chhoti chhoti baatein.<br>Jo din ko thoda aur achha bana deti thi.</p></div>
+      <div class="memory-strip scene-object" data-memory-strip role="group" aria-label="Three memories. Swipe sideways, or tap a photograph to turn it over.">
+        <button class="postcard" data-memory type="button" aria-pressed="false" aria-label="Turn the Your smile postcard over"><span class="postcard-inner"><span class="postcard-front"><img src="assets/quiet-window.webp" width="453" height="680" loading="lazy" alt="A quiet illustrated keepsake"><span>Your smile. My favourite hello.</span></span><span class="postcard-back"><small>A LITTLE THING I LOVE</small><strong>The way an ordinary moment feels softer with you in it.</strong><span aria-hidden="true">♡</span></span></span><svg class="story-tap" aria-hidden="true"><use href="#moonlit-tap"/></svg></button>
+        <button class="postcard" data-memory type="button" aria-pressed="false" aria-label="Turn the A little more you postcard over"><span class="postcard-inner"><span class="postcard-front"><img src="assets/moonlit-garden.webp" width="453" height="680" loading="lazy" alt="A quiet illustrated keepsake"><span>A little more you, in every day.</span></span><span class="postcard-back"><small>IF I COULD KEEP ONE THING</small><strong>More unhurried days. More silly little conversations. More us.</strong><span aria-hidden="true">♡</span></span></span><svg class="story-tap" aria-hidden="true"><use href="#moonlit-tap"/></svg></button>
+        <button class="postcard" data-memory type="button" aria-pressed="false" aria-label="Turn the Ordinary days postcard over"><span class="postcard-inner"><span class="postcard-front"><img src="assets/moonlit-terrace.webp" width="453" height="680" loading="lazy" alt="A quiet illustrated keepsake"><span>Even ordinary days. Especially those.</span></span><span class="postcard-back"><small>STILL MY FAVOURITE THOUGHT</small><strong>Not a perfect day. Just a small, happy one with you.</strong><span aria-hidden="true">♡</span></span></span><svg class="story-tap" aria-hidden="true"><use href="#moonlit-tap"/></svg></button>
+      </div>
+      <div class="memory-navigation"><svg class="swipe-hand" viewBox="0 0 50 48" aria-hidden="true"><path d="M6 13h29m-6-5 6 5-6 5M15 28v-9c0-5 6-5 6 0v10l4-2c3-1 5 0 5 3 5-2 8 1 8 5v5l-4 6H23l-8-10c-4-5-2-8 0-6Z"/></svg><p>Swipe a little.<br>Tap a photo.</p><span><span data-memory-count>01</span> / 03</span></div>
+      <p class="memory-whisper">Little things. Never small to me.</p>
+    </section>
+    <section class="story-scene note-scene" data-story-scene aria-labelledby="note-title">
+      <div class="scene-heading"><p class="story-kicker">02 / without the excuses</p><h2 class="story-title" id="note-title">Pehle, ek<br><em>sachcha sorry.</em></h2><p class="story-copy">You deserved more care from me.<br>I’m sorry for the hurt I caused.</p></div>
+      <div class="mp-typewriter scene-object" data-typewriter data-state="waiting" data-paused="true">
+        <div class="tw-paper-window">
+          <button class="tw-paper" data-tw-paper type="button" disabled aria-pressed="false" aria-label="The note is waiting to be typed">
+            <span class="tw-paper-inner">
+              <span class="tw-face tw-front" data-tw-front aria-hidden="true">
+                <span class="tw-typed">
+                  <span class="tw-line" data-tw-line><span class="tw-line-guide">Dear <span data-to>Aanya</span>,</span><span class="tw-ink"></span></span>
+                  <span class="tw-line" data-tw-line><span class="tw-line-guide">I’m sorry I hurt you.</span><span class="tw-ink"></span></span>
+                  <span class="tw-line" data-tw-line><span class="tw-line-guide">You deserved more care.</span><span class="tw-ink"></span></span>
+                  <span class="tw-line" data-tw-line><span class="tw-line-guide">I’m here to listen.</span><span class="tw-ink"></span></span>
+                  <span class="tw-line" data-tw-line><span class="tw-line-guide">With love, <span data-from>Rohan</span>.</span><span class="tw-ink"></span></span>
+                </span>
+              </span>
+              <span class="tw-face tw-back" data-tw-back aria-hidden="true">
+                <span class="tw-salutation">Dear <span data-to>Aanya</span>,</span>
+                <span class="tw-sorry-title">I’m really sorry.</span>
+                <span class="tw-letter-paragraph">I hurt you, and you deserved better.</span>
+                <span class="tw-letter-paragraph">I want to listen, understand, and show up with more care.</span>
+                <span class="tw-letter-paragraph">Take your time.<br>You matter to me.</span>
+                <span class="tw-letter-close">With love,<span data-from>Rohan</span></span>
+                <svg class="tw-letter-sprig" viewBox="0 0 40 70" aria-hidden="true"><path d="M11 66C24 42 14 21 29 5M19 46C3 45 4 30 17 37M20 34C34 31 34 20 22 26M22 22C9 20 14 8 26 13M13 58C29 57 32 43 17 49"/></svg>
+              </span>
+            </span>
+          </button>
+        </div>
+        <div class="tw-machine" data-tw-machine>
+          <img class="tw-machine-art" src="assets/typewriter.webp" width="900" height="675" loading="lazy" alt="A vintage sage typewriter with individual ivory keys and an empty paper slot.">
+          <div data-tw-keyboard aria-hidden="true"></div>
+          <button class="tw-spacebar" data-tw-start type="button" aria-label="Press the space bar to type my apology"><span class="tw-status">Type my apology</span><svg class="tw-cue-hand" viewBox="0 0 32 42" aria-hidden="true"><path d="M12 23V10c0-4 5-4 5 0v12l3-2c2-1 4 0 4 3 4-1 6 2 5 5l-3 10H16L8 27c-3-4-1-7 2-4l3 3"/><path d="M7 8a8 8 0 0 1 15 0M4 7a11 11 0 0 1 21 0"/></svg></button>
+        </div>
+        <span class="tw-paper-cue" data-tw-cue aria-hidden="true"><svg class="tw-cue-hand" viewBox="0 0 32 42"><path d="M12 23V10c0-4 5-4 5 0v12l3-2c2-1 4 0 4 3 4-1 6 2 5 5l-3 10H16L8 27c-3-4-1-7 2-4l3 3"/><path d="M7 8a8 8 0 0 1 15 0"/></svg>Tap the paper. Turn it over.</span>
+        <span class="tw-status" data-tw-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="tw-instruction" data-tw-instruction>Tap the space bar.<br>Let me put it into words.</p>
+
+    </section>
+<section class="story-scene promise-scene aw-promises" data-story-scene aria-labelledby="promise-title">
+  <div class="scene-heading"><p class="story-kicker">03 / after the words</p><h2 class="story-title" id="promise-title">Pyaar, roz<br><em>buna jaata hai.</em></h2><p class="story-copy">Badi badi baaton se nahi.<br>Chhote chhote khayaal se.</p></div>
+  <div class="stitch-ritual scene-object" data-stitch-ritual data-step="0" data-busy="false">
+    <button class="stitch-touch" data-stitch-touch type="button" aria-label="Stitch three little promises" aria-describedby="stitch-guidance">
+      <img class="stitch-hoop" src="assets/embroidery-hoop.webp" width="720" height="720" loading="lazy" draggable="false" alt="A wooden embroidery hoop holding a piece of warm ivory linen.">
+      <svg class="stitch-work" viewBox="0 0 1000 1000" aria-hidden="true">
+        <defs><linearGradient id="stitch-silk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ac6a65"/><stop offset=".48" stop-color="#cd9186"/><stop offset="1" stop-color="#9e605c"/></linearGradient><linearGradient id="stitch-steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#817971"/><stop offset=".4" stop-color="#fffdf2"/><stop offset=".62" stop-color="#a39d92"/><stop offset="1" stop-color="#5f625d"/></linearGradient><mask id="stitch-reveal"><path data-stitch-reveal d="M500 681 C470 649 282 535 282 426 C282 309 421 284 500 392 C579 284 718 309 718 426 C718 535 530 649 500 681" fill="none" stroke="white" stroke-width="21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></mask></defs>
+        <path class="stitch-guide" d="M500 681 C470 649 282 535 282 426 C282 309 421 284 500 392 C579 284 718 309 718 426 C718 535 530 649 500 681" fill="none" pathLength="1"/>
+        <g mask="url(#stitch-reveal)"><path class="stitch-shadow" d="M500 681 C470 649 282 535 282 426 C282 309 421 284 500 392 C579 284 718 309 718 426 C718 535 530 649 500 681" fill="none"/><path class="stitch-silk" d="M500 681 C470 649 282 535 282 426 C282 309 421 284 500 392 C579 284 718 309 718 426 C718 535 530 649 500 681" fill="none"/><path class="stitch-highlight" d="M500 681 C470 649 282 535 282 426 C282 309 421 284 500 392 C579 284 718 309 718 426 C718 535 530 649 500 681" fill="none"/></g>
+        <path class="stitch-loose-thread" data-stitch-tail fill="none" d="M500 681 C575 730 660 744 694 682"/>
+        <g class="stitch-needle" data-stitch-needle transform="translate(500 681) rotate(-36)"><path d="M0 0 L104 -4 Q121 -4 121 0 Q121 4 104 4 Z" fill="url(#stitch-steel)"/><path d="M106 0 H115" stroke="#686a62" stroke-width="1.6" stroke-linecap="round"/></g>
+      </svg>
+      <span class="stitch-center" data-stitch-center aria-hidden="true">one little<br><em>promise.</em></span>
+      <svg class="story-tap stitch-tap" aria-hidden="true"><use href="#moonlit-tap"/></svg>
+    </button>
+    <p class="stitch-guidance" id="stitch-guidance" data-stitch-guidance>Tap once. Three little promises.</p>
+    <div class="stitch-words"><p class="stitch-label" data-stitch-label>ONE STITCH AT A TIME</p><p class="stitch-copy" data-stitch-copy><span>Thoda sa waqt.</span><span>Thoda aur khayaal.</span></p></div>
+    <p class="aw-sr-only" data-stitch-announcement role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+</section>
+
+    <section class="story-scene rose-scene" data-story-scene aria-labelledby="rose-title">
+      <div class="story-petals" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="scene-heading"><p class="story-kicker">04 / just because</p><h2 class="story-title" id="rose-title">Aur yeh,<br><em>sirf tumhare liye.</em></h2><p class="story-copy">Kuch chhoti si baatein.<br>Ek gulab banne tak.</p></div>
+      <div class="petal-theatre scene-object" data-rose-ritual data-state="waiting" aria-label="Little written petals becoming a rose">
+        <span class="petal-studio-label" aria-hidden="true">A LITTLE LOVE, PETAL BY PETAL</span>
+        <div class="rose-stage" data-rose-stage aria-hidden="true"></div>
+        <span class="rose-entry-sentinel" data-rose-entry aria-hidden="true"></span>
+        <div class="rose-paper-letter" data-rose-letter aria-hidden="true"><p class="rose-salutation">Aanya,</p><p>Har chhoti si baat mein,<br>tumhara khayaal.</p><p>Koi jaldi nahi.<br>Bas, tum mere liye<br>bahut khaas ho.</p><p class="rose-signature">— Rohan.</p></div>
+        <span class="petal-count" aria-hidden="true">ONE LITTLE THOUGHT</span>
+      </div>
+      <p class="rose-ritual-hint" data-rose-status role="status" aria-live="polite">A little thought.<br>Becoming something lovely.</p>
+    </section>
+<section class="story-scene closing-scene aw-closing" data-story-scene aria-labelledby="closing-title">
+  <div class="scene-heading"><p class="story-kicker">05 / whenever you feel like it</p><h2 class="story-title" id="closing-title">Phir kabhi,<br><em>ek lambi baat.</em></h2><p class="story-copy">Jab tumhara dil kare.<br>Tab tak, yeh chhota sa saath.</p></div>
+  <div class="lovebirds-ritual scene-object" data-lovebirds-ritual data-state="waiting">
+    <div class="lovebirds-stage">
+      <span class="lovebirds-ground" aria-hidden="true"></span>
+      <svg class="lovebirds-thread" viewBox="0 0 1000 720" aria-hidden="true"><defs><linearGradient id="bird-silk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c39380"/><stop offset=".4" stop-color="#e2b6a0"/><stop offset="1" stop-color="#b47f6c"/></linearGradient></defs><path class="lovebirds-thread-shadow" data-birds-thread d="M92 599 C130 629 190 620 222 583 C266 529 291 427 362 409 C414 397 451 442 495 431 C543 419 632 331 632 276 C632 211 539 206 500 266 C461 206 368 211 368 276 C368 331 457 419 505 431 C568 447 618 400 685 429 C737 452 739 519 795 559 C831 584 879 581 914 552" pathLength="1"/><path class="lovebirds-thread-ink" data-birds-thread d="M92 599 C130 629 190 620 222 583 C266 529 291 427 362 409 C414 397 451 442 495 431 C543 419 632 331 632 276 C632 211 539 206 500 266 C461 206 368 211 368 276 C368 331 457 419 505 431 C568 447 618 400 685 429 C737 452 739 519 795 559 C831 584 879 581 914 552" pathLength="1"/></svg>
+      <span class="lovebird lovebird-ivory" data-bird="ivory" aria-hidden="true"><img src="assets/lovebird-ivory.webp" width="480" height="480" loading="lazy" draggable="false" alt=""></span>
+      <span class="lovebird lovebird-blush" data-birds-touch aria-hidden="true"><img src="assets/lovebird-blush.webp" width="480" height="480" loading="lazy" draggable="false" alt="A little bird folded from blush paper."></span>
+      <span class="lovebirds-small-note" aria-hidden="true">a little closer.</span>
+    </div>
+    <p class="lovebirds-guidance" id="lovebirds-guidance" data-birds-guidance>A little closer, without a word.</p>
+    <div class="lovebirds-message" data-birds-message><p class="lovebirds-message-first" data-birds-line>Jab tum ready ho,</p><p class="lovebirds-message-last" data-birds-line>main yahin hoon.</p></div>
+    <p class="aw-sr-only" data-birds-announcement role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <div class="lovebirds-farewell"><p class="story-signoff">With a little more care,<br><span data-from>Rohan</span><small>For <span data-to>Aanya</span> · always gently</small></p><footer class="story-footer"><button data-revisit-opening type="button">Read the little letter again ↶</button><span>Demo photographs &amp; words</span></footer></div>
+</section>
+
+
+  </main>
+
+<noscript><style>body > :not(noscript){display:none!important}</style><main class="moonlit-static-fallback"><h1>The Moonlit Post</h1><p>Please enable JavaScript to open the personal letter shared with you.</p></main></noscript>
+</body>
+</html>

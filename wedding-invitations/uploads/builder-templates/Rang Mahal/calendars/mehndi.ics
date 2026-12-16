@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EverAfter//Phulkari Haveli Sample//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:phulkari-mehndi-20270220@everafter.example
+DTSTAMP:20261130T000000Z
+DTSTART:20270219T093000Z
+DTEND:20270219T113000Z
+SUMMARY:Meher and Arjan - Mehndi
+LOCATION:The Family Courtyard\, Patiala - illustrative venue
+DESCRIPTION:Sample invitation. Final timings and addresses must be confirm
+ ed by the families.
+END:VEVENT
+END:VCALENDAR

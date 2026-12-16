@@ -1,0 +1,262 @@
+/* A single centred page continues below the full-height cover. */
+body{display:block;background-attachment:fixed}
+html.reading,html.reading body{height:auto;overflow:visible}
+#invitation{
+  --paper:#fff0d4;--ivory:#ffefce;--gold:#f9ca7c;--ink:#102643;--wine:#7c2140;--night:#081933;
+  --book:clamp(18px,5.06cqw,29px);--type:clamp(12px,3.14cqw,16px);
+  width:min(100%,56.4vh);width:min(100%,56.4svh);margin:auto;
+  font:400 18px/1.4 Caslon,Tiro,Georgia,serif;position:relative;
+  background:var(--night);color:var(--ivory);text-align:center;box-shadow:0 0 80px #000a;
+}
+#mayur{width:100%;box-shadow:none}
+#mayur .inscription,#mayur .instructions{left:0;width:100%;pointer-events:none}
+#mayur:not([data-scene=open]) #continue,[data-short] #chapters{display:none}
+/* Lay out the inert book before the portrait lands. The decorative marble
+   only starts loading as the folio opens, after the pin has responded. */
+html:not(.reading) #chapters{height:0}
+#mayur:not([data-scene=unfolding]):not([data-scene=open]) + #chapters .marble{background-image:none}
+.chapter:not([data-inview]) .atmosphere{display:none}
+#mayur[data-scene=open]::after{background:linear-gradient(transparent 86%,#0819337a 91%,#081933);z-index:0}
+[data-short] #mayur[data-scene=open]::after{background:none}
+#mayur .action,#continue{z-index:2}
+#continue{
+  display:flex;position:absolute;align-items:center;justify-content:center;gap:.7em;bottom:env(safe-area-inset-bottom);
+  left:45%;transform:translateX(-50%);min-height:47px;min-width:35%;padding:6px 0 9px;
+  color:#fff5d9;font:italic clamp(15px,4.5cqw,23px)/1.2 Garamond,Tiro,serif;text-decoration:none;text-shadow:0 1px 4px #030613;
+}
+#continue i{width:7px;height:7px;border:solid var(--gold);border-width:0 1px 1px 0;rotate:45deg;animation:down 2s ease-in-out infinite}
+@keyframes down{50%{translate:0 4px}}
+#mayur #replay{font-size:clamp(13px,3.45cqw,18px);padding-inline:7px}
+#mayur #replay,#continue{opacity:calc(1 - var(--cross,0))}
+#mayur[data-past] :is(#replay,#continue){visibility:hidden}
+#pichola:has(#portrait:not([src="assets/pichola.webp"])) :is(#water,.lamp,.boughs){display:none}
+#pichola:has(#portrait:not([src="assets/pichola.webp"])) .landscape{width:100%;height:100%;aspect-ratio:auto}
+#portrait:not([src="assets/pichola.webp"]){object-fit:cover}
+#pichola:has(#portrait:not([src="assets/pichola.webp"])) .camera::after{position:absolute;content:"";inset:0;background:linear-gradient(#091932cc,#09193285 32%,transparent 60%)}
+.prayer img:not([src="assets/ganesh.webp"]){filter:none}
+#chapters{
+  container-type:inline-size;position:relative;overflow:hidden;overflow:clip;
+  background:var(--night);overflow-wrap:anywhere;user-select:text;
+}
+#chapters .chapter{isolation:isolate;position:relative}
+.chapter:not(#reply){padding:10cqw 5cqw;color:var(--ivory);font-size:var(--book);line-height:1.36}
+#chapters :is(h2,h3,p,figure,address){margin:0;font-weight:400}
+#chapters .chapter>h2{
+  padding:0 3cqw;margin-bottom:7cqw;font-size:clamp(34px,10.6cqw,73px);
+  line-height:1.08;letter-spacing:-.028em;text-wrap:balance;
+}
+#chapters .chapter>h2 em{color:var(--gold);font:400 1.12em/1.12 Pinyon,Tiro,cursive;letter-spacing:0}
+.chapter>h2 span,.chapter>h2 em{transition:opacity 1.12s,filter 1.3s}
+.chapter>h2 em{transition-delay:.27s}
+html:not([data-my-inline]) .chapter>h2:not(.written) :is(span,em){opacity:0;filter:blur(5px)}
+.chapter .multi-line,.occasion-copy p{white-space:pre-line}
+#chapters .chapter a{
+  display:inline-block;font:500 var(--type)/1.45 system-ui,Tiro,sans-serif;
+  color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.4em;padding:11px 4px;
+}
+#chapters :is(button,a,input):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.chapter [data-reveal]{--p:0}
+.chapter:not([data-inview]) *,html.sleeping .chapter *{animation-play-state:paused!important}
+.atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;translate:0 var(--shift,0);overflow:clip;mask-image:linear-gradient(transparent,#000 10cqw,#000 calc(100% - 10cqw),transparent)}
+.atmosphere .blossom,.letter-vine{
+  position:absolute;left:-2.5cqw;top:var(--y);width:23cqw;aspect-ratio:2/3;
+  background:url(assets/vine.webp) center/contain no-repeat;
+  transform-origin:7% 6%;animation:branch 9s var(--phase,0s) ease-in-out infinite alternate;
+}
+.atmosphere .blossom{width:15cqw;transform-origin:50% 6%}
+.atmosphere .east-bloom{left:auto;right:-2.5cqw;scale:-1 1}
+@keyframes branch{from{rotate:-4deg}to{rotate:6deg}}
+.atmosphere i{position:absolute;width:var(--size);top:var(--y);left:var(--x);animation:drift var(--period) linear infinite;animation-delay:var(--phase)}
+.atmosphere .mote{border-radius:50%;aspect-ratio:1;background:radial-gradient(#fff8cf 0 9%,#ffd77485 24%,#ffb3420a 69%,transparent)}
+.atmosphere .petal{border-radius:65% 10% 60% 23%;aspect-ratio:1.6;background:linear-gradient(45deg,#ba4760,#ffb990);animation-name:petals}
+@keyframes drift{0%{transform:translateY(13cqw);opacity:0}26%,68%{opacity:.9}48%{opacity:.27}100%{transform:translate(6cqw,-28cqw);opacity:0}}
+@keyframes petals{0%{transform:translate(0,-20cqw) rotate(25deg);opacity:0}35%{opacity:.65}55%{transform:translate(-6cqw,5cqw) rotate(160deg) scaleY(.35)}100%{transform:translate(6cqw,28cqw) rotate(380deg);opacity:0}}
+
+/* Twin gilded rods unroll a letter from the binding outward. */
+#family{background:radial-gradient(ellipse at center,#16425f 0%,transparent 72%);padding-top:14cqw}
+#family .scroll{
+  --roll:clamp(0,(var(--p) - .15)*1.42,1);
+  --trim:calc(46% * (1 - var(--roll)));position:relative;margin:0 auto;
+  width:91%;color:var(--ink);filter:drop-shadow(0 2.5cqw 2cqw #020c1a72);
+}
+.stationery{
+  padding:12cqw 4.6cqw 10cqw;background:
+  radial-gradient(ellipse at center,#fffaf0,#f6e5c6 76%,#c7a470);
+  border:1px solid #b78648;outline:1px solid #a879426c;outline-offset:-2cqw;
+  clip-path:inset(var(--trim) 0);position:relative;
+}
+.stationery::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--roll));background:linear-gradient(#9e5c1d,transparent 50%,#9e5c1d)}
+#family .letter-vine{top:1.2cqw;left:1.3cqw;width:14cqw;opacity:.84}
+#family .dear{color:var(--wine);font:italic 1.07em/1.25 Garamond,Tiro,serif;padding:0 3cqw}
+#family .personal{margin:3.4cqw 0 4.9cqw}
+.two-families{display:grid;grid-template-columns:1fr .6em 1fr;align-items:start;border-block:1px solid #ab794954;padding:5cqw 0 4cqw}
+.two-families h3{font-size:1.41em;line-height:1.1}
+.two-families div:last-of-type bdi{font:400 1.17em/.95 Pinyon,Tiro,cursive;color:var(--wine)}
+.two-families span{display:block;margin:1.8cqw auto;font:500 clamp(11px,2.88cqw,16px)/1.28 Cinzel,Tiro,serif;letter-spacing:.067em}
+.two-families div>span{margin-top:3cqw;color:#864326;letter-spacing:0}
+.two-families p{font-size:.91em;line-height:1.25}
+.two-families i{color:#a66b29;font:italic 1em/1.5 Garamond,serif}
+.two-families.long{display:flex;align-items:center;flex-direction:column;gap:1cqw}
+#family .with-love{margin:4.5cqw 0 1.3cqw;font:italic 1em/1.3 Garamond,Tiro,serif}
+#family .signature{font:400 1.32em/1.22 Pinyon,Tiro,cursive;color:var(--wine)}
+.rod{height:4.5cqw;position:absolute;left:-2%;width:104%;border-radius:4px;background:linear-gradient(#5b3015,#ddb463 18%,#fff8b1 31%,#b3732c 60%,#784318 84%,#d2994c);box-shadow:0 1cqw 1cqw #501d164a;translate:0 -50%}
+.rod::before,.rod::after{content:"";position:absolute;width:4.5cqw;height:6.5cqw;top:-1cqw;border-radius:42%;border-inline:.45cqw double #c49245;background:radial-gradient(ellipse at 40% 26%,#fff9cb,#cc8d32 35%,#8c4a1c 66%,#dfb768)}
+.rod::before{left:-2cqw}.rod::after{right:-2cqw}
+.rod.upper{top:var(--trim)}.rod.lower{top:calc(100% - var(--trim))}
+.letter-jewel,.final-mark{position:absolute;top:50%;left:50%;width:21cqw;aspect-ratio:1;translate:-50% -50%;background:url(assets/kundan.webp) center 0/155% auto no-repeat;border-radius:50%;filter:drop-shadow(0 .75cqw 1cqw #11042173)}
+.letter-jewel{opacity:clamp(0,1.35 - var(--p)*5.6,1);scale:calc(1 + min(.35,var(--p)*1.4))}
+.paper-rain{position:absolute;inset:0;pointer-events:none}
+.paper-rain i{position:absolute;top:48%;left:49%;width:var(--size);height:calc(var(--size)*.7);border-radius:80% 10%;background:linear-gradient(70deg,#af2e43,#ffab93);opacity:clamp(0,min((var(--p) - .11)*12,(.82 - var(--p))*5),1);transform:translate(calc(var(--x)*var(--roll)),calc((var(--height)*var(--roll) - 52cqw)*var(--roll))) rotate(var(--spin))}
+
+/* A sliding gold eclipse lights the calendar. */
+#date{padding-block:11cqw 14cqw;background:radial-gradient(ellipse 88% 46% at 50% 52%,#275071,#132e51 61%,transparent)}
+#chapters #date h2{margin-bottom:14cqw}
+.moon-folio{background:radial-gradient(ellipse at center,#173d64,#061d3d 75%);border:1px solid #dab178;border-radius:49% 49% 2% 2% / 30% 30% 1% 1%;width:93%;margin:auto;position:relative;padding:14cqw 3.5cqw 6cqw;box-shadow:0 0 0 1.05cqw #0c2441,0 0 0 1.25cqw #b6854c,0 2cqw 5cqw #010c2166}
+.moon-month,.moon-grid,.moon-chosen{position:relative}
+.moon-seal{width:18cqw;aspect-ratio:1;position:absolute;left:50%;top:0;translate:-50% -50%;font:italic 500 5.3cqw/1.05 Garamond,serif;color:#422015;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff4c2,#f3c370 65%,#c48b41);border:1px solid #f1d698;box-shadow:0 0 7cqw #fcdc8059;z-index:2}
+.moon-seal span{opacity:var(--phase)}
+.moon-month h3{font:400 10cqw/1.1 Pinyon,Tiro,cursive;color:#ffdb99}
+.moon-month span{font:500 4cqw/1.2 Cinzel,serif;letter-spacing:.18em}
+.moon-grid{margin-top:4cqw}
+.moon-grid table{border-spacing:0;width:100%;table-layout:fixed}
+.moon-grid th{font:400 3.4cqw/1.3 system-ui,sans-serif;border-bottom:1px solid #eaba7366;padding-bottom:2cqw;color:var(--gold)}
+.moon-grid td{position:relative;height:9.5cqw;padding:0;line-height:1;font-size:5.1cqw}
+.moon-grid tr:first-child td{border-top:2cqw solid transparent}
+.moon-mark{display:grid;place-items:center;position:absolute;inset:0;color:#ffc581;pointer-events:none}
+.moon-mark svg{position:absolute;width:100%;overflow:visible}
+.moon-land .moon-mark svg{animation:pulse 2s infinite ease-in-out}
+@keyframes pulse{0%,25%,52%,100%{scale:.94}13%,36%{scale:1.073}}
+#date .moon-chosen{margin-top:3cqw;font:italic 5.55cqw/1.24 Garamond,serif;color:#ffe1a1;opacity:var(--finish)}
+.eclipse{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 35%,#0e3757,#041635);clip-path:circle(calc(145%*(1 - var(--phase))) at 50% -24%)}
+.moon-seal::after{content:"";position:absolute;inset:0;translate:calc(20% + var(--phase)*95%) -7%;background:var(--night);border-radius:50%;opacity:calc(1 - var(--phase))}
+#date .moon-save{margin-top:5cqw}
+/* Individual palace windows. Six folds gather at the sill, following the reading order. */
+#celebrations{background:linear-gradient(transparent,#13343e 10%,#0b303c 50%,#261737 90%,transparent);padding-inline:2cqw}
+#celebrations .blossom{opacity:.5}
+.occasion{
+  --enamel:#164942;--tint:#92cbb0;--unfold:clamp(0,(var(--p) - .04)*1.56,1);
+  position:relative;width:100%;min-height:116cqw;display:grid;place-items:center;
+  padding:33cqw 16.8cqw 11.8cqw;isolation:isolate;
+}
+.occasion+.occasion{margin-top:9cqw}
+.occasion[data-event=sangeet]{--enamel:#322760;--tint:#d1b1f3}
+.occasion[data-event=haldi]{--enamel:#793b16;--tint:#ffdb73}
+.occasion[data-event=pheras]{--enamel:#691832;--tint:#ffbc9c}
+.arch-frame,.marble{position:absolute;inset:0;pointer-events:none}
+.arch-frame{filter:drop-shadow(0 2cqw 2cqw #06122899);z-index:-1}
+.marble{background:url(assets/jali.webp) center/100% 100% no-repeat}
+.jaali{
+  position:absolute;inset:16.8% 9% 2%;border-radius:48% 48% 0 0/29% 29% 0 0;overflow:hidden;
+  background:radial-gradient(ellipse at top,var(--enamel),#081628 104%);
+}
+.jaali i{
+  display:block;position:relative;height:16.75%;
+  background:
+    linear-gradient(transparent 20%,#03102039 87%,#031023ab),
+    repeating-linear-gradient(45deg,transparent 0 2.5cqw,#ebc0785e 2.5cqw calc(2.5cqw + 1px),transparent calc(2.5cqw + 1px) 5cqw),
+    repeating-linear-gradient(-45deg,transparent 0 2.5cqw,#ebc0785e 2.5cqw calc(2.5cqw + 1px),transparent calc(2.5cqw + 1px) 5cqw),
+    var(--enamel);
+  border-bottom:1px solid #f0c278ab;
+  transform-origin:bottom;
+  transform:translateY(calc(99%*(5 - var(--index))*var(--unfold))) scaleY(calc(1 - var(--unfold)*.99));
+}
+.jaali i:nth-child(1){--index:0}.jaali i:nth-child(2){--index:1}.jaali i:nth-child(3){--index:2}
+.jaali i:nth-child(4){--index:3}.jaali i:nth-child(5){--index:4}.jaali i:nth-child(6){--index:5}
+.occasion-copy{width:100%;min-width:0}
+.emblem{width:14cqw;height:14cqw;margin:0 auto 2cqw;opacity:clamp(0,(var(--p) - .235)*4,1);color:var(--gold)}
+.emblem svg{width:100%;height:100%;filter:drop-shadow(0 0 1cqw #fed36c6b);stroke-dasharray:275;stroke-dashoffset:calc((1 - var(--p))*185)}
+.occasion h3{font:400 clamp(39px,12.4cqw,78px)/1.1 Pinyon,Tiro,cursive;color:var(--gold);opacity:clamp(0,(var(--p) - .36)*4,1)}
+.occasion-where{opacity:clamp(0,(var(--p) - .56)*2.6,1);font-size:1.09em;line-height:1.16}
+.occasion-where time{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2cqw;margin:2.5cqw auto 4cqw;color:var(--tint);font:500 clamp(13px,3.65cqw,21px)/1.38 system-ui,Tiro,sans-serif}
+.occasion-where time i{width:4px;height:4px;rotate:45deg;background:var(--gold)}
+#celebrations .occasion-where p+p{margin-top:1.5cqw;font-size:.91em;white-space:pre-line}
+#celebrations .occasion-where .celebration-dinner{font-family:Garamond,Tiro,serif;font-style:italic}
+#celebrations .occasion-where a{margin:1.6cqw 1cqw 0}
+
+/* Photographs are held still. Only the brocade mat and the reflection move. */
+#keepsakes{background:linear-gradient(transparent,#35162d 16%,#491b32 76%,transparent);padding-block:14cqw}
+#keepsakes .print{position:relative;perspective:135cqw;margin:9cqw auto;width:95%;--open:clamp(0,(var(--p) - .07)*1.42,1)}
+#keepsakes .print.vows{width:87%}
+.mount{position:relative;isolation:isolate;border:1px solid #ffe293;padding:1.6cqw;background:linear-gradient(114deg,#a36b36,#ffdf8e,#805231 50%,#ffdb86);outline:1px solid #ba8d4e;outline-offset:1cqw;box-shadow:0 5cqw 6cqw #0d06187d;overflow:hidden}
+.mount img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.album-veil,.album-glint{position:absolute;inset:0;pointer-events:none}
+.album-veil{
+  background:radial-gradient(ellipse,transparent,#040a2594),url(assets/folio.webp) 50% 72%/100% auto;
+  clip-path:circle(calc(80%*(1 - var(--open))) at 50% 50%);
+}
+.vows .album-veil{clip-path:inset(0 calc(98%*var(--open)) 0 0);background-position:50% 88%}
+.album-glint{background:linear-gradient(111deg,transparent 34%,#fffbee69 50%,transparent 64%);translate:calc(-100% + var(--p)*211%) 0}
+#keepsakes figcaption{font:italic 1.16em/1.22 Garamond,Tiro,serif;color:#ffdfb2;margin:4.6cqw 0 0;opacity:clamp(0,(var(--p) - .61)*3,1)}
+#keepsakes .print:nth-of-type(odd)::before,#keepsakes .print:nth-of-type(even)::after{content:"";position:absolute;width:9cqw;aspect-ratio:2/3;top:-3cqw;left:-3cqw;background:url(assets/vine.webp) center/contain no-repeat;z-index:2}
+#keepsakes .print:nth-of-type(even)::after{left:auto;right:-3cqw;scale:-1 1}
+
+/* A stack of woven wedding dupattas fans out from the belt. */
+#details{background:linear-gradient(transparent,#281d37 30%,#221938 73%,transparent);padding-block:12cqw}
+.samples{height:45cqw;position:relative;margin:0 auto 7cqw}
+.samples b{
+  --unfold:clamp(0,(var(--p) - .05)*1.43,1);position:absolute;bottom:2cqw;left:39%;
+  width:22%;height:38cqw;transform-origin:50% 85%;
+  transform:translateX(calc(var(--n)*36%*var(--unfold))) rotate(calc(var(--n)*21deg*var(--unfold)));
+  background:
+    linear-gradient(transparent 6%,#ad753d 6% 7%,#f8d58d 7% 9%,transparent 9% 12%,#ffc775 12% 13%,transparent 13%),
+    radial-gradient(ellipse,#ffecab 0 7%,transparent 9%) 0 0/3.9cqw 3.66cqw,
+    linear-gradient(83deg,#1e0d2f75,transparent 25%,#fff2d748 46%,#29092242 72%,transparent),
+    repeating-linear-gradient(0deg,transparent 0 2px,#3715241c 2px 3px),var(--swatch);
+  box-shadow:0 1cqw 2.8cqw #050b1a9c,inset 1px 0 #ffdc9a,inset -1px 0 #ffdc9a;
+}
+.samples b::after{content:"";position:absolute;left:0;top:100%;width:100%;height:2cqw;background:repeating-linear-gradient(90deg,#f3b86f 0 2px,transparent 2px 4px)}
+.samples b:nth-child(1){--n:-2}.samples b:nth-child(2){--n:-1}.samples b:nth-child(3){--n:0}
+.samples b:nth-child(4){--n:1}.samples b:nth-child(5){--n:2}
+.wardrobe{margin:auto;max-width:80cqw}
+.wardrobe>div{opacity:clamp(0,(var(--p) - .35)*3,1);translate:calc(-5cqw*(1 - var(--p))) 0}
+.wardrobe>div:last-child{opacity:clamp(0,(var(--p) - .6)*3,1);translate:calc(5cqw*(1 - var(--p))) 0}
+.wardrobe>div:not([hidden])+div{margin-top:6cqw}
+#details .wardrobe h3{font:400 8.6cqw/1.16 Pinyon,Tiro,cursive;color:var(--gold);margin-bottom:1.6cqw}
+
+/* A wash of watercolour crosses the island before the address appears. */
+#venue{padding:11cqw 0 14cqw;background:linear-gradient(transparent,#20365c 28%,#174757 64%,#0b3540)}
+#venue #destination-title{margin-bottom:3cqw}
+.island{position:relative;isolation:isolate;mask-image:linear-gradient(106deg,#000 42%,#0004 50%,transparent 58%);mask-size:300% 100%;mask-position:calc(100% - var(--p)*100%) 50%;mask-repeat:no-repeat}
+.island img{width:100%;aspect-ratio:2;object-fit:contain}
+.island::after{content:"";position:absolute;inset:65% 0 10%;opacity:.48;mix-blend-mode:screen;background:repeating-linear-gradient(179deg,#fff5b470,transparent 2px,transparent 7px);mask-image:radial-gradient(ellipse,#000,transparent 68%);animation:tide 3s ease-in-out infinite alternate}
+@keyframes tide{from{translate:-2% -4%}to{translate:3% 6%}}
+.arrive{margin:5cqw auto 0;width:81%;opacity:clamp(0,(var(--p) - .48)*2.15,1)}
+.arrive h3{font-size:1.36em;line-height:1.1;color:var(--gold)}
+#venue address{font:400 var(--type)/1.5 system-ui,Tiro,sans-serif;margin:2.4cqw 0 4.4cqw}
+#venue .map-link{margin-top:2cqw}
+#reply{background:linear-gradient(#0b3540,#071936)}
+#farewell{background:linear-gradient(#071936,#020d20);padding:14cqw 6cqw 21cqw}
+#farewell .sign-off{position:relative;padding-top:23cqw}
+#farewell .final-mark{top:8cqw;width:15cqw;translate:-50% -50%;scale:calc(.66 + .34*var(--p));opacity:var(--p)}
+.final-mark img{display:none}
+#farewell .autograph{opacity:clamp(0,(var(--p) - .28)*1.45,1);font-size:11.5cqw;line-height:1.4;margin:2cqw auto}
+#farewell .autograph [data-groom]{font-size:1.23em}
+#farewell .sign-off>p:first-of-type{font:italic 1.26em/1.26 Garamond,Tiro,serif;opacity:clamp(0,var(--p)*1.75,1)}
+
+/* Guest controls keep the same position throughout the scroll. */
+.tools{position:fixed;display:flex;justify-content:space-between;align-items:center;bottom:max(12px,env(safe-area-inset-bottom));width:min(100vw,56.4svh);z-index:8;pointer-events:none;padding-inline:clamp(2px,14vw - 44px,12px);left:50%;translate:-50% 0}
+.tools button,#guide form button{background:#081935ec;border:1px solid #ebbb74aa;box-shadow:0 2px 9px #030a1c44;border-radius:50%;display:grid;place-items:center;width:44px;height:44px;pointer-events:auto;color:var(--gold)}
+#guide-button{margin-left:auto}
+/* In landscape the centred portrait can be under 200px wide. Put the
+   floating controls in the gutters and split the two text actions evenly. */
+@media(orientation:landscape) and (max-height:540px){
+  .tools{width:min(100vw,56.4svh + 140px)}
+  #continue{left:0;width:50%;transform:none;font-size:clamp(12px,7cqw,15px);gap:.4em}
+  #mayur #replay{right:0;width:50%;padding-inline:3px;font-size:clamp(12px,6.5cqw,14px)}
+  #mayur #replay::after{width:70%;margin-inline:auto}
+}
+.tools:not(.down) #guide-button{visibility:hidden}
+#sound[aria-pressed=true] svg{animation:music 2.7s infinite ease-in-out}
+@keyframes music{50%{transform:rotate(-9deg) scale(1.12)}}
+#audio-note{position:absolute;max-width:70%;bottom:50px;background:var(--night);font:14px/1.5 system-ui}
+#guide{width:min(88vw,380px);max-height:89dvh;overflow:auto;text-align:center;padding:28px 17px 16px;margin:auto;color:var(--ivory);background:radial-gradient(ellipse at top,#154358,#071832);border:1px solid #e6bc7a;outline:1px solid #d7ad6866;outline-offset:-7px}
+#guide::backdrop{background:#000a;backdrop-filter:blur(6px)}
+#guide form button{position:absolute;top:12px;right:12px;border:0;font:24px/1 Georgia,serif;background:transparent;box-shadow:none}
+#guide h2{font-size:34px;font-weight:400;line-height:1.18;overflow-wrap:anywhere;padding:6px 14px;margin:5px 0 14px}
+#guide nav a,#restart{display:block;color:inherit;text-decoration:none;padding:10px 0;min-height:44px}
+#guide a{border-top:1px solid #d8b06b40;font-size:21px;line-height:1.2}
+#restart{font:italic 20px Garamond,serif;color:var(--gold);margin:auto}
+@media(prefers-reduced-motion:reduce){
+  #invitation *,#invitation *::before,#invitation *::after{animation:none!important;transition:none!important}
+  html .chapter>h2 :is(span,em){opacity:1!important;filter:none!important}
+}

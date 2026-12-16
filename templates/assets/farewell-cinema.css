@@ -1,0 +1,83 @@
+/* The last page is a place to linger, with live ink above an evening garden. */
+#farewell.farewell-cinema { padding: 0; background: #102d29; color: #fff1d8; }
+#farewell::before { height: 55px; --previous-bg: #153b33; }
+.farewell-viewport { position: relative; isolation: isolate; min-height: 1040px; overflow: clip; }
+.farewell-picture { position: absolute; inset: 0; z-index: -3; background: #102d29; overflow: hidden; }
+.farewell-picture > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform-origin: 50% 80%; }
+.farewell-evening-veil { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(#102d29a6, #102d292e 34%, transparent 59%, #061d1a0d 78%, #102d29 100%); }
+.farewell-copy { position: relative; z-index: 3; width: min(88%, 540px); margin: 0 auto; padding-top: 68px; text-align: center; }
+#farewell .invocation { color: #d6b779; font-size: 2rem; margin: 0 0 19px; }
+#farewell .eyebrow { color: #decfae; font-size: .8rem; letter-spacing: .16em; }
+#farewell .farewell-names { display: flex; flex-direction: column; align-items: center; color: #fff0d7; font: italic 400 clamp(5.4rem, 20vw, 7rem)/.93 'Cormorant Garamond', serif; letter-spacing: -.035em; margin: 27px 0 0; padding-bottom: 4px; }
+#farewell .farewell-names > span { display: block; }
+#farewell .farewell-names > i { font: italic 400 1.5rem/1 'Cormorant Garamond', serif; color: #d9b983; margin: 8px 0; }
+#farewell .farewell-names > .second-name { font-family: var(--calligraphy); font-style: normal; font-size: 1.1em; line-height: 1.03; padding: 0 .12em .07em; color: #e7c5ad; }
+.farewell-rule { position: relative; display: block; width: 100px; height: 1px; margin: 22px auto; background: linear-gradient(90deg, transparent, #d6b779, transparent); }
+.farewell-rule > i { position: absolute; left: 50%; top: -3px; width: 7px; height: 7px; background: #ccb07d; rotate: 45deg; border: 2px solid #183a30; }
+#farewell .farewell-date { font: .875rem/1.7 Manrope, sans-serif; letter-spacing: .08em; color: #f0dfbd; }
+.farewell-date > span { display: block; color: #cbbb99; font-size: .75rem; letter-spacing: .16em; margin-top: 3px; }
+#farewell .farewell-thought { font: 400 1.8rem/1.3 'Cormorant Garamond', serif; color: #ebd8bc; margin: 24px 0 0; }
+.farewell-thought > em { color: #e4bcaa; font-weight: 400; }
+.farewell-picture-caption { position: absolute; bottom: 35px; left: 20px; right: 20px; text-align: center; font: italic 1.5rem/1.4 'Cormorant Garamond', serif; color: #edd7b5; text-shadow: 0 2px 15px #0b211d; }
+.farewell-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.farewell-light::before, .farewell-light::after { content: ''; position: absolute; width: 40%; height: 38%; bottom: 8%; left: -13%; background: radial-gradient(ellipse, #e5a34b21, transparent 65%); animation: farewell-lantern 6s ease-in-out infinite alternate paused; }
+.farewell-light::after { left: auto; right: -13%; animation-delay: -3s; }
+.farewell-light > i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #f7d899; box-shadow: 0 0 12px 3px #e8bd5b44; left: 9%; top: 29%; opacity: .5; animation: farewell-mote 7s ease-in-out infinite alternate paused; }
+.farewell-light > i:nth-child(2) { left: 88%; top: 34%; animation-delay: -4s; }
+.farewell-light > i:nth-child(3) { left: 17%; top: 61%; animation-delay: -2s; }
+.farewell-light > i:nth-child(4) { left: 83%; top: 76%; animation-delay: -5s; }
+.farewell-light > i:nth-child(5) { left: 7%; top: 84%; animation-delay: -1s; }
+.farewell-light > i:nth-child(6) { left: 93%; top: 52%; animation-delay: -3s; }
+.farewell-active .farewell-light > i, .farewell-active .farewell-light::before, .farewell-active .farewell-light::after { animation-play-state: running; }
+#farewell > .ambient { z-index: 2; pointer-events: none; }
+#farewell > .ambient > .bough { width: 27%; max-width: 250px; left: -10%; top: 5%; opacity: .45; }
+#farewell > .ambient > .bough.right { left: auto; right: -12%; top: 48%; opacity: .35; }
+.farewell-keepsake { position: relative; z-index: 4; padding: 35px 26px 86px; text-align: center; background: #102d29; }
+.farewell-keepsake > p:first-child { font: 1.55rem/1.35 'Cormorant Garamond', serif; color: #cdbd9d; }
+.farewell-keepsake > p:first-child > em { font-weight: 400; color: #e0bca6; }
+#farewell .farewell-replay { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; max-width: 100%; padding: 12px 21px; margin-top: 28px; border: 1px solid #bba06d8c; background: #1b4036; color: #f3e1c0; box-shadow: inset 0 0 0 3px #c6ad7620; font: .875rem/1.5 Manrope, sans-serif; }
+.farewell-replay svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.3; flex-shrink: 0; }
+#farewell .farewell-replay:hover { background: #264c3d; border-color: #c5a86e; }
+#farewell .collection-link { display: flex; width: fit-content; max-width: 100%; margin: 14px auto 0; color: #cdbb9b; font-size: .8125rem; }
+#farewell .small-note { font: .75rem/1.8 Manrope, sans-serif; color: #a9ab92; margin: 28px auto 0; max-width: 430px; }
+.farewell-enhanced:not(.farewell-settled) [data-farewell-ink] { opacity: 0; transform: translateY(13px); filter: blur(3px); }
+.farewell-enhanced:not(.farewell-settled) [data-farewell-image] { transform: scale(1.065); opacity: .7; }
+.farewell-enhanced:not(.farewell-settled) [data-farewell-rule] { clip-path: inset(0 50%); opacity: 0; }
+.farewell-settled [data-farewell-ink] { opacity: 1; transform: translateY(0); filter: blur(0); }
+.farewell-settled [data-farewell-image] { transform: scale(1); opacity: 1; }
+.farewell-settled [data-farewell-rule] { clip-path: inset(0); opacity: 1; }
+@keyframes farewell-lantern { from { opacity: .35; } to { opacity: 1; } }
+@keyframes farewell-mote { from { opacity: .2; transform: translate(0, 0); } to { opacity: .7; transform: translate(7px, -16px); } }
+@media (min-width: 900px) {
+  .farewell-viewport { min-height: 900px; }
+  .farewell-picture { inset: 0 0 0 38%; mask-image: linear-gradient(90deg, transparent, #000 28%); }
+  .farewell-picture > img { object-position: 50% 100%; }
+  .farewell-evening-veil { background: linear-gradient(90deg, #102d29 1%, #102d29 25%, #102d2970 50%, transparent 75%), linear-gradient(transparent 75%, #102d29 100%); }
+  .farewell-copy { width: 45%; max-width: 590px; margin-left: 5%; margin-right: auto; padding-top: 120px; }
+  #farewell .farewell-names { font-size: clamp(6rem, 8.2vw, 8rem); }
+  .farewell-picture-caption { left: 46%; right: 5%; bottom: 55px; }
+  #farewell > .ambient > .bough { left: -3%; top: 2%; width: 16%; }
+  #farewell > .ambient > .bough.right { right: -5%; top: 48%; width: 16%; }
+  .farewell-keepsake { padding-top: 30px; }
+}
+@media (max-width: 359px) {
+  .farewell-viewport { min-height: 1000px; }
+  .farewell-copy { width: 88%; padding-top: 55px; }
+  #farewell .farewell-names { font-size: 5.1rem; }
+  #farewell .farewell-thought { font-size: 1.65rem; }
+  #farewell .eyebrow { font-size: .75rem; letter-spacing: .1em; }
+  #farewell .farewell-date { font-size: .8125rem; letter-spacing: .035em; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .farewell-viewport { min-height: 680px; }
+  .farewell-picture { inset: 0 0 0 38%; mask-image: linear-gradient(90deg, transparent, #000 28%); }
+  .farewell-evening-veil { background: linear-gradient(90deg, #102d29 1%, #102d29 25%, #102d2970 50%, transparent 75%), linear-gradient(transparent 75%, #102d29 100%); }
+  .farewell-copy { width: 43%; max-width: 440px; margin-left: 4%; margin-right: auto; padding-top: 48px; }
+  #farewell .invocation { font-size: 1.55rem; margin-bottom: 16px; }
+  #farewell .eyebrow { font-size: .75rem; letter-spacing: .08em; }
+  #farewell .farewell-names { font-size: 4.3rem; margin-top: 21px; }
+  #farewell .farewell-thought { font-size: 1.5rem; margin-top: 20px; }
+  .farewell-picture-caption { left: 45%; right: 3%; bottom: 28px; font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { #farewell .farewell-light * { animation: none !important; } }
+.gentle #farewell .farewell-light *, .paused-by-user #farewell .farewell-light * { animation-play-state: paused !important; }

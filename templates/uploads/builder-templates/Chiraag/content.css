@@ -1,0 +1,37 @@
+.ch-stage [hidden], .cf-chapter [hidden] { display: none !important; }
+.ch-lines { white-space: pre-line; }
+.cf-paper, .cf-chosen, .cg-wardrobe, .cg-arrival, .cg-salutation, .cg-final { overflow-wrap: anywhere; }
+.cf-families > div, .cg-route-layout > * { min-width: 0; }
+.cf-families:has(.cf-and[hidden]) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.cf-families:has(> div[hidden]) > div { grid-column: 1 / -1; }
+.cf-families.ch-long h3 { font-size: max(1.36rem,calc(clamp(33px,5.3vw,48px) * var(--ch-name-scale))); }
+.cg-final h2.ch-long { font-size: max(2.2rem,calc(clamp(3.8rem,9vw,7.4rem) * var(--ch-name-scale))); }
+
+/* Only the two opening frames have a fixed surface. Full names and city
+   can flow freely on the letter, calendar, itinerary and farewell. */
+.ch-dateline :is(time, b) { flex: none; }
+.ch-dateline [data-city] {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ch-names.ch-long :is([data-bride], [data-groom]) {
+  min-width: 0; white-space: normal; overflow-wrap: anywhere;
+  padding-block: .26em;
+  margin-block: -.26em;
+}
+.ch-names.ch-long { font-size: max(1.5rem,calc(var(--ch-name-size) * var(--ch-name-scale))); }
+@media (min-aspect-ratio:6/5) {
+  .ch-names.ch-long { font-size: max(1.5rem,calc(clamp(60px,7.6vw,140px) * var(--ch-name-scale))); }
+}
+@media (max-height:520px) {
+  .ch-names.ch-long { font-size: max(1.35rem,calc(clamp(45px,7.1vw,77px) * var(--ch-name-scale))); }
+}
+
+.cg-itinerary [data-location-address] { display: block; margin: .35em 0; font: 500 .85rem/1.5 var(--cg-sans); }
+.cg-itinerary a { max-width: 100%; }
+.cg-itinerary li:not(:has(~ li:not([hidden]))) { border-color: transparent; padding-bottom: 0; }
+.cg-route:has([data-venue-note][hidden]) .cg-itinerary { padding-bottom: 28px; }
+.cg-arrival .cg-head[hidden] + .cg-route { grid-column: 1 / -1; }
+.cg-route-face > * { max-width: 90%; text-align: center; }

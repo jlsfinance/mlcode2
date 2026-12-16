@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <radialGradient id="em-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbe8"></stop>
+      <stop offset="22%" stop-color="#fde6a8"></stop>
+      <stop offset="52%" stop-color="#edc36e" stop-opacity="0.6"></stop>
+      <stop offset="100%" stop-color="#edc36e" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  <circle cx="12" cy="12" r="12" fill="url(#em-halo)"></circle>
+  <circle cx="12" cy="12" r="2.6" fill="#fffbe8"></circle>
+  <circle cx="11.4" cy="11.4" r="0.9" fill="#ffffff"></circle>
+</svg>

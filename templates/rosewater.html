@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+
+  <meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff5e5">
+  <meta name="description" content="A little rosewater, a misted mirror and a date to remember.">
+  <title>Rosewater · Engagement</title>
+  <link rel="preload" as="image" data-ea-required-art="opening" href="assets/vanity.webp" fetchpriority="high">
+  <link rel="preload" as="image" data-ea-required-art="opening" href="assets/atomiser.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="assets/cormorant-garamond-latin-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/PinyonScript-Regular.woff2" crossorigin>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<link rel="stylesheet" href="rosewater.css">
+<script>
+    function failRosewater() {
+      if (document.documentElement.dataset.invitationReady) return;
+      document.documentElement.dataset.invitationReady = 'error';
+      const note = document.createElement('p');
+      note.setAttribute('role','alert');
+      note.textContent = 'This invitation could not open. Please refresh or check the link with the couple.';
+      document.body.replaceChildren(note);
+      window.EA_PUBLIC_RENDER_FAILED?.();
+    }
+    function rememberPress(event) {
+      const button=event.target.closest('#spritz,#skip');
+      if (!button) return;
+      window.earlyPress=button.id;
+      document.documentElement.setAttribute('data-waiting','');
+    }
+    document.addEventListener('click',rememberPress);
+  </script>
+<script defer src="../shared/card-preview.js"></script>
+<script defer src="../../../lib/music-config.js"></script>
+<script defer src="../../../lib/template-music.js"></script>
+<script defer src="../shared/music-controller.js"></script>
+<script defer src="../shared/demo-music.js"></script>
+<script defer src="editor/definition.js"></script>
+<script defer src="../../../config/wedding-keepsake-defaults.js"></script>
+<script defer src="../../../lib/template-options.js"></script>
+<script defer src="../../../lib/wedding-keepsake-model.js"></script>
+<script defer src="glass.js"></script>
+<script defer src="rosewater.js"></script>
+<script defer src="mount.js" onerror="failRosewater()"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="rosewater"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Rosewater/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="rosewater"></script>
+  <div id="invitation">
+    <main id="rosewater" data-scene="sealed">
+      <section id="announcement" aria-label="Engagement invitation" inert>
+        <div id="letter">
+          <img id="paper" data-full-src="assets/letter.webp" alt="">
+          <span id="ripples" aria-hidden="true"></span>
+          <span class="spark pearl" aria-hidden="true"></span>
+          <span class="spark shell" aria-hidden="true"></span>
+          <header id="ink">
+            <svg id="crest" viewBox="0 0 100 32" aria-hidden="true">
+              <path d="M3 21Q18 20 27 16S40 19 38 23Q36 26 33 23T35 20M97 21Q82 20 73 16S60 19 62 23Q64 26 67 23T65 20"/>
+              <g transform="rotate(-24 45 16)"><circle cx="45" cy="16" r="9"/><path d="m42 6-3-4h12l-3 4M42 2l3 4 3-4"/></g>
+              <circle cx="55" cy="18" r="9"/>
+            </svg>
+            <p data-cover-label></p>
+            <p data-greeting></p>
+            <h1 tabindex="-1"><span class="names"><span data-bride>Mira</span> <span data-and>&amp;</span> <span data-groom>Kabir</span></span></h1>
+          </header>
+          <div id="glass">
+            <img id="portrait" alt="A couple overlooking Lake Pichola" data-full-src="assets/portrait.webp">
+            <span id="silver" aria-hidden="true"></span>
+            <canvas id="dew" aria-hidden="true"></canvas>
+            <span id="gleam" aria-hidden="true"></span>
+          </div>
+          <div id="locket">
+            <div id="inscription" inert>
+              <p class="occasion"><span data-invite></span> <span data-ceremony></span></p>
+              <div id="when">
+                <div class="ring">
+                  <svg aria-hidden="true" viewBox="0 0 96 100">
+                    <circle cx="48" cy="54" r="40" pathLength="100"/>
+                    <circle cx="48" cy="54" r="43" pathLength="100"/>
+                    <path d="M36 6L40 2H56L60 6L48 17ZM36 6H60M43 6L48 2L53 6L48 17Z"/>
+                  </svg>
+                </div>
+                <span data-date></span>
+                <span data-time></span>
+              </div>
+              <p id="where"><span data-venue></span> <span data-address></span></p>
+              <a id="directions" target="_blank" rel="noreferrer noopener" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span data-label>Directions</span>
+              </a>
+            </div>
+            <button id="wipe" type="button" aria-label="Wipe or tap the mirror to reveal the couple and their engagement date" disabled>
+              <svg viewBox="0 0 100 95" id="trace" aria-hidden="true">
+                <path pathLength="100" d="M50 85C31 70 6 52 7 30C8 7 37 3 50 26C63 3 92 7 93 30C94 52 69 70 50 85Z"/>
+              </svg>
+              <span id="brush-label">Wipe the mirror</span>
+            </button>
+          </div>
+          <div id="details">
+            <p data-note></p>
+            <div class="actions">
+              <a id="calendar" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4m-7 8 2 2 4-4"/></svg>
+                <span data-label>Save to calendar</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="opening" aria-label="Rose perfume">
+        <button type="button" id="spritz" aria-labelledby="prompt">
+          <span id="room">
+            <img id="vanity" src="assets/vanity.webp" fetchpriority="high" alt="Roses, marble and a palace on the lake">
+            <span id="shade"></span>
+            <span id="caustic"></span>
+            <span id="lake"></span><span class="spark drop1"></span><span class="spark drop2"></span>
+            <span id="bottle">
+              <span class="foot"></span><span class="shadow"></span>
+              <img id="atomiser" src="assets/atomiser.webp" alt="A cut crystal rose perfume bottle with a silk squeeze bulb" fetchpriority="high">
+              <span id="pump" aria-hidden="true"><span class="bulb"></span><span class="silk"></span><span id="pulse"></span></span>
+              <span id="nozzle"></span>
+              <span id="reflection"></span>
+              <span class="spark s1"></span>
+              <span class="spark s2"></span>
+              <span class="spark s3"></span>
+            </span>
+          </span>
+          <canvas id="spray" aria-hidden="true"></canvas>
+          <span id="cue">
+            <svg viewBox="0 0 86 22" aria-hidden="true"><path d="M1 11h28M57 11h28M36 11Q42 10 43 2Q44 10 50 11Q44 12 43 20Q42 12 36 11Z"/><circle cx="32" cy="11" r="1"/><circle cx="54" cy="11" r="1"/></svg>
+            <span id="prompt">Press the perfume bulb</span>
+          </span>
+        </button>
+        <button type="button" id="skip">Skip opening</button>
+      </section>
+
+      <div id="breeze" aria-hidden="true"></div>
+      <button type="button" id="replay" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>
+        <span data-label>Replay opening</span>
+      </button>
+      <audio id="song" loop preload="none" data-song="assets/rosewater.mp3"></audio>
+      <button type="button" id="sound" hidden aria-label="Play music" aria-pressed="false">
+        <span aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </main>
+  </div>
+</body>
+</html>

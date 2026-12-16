@@ -1,0 +1,51 @@
+/* Keep private sample text out of the first paint of a saved invitation. */
+html:not([data-invitation-ready]) #mogra{visibility:hidden}
+html[data-mg-card],html[data-mg-builder]{scrollbar-gutter:auto;scrollbar-width:none}
+html[data-mg-card]{overflow:hidden}
+html[data-mg-card] #title :is(p,h2 > *){opacity:1;clip-path:none;animation:none}
+#eventModal :is(.description,.location,.address-line,.detail-look,h2),.print span,.style-nav button,#wardrobe,#hues,#which label{overflow-wrap:anywhere;white-space:pre-line}
+#eventModal h2{font-size:clamp(32px,8.2vw,48px)}
+#eventModal .address-line{font-size:17px}
+#eventModal .detail-palette{font-size:17px;color:#87343e}
+#eventModal p:empty{display:none}
+.event-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px}
+.event-actions a,#keep{text-decoration:none}
+.occasion[data-artwork="mehndi"]{--dye:#722341}
+.occasion[data-artwork="sangeet"]{--dye:#11434b}
+.occasion[data-artwork="haldi"]{--dye:#8b4311}
+.occasion[data-artwork="wedding"]{--dye:#932130}
+/* Keep the embroidered image, writing area and hem in the same proportions.
+   The writing area can lengthen the scroll when the event wraps. */
+.occasion[data-artwork]{aspect-ratio:auto;align-self:start}
+.occasion[data-artwork] .loom{
+  position:relative;
+  display:grid;
+  min-height:150cqw;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:44.6fr minmax(max-content,43.4fr) 12fr;
+}
+.occasion:is([data-artwork="haldi"],[data-artwork="wedding"]) .loom{
+  grid-template-rows:39.8fr minmax(max-content,48.2fr) 12fr;
+}
+.occasion[data-artwork] .silkWords{position:static;grid-row:2;margin-inline:13%;overflow-wrap:anywhere}
+.occasion[data-artwork] .function:not([data-long]){font-size:15.9cqw}
+.occasion .function[data-long]{font-size:11.2cqw}
+.silkWords > *{max-width:100%;flex-shrink:0}
+.silkWords time > span{display:inline-block;max-width:100%}
+.mg-custom-art{position:absolute;top:7%;left:18%;width:64%;height:31%;object-fit:cover;border:2px solid #b98648;border-radius:48% 48% 5% 5%;box-shadow:0 0 0 4px #ffefd7,0 5px 12px #59262639}
+#attire .style-nav{flex-wrap:wrap}
+#attire .style-nav button{max-width:100%;flex:1 1 auto;padding:10px 5px}
+#dots{max-width:55%;flex-wrap:wrap;justify-content:center}
+#stack .print>img{object-fit:cover;pointer-events:none}
+#stack .print>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lightbox .photo-nav{max-height:20dvh;overflow:auto}
+#caption{overflow-wrap:anywhere}
+#which label{min-width:0;max-width:100%}
+#reply label.field > span:first-child{font:inherit;color:inherit}
+#reply label.field small{font-size:.78em}
+#message #draft{overflow-wrap:anywhere}
+#rsvp form[aria-busy="true"]{cursor:progress}
+#rsvp :disabled{opacity:.7}
+#eventModal :focus-visible{outline:2px solid #912633}
+@media (min-width:800px){#occasions>.occasion:last-child:nth-child(odd){grid-column:1/-1}}
+

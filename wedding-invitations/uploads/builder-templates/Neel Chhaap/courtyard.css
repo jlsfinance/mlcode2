@@ -1,0 +1,78 @@
+/* Match the photograph's registration so the tree and arch can occlude the
+   insect at the same landmarks on a narrow phone and a landscape screen. */
+.nc-courtyard-flight {
+  position:absolute; right:0; bottom:0; width:min(64vw, 84svh); height:auto;
+  aspect-ratio:2/3; overflow:hidden; pointer-events:none; visibility:hidden;
+  --flight-route:path("M 26 211 C 47 207 43 182 60 177 S 84 182 79 194 C 74 209 111 222 142 215 S 192 205 220 218 S 266 236 284 215 C 299 199 326 222 341 216 C 360 207 359 173 336 175 S 312 197 286 195 C 261 193 251 176 234 182 S 207 213 176 226 C 144 240 127 226 109 223 S 80 236 59 227 S 37 209 26 211 Z");
+}
+@media (max-aspect-ratio:1/1) {
+  .nc-courtyard-flight { left:50%; right:auto; translate:-50% 0; width:max(100%,61svh); }
+}
+/* The mobile type has a minimum size. Cross the phone on the wall just
+   above the arcade, then gain height only beyond the right-hand arch. */
+@media (max-aspect-ratio:63/100) {
+  .nc-courtyard-flight {
+    --flight-route:path("M 26 228 C 44 226 49 209 63 213 S 75 238 91 247 C 115 263 142 254 169 250 S 210 247 237 254 S 280 260 304 250 C 326 245 334 222 345 210 C 363 191 362 178 348 178 S 336 207 329 224 C 319 251 289 266 258 256 S 216 248 188 256 C 158 268 128 266 106 255 S 72 241 56 238 S 36 229 26 228 Z");
+  }
+}
+/* With a more square crop the names fill the middle of the wall. At this
+   ratio the flight follows the right-hand arch instead. */
+@media (min-aspect-ratio:63/100) and (max-aspect-ratio:1/1) {
+  .nc-courtyard-flight {
+    --flight-route:path("M 333 220 C 355 214 381 190 365 173 S 329 174 329 156 C 330 139 353 145 352 122 S 324 95 313 113 C 304 127 318 145 306 162 S 288 195 302 211 S 324 224 333 220 Z");
+  }
+}
+@media (max-width:600px) and (min-aspect-ratio:63/100) and (max-aspect-ratio:1/1) {
+  .nc-courtyard-flight {
+    --flight-route:path("M 360 217 C 371 209 369 194 356 183 S 347 161 359 151 C 372 141 378 129 373 115 S 351 98 350 113 C 348 126 362 137 359 151 S 344 175 354 188 C 362 199 370 201 371 208 S 365 218 360 217 Z");
+  }
+}
+html[data-entry="arrived"] .nc-courtyard-flight { visibility:visible; }
+.nc-flight-track {
+  offset-path:var(--flight-route); offset-anchor:0px 0px; offset-rotate:auto 90deg;
+  animation:nc-courtyard-circuit 15.2s linear infinite both;
+}
+.nc-flight-depth { animation:nc-flight-depth 15.2s linear infinite both; }
+.nc-flight-body { animation:nc-flight-bank 3.7s ease-in-out infinite both; }
+.nc-flight-shadow { opacity:.12; filter:blur(1.7px); }
+.nc-flight-wing-left { animation:nc-wing-lift-left .44s ease-in-out infinite; }
+.nc-flight-wing-right { animation:nc-wing-lift-right .44s -.014s ease-in-out infinite; }
+.nc-courtyard-flight :is(.nc-flight-track,.nc-flight-depth,.nc-flight-body,.nc-flight-wing-left,.nc-flight-wing-right) { animation-play-state:paused; }
+html[data-entry="arrived"] body:not(.gentle,.motion-paused,.paused-by-user) [data-flight-visible] .nc-courtyard-flight :is(.nc-flight-track,.nc-flight-depth,.nc-flight-body,.nc-flight-wing-left,.nc-flight-wing-right) { animation-play-state:running; }
+@keyframes nc-courtyard-circuit {
+  0% { offset-distance:0%; }
+  18% { offset-distance:15%; }
+  39% { offset-distance:43%; }
+  56% { offset-distance:60%; }
+  75% { offset-distance:71%; }
+  100% { offset-distance:100%; }
+}
+@keyframes nc-flight-depth {
+  0%,100% { transform:scale(.71); opacity:.78; }
+  21% { transform:scale(.94); opacity:.93; }
+  38% { transform:scale(1.09); opacity:.98; }
+  56% { transform:scale(.82); opacity:.86; }
+  69% { transform:scale(.67); opacity:.77; }
+  87% { transform:scale(.92); opacity:.92; }
+}
+@keyframes nc-flight-bank {
+  0%,100% { transform:rotate(-9deg) skewY(2deg); }
+  33% { transform:rotate(13deg) skewY(-5deg); }
+  67% { transform:rotate(-3deg) skewY(4deg); }
+}
+/* The thorax remains stationary. Foreshorten each wing about its root and
+   lift the leading edge on the upstroke; keep the open downward glide longer. */
+@keyframes nc-wing-lift-left {
+  0%,100% { transform:matrix(.92,.06,-.03,1,0,0); }
+  32% { transform:matrix(.27,.30,.02,.93,0,0); }
+  52% { transform:matrix(.69,.14,0,.97,0,0); }
+  73% { transform:matrix(1,-.04,0,1,0,0); }
+}
+@keyframes nc-wing-lift-right {
+  0%,100% { transform:matrix(.82,-.09,.02,.99,0,0); }
+  32% { transform:matrix(.16,-.27,-.02,.92,0,0); }
+  52% { transform:matrix(.58,-.12,0,.97,0,0); }
+  73% { transform:matrix(.96,.025,0,1,0,0); }
+}
+body:is(.gentle,.paused-by-user) .nc-courtyard-flight { display:none; }
+@media (prefers-reduced-motion:reduce) { .nc-courtyard-flight { display:none; } }

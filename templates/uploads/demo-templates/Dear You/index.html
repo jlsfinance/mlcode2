@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+
+
+
+
+  
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dear You &mdash; open this when you're still angry</title>
+  <meta name="description" content="A letter. Eight photographs. One thing I keep meaning to say." />
+  <meta name="theme-color" content="#0d0703" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+
+  <link data-full-rel="preload" as="video" data-full-href="assets/video/letter-unfolding.mp4">
+  
+
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="../../../lib/music-config.js"></script>
+<script src="../../../lib/template-music.js"></script>
+<script src="../../builder-templates/shared/music-controller.js?v=customer-music-1"></script>
+<script src="/wedding-invitations/uploads/builder-templates/shared/demo-music.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+  if (!params.has('cardPreview')) return;
+  var root = document.documentElement;
+  root.classList.add('card-preview');
+  root.setAttribute('data-card-template', 'dear-you');
+  if (params.has('staticPreview') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData)) root.classList.add('static-card-preview');
+})();
+</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/legacy-card-preview.css">
+<script src="/wedding-invitations/config/product.js?v=saas-1"></script>
+<script src="../../builder-templates/shared/legacy-guest.js?v=saas-1"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500;1,600&family=Caveat:wght@400;500;600;700&family=Pinyon+Script&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=v15-curtain-prompt">
+<script type="application/json" id="apology-config-default">
+  {
+    "from": "Rohan",
+    "to": "Aanya",
+    "stats": {
+      "daysTogether": 247,
+      "daysApart": 3,
+      "lastSeen": "Tuesday, the kitchen, around 9:14 PM"
+    },
+    "letter": {
+      "opening": "I've been writing this letter for three days.",
+      "tearLine": "I'm sorry.",
+      "reconcile": [
+        "I have replayed Tuesday a hundred times.",
+        "I was wrong. Not about everything. But about the thing.",
+        "I miss you in a way I cannot put down on paper, which is annoying, because I have been trying for three days."
+      ],
+      "closing": "Pick any one. I'm here either way.",
+      "signoff": "still yours,",
+      "ps": "P.S. \u2014 the leftovers are still in the fridge. Untouched. Waiting."
+    },
+    "memories": [
+      { "src": "assets/memories/01-chai.jpg", "caption": "Our first chai.", "note": "You burnt the milk. I lied and said it was perfect. I would lie again." },
+      { "src": "assets/memories/02-her.jpg", "caption": "You, that morning.", "note": "The portrait you hated. I framed it anyway. It's on the wall behind me right now." },
+      { "src": "assets/memories/03-us.jpg", "caption": "An hour after the worst fight of the year.", "note": "Look at us. We had no idea we were already winning." },
+      { "src": "assets/memories/04-trip.jpg", "caption": "Lake of lights.", "note": "You said it looked like fireflies got rich." },
+      { "src": "assets/memories/05-mehendi.jpg", "caption": "Henna fading. The morning after.", "note": "I read every line on your hands like a map. I keep finding new roads." },
+      { "src": "assets/memories/06-laugh.jpg", "caption": "You laughing at me. Again.", "note": "I would say something stupid every day for the rest of my life if it kept that face on yours." },
+      { "src": "assets/memories/07-home.jpg", "caption": "Home, before we knew it was home.", "note": "We argued for an hour about which window seat to take. You always took the left." },
+      { "src": "assets/memories/08-rings.jpg", "caption": "Two thin gold things.", "note": "I haven't forgotten about these. They're in the second drawer. Waiting." }
+    ],
+    "polaroids": [
+      { "title": "The dosa fight", "front": "Saturday \u00b7 Anjappar.", "back": "You were right. It's better warm. I'm saying it. Out loud. Where you can read it." },
+      { "title": "17 unsent voice notes", "front": "2 a.m. \u00b7 Drafts folder.", "back": "Each one is just me, getting it wrong, deleting, starting over. You can have them all if you want." },
+      { "title": "The umbrella", "front": "Monsoon \u00b7 5 (or 6) of them.", "back": "Maybe it was always trying to leave us. Maybe we kept it together anyway." },
+      { "title": "Your laugh", "front": "Before the joke ends.", "back": "Always before the joke ends. It's the loudest sound in any room. I love it. I miss it." },
+      { "title": "The minute", "front": "Every minute, eventually.", "back": "When I say I need a minute, you wait. You always wait. Even now, I think." },
+      { "title": "Tuesday, 9:14 PM", "front": "The kitchen.", "back": "I will not forget how I sounded. I am sorry I sounded like that. I am sorrier I meant it." }
+    ],
+    "scratch": {
+      "kicker": "Use your finger.",
+      "headline": "Scratch the gold.",
+      "hidden": "I love you.",
+      "subhidden": "I always have. Even on Tuesday."
+    },
+    "contact": {
+      "whatsapp": "919999999999",
+      "phone": "919999999999",
+      "location": "I'm at the kitchen table. The light is still on."
+    }
+  }
+  </script>
+<script id="apology-config" type="application/json">{}</script>
+<script>
+(function () {
+  if (!window.EA_LEGACY) { document.documentElement.style.display = 'none'; return; }
+  var seed = {};
+  try { seed = JSON.parse(document.getElementById("apology-config-default").textContent); } catch (_) {}
+  var guest = window.EA_LEGACY.init({ demo: true, templateId: "dear-you", configKey: "everafter-dear-you-config", defaults: seed, selector: "#doorTime,#doorCome" });
+  document.getElementById("apology-config").textContent = JSON.stringify(guest.config);
+})();
+</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="dear-you"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Dear%20You/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-letters.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="dear-you"></script>
+
+  
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       ENTRY GATE â€” pull the curtains apart to open the letter
+       Drag horizontally (mouse or touch). Curtains separate proportionally.
+       Once the gap exceeds ~30vw the gate completes and fades away.
+       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <div class="entry-gate" id="entryGate" role="dialog" aria-label="Pull the curtains to open">
+    <div class="gate-bg" aria-hidden="true"></div>
+
+    <!-- Left curtain -->
+    <div class="gate-curtain gate-curtain--l" id="gateCurtainL" aria-hidden="true">
+      <svg class="gate-curtain-svg" viewBox="0 0 100 200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="velvetL" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0"   stop-color="#3a0a1a"/>
+            <stop offset="0.55" stop-color="#7a1c34"/>
+            <stop offset="1"   stop-color="#48121e"/>
+          </linearGradient>
+          <pattern id="pleatsL" x="0" y="0" width="6" height="200" patternUnits="userSpaceOnUse">
+            <rect width="6" height="200" fill="url(#velvetL)"/>
+            <path d="M3 0 V200" stroke="rgba(0,0,0,0.28)" stroke-width="1"/>
+            <path d="M5 0 V200" stroke="rgba(255,200,140,0.05)" stroke-width="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="100" height="200" fill="url(#pleatsL)"/>
+        <!-- Inner shadow toward the seam (right edge) -->
+        <rect width="100" height="200" fill="url(#seamShadowL)" opacity="0.6"/>
+        <linearGradient id="seamShadowL" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0.55" stop-color="rgba(0,0,0,0)"/>
+          <stop offset="1"    stop-color="rgba(0,0,0,0.65)"/>
+        </linearGradient>
+      </svg>
+      <!-- Gold tassel at the inner edge -->
+      <span class="gate-tassel gate-tassel--l">
+        <span class="gate-rope"></span>
+        <span class="gate-knot"></span>
+        <span class="gate-fringe"></span>
+      </span>
+    </div>
+
+    <!-- Right curtain (mirror) -->
+    <div class="gate-curtain gate-curtain--r" id="gateCurtainR" aria-hidden="true">
+      <svg class="gate-curtain-svg" viewBox="0 0 100 200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="velvetR" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0"   stop-color="#48121e"/>
+            <stop offset="0.45" stop-color="#7a1c34"/>
+            <stop offset="1"   stop-color="#3a0a1a"/>
+          </linearGradient>
+          <pattern id="pleatsR" x="0" y="0" width="6" height="200" patternUnits="userSpaceOnUse">
+            <rect width="6" height="200" fill="url(#velvetR)"/>
+            <path d="M3 0 V200" stroke="rgba(0,0,0,0.28)" stroke-width="1"/>
+            <path d="M1 0 V200" stroke="rgba(255,200,140,0.05)" stroke-width="0.6"/>
+          </pattern>
+          <linearGradient id="seamShadowR" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0"    stop-color="rgba(0,0,0,0.65)"/>
+            <stop offset="0.45" stop-color="rgba(0,0,0,0)"/>
+          </linearGradient>
+        </defs>
+        <rect width="100" height="200" fill="url(#pleatsR)"/>
+        <rect width="100" height="200" fill="url(#seamShadowR)" opacity="0.6"/>
+      </svg>
+      <span class="gate-tassel gate-tassel--r">
+        <span class="gate-rope"></span>
+        <span class="gate-knot"></span>
+        <span class="gate-fringe"></span>
+      </span>
+    </div>
+
+    <!-- Pelmet â€” a small ornamental valance across the top -->
+    <div class="gate-pelmet" aria-hidden="true">
+      <svg viewBox="0 0 800 32" preserveAspectRatio="none">
+        <path d="M0 0 H800 V18 Q700 28 600 18 Q500 8 400 18 Q300 28 200 18 Q100 8 0 18 Z" fill="#1a0508"/>
+        <path d="M0 0 H800 V18 Q700 28 600 18 Q500 8 400 18 Q300 28 200 18 Q100 8 0 18 Z" fill="url(#pelmetGrad)" opacity="0.7"/>
+        <defs>
+          <linearGradient id="pelmetGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a1c34"/>
+            <stop offset="1" stop-color="#2a060f"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Centre content â€” the prompt -->
+    <div class="gate-prompt" id="gatePrompt">
+      <p class="gate-eyebrow">Before you read this</p>
+      <h2 class="gate-title"><em>Open the curtains.</em></h2>
+      <p class="gate-sub">Use your hand. Pull both sides outward.</p>
+      <div class="gate-arrows" aria-hidden="true">
+        <span class="gate-arrow gate-arrow--l">&larr;</span>
+        <span class="gate-hand-line"></span>
+        <span class="gate-arrow gate-arrow--r">&rarr;</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-ribbon" aria-hidden="true"><span id="progressFill"></span></div>
+
+  <!-- â”€â”€ SCENE 1 â€” COVER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section class="scene scene-cover" data-scene="cover">
+    <div class="cover-glow" aria-hidden="true"></div>
+    <div class="cover-inner">
+      <p class="eyebrow cover-eyebrow">A letter &middot; eight photographs &middot; one thing I keep meaning to say</p>
+      <h1 class="cover-title">
+        <span class="cover-title-word">Dear</span>
+        <span class="cover-title-word" id="coverToName">You</span>
+      </h1>
+      <p class="cover-sub">If you're still angry, that's okay.<br>This will wait. So will I.</p>
+      <div class="scroll-hint">
+        <span class="scroll-hint-label">Scroll to open</span>
+        <span class="scroll-hint-line"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- â”€â”€ SCENE 2 â€” LETTER UNFOLDS (Whisk video) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section class="scene scene-unfold" data-scene="unfold">
+    <div class="unfold-stage">
+      <div class="video-crop">
+        <video id="letterVideo" class="cinematic-video"
+               data-full-src="assets/video/letter-unfolding.mp4"
+               muted playsinline preload="auto" aria-hidden="true"></video>
+      </div>
+      <div class="vignette vignette--strong" aria-hidden="true"></div>
+      <div class="unfold-caption">
+        <p class="unfold-caption-line caption-1">The wax broke before I did.</p>
+        <p class="unfold-caption-line caption-2">Read the part I'd been too proud to say.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- â”€â”€ SCENE 3 â€” PHOTO LADDER (scroll-driven memories) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section class="scene scene-album" data-scene="album">
+    <p class="album-kicker">Things I keep on my desk</p>
+    <h2 class="album-headline">Eight photographs.<br><em>Each one a reason.</em></h2>
+    <ol class="photo-ladder" id="photoLadder" aria-label="A handful of moments"></ol>
+  </section>
+
+  <!-- â”€â”€ SCENE 4 â€” STATS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section class="scene scene-paper scene-stats" data-scene="stats">
+    <div class="paper paper--centered">
+      <p class="paper-hand paper-hand--small">It has been</p>
+      <p class="paper-hand paper-hand--accent">
+        <span id="statDaysApart">3</span>
+        <span class="paper-unit">days</span>
+      </p>
+      <p class="paper-hand paper-hand--small">since I last saw you.</p>
+      <p class="paper-hand paper-hand--tiny" id="statLastSeen">(Tuesday, the kitchen, around 9:14 PM.)</p>
+
+      <p class="paper-hand paper-hand--small" style="margin-top: 36px;">It has been</p>
+      <p class="paper-hand paper-hand--accent">
+        <span id="statDaysTogether">247</span>
+        <span class="paper-unit">days</span>
+      </p>
+      <p class="paper-hand paper-hand--small">since you walked into my life.</p>
+      <p class="paper-hand paper-hand--tiny">Three of those, I have spent without you. I would like that number not to grow.</p>
+    </div>
+  </section>
+
+  <!-- â”€â”€ SCENE 5 â€” POLAROID WALL (tap to flip) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section class="scene scene-polaroids" data-scene="polaroids">
+    <p class="polaroids-kicker">Things I'm not allowed to forget</p>
+    <h2 class="polaroids-headline">Tap a polaroid.<br><em>I'll tell you what it means.</em></h2>
+    <div class="polaroid-grid" id="polaroidGrid" aria-label="Memories you can flip"></div>
+  </section>
+
+  <!-- â”€â”€ SCENE 6 â€” THE TEAR (Whisk video) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section class="scene scene-tear" data-scene="tear">
+    <div class="tear-stage">
+      <div class="video-crop">
+        <video id="tearVideo" class="cinematic-video cinematic-video--tear"
+               data-full-src="assets/video/tear-on-ink.mp4"
+               muted playsinline preload="auto" aria-hidden="true"></video>
+      </div>
+      <div class="vignette" aria-hidden="true"></div>
+      <p class="tear-line" id="tearLine">I'm sorry.</p>
+      <p class="tear-sub" id="tearSub">For all of it. Even the parts you don't know I'm sorry for yet.</p>
+    </div>
+  </section>
+
+  <!-- â”€â”€ SCENE 7 â€” RECONCILE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section class="scene scene-paper scene-reconcile" data-scene="reconcile">
+    <div class="paper paper--centered">
+      <p class="paper-hand paper-hand--small" id="reconcile1"></p>
+      <p class="paper-hand"                    id="reconcile2"></p>
+      <p class="paper-hand paper-hand--accent" id="reconcile3"></p>
+    </div>
+  </section>
+
+
+
+  <!-- â”€â”€ SCENE 8 â€” SCRATCH TO REVEAL "I LOVE YOU" â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section class="scene scene-scratch" data-scene="scratch">
+    <div class="scratch-stage">
+      <p class="scratch-kicker" id="scratchKicker">Use your finger.</p>
+      <h2 class="scratch-headline" id="scratchHeadline">Scratch the gold.</h2>
+
+      <div class="scratch-card">
+        <div class="scratch-hidden">
+          <span class="scratch-hidden-text" id="scratchHidden">I love you.</span>
+          <span class="scratch-hidden-sub" id="scratchSubhidden">I always have. Even on Tuesday.</span>
+        </div>
+        <canvas class="scratch-canvas" id="scratchCanvas" aria-label="Scratch to reveal"></canvas>
+        <p class="scratch-prompt" id="scratchPrompt">drag &middot; sweep &middot; scratch</p>
+      </div>
+
+      <!-- Heart that pulses once she scratches enough -->
+      <div class="scratch-hearts" id="scratchHearts" aria-hidden="true">
+        <span class="sh sh--1">&hearts;</span>
+        <span class="sh sh--2">&hearts;</span>
+        <span class="sh sh--3">&hearts;</span>
+        <span class="sh sh--4">&hearts;</span>
+        <span class="sh sh--5">&hearts;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- â”€â”€ SCENE 9 â€” THREE DOORS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section class="scene scene-doors" data-scene="doors">
+    <div class="doors-inner">
+      <p class="doors-closing" id="doorsClosing">Pick any one. I'm here either way.</p>
+      <div class="doors-divider" aria-hidden="true">
+        <svg viewBox="0 0 80 10" width="80" height="10">
+          <line x1="0" y1="5" x2="30" y2="5" stroke="currentColor" stroke-width="0.5"/>
+          <circle cx="40" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="0.8"/>
+          <circle cx="40" cy="5" r="0.8" fill="currentColor"/>
+          <line x1="50" y1="5" x2="80" y2="5" stroke="currentColor" stroke-width="0.5"/>
+        </svg>
+      </div>
+
+      <div class="doors-row" role="group" aria-label="What you can do next">
+        <a class="door door--soft" id="doorTime" href="#" target="_blank" rel="noopener">
+          <span class="door-eyebrow">Door one</span>
+          <span class="door-label">Give me five minutes</span>
+          <span class="door-sub">I'll do most of the talking. You can interrupt whenever.</span>
+          <span class="door-arrow">&rarr;</span>
+        </a>
+        <a class="door door--warm" id="doorCall" href="#">
+          <span class="door-eyebrow">Door two</span>
+          <span class="door-label">Call me</span>
+          <span class="door-sub">No texting. No editing. Just my voice and yours.</span>
+          <span class="door-arrow">&rarr;</span>
+        </a>
+        <a class="door door--bold" id="doorCome" href="#" target="_blank" rel="noopener">
+          <span class="door-eyebrow">Door three</span>
+          <span class="door-label">I'm coming over</span>
+          <span class="door-sub" id="doorLocation">The kitchen light is still on.</span>
+          <span class="door-arrow">&rarr;</span>
+        </a>
+      </div>
+
+      <p class="doors-signoff" id="doorsSignoff">still yours,</p>
+      <p class="doors-signature" id="doorsSignature">Rohan.</p>
+      <p class="doors-ps" id="doorsPs"></p>
+
+      <button class="doors-replay" id="replayButton" type="button">
+        <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true">
+          <path d="M11 6a4 4 0 1 1-1-2.5M11 1v3.5h-3.5" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        read it again
+      </button>
+    </div>
+  </section>
+
+  <script src="/wedding-invitations/uploads/builder-templates/shared/card-preview.js"></script>
+  <script src="script.js?v=v12"></script>
+  <!-- Demo replies stay in the shared preview dialog. -->
+<script>window.EverafterDemoMusic.installTrack("/wedding-invitations/uploads/builder-templates/Sargam/assets/music.mp3");</script>
+</body>
+</html>

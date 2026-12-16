@@ -1,0 +1,75 @@
+/* Off-camera jasmine casts shadows across the cotton and the indigo table.
+   Both belong to the sheet's camera plane when the block is lifted. */
+.press-cloth::before, .press-cloth::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  aspect-ratio: 1;
+  background: url("assets/jasmine-bough.webp") 0 0 / contain no-repeat;
+  filter: brightness(0) blur(2px);
+  mix-blend-mode: multiply;
+}
+.press-cloth::before {
+  width: 58%;
+  top: -12%;
+  left: -21%;
+  transform-origin: 4% 7%;
+  transform: rotate(9deg);
+  opacity: .22;
+}
+.press-cloth::after {
+  width: 49%;
+  bottom: 3%;
+  right: -24%;
+  transform-origin: center;
+  transform: rotate(186deg);
+  opacity: .16;
+  filter: brightness(0) blur(3px);
+}
+/* Sun catches the carved handle before the guest lifts it. Use the tool's
+   own silhouette so no highlight can spill onto the cotton around it. */
+.press-trigger::after {
+  content: "";
+  position: absolute;
+  left: 2%; top: 2.5%; width: 96%; height: 80%;
+  pointer-events: none;
+  transform: rotate(-12deg);
+  transform-origin: 45% 68%;
+  mask: url("assets/block.webp") center / contain no-repeat;
+  background: radial-gradient(ellipse 20% 38% at 50% 43%, #ffdfa566, #ffcf9021 60%, transparent 100%) 25% 58% / 155% 125% no-repeat;
+  mix-blend-mode: soft-light;
+  opacity: 1;
+  transition: opacity 180ms ease-out;
+}
+#opening[data-lifting] .press-trigger::after { opacity: 0; }
+@keyframes press-near-jasmine {
+  0%, 100% { transform: rotate(5deg) skewX(-1deg); opacity: .21; }
+  26% { transform: rotate(13deg) skewX(1deg); opacity: .27; }
+  51% { transform: rotate(7deg) skewX(-.5deg); opacity: .22; }
+  74% { transform: rotate(11deg) skewX(.6deg); opacity: .25; }
+}
+@keyframes press-far-jasmine {
+  0%, 100% { transform: rotate(181deg); opacity: .13; }
+  37% { transform: rotate(193deg) skewY(-2deg); opacity: .21; }
+  68% { transform: rotate(184deg) skewY(1deg); opacity: .16; }
+}
+@keyframes press-carved-light {
+  0%, 100% { background-position: 25% 58%; }
+  44% { background-position: 77% 36%; }
+  73% { background-position: 60% 51%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .press-cloth::before { animation: press-near-jasmine 7.8s -.85s ease-in-out infinite paused; }
+  .press-cloth::after { animation: press-far-jasmine 9.6s -1.4s ease-in-out infinite paused; }
+  .press-trigger::after { animation: press-carved-light 8.3s -1s ease-in-out infinite paused; }
+  body:not(.gentle):not(.paused-by-user):not(.motion-paused) #opening[open] .press-cloth::before,
+  body:not(.gentle):not(.paused-by-user):not(.motion-paused) #opening[open] .press-cloth::after,
+  body:not(.gentle):not(.paused-by-user):not(.motion-paused) #opening[open]:not([data-lifting]) .press-trigger::after {
+    animation-play-state: running;
+  }
+}
+
+/* A replacement block has its own outline. Avoid projecting the lotus onto it. */
+.press-trigger:has(.press-block[data-ea-custom-image])::after,
+.press-station:has(.press-block[data-ea-custom-image]) .press-block-shadow { visibility: hidden; }

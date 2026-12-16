@@ -1,0 +1,98 @@
+/* The envelope and its insert occupy the same desk. Only the insert carries live controls. */
+#reply { --letter-paper: #fbf2dc; --letter-ink: #284537; --letter-brass: #987b4b; }
+#reply .section-heading { position: relative; z-index: 1; max-width: 42rem; text-align: center; padding-bottom: clamp(27px, 4vw, 48px); }
+#reply .section-heading::before { margin-inline: auto; }
+.letter-desk { position: relative; isolation: isolate; width: min(100%, 39rem); margin-inline: auto; }
+.correspondence-sheet { position: relative; z-index: 1; transform-origin: top center; }
+#reply .correspondence-sheet #reply-form {
+  position: relative; isolation: isolate; margin: 0; padding: clamp(18px, 4.5vw, 48px) clamp(18px, 5.3vw, 62px) clamp(24px, 4.7vw, 46px);
+  color: var(--letter-ink); border-radius: 3px 5px 2px 3px;
+  background: linear-gradient(105deg, #fff8eacf, #fff8ecd9 28%, #fff8ecdf 65%, #fdf2dfcc), url('assets/paper-portrait.webp') center / 100% 100%, var(--letter-paper);
+  border: 1px solid #c4a276;
+  box-shadow: 1px 2px #cbb894, 2px 4px #f0ddba, 3px 6px #9f896b, 2px 13px 27px #0b22194f;
+}
+#reply-form::before {
+  content: ""; position: absolute; inset: 7px; border: 1px solid #b3945c6b; border-radius: inherit; z-index: -1; pointer-events: none;
+}
+.reply-letterhead { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 0 auto clamp(14px, 2.2vw, 26px); color: #806139; }
+.letterhead-rule { width: 20%; max-width: 68px; height: 1px; background: linear-gradient(90deg, transparent, #ac8756); }
+.letterhead-rule:last-child { rotate: 180deg; }
+.reply-cypher { position: relative; display: block; width: 70px; height: 51px; }
+.reply-cypher i, .reply-cypher b { position: absolute; font: 400 48px/1 'Great Vibes', cursive; }
+.reply-cypher i { top: 0; left: 4px; }
+.reply-cypher b { right: 5px; bottom: -3px; font-size: 45px; color: #916c60; }
+#reply-form .reply-field, #reply-form fieldset { margin: 0 0 clamp(17px, 2vw, 24px); min-width: 0; }
+#reply-form legend, #reply-form .reply-field label {
+  display: block; margin: 0 0 3px; font: 500 clamp(1.22rem, 2.5vw, 1.52rem)/1.22 var(--serif);
+  color: var(--letter-ink); letter-spacing: -.015em;
+}
+#reply-form .reply-field label > span { font: italic .88em var(--serif); color: #73694e; }
+#reply-form input:not([type]), #reply-form select, #reply-form textarea {
+  width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 9px 2px 8px; color: #293e32;
+  background-color: transparent; border: 0; border-bottom: 1px solid #a68b6194; border-radius: 0;
+  font: 400 1rem/1.45 var(--sans);
+}
+#reply-form input::placeholder, #reply-form textarea::placeholder { color: #766c57; opacity: 1; }
+#reply-form textarea { min-height: 66px; background-image: none; }
+#reply-form select { cursor: pointer; }
+#reply-form .attendance-choices, #reply-form .reply-occasions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+#reply-form .attendance-choices label, #reply-form .reply-occasions label { display: flex; align-items: center; gap: 8px; min-height: 44px; font: 400 .89rem/1.35 var(--sans); color: #3b4939; }
+#reply-form .reply-occasions legend { margin-bottom: 2px; }
+#reply-form input:is([type=checkbox],[type=radio]) { accent-color: #427057; }
+#reply-form .reply-submit {
+  position: relative; min-height: 48px; justify-content: center; gap: .8rem; font: 500 1.08rem/1.25 var(--serif); letter-spacing: .015em;
+  color: #ffefd3; background: #244a3b; box-shadow: inset 0 0 0 3px #244a3b, inset 0 0 0 4px #d4be8a5e;
+}
+#reply-form .reply-signature, #reply-form .reply-saved-stamp { display: grid; place-items: center; width: 27px; height: 27px; color: #e6c68a; }
+#reply-form .reply-signature svg { width: 24px; height: 24px; stroke-width: 2; }
+#reply-form .reply-saved-stamp { color: #ffefc7; background: #784838; border: 1px solid #dfb77d; border-radius: 48% 51% 46% 54%; box-shadow: inset 0 0 0 2px #784838, inset 0 0 0 3px #dab58688; font: 17px/1 var(--serif); }
+#reply-form .reply-saved-stamp[hidden], #reply-form:has(.reply-saved-stamp:not([hidden])) .reply-signature { display: none; }
+#reply-form .reply-submit:active { transform: translateY(1px); }
+#reply-form #reply-status { margin: 10px 0 0; color: #365640; }
+#reply-form #reply-status:empty { margin: 0; }
+#reply-form .sample-note { margin: 14px auto 0; text-align: center; font-size: .76rem; color: #625e4d; }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.gentle):not(.motion-paused):not(.paused-by-user) .reply-saved-stamp:not([hidden]) { animation: reply-impressed .6s ease-out both; }
+}
+@keyframes reply-impressed { 0% { transform: scale(1.5) rotate(-14deg); opacity: 0; } 48% { transform: scale(.89) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+.stationery-envelope {
+  display: none; pointer-events: none; position: absolute; z-index: 2; top: 6px; left: 0; width: 100%;
+  aspect-ratio: 1.63; perspective: 1400px; perspective-origin: 50% 28%; container-type: inline-size;
+}
+.letter-desk.is-stationery .stationery-envelope { display: block; }
+.letter-desk[data-state=open] .stationery-envelope { visibility: hidden; }
+.stationery-lining, .stationery-front, .stationery-flap { position: absolute; inset: 0; }
+.stationery-lining {
+  background: linear-gradient(#243f2f71, #1835269c), #42593c url('assets/folio-cover.webp') 50% 15% / 110% auto;
+  border: 1px solid #a48860; border-radius: 4px; box-shadow: 1px 4px 0 -1px #b8956d, 0 15px 20px #0b211966;
+}
+.stationery-front { filter: drop-shadow(0 -1px 1px #63452e50); }
+.envelope-left, .envelope-right, .envelope-pocket, .stationery-flap-face {
+  position: absolute; inset: 0; border-radius: 3px;
+  background: linear-gradient(110deg, #dab9a8e0, #eacdb9eb 44%, #b58f7ae6), url('assets/paper-portrait.webp') center / 100% 100%, #ddc1a8;
+}
+.envelope-left { clip-path: polygon(0 0, 58% 55%, 0 100%); }
+.envelope-right { clip-path: polygon(100% 0, 42% 55%, 100% 100%); filter: brightness(.96); }
+.envelope-pocket {
+  clip-path: polygon(0 100%, 49.2% 46.5%, 50.8% 46.5%, 100% 100%); border: 1px solid #af8c72;
+  background: linear-gradient(160deg, #f7ddc6d4, #e6c2abcb), url('assets/paper-portrait.webp') center 85% / 100% 155%, #dfbea5;
+}
+.stationery-flap { transform-origin: top center; backface-visibility: hidden; filter: drop-shadow(0 3px 3px #50352659); }
+.stationery-flap-face {
+  clip-path: polygon(0 0, 100% 0, 51.2% 57.5%, 49.7% 58%, 48.4% 57.5%);
+  background: linear-gradient(145deg, #edd7bf80, #f3dac5b5 40%, #d9b39dca), url('assets/paper-portrait.webp') center 6% / 100% 145%, #e1c5ac;
+}
+.stationery-flap-face::after { content: ""; position: absolute; inset: 2px 3.8% 47%; background: #af825c96; clip-path: polygon(0 0, 50% 98%, 100% 0, 100% 1%, 50% 99.2%, 0 1%); }
+.reply-wax {
+  position: absolute; top: 55.5%; left: 50%; translate: -50% -50%; width: clamp(44px, 16cqw, 80px); aspect-ratio: 1;
+  display: grid; place-items: center; border-radius: 47% 53% 49% 46%;
+  background: radial-gradient(ellipse at 33% 24%, #bc947d 0, #a37161 29%, #8e5b4b 62%, #ac7e68 81%, #764938);
+  border: 1px solid #e0b894; box-shadow: inset 1px 2px 1px #e9b9a1aa, inset -2px -3px 3px #6a453cbb, 0 3px 4px #4b342c66;
+}
+.reply-wax::before { content: ""; position: absolute; inset: 8%; border: 1px solid #e7ba94aa; border-radius: 50%; box-shadow: 0 1px 1px #794c3e, inset 0 1px 1px #774938; }
+.reply-wax svg { width: 63%; height: 63%; color: #f2c99b; stroke-width: 1.7; filter: drop-shadow(0 1px .5px #72432f); }
+@media (min-width: 730px) { #reply .letter-desk { width: min(83%, 39rem); } }
+@media (max-width: 359px) {
+  #reply-form .attendance-choices label, #reply-form .reply-occasions label { gap: 5px; font-size: .82rem; }
+  #reply .correspondence-sheet #reply-form { padding-inline: 18px; }
+}

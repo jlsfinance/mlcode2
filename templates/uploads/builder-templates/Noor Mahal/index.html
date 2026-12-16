@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+  
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10253d"><title>Noor Mahal · EverAfter</title>
+  <meta name="description" content="An EverAfter wedding invitation.">
+  
+  <link rel="preload" href="assets/opening-poster.webp" as="image" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/jasmine-petal-v2.webp" fetchpriority="low">
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body data-template="palace" class="opening-locked">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<style>
+    html.noor-mahal-loading body { visibility: hidden; }
+    .noor-boot-status { display: none; }
+    html.noor-mahal-loading .noor-boot-status,
+    html[data-invitation-ready="error"] .noor-boot-status {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      visibility: visible;
+      margin: 0;
+      padding: 24px;
+      text-align: center;
+      background: #10253d;
+      color: #fff8ee;
+      font: 18px Georgia, serif;
+    }
+  </style>
+<script>
+    const noorRoot = document.documentElement;
+    noorRoot.classList.add("noor-mahal-loading");
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!noorRoot.classList.contains("noor-mahal-loading") || window.NoorMahalScenes) return;
+      const message = document.querySelector(".noor-boot-status");
+      message.textContent = "This invitation could not open. Check the link with the couple.";
+      message.setAttribute("role", "alert");
+      document.body.replaceChildren(message);
+      noorRoot.dataset.invitationReady = "error";
+      noorRoot.classList.remove("noor-mahal-loading");
+      window.EA_PUBLIC_RENDER_FAILED?.();
+    }, { once: true });
+  </script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="garden-motion.css">
+<link rel="stylesheet" href="chapter-flow.css">
+<link rel="stylesheet" href="celebrations.css">
+<link rel="stylesheet" href="integration.css">
+<script src="../../../lib/music-config.js" defer></script>
+<script src="../../../lib/template-music.js" defer></script>
+<script src="../shared/music-controller.js" defer></script>
+<script src="editor/definition.js" defer></script>
+<script src="../../../config/wedding-keepsake-defaults.js" defer></script>
+<script src="../../../lib/template-options.js" defer></script>
+<script src="../../../lib/wedding-keepsake-model.js" defer></script>
+<script src="../shared/guest-guide.js" defer></script>
+<script src="noor-mahal-runtime.js" defer></script>
+<script src="app.js" defer></script>
+<script src="garden-motion.js" defer></script>
+<script src="chapter-flow.js" defer></script>
+<script src="celebrations.js" defer></script>
+<script src="assets/guest-style.js" defer></script>
+<link rel="stylesheet" href="../shared/guest-guide.css">
+<link rel="stylesheet" href="../shared/couple-layout.css">
+<script defer src="../shared/couple-layout.js"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="noor-mahal"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Noor%20Mahal/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="noor-mahal"></script>
+<p class="noor-boot-status" role="status">Preparing Noor Mahal…</p>
+<a class="skip-link" href="#invitation">Read the invitation</a>
+<div class="experience">
+<main id="journey">
+  <section class="hero chapter scene" id="welcome" aria-label="The wedding of Aaliyah and Zayaan">
+    <img class="hero-art" src="assets/palace-portrait-back.webp" alt="The bride and groom seen entirely from behind in an ivory palace courtyard" width="941" height="1672" fetchpriority="high" draggable="false" data-ea-required-art>
+    <div class="hero-heading"><p class="arabic arrival" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p class="eyebrow arrival">TOGETHER WITH THEIR FAMILIES</p><h1 class="hero-names" data-name-frame="24" data-name-inset><span class="arrival" data-noor-bind="couple.bride" data-bride>Aaliyah</span><i class="arrival" data-join>&amp;</i><span class="arrival" data-noor-bind="couple.groom" data-groom>Zayaan</span></h1></div>
+    <p class="hero-date arrival"><span data-noor-layer="cover-date" data-noor-bind="date.cover">27 MARCH 2027</span> <span data-noor-layer="cover-dateline-separator" aria-hidden="true">·</span> <span data-noor-layer="cover-city" data-noor-bind="venue.city">Hyderabad</span></p>
+    <a class="scroll-cue arrival" href="#invitation"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Swipe up to discover</span></a>
+  </section>
+
+  <section class="invitation chapter scene wall-scene" id="invitation" aria-labelledby="invitation-heading">
+    <div class="scene-wall" aria-hidden="true"><div><img src="assets/ivory-courtyard.webp" alt="" loading="lazy"></div></div>
+    <div class="arch-letter motion-object" data-material="letter"><img data-noor-art="letter-paper" src="assets/ivory-arch-paper.webp" alt="" hidden><div class="paper-content">
+      <h2 id="invitation-heading" data-line><span data-noor-split="invite.blessing">With the blessings of </span><em data-noor-layer="letter-blessing-emphasis">Allah,</em></h2>
+      <p class="invitation-copy" data-line data-noor-bind="invite.text">We invite you to share in<br>the joy of our Nikah.</p>
+      <div class="couple-columns" data-line>
+        <div><h3><b data-noor-layer="letter-bride" data-noor-bind="couple.bride">Aaliyah</b><span data-noor-layer="letter-bride-surname" data-noor-bind="invite.brideSurname">Khan</span></h3><p data-noor-family="bride"><small data-noor-layer="letter-bride-label">DAUGHTER OF</small><b data-noor-layer="letter-bride-family" data-noor-bind="invite.brideFamily">Farah &amp; Imran Khan</b></p></div>
+        <div><h3><b data-noor-layer="letter-groom" data-noor-bind="couple.groom">Zayaan</b><span data-noor-layer="letter-groom-surname" data-noor-bind="invite.groomSurname">Siddiqui</span></h3><p data-noor-family="groom"><small data-noor-layer="letter-groom-label">SON OF</small><b data-noor-layer="letter-groom-family" data-noor-bind="invite.groomFamily">Sana &amp; Faisal Siddiqui</b></p></div>
+      </div>
+      <p class="invitation-dua" data-line>Your presence is a blessing.<br>Your duas, our greatest gift.</p>
+    </div></div>
+  </section>
+
+  <section class="vows chapter scene" id="promise" aria-labelledby="promise-heading">
+    <img class="vows-art" src="assets/nikah.webp" alt="The adult bride and groom face each other across a jasmine-decorated ivory jaali at their Nikah" loading="lazy" draggable="false">
+    <div class="vows-heading" data-reveal-group><p class="eyebrow" data-reveal>A PROMISE MADE WITH FAITH</p><h2 id="promise-heading" data-reveal><span data-noor-split="story.heading">Qubool </span><em data-noor-layer="promise-heading-emphasis">hai.</em></h2><p data-reveal data-noor-layer="promise-wording" data-noor-bind="story.text">Today. Tomorrow. All our days.</p><p data-reveal data-noor-layer="promise-ending" data-noor-bind="story.ending" hidden></p></div>
+    <div class="vow-whispers" data-reveal-group><p data-reveal><span data-noor-bind="couple.bride">Aaliyah</span><b data-noor-layer="promise-bride-vow">“Qubool hai.”</b></p><i aria-hidden="true">&</i><p data-reveal><span data-noor-bind="couple.groom">Zayaan</span><b data-noor-layer="promise-groom-vow">“Qubool hai.”</b></p></div>
+  </section>
+
+  <section class="date-scene chapter scene dark-scene" id="date" aria-labelledby="date-heading">
+    <div class="date-backdrop" aria-hidden="true"><img data-noor-art="date-backdrop" src="assets/opening-poster.webp" alt="" hidden></div>
+    <header class="section-heading" data-reveal-group><p class="eyebrow" data-reveal>A LITTLE RIBBON. A LIFETIME OF LOVE.</p><h2 id="date-heading" data-reveal><span data-noor-layer="date-heading-first">A date to</span> <em data-noor-layer="date-heading-second">keep.</em></h2></header>
+    <p class="date-instruction" id="date-instruction" data-noor-layer="date-instruction">Slide the pearl to the right,<br>or tap it to untie our date.</p>
+    <div class="date-keepsake" id="date-keepsake"><img data-noor-art="date-writing" src="assets/ivory-arch-paper.webp" alt="" hidden><img data-noor-art="date-leaf-left" src="assets/sapphire-silk.webp" alt="" hidden><img data-noor-art="date-leaf-right" src="assets/sapphire-silk.webp" alt="" hidden>
+      <div class="date-writing" aria-hidden="true"><span class="date-month" data-noor-bind="date.month">March</span><strong data-noor-bind="date.day">27</strong><span class="date-year" data-noor-bind="date.year">2027</span><span class="date-weekday" data-noor-bind="date.place">SATURDAY · HYDERABAD</span></div>
+      <div class="date-leaf date-left" aria-hidden="true"></div><div class="date-leaf date-right" aria-hidden="true"></div>
+      <div class="date-ribbon" aria-hidden="true"><img src="assets/gold-ribbon-v3.webp" alt="" draggable="false"></div>
+      <button class="date-pearl" id="date-pearl" type="button" aria-label="Slide the pearl right or activate to reveal our wedding date" aria-describedby="date-instruction"><img src="assets/pearl-clasp-v2.webp" alt="" draggable="false"><span class="date-hand" aria-hidden="true"><img src="assets/gesture-hand.svg" alt=""></span></button>
+    </div>
+    <button class="text-button" id="reveal-date" type="button">Or tap to reveal</button>
+    <div class="date-after" id="date-after" hidden><p class="date-wish">Let the beautiful days begin.</p><div class="countdown" aria-label="Countdown to our Nikah"><p><strong id="days">—</strong><span>days</span></p><i>·</i><p><strong id="hours">—</strong><span>hours</span></p><i>·</i><p><strong id="minutes">—</strong><span>minutes</span></p></div><button class="outline-button" data-calendar="wedding" type="button">Save our date</button></div>
+  </section>
+
+  <section class="celebrations chapter scene wall-scene dark-scene" id="celebrations" aria-labelledby="celebrations-heading">
+    <div class="scene-wall" aria-hidden="true"><div><img src="assets/ivory-courtyard.webp" alt="" loading="lazy"></div></div>
+    <header class="section-heading" data-reveal-group>
+      <p class="eyebrow" data-reveal data-noor-bind="date.celebrations">MARCH 2027 · HYDERABAD</p>
+      <h2 id="celebrations-heading" data-reveal><span data-noor-layer="celebrations-heading-first">The joy of</span><br><em data-noor-layer="celebrations-heading-second">coming together.</em></h2>
+      <p class="palace-gesture" data-reveal><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Scroll closer. A celebration awaits.</span></p>
+    </header>
+    <div class="palace-celebrations">
+      <article class="palace-occasion palace-mehndi" id="occasion-mehndi" aria-labelledby="mehndi-celebration-title">
+        <div class="jharokha-invitation" data-noor-ceremony="mehndi">
+          <div class="palace-surface">
+            <img class="ceremony-paper" src="assets/ivory-arch-paper.webp" alt="" aria-hidden="true" width="1024" height="1536" loading="eager" fetchpriority="low" draggable="false">
+            <div class="ceremony-details" id="mehndi-celebration-details">
+              <div class="ceremony-motif" data-ceremony-ink><img data-ea-event-field="photo" src="assets/ceremony-mehndi.webp" alt="Painted henna hand, lapis cuff, blue ceramic henna bowl and jasmine" width="512" height="512" loading="eager" fetchpriority="low" draggable="false"></div>
+              <h3 data-ea-event-name="0" id="mehndi-celebration-title" data-ceremony-ink tabindex="-1">Mehndi</h3>
+              <span class="ceremony-rule" data-ceremony-ink aria-hidden="true"></span>
+              <p class="ceremony-when" data-ceremony-ink><time data-ea-event-field="date" datetime="2027-03-26T17:00:00+05:30">Friday, 26 March 2027</time><span data-ea-event-field="time">5:00 PM</span></p>
+              <p class="ceremony-place" data-ceremony-ink data-ea-event-field="venue"></p><p class="ceremony-description" data-ceremony-ink data-ea-event-field="description" hidden></p>
+              <p class="ceremony-attire" data-ceremony-ink data-ea-event-field="dress">Saffron, ivory &amp; a little colour.</p>
+              <div class="ceremony-actions" data-ceremony-ink><button class="ceremony-calendar" data-ea-event-field="calendarLabel" data-calendar="mehndi" type="button">Save Mehndi</button><a class="ceremony-calendar noor-event-map" data-ea-event-field="mapLabel" target="_blank" rel="noopener noreferrer" hidden>Directions</a></div></div></div><div class="palace-doors" aria-hidden="true"><img data-noor-art="door-backing" src="assets/ivory-arch-paper.webp" alt="" hidden>
+            <span class="palace-door door-left"><img src="assets/ceremony-shutters.webp" alt="" width="768" height="1152" loading="eager" fetchpriority="low" draggable="false"></span>
+            <span class="palace-door door-right"><img src="assets/ceremony-shutters.webp" alt="" width="768" height="1152" loading="eager" fetchpriority="low" draggable="false"></span>
+          </div>
+          <button class="palace-open" type="button" aria-label="Open Mehndi invitation" aria-expanded="false" aria-controls="mehndi-celebration-details"><span class="palace-open-label" data-ea-event-field="doorLabel">Mehndi</span><span class="palace-open-cue"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Tap to open<br>or scroll closer</span></span></button>
+          <span class="jharokha-lantern" aria-hidden="true"><img src="assets/lantern-rest.webp" alt="" width="144" height="320" loading="eager" fetchpriority="low" draggable="false"></span>
+          <img class="jharokha-bough" src="assets/jasmine-bough.webp" alt="" aria-hidden="true" width="800" height="800" loading="lazy" draggable="false">
+        </div>
+      </article>
+      <article class="palace-occasion palace-nikah" id="occasion-nikah" aria-labelledby="nikah-celebration-title">
+        <div class="jharokha-invitation" data-noor-ceremony="nikah">
+          <div class="palace-surface">
+            <img class="ceremony-paper" src="assets/ivory-arch-paper.webp" alt="" aria-hidden="true" width="1024" height="1536" loading="eager" fetchpriority="low" draggable="false">
+            <div class="ceremony-details" id="nikah-celebration-details">
+              <div class="ceremony-motif" data-ceremony-ink><img data-ea-event-field="photo" src="assets/ceremony-nikah.webp" alt="Aaliyah and Zayaan seated facing each other with an ivory jaali" width="512" height="512" loading="eager" fetchpriority="low" draggable="false"></div>
+              <h3 data-ea-event-name="0" id="nikah-celebration-title" data-ceremony-ink tabindex="-1">Nikah</h3>
+              <span class="ceremony-rule" data-ceremony-ink aria-hidden="true"></span>
+              <p class="ceremony-when" data-ceremony-ink><time data-ea-event-field="date" datetime="2027-03-27T16:30:00+05:30">Saturday, 27 March 2027</time><span data-ea-event-field="time">4:30 PM</span></p>
+              <p class="ceremony-place" data-ceremony-ink data-ea-event-field="venue"></p><p class="ceremony-description" data-ceremony-ink data-ea-event-field="description" hidden></p>
+              <p class="ceremony-attire" data-ceremony-ink data-ea-event-field="dress">Traditional ivory &amp; gold.</p>
+              <div class="ceremony-actions" data-ceremony-ink><button class="ceremony-calendar" data-ea-event-field="calendarLabel" data-calendar="nikah" type="button">Save Nikah</button><a class="ceremony-calendar noor-event-map" data-ea-event-field="mapLabel" target="_blank" rel="noopener noreferrer" hidden>Directions</a></div></div></div><div class="palace-doors" aria-hidden="true"><img data-noor-art="door-backing" src="assets/ivory-arch-paper.webp" alt="" hidden>
+            <span class="palace-door door-left"><img src="assets/ceremony-shutters.webp" alt="" width="768" height="1152" loading="eager" fetchpriority="low" draggable="false"></span>
+            <span class="palace-door door-right"><img src="assets/ceremony-shutters.webp" alt="" width="768" height="1152" loading="eager" fetchpriority="low" draggable="false"></span>
+          </div>
+          <button class="palace-open" type="button" aria-label="Open Nikah invitation" aria-expanded="false" aria-controls="nikah-celebration-details"><span class="palace-open-label" data-ea-event-field="doorLabel">Nikah</span><span class="palace-open-cue"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Tap to open<br>or scroll closer</span></span></button>
+          <span class="jharokha-lantern" aria-hidden="true"><img src="assets/lantern-rest.webp" alt="" width="144" height="320" loading="eager" fetchpriority="low" draggable="false"></span>
+          <img class="jharokha-bough" src="assets/jasmine-bough.webp" alt="" aria-hidden="true" width="800" height="800" loading="lazy" draggable="false">
+        </div>
+      </article>
+      <article class="palace-occasion palace-walima" id="occasion-walima" aria-labelledby="walima-celebration-title">
+        <div class="jharokha-invitation" data-noor-ceremony="walima">
+          <div class="palace-surface">
+            <img class="ceremony-paper" src="assets/ivory-arch-paper.webp" alt="" aria-hidden="true" width="1024" height="1536" loading="eager" fetchpriority="low" draggable="false">
+            <div class="ceremony-details" id="walima-celebration-details">
+              <div class="ceremony-motif" data-ceremony-ink><img data-ea-event-field="photo" src="assets/ceremony-walima.webp" alt="A painted lapis-and-gold lantern, candleholders, pearls and jasmine" width="512" height="512" loading="eager" fetchpriority="low" draggable="false"></div>
+              <h3 data-ea-event-name="0" id="walima-celebration-title" data-ceremony-ink tabindex="-1">Walima</h3>
+              <span class="ceremony-rule" data-ceremony-ink aria-hidden="true"></span>
+              <p class="ceremony-when" data-ceremony-ink><time data-ea-event-field="date" datetime="2027-03-27T20:00:00+05:30">Saturday, 27 March 2027</time><span data-ea-event-field="time">8:00 PM</span></p>
+              <p class="ceremony-place" data-ceremony-ink data-ea-event-field="venue"></p><p class="ceremony-description" data-ceremony-ink data-ea-event-field="description" hidden></p>
+              <p class="ceremony-attire" data-ceremony-ink data-ea-event-field="dress">Jewel tones, warm lights.</p>
+              <div class="ceremony-actions" data-ceremony-ink><button class="ceremony-calendar" data-ea-event-field="calendarLabel" data-calendar="walima" type="button">Save Walima</button><a class="ceremony-calendar noor-event-map" data-ea-event-field="mapLabel" target="_blank" rel="noopener noreferrer" hidden>Directions</a></div></div></div><div class="palace-doors" aria-hidden="true"><img data-noor-art="door-backing" src="assets/ivory-arch-paper.webp" alt="" hidden>
+            <span class="palace-door door-left"><img src="assets/ceremony-shutters.webp" alt="" width="768" height="1152" loading="eager" fetchpriority="low" draggable="false"></span>
+            <span class="palace-door door-right"><img src="assets/ceremony-shutters.webp" alt="" width="768" height="1152" loading="eager" fetchpriority="low" draggable="false"></span>
+          </div>
+          <button class="palace-open" type="button" aria-label="Open Walima invitation" aria-expanded="false" aria-controls="walima-celebration-details"><span class="palace-open-label" data-ea-event-field="doorLabel">Walima</span><span class="palace-open-cue"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Tap to open<br>or scroll closer</span></span></button>
+          <span class="jharokha-lantern" aria-hidden="true"><img src="assets/lantern-rest.webp" alt="" width="144" height="320" loading="eager" fetchpriority="low" draggable="false"></span>
+          <img class="jharokha-bough" src="assets/jasmine-bough.webp" alt="" aria-hidden="true" width="800" height="800" loading="lazy" draggable="false">
+        </div>
+      </article>
+    </div>
+    <p class="palace-signoff" data-reveal>With you, every celebration shines.</p>
+  </section>
+
+  <section class="memories chapter scene wall-scene" id="moments" aria-labelledby="moments-heading">
+    <div class="scene-wall" aria-hidden="true"><div><img src="assets/ivory-courtyard.webp" alt="" loading="lazy"></div></div>
+    <header class="section-heading" data-reveal-group><p class="eyebrow" data-reveal>A LITTLE COLOUR. A LITTLE MAGIC.</p><h2 id="moments-heading" data-reveal><span data-noor-layer="photos-heading-first">Moments,</span><br><em data-noor-layer="photos-heading-second">made forever.</em></h2></header>
+    <div class="gallery-mat motion-object"><img data-noor-art="gallery-mat" src="assets/ivory-arch-paper.webp" alt="" hidden><button class="gallery-photo portrait-selected" id="gallery-photo" type="button" aria-label="Enlarge the couple's palace portrait"><img id="gallery-image" data-noor-photo="0" src="assets/palace-portrait.webp" alt="Wedding portrait in the ivory palace courtyard" loading="lazy" draggable="false"><img data-noor-photo="1" src="assets/mehndi.webp" alt="A Mehndi memory" loading="lazy" draggable="false" hidden><img data-noor-photo="2" src="assets/nikah.webp" alt="A Nikah memory" loading="lazy" draggable="false" hidden></button></div>
+    <p class="gallery-caption" id="gallery-caption"><span data-noor-caption="0">Where our forever begins.</span><span data-noor-caption="1" hidden>A little colour. A lot of laughter.</span><span data-noor-caption="2" hidden>A promise, made with faith.</span></p><nav class="photo-choices" aria-label="Choose a wedding photograph"><button type="button" data-photo="0" aria-label="Show photograph 1" aria-pressed="true">1</button><button type="button" data-photo="1" aria-label="Show photograph 2" aria-pressed="false">2</button><button type="button" data-photo="2" aria-label="Show photograph 3" aria-pressed="false">3</button></nav>
+
+    <p class="photo-hint">Swipe photographs · tap to enlarge.</p>
+  </section>
+
+  <section class="venue chapter scene dark-scene" id="venue" aria-labelledby="venue-heading">
+    <div class="venue-view motion-object"><img src="assets/walima.webp" alt="An illustrative ivory palace courtyard at blue hour, with lanterns, jasmine and a reflecting pool" loading="lazy"><div class="venue-title" data-reveal-group><p class="eyebrow" data-reveal>UNDER THE SAME BEAUTIFUL SKY</p><h2 id="venue-heading" data-reveal><span data-noor-split="venue.name">The Ivory </span><em data-noor-layer="venue-name-emphasis">Pavilion</em></h2><p data-noor-layer="venue-city" data-noor-bind="venue.city" data-reveal>Hyderabad, Telangana</p></div></div>
+    <div class="arrival-note" data-reveal-group><img data-noor-art="arrival-note" src="assets/walima.webp" alt="" hidden><h3 data-reveal><span data-noor-layer="venue-arrival-heading-first">A little early.</span><br><em data-noor-layer="venue-arrival-heading-second">A little longer.</em></h3><p data-noor-layer="venue-note" data-noor-bind="venue.note" data-reveal></p><a class="outline-button" data-reveal id="venue-map" target="_blank" rel="noopener noreferrer">Directions</a><p data-noor-layer="venue-address" data-noor-bind="venue.address" data-reveal></p></div>
+
+  </section>
+
+  <section class="ea-guest-guide wedding-attire attire chapter scene dark-scene" id="attire" data-style-theme="palace" data-guide-layout="grid" aria-labelledby="style-heading">
+  <header class="style-intro" data-style-reveal>
+    <div class="ea-guest-guide-visual">
+      <figure class="style-wardrobe ea-guest-guide-scene">
+        <img src="assets/walima.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      </figure>
+      <img class="style-bough ea-guest-guide-accent" src="assets/jasmine-bough.webp" alt="" aria-hidden="true" width="720" height="720" loading="lazy" decoding="async">
+      <img class="style-bough far ea-guest-guide-accent ea-guest-guide-accent--far" src="assets/lantern-rest.webp" alt="" aria-hidden="true" width="144" height="320" loading="lazy" decoding="async">
+    </div>
+    <p class="style-kicker"></p>
+    <h2 id="style-heading"><span data-noor-layer="attire-heading-first">Guest</span> <em data-noor-layer="attire-heading-second">guide</em></h2>
+    <p><span data-noor-layer="attire-intro"></span></p>
+  </header>
+  <div class="ea-guest-guide-cards">
+    <article class="ea-guest-card" data-ea-guest-card>
+      <h3 data-noor-layer="guest-guide-dress">Dress code</h3>
+      <p class="noor-attire-guidance" data-ea-guest-content data-noor-bind="details.attire"></p>
+    </article>
+    <article class="ea-guest-card" data-ea-guest-card>
+      <h3 data-noor-layer="guest-guide-venue">Venue</h3>
+      <p data-ea-guest-content data-ea-guest-venue hidden></p>
+    </article>
+    <article class="ea-guest-card" data-ea-guest-card>
+      <h3 data-noor-layer="guest-guide-arrival">Arrival</h3>
+      <p data-ea-guest-content data-noor-layer="venue-arrival-note" data-noor-bind="details.arrival"></p>
+    </article>
+    <div class="guest-notes"><article class="ea-guest-card" data-ea-guest-note data-noor-detail="family"><h3>With our families</h3><p>Our families look forward to welcoming you.</p></article><article class="ea-guest-card" data-ea-guest-note data-noor-detail="stay" hidden><h3>Where to stay</h3><p data-noor-bind="details.stay"></p></article><article class="ea-guest-card" data-ea-guest-note data-noor-detail="gifts" hidden><h3>Gifts and blessings</h3><p data-noor-bind="details.gifts"></p></article></div>
+  </div>
+  <footer><p class="style-ending" data-style-reveal><span data-noor-layer="attire-ending"></span></p></footer>
+</section>
+
+<section class="reply chapter scene wall-scene" id="reply" aria-labelledby="reply-heading">
+    <div class="scene-wall" aria-hidden="true"><div><img src="assets/ivory-courtyard.webp" alt="" loading="lazy"></div></div>
+    <header class="section-heading" data-reveal-group><p class="eyebrow" data-reveal>YOUR PRESENCE IS OUR HAPPINESS</p><h2 id="reply-heading" data-reveal><span data-noor-split="rsvp.heading">Come for the love. </span><em data-noor-layer="rsvp-heading-emphasis">Stay for the joy.</em></h2><p data-noor-layer="rsvp-intro" data-noor-bind="rsvp.subtext" data-reveal>We would love to save you a place.</p><p data-noor-layer="rsvp-deadline" data-noor-bind="rsvp.formattedDeadline" data-reveal hidden></p></header>
+    <form id="reply-form" class="reply-form">
+      <div class="reply-field" data-reveal><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"></div>
+      <fieldset data-reveal><legend>Will you be joining us?</legend><label><input type="radio" name="attendance" value="yes" checked><span>With joy, yes</span></label><label><input type="radio" name="attendance" value="no"><span>With duas from afar</span></label></fieldset>
+      <div class="reply-field" data-reveal><label for="guest-count">Number of guests, including you</label><select id="guest-count" name="guests"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></div>
+      <div class="reply-field" data-reveal><label for="guest-note">A little note or a dua</label><textarea id="guest-note" name="note" rows="3" maxlength="800" placeholder="Something from the heart…"></textarea></div>
+      <fieldset id="reply-events" data-reveal hidden><legend>Which celebrations will you join? (Optional)</legend><div id="reply-event-choices"></div></fieldset><button class="reply-save" type="submit" data-reveal>Send my reply</button><p id="reply-status" role="status"></p><p class="preview-notice" data-reveal>Your reply goes privately to the couple.</p>
+    </form>
+  </section>
+
+  <footer class="farewell chapter scene dark-scene" id="with-love"><div data-reveal-group><p class="eyebrow" data-reveal>WITH LOVE &amp; GRATEFUL HEARTS</p><p class="farewell-names" data-reveal><span data-noor-layer="closing-bride" data-noor-bind="couple.bride">Aaliyah</span> <i data-noor-layer="closing-separator">&amp;</i> <span data-noor-layer="closing-groom" data-noor-bind="couple.groom">Zayaan</span></p><p class="farewell-copy" data-reveal data-noor-bind="closing.line">We cannot wait to celebrate with you.</p><p class="farewell-date" data-reveal data-noor-bind="date.farewell">27 · 03 · 2027</p><button class="replay text-button" type="button" data-reveal>Experience the beginning again</button></div><p class="sample-notice">An original sample invitation. Names, families, dates,<br>venues and people depicted are fictional.</p></footer>
+</main>
+</div>
+
+<div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Turn the pearl seal to enter Noor Mahal">
+  <div class="intro-cinema" id="intro-cinema"><img id="opening-poster" src="assets/opening-poster.webp" alt="" hidden><video class="opening-film" id="opening-film" preload="auto" muted playsinline poster="assets/opening-poster.webp" aria-hidden="true" data-ea-required-art><source src="assets/noor-iris.mp4" type="video/mp4"></video><button class="pearl-seal" id="open-seal" type="button" aria-label="Turn the pearl seal clockwise or activate to enter the invitation" aria-describedby="opening-cue"><span class="turn-hand" aria-hidden="true"><img src="assets/gesture-hand.svg" alt=""></span></button></div>
+  <div class="opening-brand"><div class="opening-portrait" aria-hidden="true"><img src="assets/palace-portrait-back.webp" alt="" draggable="false"></div><p class="eyebrow">THE WEDDING CELEBRATION OF</p><p class="opening-names"><span data-noor-layer="opening-bride" data-noor-bind="couple.bride">Aaliyah</span> <i data-noor-layer="opening-separator">&amp;</i> <span data-noor-layer="opening-groom" data-noor-bind="couple.groom">Zayaan</span></p></div>
+  <div class="opening-cue" id="opening-cue"><p>A little turn. A beautiful beginning.</p><span>Turn the pearl clockwise, or tap to enter</span></div>
+  <button class="skip-opening" id="skip-opening" type="button">Skip opening</button><p class="loading-note" id="loading-note" role="status"></p>
+</div>
+<div class="guest-controls" aria-label="Invitation controls"><button id="contents-open" type="button" aria-label="Contents" aria-haspopup="dialog"><span class="menu-lines" aria-hidden="true"></span></button></div>
+<dialog id="contents"><button class="dialog-close" type="button" aria-label="Close contents">×</button><p class="eyebrow">THE WEDDING OF</p><p class="contents-names"><span data-noor-layer="contents-bride" data-noor-bind="couple.bride">Aaliyah</span> <i data-noor-layer="contents-separator">&amp;</i> <span data-noor-layer="contents-groom" data-noor-bind="couple.groom">Zayaan</span></p><nav aria-label="Invitation chapters"><a href="#welcome">The beginning</a><a href="#invitation">An invitation</a><a href="#promise">Our promise</a><a href="#date">A date to keep</a><a href="#celebrations">The celebrations</a><a href="#moments">Our moments</a><a href="#venue">Venue &amp; guest notes</a><a href="#attire">Guest guide</a><a href="#reply">Your reply</a><a href="#with-love">With love</a></nav><div class="menu-options"><button id="sound" data-sound type="button" aria-pressed="false">Sound off</button><button class="replay" type="button">Replay opening</button><label><input id="gentle-motion" type="checkbox">Gentle motion</label></div></dialog>
+<dialog id="photo-dialog"><button class="dialog-close" type="button" aria-label="Close photograph">×</button><img id="large-photo" alt=""><p id="photo-caption"></p></dialog>
+<audio id="ambience" src="assets/pearl-chimes.mp3" loop preload="none"></audio><canvas id="celebration" hidden aria-hidden="true"></canvas><p id="announcement" class="sr-only" role="status"></p>
+<noscript><style>.experience,.opening,.guest-controls{display:none!important}</style><p class="noscript-note">Enable JavaScript to open this wedding invitation.</p></noscript>
+</body></html>

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EverAfter//Phulkari Haveli Sample//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:phulkari-jaggo-20270220@everafter.example
+DTSTAMP:20261130T000000Z
+DTSTART:20270219T133000Z
+DTEND:20270219T160000Z
+SUMMARY:Meher and Arjan - Jaggo
+LOCATION:The Haveli Terrace\, Patiala - illustrative venue
+DESCRIPTION:Sample invitation. Final timings and addresses must be confirm
+ ed by the families.
+END:VEVENT
+END:VCALENDAR

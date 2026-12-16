@@ -1,0 +1,6 @@
+@font-face{font-family:"Great Vibes";font-style:normal;font-weight:400;font-display:swap;src:url("./assets/great-vibes.ttf") format("truetype");}
+
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url('./assets/playfair-variable-v4.woff2') format('woff2');}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url('./assets/cinzel-variable-v4.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/cormorant-variable-v4.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('./assets/inter-variable-v4.woff2') format('woff2');}

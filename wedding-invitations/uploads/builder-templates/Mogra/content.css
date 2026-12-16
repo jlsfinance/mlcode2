@@ -1,0 +1,71 @@
+/* The envelope and portrait have fixed frames. The letter and following
+   chapters can grow with the memories, names and directions typed by a family. */
+.mg-lines { white-space: pre-line; }
+#flap .address > *, #card > p, #title > *, #invite .page > :is(p,h2),
+#venue .info, #attire .guest-notes, #farewell > :is(h2,p), #menu nav a, .scene header {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#flap .address h1, #card .names, #title .names, #invite .names, #farewell .names {
+  font-family: Vibes,Tiro,cursive;
+}
+#flap .address h1 { font-size: calc(min(15.4cqw,8.65cqh) * var(--mg-fit,1)); }
+#flap .address .caps { font-size: calc(clamp(12px,min(3.65cqw,2.2cqh),20px) * var(--mg-fit,1)); }
+#card > p { max-width: 87%; }
+#card .names { font-size: calc(min(10.6cqw,6cqh) * var(--mg-fit,1)); }
+#card.mg-compact .deity { width: min(27cqw,14cqh); }
+#card.mg-compact .dev { font-size: min(4cqw,2.3cqh); }
+#card.mg-compact .wish { font-size: min(4.35cqw,2.35cqh); }
+#card.mg-compact .caps { font-size: min(3.1cqw,1.55cqh); }
+#card.mg-compact .divider { margin-block: 1.4cqh; }
+#title .names { font-size: calc(min(20vw,10svh) * var(--mg-fit,1)); }
+#title .place { font-size: calc(clamp(21px,3svh,32px) * var(--mg-fit,1)); }
+#title.mg-compact .caps { font-size: min(3.1vw,1.9svh); letter-spacing: .06em; }
+#title.mg-compact .place { font-size: min(3.85vw,2.1svh); }
+#title.mg-compact .names { margin-block: .65svh; }
+#farewell .names { font-size: calc(clamp(39px,10vw,86px) * var(--mg-fit,1)); }
+#rsvp [data-deadline] { display: block; }
+#attire .guest-notes:not([data-notes="4"]) svg,
+#attire .guest-notes:not([data-notes="4"]) dl::before,
+#attire .guest-notes:not([data-notes="4"]) dl::after { display: none; }
+#attire .guest-notes:not([data-notes="4"]) dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#attire .guest-notes:not([data-notes="4"]) dl > div { flex: 1 1 50%; }
+#attire .guest-notes:not([data-notes="4"]) dd { max-width: 24em; }
+@media (max-width:365px) {
+  #title .names { font-size: calc(min(20vw,9svh) * var(--mg-fit,1)); }
+}
+@media (min-aspect-ratio:10/9) {
+  #title .names { font-size: calc(min(10vw,13svh) * var(--mg-fit,1)); }
+  #title .place { font-size: calc(clamp(21px,3.8svh,36px) * var(--mg-fit,1)); }
+}
+@media (min-aspect-ratio:7/10) and (max-aspect-ratio:10/9) {
+  #title .names { font-size: calc(min(10vw,8.3svh) * var(--mg-fit,1)); }
+}
+@media (min-aspect-ratio:9/10) and (max-aspect-ratio:10/9) {
+  #title .names { font-size: calc(7.5svh * var(--mg-fit,1)); }
+  #title .place { font-size: calc(2.55svh * var(--mg-fit,1)); }
+}
+@media (max-height:515px) {
+  #flap .address .caps { font-size: calc(2.25cqh * var(--mg-fit,1)); }
+}
+@media (max-height:500px) and (orientation:landscape) {
+  #flap .address h1 { font-size: calc(min(15cqw,9.6cqh) * var(--mg-fit,1)); }
+  #title .names { font-size: calc(12svh * var(--mg-fit,1)); }
+}
+#flap .address h1.mg-spaced, #title .names.mg-spaced,
+#card .names.mg-spaced, #invite .names.mg-spaced, #farewell .names.mg-spaced { line-height: 1.25; }
+#flap .address h1.mg-spaced i, #title .names.mg-spaced i {
+  margin-block: .12em .26em;
+  font-size: .5em;
+}
+#title.mg-dense .caps { font-size: min(2.8vw,1.7svh); }
+#title.mg-dense .place { font-size: min(3.1vw,1.85svh); }
+@media (max-aspect-ratio:7/10) {
+  #title.mg-dense { top: 2%; height: 43%; }
+}

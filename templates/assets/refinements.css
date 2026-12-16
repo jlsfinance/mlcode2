@@ -1,0 +1,29 @@
+/* Garden light carries the portrait into the invitation without a hard edge. */
+.hero::before{content:'';position:absolute;z-index:7;inset:auto 0 0;height:144px;pointer-events:none;background:linear-gradient(180deg,#f4ebd800 0%,#f4ebd812 22%,#f4ebd847 42%,#f4ebd89e 66%,#f4ebd8e8 86%,#f4ebd8 100%)}
+.hero-heading-layer{position:absolute;inset:0;z-index:3;opacity:calc(1 - var(--hero-away,0) * .65);transform:translateY(calc(var(--hero-away,0) * -24px));pointer-events:none}
+.hero-art{scale:calc(1.025 + var(--hero-away,0) * .055);transform-origin:50% 64%}
+.hero-date{z-index:9;bottom:calc(90px + 8dvh)}
+.discover{z-index:9;bottom:74px;min-height:58px;padding:8px 17px 7px;gap:2px;border:1px solid #cec1a87a;border-radius:36px;background:#f6eddce8;box-shadow:0 3px 12px #23311c17;color:#425033;font-size:14px;line-height:1.4}
+.discover>img{width:15px;height:20px;filter:none}
+.gallery-gesture{margin-top:31px;font-size:14px;max-width:350px}
+.scroll-open:focus-visible{opacity:1!important;background:#f8efd9f5}
+
+/* Frame the Guest Guide artwork in the garden chapter. */
+.attire{padding-bottom:69px;background:#f4ebd8;container-type:inline-size}
+.attire>.section-heading{padding-bottom:28px}
+.attire .section-heading>.eyebrow{font-size:14px;letter-spacing:.05em}
+.attire .section-heading>h2{font-size:clamp(39px,11.6cqw,62px)}
+.attire .section-heading>p:not(.eyebrow){font-size:23px;color:#73745e}
+.wardrobe{position:relative;z-index:4;width:calc(100% - 44px);max-width:462px;aspect-ratio:3/2;margin:auto;overflow:hidden;border-radius:48% 48% 4px 4px / 16% 16% 4px 4px;border:1px solid #ad976c78;box-shadow:0 9px 21px #4f43231c;background:#d5c8a9}
+.wardrobe>img{width:100%;height:100%;object-fit:cover;scale:1.035;animation:wardrobe-light 15s ease-in-out infinite alternate;animation-play-state:paused}
+.attire.in-view .wardrobe>img{animation-play-state:running}
+.wardrobe::after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#29301b8c);pointer-events:none}
+.wardrobe>span{position:absolute;z-index:2;left:12px;right:12px;bottom:16px;text-align:center;font:14px/1.6 Manrope,sans-serif;color:#f8edcd;letter-spacing:.10em}
+.attire-note{position:relative;z-index:4;text-align:center;margin:31px 24px 0;font:italic 23px/1.4 'Cormorant Garamond',serif;color:#7f785c}
+.attire>.garden-world{mask-image:linear-gradient(90deg,#000,transparent 7%,transparent 93%,#000)}
+@keyframes wardrobe-light{from{transform:scale(1) translateY(0)}to{transform:scale(1.035) translateY(-2px)}}
+.gentle .hero-heading-layer{opacity:1;transform:none}
+.gentle .hero-art{scale:1.025}
+@media(max-width:350px){.hero::before{height:130px}.hero-date{bottom:calc(91px + 8dvh)}.discover{bottom:70px;font-size:14px}.wardrobe{width:calc(100% - 36px)}.wardrobe>span{font-size:14px;letter-spacing:.045em}.attire-note{font-size:22px}.gallery-gesture{margin-top:24px}}
+@media(orientation:landscape) and (max-height:560px){.hero::before{height:65px}.hero-date{bottom:80px;left:7%}.discover{left:25%;bottom:14px;min-height:44px;font-size:14px;flex-direction:row;gap:7px;padding:7px 13px}.discover>img{height:21px;width:16px}.hero-heading-layer{transform:translateY(calc(var(--hero-away,0) * -12px))}.attire .section-heading{padding-top:48px}.wardrobe{max-width:435px;aspect-ratio:2/1}}
+@media(prefers-reduced-motion:reduce){.hero-heading-layer{opacity:1;transform:none}.hero-art{scale:1.025}.wardrobe>img{animation:none}}

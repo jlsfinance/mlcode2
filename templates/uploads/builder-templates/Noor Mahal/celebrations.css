@@ -1,0 +1,67 @@
+/* Noor Mahal's palace windows: original painted shutters over live invitations. */
+.celebrations{background:#132b46;padding-bottom:68px;container-type:inline-size}
+.celebrations>.scene-wall{opacity:.10}
+.celebrations>.scene-wall img{filter:saturate(.6) brightness(.65)}
+.celebrations>.section-heading{padding:64px 24px 33px}
+.celebrations .section-heading>.eyebrow{font-size:14px;letter-spacing:.05em;color:#d6bd93;margin-bottom:19px}
+.celebrations .section-heading>h2{font-size:clamp(38px,10.8cqw,58px);line-height:1.08;color:#fff1d8}
+.celebrations .section-heading>h2>em{color:#d4b77c}
+.celebrations .section-heading>.palace-gesture{display:flex;align-items:center;justify-content:center;gap:9px;font:14px/1.5 Manrope,sans-serif;color:#dfcfb3;margin-top:23px}
+.palace-gesture>img{width:18px;height:24px;filter:brightness(1.9);animation:palace-beckon 2.8s ease-in-out infinite;animation-play-state:paused}
+.celebrations.in-view .palace-gesture>img{animation-play-state:running}
+.palace-celebrations{position:relative;z-index:4}
+.palace-occasion{position:relative;padding:22px 0 65px;scroll-margin-top:24px}
+.palace-occasion:not(:last-child)::after{content:'';position:absolute;left:calc(50% - 9px);bottom:9px;width:18px;height:25px;background:url('assets/jasmine-petal-v2.webp') center/contain no-repeat;rotate:-24deg;opacity:.7}
+.jharokha-invitation{position:relative;width:calc(100% - 32px);max-width:360px;aspect-ratio:2/3;margin:0 auto;perspective:1400px;isolation:isolate;filter:drop-shadow(0 14px 18px #06152755);transform:translateY(var(--palace-rise,0px))}
+.palace-surface{position:absolute;inset:0;z-index:1;transform:scale(var(--palace-scale,1));transform-origin:50% 60%}
+.ceremony-paper{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ceremony-details{position:absolute;inset:14% 12% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2d4562}
+.ceremony-details>[data-ceremony-ink]{flex-shrink:0}
+.ceremony-motif{width:clamp(88px,27cqw,112px);aspect-ratio:1;margin:0 auto 7px}
+.ceremony-motif>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #72542b1b);animation:palace-miniature 5.8s ease-in-out infinite;animation-play-state:paused;transform-origin:50% 85%}
+.palace-nikah .ceremony-motif{width:clamp(100px,32cqw,134px);margin-bottom:4px}
+.ceremony-details>h3{font:400 clamp(46px,14cqw,60px)/1.12 'Great Vibes',cursive;color:#345379;padding:3px 4px 0}
+.ceremony-details>h3:focus{outline:none}
+.ceremony-rule{position:relative;display:block;width:68px;height:15px;flex:none;background:linear-gradient(90deg,transparent,#af8c50,transparent) center/100% 1px no-repeat}
+.ceremony-rule::after{content:'';position:absolute;left:31px;top:5px;width:5px;height:5px;rotate:45deg;background:#b69353;border:1px solid #fbf2df}
+.ceremony-when{font:14px/1.55 Manrope,sans-serif;color:#5c6571;white-space:nowrap}
+.ceremony-when>time{display:block}
+.ceremony-when>span{display:block;color:#9b784a;margin-top:3px;letter-spacing:.05em}
+.ceremony-place{font:500 23px/1.2 'Cormorant Garamond',serif;color:#304c6e;margin-top:10px}
+.ceremony-attire{font:italic 19px/1.25 'Cormorant Garamond',serif;color:#8d7654;margin-top:6px}
+.ceremony-calendar{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 2px 7px;border-bottom:1px solid #a58b5f80;background:none;font:14px/1.4 Manrope,sans-serif;color:#405b78;margin-top:6px}
+.palace-doors{display:none;position:absolute;inset:0;z-index:3;perspective:1100px;mask-image:url('assets/ivory-arch-paper.webp');mask-mode:alpha;mask-repeat:no-repeat;mask-position:center;mask-size:contain;pointer-events:none;opacity:var(--doors-alpha,1)}
+.ceremonies-ready .palace-doors{display:block}
+.palace-door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;backface-visibility:hidden;filter:brightness(var(--door-light,1));box-shadow:0 0 12px #071c3440}
+.door-left{left:0;transform-origin:0 50%;transform:rotateY(var(--door-left,0deg))}
+.door-right{right:0;transform-origin:100% 50%;transform:rotateY(var(--door-right,0deg))}
+.palace-door>img{position:absolute;top:0;left:0;width:200%;height:100%;object-fit:contain;max-width:none;pointer-events:none}
+.door-right>img{left:-100%}
+.palace-open{display:none;position:absolute;inset:0;z-index:5;width:100%;height:100%;background:none;color:#fff1d5;pointer-events:auto}
+.ceremonies-ready .palace-open{display:block}
+.palace-open-label{position:absolute;left:14%;right:14%;top:31%;display:block;padding:9px 10px 4px;background:#102c48e8;border:1px solid #c4a56c8a;border-radius:45% 45% 12% 12% / 18% 18% 8% 8%;font:400 clamp(43px,13.5cqw,58px)/1.2 'Great Vibes',cursive;color:#fae4b6;box-shadow:0 4px 10px #071c3444}
+.palace-open-cue{position:absolute;left:13%;right:13%;top:72%;display:flex;align-items:center;justify-content:center;gap:9px;font:14px/1.5 Manrope,sans-serif;color:#f5e4c8;text-shadow:0 1px 7px #071b30}
+.palace-open-cue>img{width:20px;height:27px;filter:brightness(1.9);animation:palace-beckon 2.5s ease-in-out infinite;animation-play-state:paused}
+.jharokha-invitation.is-near .palace-open-cue>img{animation-play-state:running}
+.palace-open:focus-visible{outline-offset:4px;border-radius:5px}
+.jharokha-lantern{position:absolute;z-index:2;left:-15px;top:22%;width:42px;pointer-events:none;filter:drop-shadow(0 3px 8px #e8b35c38)}
+.jharokha-lantern>img{width:100%;height:auto}
+.jharokha-bough{position:absolute;z-index:0;right:-23px;bottom:-4%;width:98px;height:auto;max-width:none;transform-origin:22% 12%;transform:rotate(9deg);opacity:.72;animation:palace-jasmine 9s ease-in-out infinite;animation-play-state:paused;pointer-events:none}
+.palace-nikah .jharokha-bough{right:auto;left:-23px;scale:-1 1;animation-delay:-3s}
+.palace-nikah .jharokha-lantern{left:auto;right:-14px;top:28%;width:37px}
+.palace-walima .jharokha-bough{animation-delay:-5s}
+.jharokha-invitation.is-near.window-open .ceremony-motif>img,.jharokha-invitation.is-near .jharokha-bough{animation-play-state:running}
+.ceremonies-ready [data-ceremony-ink]{opacity:var(--ceremony-ink,1);transform:translateY(var(--ceremony-ink-y,0px));clip-path:inset(0 0 var(--ceremony-ink-clip,0%) 0)}
+.window-open .palace-doors{visibility:hidden}
+.palace-signoff{position:relative;z-index:4;text-align:center;padding:0 24px;font:400 29px/1.5 'Great Vibes',cursive;color:#ddc38d}
+@keyframes palace-beckon{0%,100%{transform:translateY(3px) rotate(-6deg);opacity:.65}50%{transform:translateY(-3px) rotate(5deg);opacity:1}}
+@keyframes palace-miniature{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-3px) rotate(.7deg)}}
+@keyframes palace-jasmine{0%,100%{transform:rotate(9deg)}50%{transform:rotate(15deg)}}
+.gentle .palace-doors,.gentle .palace-open{display:none!important}
+.gentle .palace-surface,.gentle .jharokha-invitation{transform:none!important}
+.gentle [data-ceremony-ink]{opacity:1!important;transform:none!important;clip-path:none!important}
+.ceremony-review .ceremony-motif>img,.ceremony-review .jharokha-bough,.ceremony-review .palace-open-cue>img,.ceremony-review .ambient *{animation:none!important}
+@media(max-width:350px){.celebrations>.section-heading{padding-top:48px;padding-bottom:27px}.celebrations .section-heading>h2{font-size:36px}.celebrations .section-heading>.eyebrow{font-size:14px;letter-spacing:.03em;margin-bottom:17px}.celebrations .section-heading>.palace-gesture{font-size:14px;gap:7px;margin-top:19px}.ceremony-details>h3{font-size:44px;line-height:1.12}.palace-nikah .ceremony-motif{width:96px}.ceremony-motif{margin-bottom:4px}.ceremony-place{font-size:22px;margin-top:8px}.ceremony-attire{font-size:18px;margin-top:5px}.ceremony-calendar{margin-top:4px}.ceremony-rule{height:13px}.jharokha-lantern{width:36px;left:-10px}.palace-nikah .jharokha-lantern{width:34px;right:-10px}.jharokha-bough{width:82px;right:-17px}.palace-nikah .jharokha-bough{left:-17px}.palace-open-label{font-size:43px}.palace-open-cue{gap:7px}}
+@media(orientation:landscape) and (max-height:560px){.jharokha-invitation{width:calc(100% - 64px);max-width:560px;height:320px;aspect-ratio:auto;filter:none}.palace-surface{transform:none!important}.ceremony-paper{width:36%;height:100%;filter:drop-shadow(0 7px 12px #07182d55)}.palace-doors{right:auto;width:36%;height:100%}.palace-open{right:auto;width:36%;height:100%}.palace-open-label{left:9%;right:9%;font-size:36px;top:32%;padding:7px 4px 2px}.palace-open-cue{left:9%;right:9%;top:68%;gap:6px;font-size:14px}.palace-open-cue>img{width:17px;height:23px}.ceremony-details{inset:8% 0 8%;padding-right:15px;display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto 13px auto auto auto auto;column-gap:18px;justify-items:center;align-content:center}.ceremony-details>*:not(.ceremony-motif){grid-column:2}.ceremony-motif,.palace-nikah .ceremony-motif{grid-column:1;grid-row:1/7;width:124px;max-width:88%;margin:0;align-self:center}.ceremony-details>h3{font-size:43px;line-height:1.12;color:#f5dfb7;padding-top:0}.ceremony-rule{height:13px}.ceremony-rule::after{border-color:#132b46}.ceremony-when{font-size:14px;color:#e5dac5;line-height:1.5}.ceremony-when>span{color:#d7b779}.ceremony-place{font-size:23px;line-height:1.12;margin-top:9px;color:#fff0d4}.ceremony-attire{font-size:18px;line-height:1.2;margin-top:6px;color:#d7c49f}.ceremony-calendar{color:#f0dfbf;border-color:#c4a66f85;margin-top:3px;min-height:44px}.jharokha-bough{right:auto;left:calc(36% - 39px);bottom:-3%;width:79px}.palace-nikah .jharokha-bough{left:-14px}.jharokha-lantern{width:36px;left:-13px;top:24%}.palace-nikah .jharokha-lantern{left:calc(36% - 24px);right:auto;width:33px}.palace-occasion{padding-bottom:57px}}
+@media(prefers-reduced-motion:reduce){.palace-doors,.palace-open{display:none!important}.palace-surface,.jharokha-invitation{transform:none!important}[data-ceremony-ink]{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important}}
+

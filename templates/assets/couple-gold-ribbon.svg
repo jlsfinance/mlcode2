@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 64" fill="none">
+  <defs>
+    <linearGradient id="front" x1="3" y1="0" x2="16" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#83551e"/>
+      <stop offset=".23" stop-color="#d6a344"/>
+      <stop offset=".45" stop-color="#fff4cf"/>
+      <stop offset=".58" stop-color="#f3cf78"/>
+      <stop offset=".82" stop-color="#bc862a"/>
+      <stop offset="1" stop-color="#78501e"/>
+    </linearGradient>
+    <linearGradient id="back" x1="4" y1="0" x2="17" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#775021"/>
+      <stop offset=".48" stop-color="#bd9146"/>
+      <stop offset="1" stop-color="#846025"/>
+    </linearGradient>
+  </defs>
+  <!-- A cut length of flat curling foil: darker reverse faces join lit fronts. -->
+  <path d="M13 3C2 7 3 12 12 17C21 22 17 27 7 32C-2 37 4 43 13 48C22 53 15 58 6 61" stroke="url(#back)" stroke-width="3.8" stroke-linecap="butt"/>
+  <path d="M5.6 10.7C6.4 13.1 9.1 15.3 12 17C17.2 20 18.4 23 14.2 26.8M5.2 35C1.6 39 6.4 44 13 48C17.6 50.7 18 53.5 13.6 56.8" stroke="url(#front)" stroke-width="4.1" stroke-linecap="butt"/>
+  <path d="M5.6 10.7C6.4 13.1 9.1 15.3 12 17C17.2 20 18.4 23 14.2 26.8M5.2 35C1.6 39 6.4 44 13 48C17.6 50.7 18 53.5 13.6 56.8" stroke="#fff6d7" stroke-opacity=".64" stroke-width=".65"/>
+  <path d="M12.5 1.8L14 4.7M5.2 59.2L6.9 62.5" stroke="#ecc46b" stroke-width=".65"/>
+</svg>

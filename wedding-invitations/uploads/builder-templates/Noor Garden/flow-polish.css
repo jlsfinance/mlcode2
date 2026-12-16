@@ -1,0 +1,25 @@
+/* Quiet section joins: one ornament stays within its reserved space. */
+.portrait-tail .threshold-flowers{display:none}
+.portrait-tail .threshold-line{left:50%;bottom:0;top:auto;width:min(1000px,100%);height:90px;transform:translateX(-50%);object-fit:contain;opacity:.55}
+.rsvp-section>.portrait-tail{height:100px;background:linear-gradient(transparent,#07352c)}
+.rsvp-section>.portrait-tail .threshold-line{display:none}
+.site-footer{padding-top:calc(clamp(0px,45vw,230px) + 50px)}
+.site-footer .footer-canopy{top:16px;width:min(460px,90%);height:auto;margin:0;left:50%;transform:translateX(-50%);object-fit:contain}
+/* The revealed date sits on warm cream paper beneath the gold scratch foil. */
+.date-reveal{background:#f6e8ca url('assets/date-cream-paper.svg') center/cover}
+.date-reveal .revealed-date{color:#31503b;background:transparent}
+/* Short screens retain the same automatic paper animation. */
+.js body.events-static .ceremony-scroll{--unroll:var(--auto-unroll,0)!important}
+.js body.events-static .event-card .event-body{opacity:clamp(0,calc((var(--unroll,0) - .65)*3.3),1)!important}
+.js.gentle-motion body .ceremony-scroll{--unroll:1!important}
+.js.gentle-motion body .event-card .event-body{opacity:1!important}
+@media print{.portrait-tail,.footer-canopy{display:none!important}.site-footer{padding-top:30px}.date-reveal{background:#fff5e2}}
+
+/* The paper stays opaque; only its wording fades as the folio unfolds. */
+.invitation-paper{opacity:1}
+.invitation-paper>*{opacity:var(--letter-ink,0)}
+.gentle-motion .invitation-paper>*{opacity:1}
+@media print{.invitation-paper>*{opacity:1!important}}
+
+/* Open folio covers disappear after folding back, avoiding duplicate edge images. */
+.paper-leaf{opacity:clamp(0,calc((1 - var(--fold,0))*4),1)}

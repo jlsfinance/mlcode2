@@ -1,0 +1,219 @@
+[hidden] { display: none !important; }
+.menu-options #sound { justify-content: flex-start; }
+
+/* Keep the left-hand music button clear of the two landscape prompts. */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 640px) {
+  body:has(> [data-ea-music-control]:not([hidden])) :is(.skip-opening, .scroll-invitation) {
+    translate: max(-50%, calc(max(16px, env(safe-area-inset-left, 0px)) + 56px - 24.5vw)) 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 340px) and (max-width: 510px) {
+  body:has(> [data-ea-music-control]:not([hidden])) .opening-cue > p {
+    font-size: min(5dvh, 16px); line-height: 1.1; margin: 0;
+  }
+  body:has(> [data-ea-music-control]:not([hidden])) .opening-cue > span {
+    display: block; font-size: 12px; line-height: 1.15; margin-top: 2px;
+  }
+}
+[data-rose-bind], [data-rose-layer], [data-ea-event-name], [data-ea-event-field] {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.opening-cinema { background-image: var(--rose-poster, url('assets/cover.webp')); }
+.letter-centre { background-image: var(--rose-letter-centre, url('assets/family-letter.webp')); }
+.leaf-left { background-image: var(--rose-letter-left, url('assets/family-letter.webp')); }
+.leaf-right { background-image: var(--rose-letter-right, url('assets/family-letter.webp')); }
+.date-card { background-image: var(--rose-date-card, url('assets/rose-stationery.webp')); }
+.venue-print { background-image: var(--rose-venue-print, url('assets/family-letter.webp')); }
+.arrival-note { background-image: var(--rose-venue-arrival, url('assets/family-letter.webp')); }
+.reply-paper { background-image: var(--rose-reply-paper, url('assets/family-letter.webp')); }
+
+.hero-dateline > [data-rose-bind] { color: inherit; }
+.hero-dateline > [data-rose-layer="cover-city"], .vow-whispers [data-rose-bind] { text-transform: uppercase; }
+.hero.long-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  min-height: 100svh;
+  padding-bottom: 14px;
+}
+.hero.long-identity .hero-art {
+  bottom: auto;
+  max-height: 100svh;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.hero.long-identity .hero-type {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  padding: clamp(22px, 4svh, 46px) 6% 30svh;
+}
+.hero.long-identity .hero-type > :is(.arabic, .overline, .names, .hero-verse) {
+  position: relative;
+  inset: auto;
+}
+.hero.long-identity .hero-type > .names {
+  margin-top: 12px;
+  font: italic 400 clamp(18px, 5.8cqw, 42px)/1.18 'Cormorant Garamond', Georgia, serif;
+}
+.hero.long-identity .names > span { max-width: 100%; }
+.hero.long-identity .hero-verse { display: block; margin-top: 12px; }
+body[data-template=rose] .long-identity > :is(.hero-dateline, .scroll-invitation) {
+  position: relative;
+  inset: auto;
+  translate: none;
+  margin: 4px 5%;
+}
+.hero.long-identity .opening-names {
+  font: italic 400 clamp(12px, min(5cqw, 3.6svh), 24px)/1.16 'Cormorant Garamond', Georgia, serif;
+  margin-top: 5px;
+}
+.hero.long-identity .opening-portrait {
+  width: clamp(40px, 8svh, 68px);
+  height: clamp(40px, 8svh, 68px);
+}
+@media (orientation: portrait) and (max-height: 520px) {
+  .hero.long-identity .opening-portrait {
+    position: absolute;
+    inset: 0 7% auto auto;
+    opacity: .27;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .hero.long-identity .opening-cue { top: auto; bottom: 57px; }
+  .keepsake-wall .keepsake-slot { width: min(84%, max(190px, calc((100svh - 105px) * 2 / 3)), 310px); }
+}
+#venue-heading > em { display: block; }
+.family-pair b, .vow-whispers b, .ceremony-place b { font-weight: inherit; }
+.letter-words .couple-signature > span { max-width: 100%; white-space: pre-line; }
+.family-pair:has(> [hidden]) { grid-template-columns: 1fr; }
+.family-pair:has(> [hidden]) > p::before { display: none; }
+.vow-whispers > p { min-width: 0; }
+.vows.long-copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(34px, 9svh, 84px);
+  height: auto;
+  min-height: 100svh;
+  padding: clamp(72px, 12svh, 120px) 8% clamp(94px, 17svh, 180px);
+}
+.vows.long-copy > :is(.vows-heading, .vow-line, .vow-whispers) {
+  position: relative;
+  inset: auto;
+}
+.vows.long-copy .vows-art {
+  bottom: auto;
+  height: min(100svh, 840px);
+  mask-image: linear-gradient(#000 30%, transparent);
+}
+
+#date-instruction > [data-rose-layer] { display: block; }
+.date-envelope {
+  --rose-envelope-height: 350px;
+  --rose-card-lift: -141px;
+  display: grid;
+  height: auto;
+  min-height: var(--rose-envelope-height);
+  max-width: 100%;
+  padding-block: calc(var(--rose-envelope-height) * .22) calc(var(--rose-envelope-height) * .08);
+}
+.date-envelope :is(.envelope-back, .envelope-pocket) { height: var(--rose-envelope-height); }
+.date-envelope .date-card {
+  position: relative;
+  inset: auto;
+  translate: none;
+  align-self: start;
+  justify-self: center;
+  height: auto;
+  min-height: calc(var(--rose-envelope-height) * .7);
+  transform: translateY(calc(var(--lift) * var(--rose-card-lift) - var(--drag-lift)));
+}
+.date-section:not(.revealed) .date-card {
+  max-height: calc(var(--rose-envelope-height) * .7);
+  overflow: clip;
+}
+.date-card-words > * { max-width: 100%; overflow-wrap: anywhere; }
+.date-card-words .weekday, .card-tab { white-space: normal; text-wrap: balance; }
+@media (max-width: 350px) {
+  .date-envelope { --rose-envelope-height: 330px; }
+}
+@media (max-height: 699px) and (orientation: portrait) {
+  .date-envelope { --rose-envelope-height: 280px; --rose-card-lift: -90px; }
+  .date-envelope .date-card { padding-bottom: 30px; }
+}
+.date-wish { overflow: clip; }
+.revealed .date-wish { max-height: var(--rose-wish-height, 130px); }
+.date-section.layer-jump :is(.date-card, .date-card-words, .date-wish),
+.gentle :is(.date-card, .date-card-words, .date-wish) { transition: none; }
+@media (max-width: 310px) { .countdown { gap: clamp(4px, 3cqw, 10px); } }
+
+.celebration-links { flex-wrap: wrap; gap: 5px 18px; }
+.farman-words { justify-content: safe center; }
+.farman-words > * { max-width: 100%; }
+.farman .ceremony-note:not([hidden]) {
+  display: block;
+  margin-top: 12px;
+  font: 19px/1.35 'Cormorant Garamond', Georgia, serif;
+}
+.farman-words .custom-ceremony-photo {
+  width: min(100%, 132px);
+  height: 100px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.farman.flowing-scroll { height: auto; min-height: var(--rose-scroll-height, 600px); }
+.farman.flowing-scroll .farman-object {
+  position: relative;
+  inset: auto;
+  min-height: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: stretch;
+  padding: 78px 13%;
+}
+.farman.flowing-scroll .farman-words {
+  position: relative;
+  inset: auto;
+  display: flex;
+  width: 100%;
+}
+.farman.flowing-scroll .roller-top { top: calc(22% - var(--unroll) * (22% - 25px)); }
+.farman.flowing-scroll .roller-bottom { top: calc(22% + var(--unroll) * (78% - 25px)); }
+.farman.flowing-scroll.material-open .farman-words > * { opacity: 1; transform: none; }
+.farman .rose-event-map { text-decoration: none; }
+.keepsake-slot { min-width: 0; }
+.keepsake-frame.memory-photo.flowing-caption { aspect-ratio: auto; padding-top: var(--rose-frame-height); }
+.keepsake-frame.flowing-caption > .framed-photo {
+  top: calc(var(--rose-frame-height) * .278);
+  bottom: auto;
+  height: calc(var(--rose-frame-height) * .609);
+}
+.keepsake-frame.flowing-caption > .frame-art { bottom: auto; height: var(--rose-frame-height); }
+.keepsake-frame.flowing-caption > .frame-caption {
+  position: relative;
+  inset: auto;
+  display: block;
+  padding: 12px 6% 0;
+}
+.venue-print > [data-rose-layer="venue-print-caption"] {
+  position: relative;
+  inset: auto;
+  display: block;
+  margin-top: 12px;
+}
+.venue-print { padding-bottom: 15px; }
+.rose-attire-guidance { margin-top: 13px; font-style: italic; }
+#reply-event-choices { display: grid; gap: 8px; }
+#reply-event-choices label { display: flex; align-items: center; gap: 8px; margin: 0; }
+.reply-paper #reply-event-choices input[type="checkbox"] {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .date-section :is(.date-card, .date-card-words, .date-wish) { transition: none; }
+}

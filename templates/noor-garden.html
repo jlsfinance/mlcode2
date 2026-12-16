@@ -1,0 +1,415 @@
+<!doctype html><html lang="en" data-noor-release="9"><head>
+
+<meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#092f29">
+<title>Noor — A Garden of Forever</title><meta name="description" content="Open ivory palace gates to a garden Nikah invitation. A celebration of love, family and new beginnings.">
+<link rel="preload" href="assets/ivory-doors.webp" as="image" fetchpriority="high"><link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/rose-petal.webp" as="image" fetchpriority="low">
+<link rel="preload" href="assets/ivory-dove.webp" as="image" fetchpriority="low">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head><body class="is-locked">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<style>
+  html.noor-garden-loading body { visibility: hidden; }
+  .noor-boot-status { display: none; }
+  html.noor-garden-loading .noor-boot-status,
+  html[data-invitation-ready="error"] .noor-boot-status {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    visibility: visible;
+    margin: 0;
+    padding: 24px;
+    text-align: center;
+    background: #faf5e9;
+    color: #294837;
+    font: 18px Georgia, serif;
+  }
+</style>
+<script>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add("noor-garden-loading");
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!root.classList.contains("noor-garden-loading") || window.NoorGardenScenes) return;
+      if (window.NoorGardenFail) { window.NoorGardenFail(); return; }
+      const message = document.querySelector(".noor-boot-status");
+      message.textContent = "This invitation could not open. Check the link with the couple.";
+      message.setAttribute("role", "alert");
+      document.body.classList.remove("is-locked");
+      document.body.replaceChildren(message);
+      root.dataset.invitationReady = "error";
+      root.classList.remove("noor-garden-loading");
+      window.EA_PUBLIC_RENDER_FAILED?.();
+    }, { once: true });
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cinematic.css">
+<link rel="stylesheet" href="living-scenes.css">
+<link rel="stylesheet" href="keepsakes.css">
+<link rel="stylesheet" href="scene-depth.css">
+<link rel="stylesheet" href="flow-polish.css">
+<link rel="stylesheet" href="artwork.css">
+<link rel="stylesheet" href="integration.css">
+<script defer src="../../../lib/music-config.js"></script>
+<script defer src="../../../lib/template-music.js"></script>
+<script defer src="../shared/music-controller.js"></script>
+<script src="editor/definition.js" defer></script>
+<script defer src="../../../config/wedding-keepsake-defaults.js"></script>
+<script defer src="../../../lib/template-options.js"></script>
+<script defer src="../../../lib/wedding-keepsake-model.js"></script>
+<script defer src="../shared/guest-guide.js"></script>
+<script defer src="noor-garden-runtime.js"></script>
+<script defer src="artwork.js"></script>
+<script defer src="invitation.js"></script>
+<script defer src="cinematic.js"></script>
+<script defer src="living-scenes.js"></script>
+<script defer src="keepsakes.js"></script>
+<script defer src="scene-depth.js"></script>
+<style id="entry-first-frame">.cover{position:fixed;inset:0;z-index:100;overflow:hidden;isolation:isolate}.cover:not(.is-opening){background:#faf5e9}.entry-artwork{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;max-width:none;pointer-events:none;transform-origin:50% 50%}.entry-gate{transform-box:fill-box;transform-origin:50% 50%;transform:scale(var(--entry-poster-scale,1))}.cover.is-model-opening .entry-artwork{visibility:hidden}.cover:not(.is-model-opening) .portal-renderer{display:none}.entry-door-half{opacity:0}.cover.is-opening .entry-door-half{opacity:1}.cover.is-opening .entry-door-closed{display:none}.entry-door-texture{visibility:hidden}.noor-doors-ready .entry-door-texture{visibility:visible}.cover .seal img{opacity:1}.cover.is-model-opening .seal img{opacity:0}.entry-door-half{transform-box:fill-box;transition:transform 3.5s cubic-bezier(.18,.65,.14,1);backface-visibility:hidden}.entry-door-left{transform-origin:left center}.entry-door-right{transform-origin:right center}.cover.is-opening .entry-door-left{transform:perspective(900px) rotateY(101deg)}.cover.is-opening .entry-door-right{transform:perspective(900px) rotateY(-101deg)}.cover.is-opening:not(.is-model-opening) .entry-artwork{transform:scale(1.28);opacity:0;transition:transform 4.8s ease,opacity 1s 3s}@media(min-aspect-ratio:4/5){.entry-artwork{--entry-poster-scale:.9494}}@media(prefers-reduced-motion:reduce){.entry-door-half,.entry-artwork{transition:none!important}}.entry-floor-florals{position:absolute;bottom:0;left:0;right:0;height:min(44px,6svh);overflow:hidden;z-index:2;pointer-events:none;mask-image:linear-gradient(90deg,#000,transparent 18%,transparent 82%,#000)}.entry-floor-florals .entry-botanical{bottom:-35px;width:200px;max-width:none}.entry-floor-florals .entry-botanical-right{transform-origin:50% 100%}@media(min-aspect-ratio:4/5){.cover .cover-heading,.webgl-ready .cover .cover-heading{top:12px}.cover .cover-heading .eyebrow{font-size:9px;margin:0 0 4px}.cover .cover-names{font-size:29px;line-height:1.2;margin:0;gap:10px}}.cover .cover-caption{bottom:64px}@media(max-height:719px){.entry-artwork{--entry-poster-scale:.8989}}@media(max-height:599px){.entry-artwork{--entry-poster-scale:.5633}}@media(max-aspect-ratio:1/2) and (min-height:720px){.entry-artwork{--entry-poster-scale:.84}}@media(max-aspect-ratio:2/5) and (min-height:720px){.entry-artwork{--entry-poster-scale:.71}}</style>
+<link rel="stylesheet" href="../shared/wedding-chapter-joins.css">
+<script defer src="../shared/wedding-chapter-joins.js" data-ea-chapter-joins="#main > :is(section, footer)"></script>
+<link rel="stylesheet" href="../shared/guest-guide.css">
+<link rel="stylesheet" href="../shared/couple-layout.css">
+<script defer src="../shared/couple-layout.js"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="noor-garden"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Noor%20Garden/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="noor-garden"></script>
+<p class="noor-boot-status" role="status">Preparing Noor Garden…</p>
+<a class="skip-link" href="#celebrations">Skip to celebration details</a>
+<svg class="icon-defs" aria-hidden="true"><defs>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="m11 5-6 4H2v6h3l6 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol><symbol id="i-muted" viewBox="0 0 24 24"><path d="m11 5-6 4H2v6h3l6 4V5Zm5 4 6 6m0-6-6 6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18m-13 4h2m4 0h2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+<section id="cover" class="cover" aria-label="Open the wedding invitation"><div class="cover-wall" aria-hidden="true"></div><canvas id="portalCanvas" aria-hidden="true"></canvas><img class="portal-light" src="assets/portal-light.svg" alt="" aria-hidden="true"><div class="entry-floor-florals" aria-hidden="true"><img class="entry-botanical entry-botanical-left" src="assets/jasmine.webp" alt="" aria-hidden="true"><img class="entry-botanical entry-botanical-right" src="assets/jasmine.webp" alt="" aria-hidden="true"></div><img class="cover-lantern cover-lantern-left" src="assets/lantern.svg" alt="" aria-hidden="true"><img class="cover-lantern cover-lantern-right" src="assets/lantern.svg" alt="" aria-hidden="true"><!-- ENTRY ARTWORK START --><svg class="entry-artwork" viewBox="-1600 -394 3200 788" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="entry-marble"><stop stop-color="#f2ead9"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadfc8"/></linearGradient><linearGradient id="entry-stone"><stop stop-color="#fff9e8"/><stop offset=".62" stop-color="#efe4c9"/><stop offset="1" stop-color="#d4c29b"/></linearGradient><linearGradient id="entry-flute"><stop stop-color="#bda779"/><stop offset=".48" stop-color="#fff8e7"/><stop offset="1" stop-color="#decea7"/></linearGradient><pattern id="entry-pattern" width="160" height="160" patternUnits="userSpaceOnUse"><path d="m80 25 18 37 37 18-37 18-18 37-18-37-37-18 37-18z" fill="none" stroke="#a99060" stroke-width=".6" opacity=".12"/></pattern><clipPath id="entry-arch"><path d="M-151 252H151V-110C151-153 134-170 112-178C118-204 92-217 69-213C52-238 24-234 0-262C-24-234-52-238-69-213C-92-217-118-204-112-178C-134-170-151-153-151-110Z"/></clipPath><clipPath id="entry-left"><rect x="-150" y="-255" width="150" height="510"/></clipPath><clipPath id="entry-right"><rect x="0" y="-255" width="150" height="510"/></clipPath><image id="entry-carving" x="-150" y="-255" width="300" height="510" preserveAspectRatio="none"/></defs><path d="M-1600-1200H1600V1200H-1600Z" fill-rule="evenodd" fill="url(#entry-marble)"/><path d="M-1600-1200H1600V1200H-1600Z" fill-rule="evenodd" fill="url(#entry-pattern)"/><g class="entry-gate"><g clip-path="url(#entry-arch)">
+  <g class="entry-door-closed"><path d="M-151-263H151V253H-151Z" fill="#e9dcc1"/><path d="M0-263V253" stroke="#c8b58c"/><use class="entry-door-texture" href="#entry-carving"/></g>
+  <g class="entry-door-half entry-door-left"><path d="M-151-263H0V253H-151Z" fill="#e9dcc1"/><use class="entry-door-texture" href="#entry-carving" clip-path="url(#entry-left)"/></g>
+  <g class="entry-door-half entry-door-right"><path d="M0-263H151V253H0Z" fill="#e9dcc1"/><use class="entry-door-texture" href="#entry-carving" clip-path="url(#entry-right)"/></g>
+</g><path d="M-151 252H151V-110C151-153 134-170 112-178C118-204 92-217 69-213C52-238 24-234 0-262C-24-234-52-238-69-213C-92-217-118-204-112-178C-134-170-151-153-151-110Z" fill="none" stroke="#b99b64" stroke-width="4"/><path d="M-161 285V-78c0-48 18-66 39-76-4-28 24-40 47-37 19-25 50-24 75-55 25 31 56 30 75 55 23-3 51 9 47 37 21 10 39 28 39 76v363" fill="none" stroke="#d3bf91" stroke-width="1.5"/><path d="m0-283 6 15-6 8-6-8z" fill="#b99b64"/><rect x="-184" y="266" width="368" height="12" fill="url(#entry-stone)" stroke="#bea77a" stroke-width=".7"/><g transform="scale(1.07)"><rect x="-179" y="-239" width="46" height="488" fill="url(#entry-stone)" stroke="#c8b68c" stroke-width=".65"/><path d="M-133 -239l6-7v495l-6 7z" fill="#cbb892"/><rect x="-170.3" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><rect x="-165.10000000000002" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><rect x="-159.9" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><rect x="-154.70000000000002" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><rect x="-149.5" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><rect x="-144.3" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><path d="M-187 -249h62l6-8h-62z" fill="#fff9e8"/><rect x="-187" y="-249" width="62" height="18" fill="url(#entry-stone)" stroke="#bba373" stroke-width=".7"/><rect x="-191" y="250" width="70" height="24" fill="url(#entry-stone)" stroke="#c5b086" stroke-width=".6"/><rect x="-192.5" y="246.5" width="73" height="4.5" fill="#d4be88"/></g><g transform="scale(1.07)"><rect x="133" y="-239" width="46" height="488" fill="url(#entry-stone)" stroke="#c8b68c" stroke-width=".65"/><path d="M179 -239l6-7v495l-6 7z" fill="#cbb892"/><rect x="141.7" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><rect x="146.89999999999998" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><rect x="152.1" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><rect x="157.29999999999998" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><rect x="162.5" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><rect x="167.7" y="-201" width="2.6" height="410" rx="1.3" fill="url(#entry-flute)" stroke="#cbb98f" stroke-width=".25"/><path d="M125 -249h62l6-8h-62z" fill="#fff9e8"/><rect x="125" y="-249" width="62" height="18" fill="url(#entry-stone)" stroke="#bba373" stroke-width=".7"/><rect x="121" y="250" width="70" height="24" fill="url(#entry-stone)" stroke="#c5b086" stroke-width=".6"/><rect x="119.5" y="246.5" width="73" height="4.5" fill="#d4be88"/></g></g></svg><!-- ENTRY ARTWORK END --><div class="cover-heading"><p class="eyebrow">AN INVITATION TO OUR NIKAH</p><p class="cover-names"><span data-bride>Aaliya</span><em data-noor-join>&amp;</em><span data-groom>Zayan</span></p></div><button id="openGate" class="seal" aria-label="Open Aaliya and Zayan's wedding invitation"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImIiPjxzdG9wIHN0b3AtY29sb3I9IiNmN2U4YjMiLz48c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iI2Q5Yjk2OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2FhN2EzMSIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNyIgcng9IjExIiByeT0iMTgiIHRyYW5zZm9ybT0icm90YXRlKDAuMCAxMDAgMTAwKSIgZmlsbD0idXJsKCNiKSIgc3Ryb2tlPSIjOGI2NDJiIiBzdHJva2Utd2lkdGg9Ii43Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjI3IiByeD0iMTEiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoMjIuNSAxMDAgMTAwKSIgZmlsbD0idXJsKCNiKSIgc3Ryb2tlPSIjOGI2NDJiIiBzdHJva2Utd2lkdGg9Ii43Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjI3IiByeD0iMTEiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoNDUuMCAxMDAgMTAwKSIgZmlsbD0idXJsKCNiKSIgc3Ryb2tlPSIjOGI2NDJiIiBzdHJva2Utd2lkdGg9Ii43Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjI3IiByeD0iMTEiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoNjcuNSAxMDAgMTAwKSIgZmlsbD0idXJsKCNiKSIgc3Ryb2tlPSIjOGI2NDJiIiBzdHJva2Utd2lkdGg9Ii43Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjI3IiByeD0iMTEiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAuMCAxMDAgMTAwKSIgZmlsbD0idXJsKCNiKSIgc3Ryb2tlPSIjOGI2NDJiIiBzdHJva2Utd2lkdGg9Ii43Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjI3IiByeD0iMTEiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTEyLjUgMTAwIDEwMCkiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzhiNjQyYiIgc3Ryb2tlLXdpZHRoPSIuNyIvPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNyIgcng9IjExIiByeT0iMTgiIHRyYW5zZm9ybT0icm90YXRlKDEzNS4wIDEwMCAxMDApIiBmaWxsPSJ1cmwoI2IpIiBzdHJva2U9IiM4YjY0MmIiIHN0cm9rZS13aWR0aD0iLjciLz48ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMjciIHJ4PSIxMSIgcnk9IjE4IiB0cmFuc2Zvcm09InJvdGF0ZSgxNTcuNSAxMDAgMTAwKSIgZmlsbD0idXJsKCNiKSIgc3Ryb2tlPSIjOGI2NDJiIiBzdHJva2Utd2lkdGg9Ii43Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjI3IiByeD0iMTEiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTgwLjAgMTAwIDEwMCkiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzhiNjQyYiIgc3Ryb2tlLXdpZHRoPSIuNyIvPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNyIgcng9IjExIiByeT0iMTgiIHRyYW5zZm9ybT0icm90YXRlKDIwMi41IDEwMCAxMDApIiBmaWxsPSJ1cmwoI2IpIiBzdHJva2U9IiM4YjY0MmIiIHN0cm9rZS13aWR0aD0iLjciLz48ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMjciIHJ4PSIxMSIgcnk9IjE4IiB0cmFuc2Zvcm09InJvdGF0ZSgyMjUuMCAxMDAgMTAwKSIgZmlsbD0idXJsKCNiKSIgc3Ryb2tlPSIjOGI2NDJiIiBzdHJva2Utd2lkdGg9Ii43Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjI3IiByeD0iMTEiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoMjQ3LjUgMTAwIDEwMCkiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzhiNjQyYiIgc3Ryb2tlLXdpZHRoPSIuNyIvPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNyIgcng9IjExIiByeT0iMTgiIHRyYW5zZm9ybT0icm90YXRlKDI3MC4wIDEwMCAxMDApIiBmaWxsPSJ1cmwoI2IpIiBzdHJva2U9IiM4YjY0MmIiIHN0cm9rZS13aWR0aD0iLjciLz48ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMjciIHJ4PSIxMSIgcnk9IjE4IiB0cmFuc2Zvcm09InJvdGF0ZSgyOTIuNSAxMDAgMTAwKSIgZmlsbD0idXJsKCNiKSIgc3Ryb2tlPSIjOGI2NDJiIiBzdHJva2Utd2lkdGg9Ii43Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjI3IiByeD0iMTEiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoMzE1LjAgMTAwIDEwMCkiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzhiNjQyYiIgc3Ryb2tlLXdpZHRoPSIuNyIvPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNyIgcng9IjExIiByeT0iMTgiIHRyYW5zZm9ybT0icm90YXRlKDMzNy41IDEwMCAxMDApIiBmaWxsPSJ1cmwoI2IpIiBzdHJva2U9IiM4YjY0MmIiIHN0cm9rZS13aWR0aD0iLjciLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9Ijc0IiBmaWxsPSJ1cmwoI2IpIiBzdHJva2U9IiNmNWUyYWMiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk4NzAzNSIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y2ZTViOCIvPjwvc3ZnPg==" alt=""><span data-monogram>AZ</span></button><div class="cover-caption"><p class="eyebrow" id="entryStatus" aria-live="polite">TOUCH THE SEAL TO BEGIN</p><p>A beautiful beginning awaits.</p></div><button id="skipOpening" class="text-button cover-skip">Enter without animation</button></section>
+<header class="site-header floating-controls" id="siteHeader" aria-label="Invitation controls"><button id="soundToggle" data-sound class="icon-button corner-control" data-label="Music" aria-label="Turn garden sound on" aria-pressed="false"><svg><use href="#i-muted"/></svg></button><button id="menuButton" class="icon-button corner-control" data-label="Contents" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button></header>
+<main id="main" tabindex="-1">
+<section class="journey" id="journey" aria-label="A garden of forever"><div class="journey-stage">
+<picture class="palace-backdrop"><source media="(min-width:800px)" srcset="assets/couple-pavilion-wide.webp"><img src="assets/couple-pavilion.webp" width="1024" height="1536" fetchpriority="high" alt="An illustrated Muslim bride and groom beneath a jasmine-draped ivory palace pavilion"></picture><div class="scene-shade" aria-hidden="true"></div><div class="letter-setting" aria-hidden="true"><img loading="lazy" src="assets/nikah.webp" class="asset-motion" alt=""></div><div class="fireflies" id="fireflies" aria-hidden="true"></div><div class="scene-lantern scene-lantern-left" aria-hidden="true"><img loading="lazy" src="assets/lantern.svg" alt=""></div><div class="scene-lantern scene-lantern-right" aria-hidden="true"><img loading="lazy" src="assets/lantern.svg" alt=""></div>
+<div class="hero-copy"><p class="arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p class="eyebrow">TOGETHER WITH OUR FAMILIES</p><h1 data-name-frame="17"><span data-bride>Aaliya</span><em data-noor-join data-join>&amp;</em><span data-groom>Zayan</span></h1><p class="hero-tagline">With love, with duas, with you.</p><div class="hero-date"><span data-date>20 December 2027</span><b data-noor-date-join>·</b><span data-city>Hyderabad</span></div></div>
+<img loading="lazy" class="scene-arch" src="assets/arch.svg" alt="" aria-hidden="true"><div class="foreground foreground-left" aria-hidden="true"><img loading="lazy" src="assets/jasmine.webp" width="1254" height="1254" alt=""></div><div class="foreground foreground-right" aria-hidden="true"><img loading="lazy" src="assets/jasmine.webp" width="1254" height="1254" alt=""></div>
+<div class="invitation-wrap" id="invitation"><div class="paper-flaps"><div class="paper-leaf paper-leaf-left" aria-hidden="true"><div class="paper-leaf-back"></div></div><div class="paper-leaf paper-leaf-right" aria-hidden="true"><div class="paper-leaf-back"></div></div><div class="paper-front-label">WITH LOVE &amp; DUAS</div><button class="paper-seal" id="unfoldInvitation" aria-label="Unfold our invitation"><img loading="lazy" src="assets/seal.svg" alt=""><span data-monogram>AZ</span></button><p class="folio-caption">Touch the seal or keep scrolling</p></div><article class="invitation-paper" aria-label="Our formal invitation"><img loading="lazy" class="paper-ornament" src="assets/flourish.svg" alt="" aria-hidden="true"><p class="eyebrow" data-noor-bind="invite.blessing">WITH THE BLESSINGS OF ALLAH</p><p class="formal-intro" data-noor-bind="invite.text">Together with our families,<br>we invite you to the Nikah of</p><h2><span data-bride>Aaliya</span><em data-noor-join>&amp;</em><span data-groom>Zayan</span></h2><p class="formal-date" data-date>20 December 2027</p><p class="formal-venue" data-venue>Taj Falaknuma Palace</p><p class="formal-city" data-city>Hyderabad</p><p class="dua">May this beginning be filled<br>with love, kindness and barakah.</p><a class="paper-link" href="#celebrations">Join our celebration</a></article></div>
+<button class="scroll-cue" id="scrollCue" aria-label="Scroll to reveal the invitation"><span>Scroll to unfold</span><i aria-hidden="true"><b></b></i></button><p class="journey-note">With the love and blessings of our families.</p>
+</div></section>
+<section class="blessing section-light" id="families"><img class="section-flower section-flower-left" src="assets/jasmine.webp" alt="" loading="lazy" aria-hidden="true"><div class="blessing-inner reveal"><p class="eyebrow">IN LOVE &amp; IN GRATITUDE</p><h2 data-noor-bind="story.heading"><span data-noor-head>With our families’</span><br data-noor-break><em data-noor-tail>love and blessings.</em></h2><img loading="lazy" class="flourish" src="assets/flourish.svg" alt=""><p data-noor-bind="story.text">Some moments become more beautiful<br class="desktop-only"> when shared with the people we love.</p><p data-noor-bind="story.ending">With the love of our families and your duas,<br class="desktop-only"> we begin a lifetime of togetherness.</p><div class="family-pair"><span data-noor-family="bride"><small>THE BRIDE</small><b data-bride>Aaliya</b><span class="family-relatives" data-noor-bind="invite.brideFamily" hidden></span></span><span class="family-crest noor-crest"><img loading="lazy" src="assets/seal.svg" alt=""><span data-monogram>AZ</span></span><span data-noor-family="groom"><small>THE GROOM</small><b data-groom>Zayan</b><span class="family-relatives" data-noor-bind="invite.groomFamily" hidden></span></span></div></div><img class="section-flower section-flower-right" src="assets/jasmine.webp" alt="" loading="lazy" aria-hidden="true"></section>
+<section class="celebrations section-dark" id="celebrations"><div class="celebrations-stage"><div class="section-heading reveal"><p class="eyebrow">THE DAYS WE WILL REMEMBER</p><h2><span data-noor-garden-layer="events-heading-first">Days wrapped</span><br><span data-noor-garden-layer="events-heading-last">in love &amp; duas.</span></h2><p>Three beautiful gatherings.<br>A lifetime of memories to begin.</p></div><nav class="ceremony-tabs" aria-label="Choose a celebration"><button data-ceremony="0" aria-pressed="true">Mehndi</button><button data-ceremony="1" aria-pressed="false">Nikah</button><button data-ceremony="2" aria-pressed="false">Walima</button></nav><div class="event-grid" id="eventGrid"></div><p class="events-note reveal">Your presence is the most beautiful gift.<br>Please join us in keeping these moments warm, joyful and full of duas.</p></div></section>
+<section class="countdown-section section-dark" id="date"><img loading="lazy" class="date-scene-backdrop asset-motion" src="assets/garden-wide.webp" alt="" aria-hidden="true"><div class="date-haze" aria-hidden="true"></div><div class="date-copy reveal"><p class="eyebrow">A LITTLE GOLDEN SECRET</p><h2><span data-noor-garden-layer="date-heading-first">Our date,</span><br><em>written in the stars.</em></h2><p class="date-instruction">Brush the gold and let the celebration begin.</p><div class="date-keepsake"><div class="date-glow asset-motion" aria-hidden="true"></div><img loading="lazy" class="date-frame asset-motion" src="assets/date-keepsake.webp" alt="" aria-hidden="true"><div class="date-reveal"><p class="revealed-date" aria-label="20 December 2027"><span class="date-weekday">Monday</span><span class="date-day">20</span><span class="date-month">December</span><span class="date-year">2027</span></p><canvas id="dateFoil" width="1000" height="1000" aria-hidden="true"></canvas><button id="revealDate" class="date-reveal-button"><span>A date to<br>treasure</span><small>TOUCH OR BRUSH THE GOLD</small></button></div><div class="date-lights" aria-hidden="true"></div></div><p id="dateRevealStatus" class="date-reveal-status" role="status">A beautiful beginning awaits.</p><div class="date-details" id="dateDetails" inert aria-hidden="true"><p class="date-after-message">We cannot wait to share this day with you.</p><div class="countdown" role="timer" aria-label="Time until the Nikah"><span><b id="days">000</b><small>DAYS</small></span><i>:</i><span><b id="hours">00</b><small>HOURS</small></span><i>:</i><span><b id="minutes">00</b><small>MINUTES</small></span><i>:</i><span><b id="seconds">00</b><small>SECONDS</small></span></div><button class="button button-gold" id="saveDate"><svg><use href="#i-calendar"/></svg><span class="button-label">Keep this day close</span></button></div></div></section>
+<section class="gallery-section section-light" id="gallery"><div class="section-heading reveal"><p class="eyebrow">THE MOOD OF OUR CELEBRATION</p><h2>A little glimpse of forever</h2><p>The places, colours and little details<br>of the days we will share.</p></div><div class="album-shell"><div class="gallery-grid" aria-label="Celebration album"><button class="gallery-item reveal" data-gallery="0" data-noor-gallery-index="0" aria-label="View the Mehndi illustration"><img src="assets/mehndi-courtyard.webp" loading="lazy" alt="A marigold-draped swing in an intimate palace courtyard"><span>An evening in bloom</span><svg><use href="#i-eye"/></svg></button><button class="gallery-item reveal" data-gallery="1" data-noor-gallery-index="1" aria-label="View the palace garden illustration"><img src="assets/garden.webp" loading="lazy" alt="Illustrated ivory palace pavilion and a reflecting pool at dusk"><span>A garden of forever</span><svg><use href="#i-eye"/></svg></button><button class="gallery-item reveal" data-gallery="2" data-noor-gallery-index="2" aria-label="View the Walima illustration"><img src="assets/walima.webp" loading="lazy" alt="Illustrated candlelit palace garden for an evening celebration"><span>An evening to remember</span><svg><use href="#i-eye"/></svg></button></div><div class="album-controls"><button id="albumPrev" class="text-button" aria-label="Previous album page">Previous</button><p id="albumStatus" aria-live="polite">01 / 03</p><button id="albumNext" class="text-button" aria-label="Next album page">Next</button></div></div><p class="gallery-caption">Little glimpses of the joy to come.</p></section>
+<section class="venue-section section-dark" id="venue"><div class="venue-art reveal"><img src="assets/nikah.webp" loading="lazy" alt="A jasmine-draped Mughal garden pavilion illustration"><div class="venue-art-caption">A setting for a beautiful beginning</div><img loading="lazy" class="venue-seal" src="assets/seal.svg" alt="" aria-hidden="true"></div><div class="venue-copy reveal"><p class="eyebrow">WHERE OUR HEARTS GATHER</p><h2><span data-noor-garden-layer="venue-heading-first">An evening</span><br><em>at the palace.</em></h2><img loading="lazy" class="flourish" src="assets/flourish.svg" alt=""><h3 data-venue>Taj Falaknuma Palace</h3><p data-address>Engine Bowli, Falaknuma, Hyderabad, Telangana 500053</p><p class="venue-time">The Nikah · Monday, 20 December<br>5:00 PM onwards</p><p class="venue-note" data-noor-bind="venue.note" hidden></p><div class="venue-actions"><a class="button button-gold" id="mapLink" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span class="button-label">Open in Maps</span></a><button class="text-button" id="copyAddress">Copy address</button></div><p id="copyStatus" class="small-status" role="status"></p><div class="ea-guest-guide ea-guest-guide--embedded" id="guest-details" data-guide-theme="noor-garden" aria-labelledby="guest-guide-title">
+    <div class="ea-guest-guide-visual" aria-hidden="true">
+      <figure class="ea-guest-guide-scene"><img src="assets/garden-wide.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"></figure>
+      <img class="ea-guest-guide-accent" src="assets/lantern.svg" width="120" height="370" alt="" loading="lazy" decoding="async">
+    </div>
+    <h3 id="guest-guide-title" data-noor-layer="details-guide-title">Guest guide</h3>
+    <div class="ea-guest-guide-cards">
+      <article class="ea-guest-card" data-ea-guest-note data-noor-detail="attire"><h4>Dress code</h4><p data-noor-bind="details.attire">Celebrate with us in elegant traditional attire. You will find a dress suggestion beside each gathering. During the Nikah, please join us in being fully present.</p></article><article class="ea-guest-card" data-ea-guest-note data-noor-detail="arrival"><h4>Planning your visit</h4><p data-noor-bind="details.arrival">Please use the map for the palace location and allow time to arrive before the ceremony.</p></article><article class="ea-guest-card" data-ea-guest-note data-noor-detail="stay" hidden><h4>Places to stay</h4><p data-noor-bind="details.stay"></p></article><article class="ea-guest-card" data-ea-guest-note data-noor-detail="gifts" hidden><h4>Gifts and blessings</h4><p data-noor-bind="details.gifts"></p></article><article class="ea-guest-card" data-ea-guest-card><h4 data-noor-layer="details-guide-venue">Venue</h4><p data-ea-guest-content data-ea-guest-venue hidden></p></article>
+    </div>
+  </div></div></section>
+<section class="rsvp-section section-light" id="rsvp"><img class="rsvp-flower" src="assets/jasmine.webp" alt="" loading="lazy" aria-hidden="true"><div class="rsvp-copy reveal"><p class="eyebrow">YOU MAKE THE CELEBRATION COMPLETE</p><h2 data-noor-bind="rsvp.heading"><span data-noor-head>We saved</span><br data-noor-break><em data-noor-tail>a place for you.</em></h2><p data-noor-bind="rsvp.subtext">We would love to celebrate with you.<br>Let us know if you can join us.</p><p class="rsvp-deadline" data-noor-bind="rsvp.formattedDeadline" hidden></p><img loading="lazy" class="flourish" src="assets/flourish.svg" alt=""><p class="rsvp-dua"><span data-noor-garden-layer="reply-signoff">With love and duas,</span><br><span data-bride>Aaliya</span> <span data-noor-join>&amp;</span> <span data-groom>Zayan</span></p></div><form id="rsvpForm" class="rsvp-form reveal"><label for="guestName">Your full name</label><input id="guestName" autocomplete="name" placeholder="How shall we welcome you?" required maxlength="100"><fieldset><legend>Will you be joining us?</legend><div class="attendance-options"><label><input type="radio" name="attendance" value="yes" checked><span>Joyfully, yes</span></label><label><input type="radio" name="attendance" value="no"><span>Sending my duas</span></label></div></fieldset><div class="form-row"><div><label for="guestCount">Guests, including you</label><select id="guestCount"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></div><fieldset id="rsvp-choices" hidden><legend>Joining us for</legend><div id="rsvp-choices-list"></div></fieldset></div><label for="guestMessage">A little note <span>(optional)</span></label><textarea id="guestMessage" rows="3" maxlength="600" placeholder="Your wishes, dietary needs or a little hello…"></textarea><button class="button button-green" type="submit"><span data-noor-submit>Send my reply</span></button><p class="form-note" id="rsvpNote">Your reply goes privately to the couple.</p><p id="formStatus" role="status" class="small-status"></p></form></section>
+<footer class="site-footer section-dark" id="closing"><span class="closing-crest noor-crest"><img loading="lazy" src="assets/seal.svg" width="72" height="72" alt=""><span data-monogram>AZ</span></span><h2><span data-bride>Aaliya</span> <em data-noor-join>&amp;</em> <span data-groom>Zayan</span></h2><p data-noor-bind="closing.line">Your presence will make it beautiful.</p><div class="footer-actions"><button class="text-button" id="replay">Replay the opening</button><button class="text-button" id="motionToggle" aria-pressed="false">Use gentle motion</button></div><p class="sample-note">Noor · Invitation template preview<br>Names, dates and event arrangements are sample details.</p></footer></main>
+<dialog id="menuDialog" class="menu-dialog" aria-label="Invitation menu"><button class="icon-button dialog-close" data-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button><div class="menu-seal" aria-hidden="true"><img loading="lazy" src="assets/seal.svg" alt=""><span data-monogram>AZ</span></div><p class="eyebrow">INSIDE OUR CELEBRATION</p><nav aria-label="Contents"><a href="#journey">The beginning</a><a href="#invitation">The invitation</a><a href="#families">Our families</a><a href="#celebrations">Our celebrations</a><a href="#date">Save the date</a><a href="#gallery">The setting</a><a href="#venue">The venue</a><a href="#guest-details">Guest details</a><a href="#rsvp">Your RSVP</a><a href="#closing">With love</a></nav></dialog>
+<dialog id="galleryDialog" class="gallery-dialog" aria-label="Celebration illustration viewer"><button class="icon-button dialog-close" data-close aria-label="Close illustration"><svg><use href="#i-close"/></svg></button><img id="galleryImage" alt=""><div class="gallery-dialog-caption"><button id="galleryPrev" class="text-button">Previous</button><p id="galleryCaption"></p><button id="galleryNext" class="text-button">Next</button></div></dialog>
+
+<audio id="gardenAudio" src="assets/garden-ambience.mp3" loop preload="none"></audio>
+<div class="noor-art-sources" hidden aria-hidden="true">
+<img loading="lazy" data-noor-garden-art="opening-doors" src="assets/ivory-doors.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="opening-seal" src="assets/seal.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="opening-pattern" src="assets/pattern-light.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="portal-wall" src="assets/portal-wall.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="portal-floor" src="assets/palace-floor.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="portal-inlay" src="assets/portal-inlay.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="portal-jasmine" src="assets/jasmine.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="portal-canopy" src="assets/jasmine-garland.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="hero-portrait" src="assets/couple-pavilion.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="hero-landscape" src="assets/couple-pavilion-wide.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="hero-firefly" src="assets/spark.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="folio-cover" src="assets/folio-cover.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="folio-flap-back" src="assets/folio-cover.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="folio-paper" src="assets/invitation-stationery.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="date-foil" src="assets/gold-foil.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="date-paper" src="assets/date-cream-paper.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="date-calendar-paper" src="assets/gold-foil.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="family-backdrop" src="assets/garden-wide.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="celebrations-pattern" src="assets/pattern.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="album-paper" src="assets/album-spread.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="album-pattern" src="assets/pattern-light.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="album-card-paper" src="assets/folio-cover.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="venue-pattern" src="assets/pattern-light.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="venue-card-paper" src="assets/folio-cover.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="reply-pattern" src="assets/pattern-light.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="reply-paper" src="assets/event-stationery.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="closing-backdrop" src="assets/garden-wide.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="music-medallion" src="assets/control-medallion.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="menu-medallion" src="assets/control-medallion.svg" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="menu-paper" src="assets/invitation-stationery.webp" alt="" hidden>
+<img loading="lazy" data-noor-garden-art="menu-close-medallion" src="assets/control-medallion.svg" alt="" hidden>
+</div>
+<noscript><style>.cover,.site-header,.scroll-cue,.journey-note{display:none}body.is-locked{overflow:auto}.journey{height:auto}.journey-stage{position:relative;height:auto;padding:110px 20px}.hero-copy{position:relative;top:auto}.invitation-wrap{position:relative;inset:auto;opacity:1;transform:none;margin:70px auto 0}</style><p>Enable JavaScript to open this invitation.</p></noscript>
+</body></html>

@@ -1,0 +1,52 @@
+/* The turned edge belongs to the cloth the reader has just left. */
+.sa-chapter-hem {
+  --thread-dark:#785a36;
+  --thread:#d9ae6c;
+  --reverse:#e3cca0;
+  --selvedge-height:clamp(24px,4.5svh,41px);
+  position:absolute;z-index:2;inset:-1px 0 auto;overflow:hidden;
+  height:calc(var(--selvedge-height) + 11px);pointer-events:none;
+}
+#family .sa-chapter-hem {
+  --reverse:#24433c;--thread-dark:#77532d;--thread:#e7b660;
+  --selvedge-height:clamp(29px,5.2svh,45px);
+}
+#celebrations .sa-chapter-hem {--reverse:#23534b;--thread:#dcbd78;--thread-dark:#705931;}
+#keepsakes .sa-chapter-hem,#farewell .sa-chapter-hem {--reverse:#653638;--thread:#dba76e;--thread-dark:#975c3d;}
+#reply .sa-chapter-hem {--reverse:#b88d58;--thread:#f0d295;--thread-dark:#825c36;}
+.sa-chapter-hem > i {
+  display:block;position:absolute;inset:0 -1% auto;height:var(--selvedge-height);
+  background-color:var(--reverse);
+  background-image:
+    linear-gradient(176deg,#28191459 3%,transparent 33%,#fff3c640 50%,transparent 68%,#22181275 99%),
+    url('./assets/resham-weave.webp');
+  background-size:100% 100%,clamp(145px,24vw,230px) auto;
+  background-blend-mode:normal,soft-light;
+  border-radius:0 0 48% 7px / 0 0 4px 3px;
+  box-shadow:0 3px 5px -2px #3b2a21a6;
+  transform:translate3d(0,var(--sa-seam-y,-88%),0);
+}
+.sa-chapter-hem > i::before,.sa-chapter-hem > i::after{
+  content:"";position:absolute;left:0;right:0;bottom:1px;pointer-events:none;
+}
+.sa-chapter-hem > i::before{
+  height:3px;border-block:1px solid var(--thread-dark);
+  background:repeating-linear-gradient(122deg,var(--thread) 0 2px,var(--thread-dark) 2.5px 4px);
+}
+.sa-chapter-hem > i::after{
+  bottom:7px;height:1px;opacity:.8;
+  background:repeating-linear-gradient(90deg,var(--thread) 0 4px,transparent 4px 8px);
+}
+#date .sa-chapter-hem > i,#visit .sa-chapter-hem > i,#farewell .sa-chapter-hem > i{
+  border-radius:0 0 8px 58% / 0 0 3px 5px;
+}
+@media(prefers-reduced-motion:no-preference){
+  .sa-passage-ink {
+    display:block;
+    opacity:var(--sa-title-ink,1);
+    transform:translate3d(0,var(--sa-title-lift,0px),0);
+  }
+}
+@media(prefers-reduced-motion:reduce),print{
+  .sa-chapter-hem{display:none;}
+}

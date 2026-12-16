@@ -1,0 +1,309 @@
+/* The door, tracking shot and arrival share one viewport and one text layer. */
+html:is([data-entry="closed"], [data-entry="travelling"]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html:is([data-entry="closed"], [data-entry="travelling"]) body { overflow: hidden; }
+html:is([data-entry="closed"], [data-entry="travelling"]) [data-after-entry] { display: none; }
+
+.invitation-world { overflow: visible; }
+
+.cinema {
+  --door-poster: url('assets/entry-portrait-poster.webp');
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  background: #f5eadb;
+}
+
+.cinema::before { display: none; }
+
+.cinema-viewport {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.cinema-viewport > :is(.film-stage, .ambient, .opening-controls) {
+  position: absolute;
+  inset: 0;
+}
+
+.cinema-viewport > .film-stage {
+  width: 100%;
+  background: #f5eadb var(--door-poster) center / cover no-repeat;
+}
+
+.film-stage > :is(video, picture), .arrival-picture > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film-stage > video { visibility: hidden; }
+.has-entry-frame .film-stage > video { visibility: visible; }
+
+.cinema-viewport > .ambient {
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cinema-viewport > .ambient > .bough {
+  width: min(27%, 230px);
+  top: 0;
+  left: -10%;
+  opacity: .72;
+  mask-image: linear-gradient(135deg, #000 60%, transparent);
+}
+
+.cinema-viewport > .ambient > .bough.right {
+  left: auto;
+  right: -10%;
+  top: 61%;
+  mask-image: linear-gradient(225deg, #000 60%, transparent);
+}
+
+.cinema-viewport > .ambient > .butterfly-film {
+  width: 100%;
+  left: 0;
+  top: 53%;
+  opacity: .7;
+}
+
+html:is([data-entry="closed"], [data-entry="travelling"]) .cinema-viewport
+  :is(.arrival-picture, .cinema-copy, .wander) { visibility: hidden; }
+
+.cinema-viewport > .opening-controls {
+  z-index: 4;
+  pointer-events: none;
+}
+
+#opening #open-gate {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  position: absolute;
+  inset: 55% auto auto 50%;
+  width: max-content;
+  max-width: 86vw;
+  height: auto;
+  translate: -50% -28px;
+  padding: 5px 16px 7px;
+  background: none;
+  color: #52362c;
+  text-shadow: 0 1px 5px #fffaef, 0 0 14px #fffaef;
+  font: 600 .9375rem/1.45 Manrope, sans-serif;
+  pointer-events: auto;
+  transition: opacity .2s ease;
+}
+
+.door-ring {
+  position: relative;
+  width: 42px;
+  height: 48px;
+  border: 6px solid #a57846;
+  border-radius: 48%;
+  transform-origin: top;
+  box-shadow: 0 3px 5px #3a221e66, inset 0 1px 3px #fff4bd, 0 0 0 1px #e8c98e;
+  background: radial-gradient(ellipse at 50% 0%, #ffe7a99e, transparent 50%);
+  animation: ring-sway 3s ease-in-out infinite;
+  transition: filter .2s ease, scale .2s ease;
+}
+
+.door-ring::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  translate: -50% 0;
+  width: 16px;
+  height: 13px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f4d49a, #78502d);
+  box-shadow: 0 2px 4px #593a2a;
+}
+
+#open-gate:is(:hover, :focus-visible) .door-ring { filter: brightness(1.15); }
+#open-gate:active .door-ring { scale: 1 .84; }
+[data-entry="travelling"] #opening #open-gate { opacity: 0; pointer-events: none; }
+@keyframes ring-sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 4deg; } }
+
+#skip-opening {
+  position: absolute;
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  min-height: 44px;
+  border: 0;
+  padding: 6px 16px;
+  background: transparent;
+  color: #563a32;
+  text-shadow: 0 1px 3px #fff8ec, 0 0 8px #fff8ec;
+  font: 500 .875rem/1.4 Manrope, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  pointer-events: auto;
+}
+
+.cinema-copy {
+  position: absolute;
+  z-index: 2;
+  top: max(5svh, calc(env(safe-area-inset-top) + .5rem));
+  left: 1rem;
+  right: 1rem;
+  display: grid;
+  justify-items: center;
+  gap: clamp(.375rem, 1.15svh, .875rem);
+  text-align: center;
+  color: #50382f;
+  text-shadow: 0 1px 14px #fffaedbd;
+}
+
+.cinema-copy:focus { outline: none; }
+.cinema-copy p, .cinema-copy h1 { margin: 0; }
+.cinema-copy > .invocation { font-size: clamp(1.2rem, 3svh, 1.75rem); line-height: 1.2; }
+.cinema-copy > .eyebrow { font-size: .875rem; letter-spacing: .08em; }
+
+.cinema-copy h1 {
+  display: grid;
+  justify-items: center;
+  padding-block: .03em .07em;
+  font: italic 500 clamp(2.8rem, min(16vw, 9.6svh), 6rem)/.9 'Cormorant Garamond', serif;
+}
+
+.cinema-copy h1 i { font-size: .47em; color: #865838; }
+.cinema-copy h1 > .second-name { font-size: 1.15em; line-height: 1.03; color: #765037; }
+.cinema-subtitle { font: italic 500 clamp(1.125rem, 3svh, 1.6rem)/1.25 'Cormorant Garamond', serif; }
+.cinema-date { font: 600 .875rem/1.45 Manrope, sans-serif; letter-spacing: .08em; }
+
+.cinema .wander {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100% - 96px);
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: 500 .875rem/1.4 Manrope, sans-serif;
+  color: #fffaf2;
+  text-align: center;
+  text-shadow: 0 1px 3px #3a2520, 0 2px 7px #3a2520;
+  text-decoration: none;
+}
+
+.scroll-thread { width: 1px; height: 17px; background: linear-gradient(0deg, #fff5de, transparent); }
+.cinema .wander:hover span:last-child { text-decoration: underline; text-underline-offset: .25em; }
+
+.reveal-arrival .cinema-copy > *, .reveal-arrival .wander {
+  animation: courtyard-ink .63s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: var(--ink-delay, 0s);
+}
+
+.reveal-arrival .cinema-copy > h1 { --ink-delay: .06s; }
+.reveal-arrival .cinema-subtitle, .reveal-arrival .cinema-date { --ink-delay: .17s; }
+.reveal-arrival .wander { --ink-delay: .35s; }
+.entered:has(.reveal-arrival) .guest-controls { animation: courtyard-ink .45s ease .62s both; }
+@keyframes courtyard-ink { from { opacity: 0; transform: translateY(8px); } }
+
+@media (orientation: landscape) {
+  .cinema { --door-poster: url('assets/entry-landscape-poster.webp'); }
+  .cinema-copy > h1 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: .15em;
+    font-size: clamp(2.8rem, 11svh, 7rem);
+  }
+  .cinema-viewport > .ambient > .bough { width: 17%; left: -5%; }
+  .cinema-viewport > .ambient > .bough.right { left: auto; right: -6%; top: 48%; }
+}
+
+@media (max-height: 500px) {
+  .cinema-copy { top: max(3svh, env(safe-area-inset-top)); gap: .33rem; }
+  .cinema-copy > h1 { font-size: clamp(2.1rem, 9svh, 3.75rem); }
+  .cinema .wander { bottom: calc(10px + env(safe-area-inset-bottom)); }
+}
+
+.motion-paused .door-ring, .gentle .door-ring { animation: none; }
+.gentle .reveal-arrival :is(.cinema-copy > *, .wander),
+.gentle.entered:has(.reveal-arrival) .guest-controls { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-arrival :is(.cinema-copy > *, .wander), .door-ring,
+  .entered:has(.reveal-arrival) .guest-controls { animation: none; }
+  #open-gate { transition: none; }
+}
+
+/* The dedication belongs to the doors and clears before the interior reveal. */
+.gate-dedication {
+  position:absolute;
+  top:25%;
+  left:6%;
+  right:6%;
+  text-align:center;
+  color:#65474a;
+  text-shadow:0 1px 8px #fff6e7;
+  transition:opacity .5s ease, filter .5s ease;
+}
+.gate-dedication .eyebrow { font:500 .875rem/1.5 Manrope,sans-serif; letter-spacing:.15em; margin-bottom:15px; }
+.gate-dedication .gate-names {
+  display:flex; align-items:baseline; justify-content:center; gap:.25em;
+  font:italic 500 clamp(2.8rem,12.5vw,5.7rem)/1.05 'Cormorant Garamond',serif;
+}
+.gate-dedication .gate-names i { font-size:.48em; color:#9e794c; }
+.gate-dedication .gate-names .second-name { font-family:'Great Vibes',cursive; font-style:normal; font-size:1.1em; }
+.gate-dedication .gate-date { font:500 .875rem/1.6 Manrope,sans-serif; letter-spacing:.05em; margin-top:18px; }
+[data-entry="travelling"] .gate-dedication { opacity:0;filter:blur(4px); }
+.cinema-copy { top:4.2svh; color:#653f42; text-shadow:0 1px 9px #fff8ed85; gap:.6svh; }
+.cinema-copy > .invocation { color:#9a703a; }
+.cinema-copy > .eyebrow { font-size:.875rem;letter-spacing:.09em; }
+.cinema-copy h1 { font-size:clamp(3.2rem,min(16vw,8.8svh),6rem); }
+.cinema-copy h1 > .second-name { font-family:'Great Vibes',cursive; font-weight:400; font-style:normal;color:#77494c; }
+.cinema-date { font-size:.875rem;letter-spacing:.07em; }
+.cinema-subtitle { color:#835b52; }
+.cinema-viewport > .ambient > .bough { opacity:.6;width:min(25%,210px);left:-10%; }
+.cinema-viewport > .ambient > .bough.right { right:-10%;top:55%; }
+[data-entry="arrived"] .cinema-viewport > .ambient { opacity:.18; transition:opacity 1.8s ease; }
+.reveal-arrival .arrival-picture img { animation:interior-settle 3.6s cubic-bezier(.15,.6,.2,1) both; }
+.reveal-arrival .cinema-copy > * { animation:blessing-dissolve 2.2s ease both; animation-delay:.2s; }
+.reveal-arrival .cinema-copy > h1 { animation-delay:.6s; }
+.reveal-arrival .cinema-copy > .cinema-subtitle { animation-delay:1s; }
+.reveal-arrival .cinema-copy > .cinema-date { animation-delay:1.2s; }
+.reveal-arrival .wander { animation-delay:1.8s; }
+.entered:has(.reveal-arrival) .guest-controls { animation-delay:1.8s; }
+@keyframes interior-settle { from{transform:scale(1.025)} to{transform:scale(1)} }
+@keyframes blessing-dissolve { from{opacity:0;filter:blur(7px);transform:translateY(6px)} to{opacity:1;filter:blur(0);transform:none} }
+@media(orientation:landscape) {
+  .gate-dedication { top:20%; }
+  .gate-dedication .gate-names { font-size:clamp(3rem,8vw,6rem); }
+  .cinema-copy { top:3svh;gap:.45svh; }
+  .cinema-copy h1 { font-size:clamp(3rem,10.3svh,6rem); }
+  .cinema-copy > .invocation { font-size:1.4rem; }
+  .cinema-copy > .eyebrow { font-size:.875rem; }
+}
+@media(max-height:500px) {
+  .gate-dedication { top:14%; }
+  .gate-dedication .eyebrow { margin-bottom:6px; }
+  .gate-dedication .gate-names { font-size:2.5rem; }
+  .gate-dedication .gate-date { margin-top:8px; }
+  .cinema-copy { top:2svh;gap:3px; }
+  .cinema-copy h1 { font-size:2.7rem; }
+  .cinema-copy > .eyebrow { font-size:.875rem; }
+  .cinema-copy > .invocation { font-size:1.15rem; }
+  .cinema-subtitle { font-size:1.125rem; }
+}
+.motion-paused .arrival-picture img, .motion-paused .cinema-copy > * { animation-play-state:paused; }
+.gentle .reveal-arrival :is(.arrival-picture img,.cinema-copy > *) { animation:none; }
+@media(prefers-reduced-motion:reduce) { .reveal-arrival :is(.arrival-picture img,.cinema-copy > *) { animation:none; } }

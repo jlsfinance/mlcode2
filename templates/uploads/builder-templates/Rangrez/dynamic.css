@@ -1,0 +1,32 @@
+/* Additional ink follows the scroll's existing height and light treatment. */
+.event-dress {
+  margin-top: 14px;
+  font: .875rem/1.6 var(--sans);
+  color: #795341;
+}
+.event-map {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 16px;
+  padding: 8px 0;
+  min-height: 44px;
+  border-bottom: 1px solid currentColor;
+  font: .875rem/1.4 var(--sans);
+  color: #836239;
+  text-decoration: none;
+}
+.event-map:not([hidden]) + .calendar-link { margin-top: 4px; }
+.event-paper > *, #guide nav [data-event-id], #save-date, #moments figcaption, #photo-caption {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.event-paper > :not(.event-venue), .event-venue small, #save-date { max-width: 100%; }
+.event-venue { max-width: min(100%, 275px); }
+#photo-dialog > nav { flex-wrap: wrap; }
+#photo-dialog [hidden], #moments [hidden], #guide nav [hidden],
+.event-paper [hidden], #save-date[hidden] { display: none !important; }
+
+/* Centre the final print when an album ends with a single new leaf. */
+@media (min-width: 901px), (orientation: landscape) and (max-height:560px) {
+  #moments .memory-leaf:nth-child(3n+1):last-child { grid-column: 1 / -1; }
+}

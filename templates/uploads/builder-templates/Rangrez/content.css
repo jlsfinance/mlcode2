@@ -1,0 +1,39 @@
+/* Keep the artist's original lettering for short names. Personalised copy
+   can wrap in the invitation and shrink to fit across the canopy. */
+.rangrez-lines { white-space: pre-line; }
+.opening-identity, .hero-identity, .cotton-sheet, .date-fold-paper, .guest-notes,
+.place-writing, #places-heading, .places-footer, .farewell-copy, #guide-title { overflow-wrap: anywhere; }
+[data-bride], [data-groom], .date-ceremony, .places-footer a { max-width: 100%; }
+.family-names > p, .parents > p, .palette > div, .practical-notes > article,
+.places-footer a > span { min-width: 0; }
+#opening #opening-title { white-space: normal; }
+#opening #opening-title.rangrez-long {
+  font-size: max(1.15rem, calc(min(12.2vw, 6.5rem) * var(--name-scale)));
+}
+#hero-title.rangrez-long {
+  font-size: max(1.65rem, calc(min(19vw, 7rem) * var(--name-scale)));
+  line-height: 1.06;
+}
+.family-names.rangrez-long > p {
+  font-size: max(1.15rem, calc(min(11vw, 3.6rem) * var(--name-scale)));
+  line-height: 1.1;
+}
+.farewell-names.rangrez-long { font-size: max(1.65rem, calc(3.8rem * var(--name-scale))); }
+#guide-title.rangrez-long { font-size: max(1.35rem, calc(3rem * var(--name-scale))); }
+#opening #opening-title.rangrez-extended, .opening-date.rangrez-extended {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.parents > p:has(+ [hidden]), .parents > [hidden] + p { grid-column: 1 / -1; border: 0; }
+.practical-notes > article:last-child { grid-column: 1 / -1; }
+.practical-notes [data-arrival-note]:not(:first-of-type) { margin-top: 12px; }
+#places .place-journey.rangrez-single { grid-template-columns: minmax(0, 505px); justify-content: center; }
+#places .place-writing > [data-venue-note] { margin-top: 18px; font: italic 1.25rem/1.5 var(--serif); }
+#places .places-footer [data-map="night"] { display: flex; width: fit-content; margin: 12px auto 0; }
+@media (orientation: landscape) and (max-height: 560px) {
+  #opening #opening-title { font-size: min(8.4vw, 3.2rem); }
+  #opening #opening-title.rangrez-long { font-size: max(1rem, calc(min(7vw, 3.2rem) * var(--name-scale))); }
+  #hero-title.rangrez-long { font-size: max(1.35rem, calc(8vw * var(--name-scale))); }
+}

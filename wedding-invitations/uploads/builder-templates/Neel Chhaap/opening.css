@@ -1,0 +1,160 @@
+/* A hand-printed cotton cover, the carved tool, and its registered impression. */
+html[data-entry="closed"], html[data-entry="travelling"] { overflow: hidden; }
+#opening.press-opening {
+  --press-navy: #173552; --press-pale: #f3e9d4; --press-rose: #904e4b;
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: var(--press-navy);
+  box-sizing: border-box;
+}
+.press-opening::backdrop { background: transparent; }
+/* Paint the printed cover while the opening module starts. Direct chapter
+   links and the script-free invitation keep their native initial view. */
+@media (scripting: enabled) {
+  html[data-cover-loading]:not([data-entry]) #opening { display:block; z-index:30; }
+}
+.press-worktop {
+  position: absolute; inset: 0; display: grid; place-items: center; isolation: isolate; overflow: hidden;
+  background: linear-gradient(115deg, #0b204f09, #091c36a8), #152d48 url('assets/indigo-cotton.webp') center / cover;
+}
+/* The inline mask is solid cloth even while its black ink texture loads.
+   Only the small registered mark moves. The cover keeps its mask throughout. */
+.press-mask-defs { position:absolute; pointer-events:none; }
+.press-worktop { mask-image:url("#press-dye-mask"); }
+.press-worktop::after {
+  content: ""; position: absolute; inset: -8%; z-index: -1; pointer-events: none;
+  background: linear-gradient(112deg, transparent 20%, #fff0cc13 37%, transparent 51%, #091a2d4d 88%);
+}
+.press-cloth {
+  position: relative; isolation: isolate; width: min(92vw, 57svh, 510px); height: min(85svh, 153vw, 800px);
+  box-sizing: border-box; padding: clamp(9px, 2.6vw, 17px);
+  top: -1.5svh; transform:scale(1); transform-origin:var(--stamp-x,50%) var(--stamp-y,65%);
+  will-change: transform; background: #e4cfa9;
+  box-shadow: .5px 2px 0 #a49478, 2px 9px 17px #07142358, 5px 23px 64px #07142185;
+}
+.press-field {
+  position:relative; height:100%; box-sizing:border-box; border:1px solid #9d805e;
+  background: #f5e7c9 url('assets/cover-cotton.webp') center / 100% 100% no-repeat;
+  box-shadow: 0 0 0 2px #e6d5ac, 0 0 0 3px #586071;
+}
+.press-heading {
+  position:absolute; z-index:1; top:9.2%; left:12%; right:12%; text-align:center;
+  font-family:var(--serif,'Cormorant Garamond',Georgia,serif);
+}
+.press-heading>p:first-child {
+  margin:0 0 .35em; color:#425470; font:500 clamp(.7rem,1.8svh,.95rem)/1.35 var(--sans,Manrope,sans-serif);
+  text-transform:uppercase;letter-spacing:.16em;
+}
+.press-heading h1, .neel-dedication h2 {
+  margin:0; font-family:var(--serif,'Cormorant Garamond',Georgia,serif); font-weight:500; letter-spacing:-.06em;
+}
+.press-heading h1 {font-size:clamp(2.9rem,min(13.8vw,8.6svh),5.45rem);line-height:.91;}
+.press-heading h1 span,.neel-dedication h2 span {display:block;font-size:.34em;line-height:1.05;font-weight:400;font-style:italic;letter-spacing:0;}
+.press-heading em,.neel-dedication h2 em {display:inline-block; margin-left:.1em; font:400 3.45em/.96 var(--script,'Great Vibes',cursive); color:var(--press-rose,#904e4b);letter-spacing:0;}
+.press-dateline,.neel-dateline {
+  display:flex; justify-content:center; align-items:center; gap:.75em;
+  color: #49556a; font:500 clamp(.73rem,1.58svh,.94rem)/1.35 var(--sans,Manrope,sans-serif);
+  font-variant-numeric: lining-nums; margin:1.12em 0 0;
+}
+.press-dateline i,.neel-dateline i {width:.28em;height:.28em;rotate:45deg;background:#a67d4d;}
+.press-station {
+  position:absolute; height:auto; aspect-ratio:730 / 710; width:54%; max-width:28svh;
+  top:51.5%; left:50%; transform:translateX(-50%); isolation:isolate;
+}
+.press-station img {display:block; width:100%; height:100%; object-fit:contain; user-select:none; -webkit-user-drag:none;}
+.press-impression {position:absolute; inset:0; transform:rotate(-12deg) scale(.9);opacity:.72;filter:saturate(.84) blur(.35px);}
+.press-block-shadow {
+  position:absolute; inset:3%; background:#3b2513; opacity:.57;
+  mask: url('assets/lotus-aperture.svg') center/contain no-repeat;
+  filter:blur(5px); transform:translate(3.5%,5%) rotate(-12deg) scale(.98);
+}
+.press-trigger {
+  position:absolute; z-index:2; display:block; inset:-3% -2% -22%; padding:0;
+  border:0; background:transparent; color:var(--press-navy); cursor:pointer; appearance:none;
+}
+.press-block {
+  position:absolute; left:2%; top:2.5%; width:96% !important; height:80% !important;
+  filter:drop-shadow(0 4px 2px #472d1a5c); transform:rotate(-12deg); transform-origin:45% 68%;
+}
+.press-action {
+  position:absolute; display:block; inset:auto -12% .05em; margin:auto; width:max-content; max-width:125%;
+  padding:3px .45em 5px; border-bottom:1px solid #a78655;
+  color:#343e4c; font:italic 500 clamp(1.12rem,2.8svh,1.55rem)/1.12 var(--serif,'Cormorant Garamond',Georgia,serif);
+  white-space:nowrap;
+}
+.press-trigger:focus-visible {outline:none;}
+.press-opening.keyboard-lift .press-trigger:focus-visible .press-action,
+.press-skip:focus-visible,.neel-proceed:focus-visible {outline:2px solid #b47e3a;outline-offset:4px;}
+#opening .press-skip {
+  position:absolute;z-index:5;left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(1px,env(safe-area-inset-bottom));
+  min-height:42px; padding:6px 12px; border:0; border-radius:0; color:#f4ebdd; background:transparent;
+  font:500 .77rem/1.25 var(--sans,Manrope,sans-serif);text-shadow:0 1px 4px #142239;
+  transition:background-color .25s ease,color .25s ease;
+}
+#opening[data-lifting] .press-skip {color:#fff8eb;background:#142d49bc;border-radius:3px;text-shadow:none;}
+#opening.pointer-lift .press-skip:focus {outline:none;}
+.press-heading,.press-action,.press-impression,.press-block,.press-skip { -webkit-tap-highlight-color:transparent; }
+@keyframes press-window-light {
+  from { transform: translate(-1.7%, -.8%); opacity: .72; }
+  to { transform: translate(1.4%, .7%); opacity: .98; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:is([data-entry="closed"],[data-entry="travelling"]) body:not(.gentle):not(.motion-paused):not(.paused-by-user) .press-worktop::after {
+    animation: press-window-light 8s ease-in-out infinite alternate;
+  }
+}
+@media(orientation:portrait) and (max-width:600px){
+  .press-cloth {width:91vw;height:min(83svh,163vw);}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+  .press-cloth {width:min(81vw,138svh);height:83svh; padding:9px;}
+  .press-field::before,.press-field::after {width:5%;}
+  .press-heading {top:24%;left:7%;right:47%;}
+  .press-heading>p:first-child {font-size:.65rem;}
+  .press-heading h1 {font-size:clamp(2rem,10svh,3.1rem);}
+  .press-station {top:23%;left:72%;width:30%;max-width:42svh;}
+  .press-action {font-size:1.02rem;}
+  .press-dateline {font-size:.68rem;}
+}
+/* The live portrait is visible through the advancing ink aperture. */
+.neel-landing {
+  --press-rose:#8a4d51; --landing-paper:#f0e9d8;
+  position:relative; isolation:isolate; overflow:clip; padding:0; height:max(100svh,460px);
+  background:var(--landing-paper); color:#1c3553;
+}
+.neel-landscape {position:absolute;inset:0;background:radial-gradient(ellipse at 14% 31%,#fdf6e6,#eae0c9 83%);}
+.neel-landscape::before {content:"";position:absolute;inset:0 auto 0 0;width:clamp(54px,8.5vw,158px);background:url('assets/cloth-vine.svg') center top / 100% auto repeat-y;opacity:.32;mask-image:linear-gradient(90deg,#000, #0008 65%,transparent);}
+.neel-photograph {
+  position:absolute;right:0;bottom:0;width:min(64vw,84svh);max-width:none;
+  mask-image:linear-gradient(90deg,transparent,black 20%); transform-origin:50% 65%;
+}
+.neel-portrait {width:100%;height:auto;max-width:none;display:block;transform-origin:50% 62%;}
+.neel-ink-plate {position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;transform-origin:50% 62%;filter:url(#nc-ink-tone);visibility:hidden;}
+html[data-entry="travelling"] .neel-ink-plate {visibility:visible;}
+.neel-landing::after {
+  position:absolute;inset:auto 0 0;z-index:1;content:"";height:9%;
+  background:linear-gradient(transparent,#f1e7d4);pointer-events:none;
+}
+.neel-dedication {position:absolute; z-index:1; inset:0 auto 3% 3%; width:48%; display:flex; flex-direction:column; align-items:center;justify-content:center; text-align:center; }
+.neel-invocation {display:block;color:#916d42;font:clamp(1.8rem,3.7vw,3.25rem)/1.35 Gurmukhi,'Nirmala UI',serif;}
+.neel-blessing {margin:.6em 0 .4em;color:#384b60;font:italic 500 clamp(1.2rem,2.2vw,2.1rem)/1.15 var(--serif,'Cormorant Garamond',Georgia,serif);}
+.neel-dedication h2 {font-size:clamp(4.8rem,min(10vw,14svh),11rem);line-height:.88;}
+.neel-dateline {margin-top:1.45em;font-size:clamp(.84rem,1.15vw,1.05rem);}
+.neel-proceed {position:absolute;z-index:2;left:3%;bottom:max(10px,env(safe-area-inset-bottom));width:48%;display:flex;gap:10px;align-items:center;justify-content:center;min-height:44px;color:#293e54;font:italic 500 1.08rem/1.2 var(--serif,'Cormorant Garamond',Georgia,serif);text-decoration:none;}
+.neel-proceed i {height:7px;width:7px;transform:rotate(45deg);border-bottom:1px solid currentColor;border-right:1px solid currentColor;}
+html:is([data-entry="closed"],[data-entry="travelling"]) :is(.neel-dedication > *, .neel-proceed){opacity:0;}
+@media(max-aspect-ratio:1/1) {
+ .neel-photograph {left:50%;right:auto;translate:-50% 0;width:max(100%,61svh);mask-image:linear-gradient(180deg,transparent,black 23%);}
+ .neel-landscape {background:linear-gradient(145deg,#f4e9d8,#eee9df 43%,#e9ded2);}
+ .neel-landscape::before {width:34px; opacity:.24; bottom:auto;height:31%;}
+ .neel-dedication {inset:clamp(25px,5svh,65px) 0 auto;width:100%;justify-content:flex-start;}
+ .neel-invocation {font-size:clamp(1.6rem,min(7vw,4svh),2.65rem);}
+ .neel-blessing {margin:.42em 0 .34em;font-size:clamp(1.08rem,min(4.9vw,2.7svh),1.8rem);}
+ .neel-dedication h2 {font-size:clamp(3.4rem,min(16vw,8.1svh),7.25rem);}
+ .neel-dateline {font-size:clamp(.78rem,min(3.4vw,1.9svh),1.05rem);margin-top:1.02em;}
+ .neel-proceed {left:50%;translate:-50% 0;width:max-content;bottom:max(3px,env(safe-area-inset-bottom));}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .neel-landing {height:max(100svh,300px);}
+ .neel-invocation {font-size:1.5rem;}.neel-dedication h2 {font-size:clamp(2.7rem,12svh,4.2rem);}
+ .neel-blessing {font-size:1.06rem;}.neel-dateline{font-size:.76rem;}.neel-proceed {bottom:1px;}
+}

@@ -1,0 +1,238 @@
+/* A recessed garden window and a separately bound letterpress calendar. */
+#invitation {
+  --surface: #d8ddd0;
+  --previous: #f4ecdd;
+  background: radial-gradient(ellipse at 49% 68%, #b9c3ab 0%, transparent 53%), var(--surface);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+#our-day {
+  --surface: #f1dfd0;
+  --previous: #d8ddd0;
+  background: radial-gradient(ellipse at 60% 53%, #f7eadc, transparent 66%), var(--surface);
+}
+#invitation .section-heading, #our-day .section-heading {
+  padding: clamp(4.25rem, 8.3vw, 7rem) 0 clamp(1.75rem, 4.4vw, 3.25rem);
+}
+#invitation .section-heading h2, #our-day .section-heading h2 {
+  color: #314c40;
+}
+#invitation .section-heading em, #our-day .section-heading em {
+  color: #87534d;
+}
+.dedication-frame {
+  width: min(100%, 28.75rem);
+  padding: 5px;
+  margin: auto;
+  border: 1px solid #9c976e;
+  border-radius: 50% 50% 4px 4px / 32% 32% 4px 4px;
+  background: linear-gradient(115deg, #f7f0de, #c4b38c 16%, #e8dfbd 37%, #b5ab83 66%, #ede6cf);
+  box-shadow: 0 15px 30px -23px #303d30;
+}
+#invitation .family-sheet, #invitation .family-veil {
+  border-radius: 50% 50% 2px 2px / 32% 32% 2px 2px;
+}
+#invitation .family-sheet {
+  max-width: none;
+  background: linear-gradient(100deg, #faf2e2, #fffaf0 47%, #f6e9d5);
+  border-color: #a69c77;
+  box-shadow: none;
+}
+#invitation .family-writing {
+  position: relative;
+  padding: clamp(1.35rem, 4vw, 2rem) clamp(.875rem, 4vw, 2.25rem) clamp(1.65rem, 4vw, 2.25rem);
+}
+
+/* The same pair of painted birds from the folio becomes a small lunette in the dedication. */
+.dedication-lunette {
+  width: 52%;
+  max-width: 10.8rem;
+  aspect-ratio: 1.73;
+  margin: -.65rem auto 1.4rem;
+  border-radius: 50% 50% 49% 49% / 80% 80% 27% 27%;
+  border: 2px solid #ad9669;
+  outline: 1px solid #c6b797;
+  outline-offset: 3px;
+  background: #2b4835 url('assets/folio-cover.webp') center 89% / 106% auto no-repeat;
+  box-shadow: inset 0 0 9px #26382b55;
+}
+#invitation .family-intro {
+  color: #565c4d;
+  font: italic clamp(1.2rem, 3.9vw, 1.53rem)/1.35 var(--serif);
+  margin: 0 auto 1.3rem;
+}
+.dedication-names {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  gap: .35rem;
+  align-items: center;
+}
+.dedication-names strong {
+  display: block;
+  color: #344a3b;
+  font: 500 clamp(2.35rem, 9.7vw, 3.8rem)/1.05 var(--serif);
+  letter-spacing: -.045em;
+}
+.dedication-names em {
+  display: block;
+  color: #935f56;
+  font: 400 1.24em/.9 'Great Vibes', cursive;
+  letter-spacing: 0;
+}
+.dedication-names small {
+  display: block;
+  margin-top: .58rem;
+  color: #545d50;
+  font: .875rem var(--sans);
+}
+.dedication-names i { color: #96815b; font: italic 1.6rem var(--serif); }
+.dedication-rule {
+  display: block;
+  width: 58%;
+  height: 1px;
+  margin: 1.5rem auto 1.25rem;
+  background: linear-gradient(90deg, transparent, #bbab89 20% 80%, transparent);
+}
+#invitation .parents { gap: .8rem; color: #4c5448; font: clamp(1.12rem, 4.25vw, 1.4rem)/1.22 var(--serif); }
+#invitation .parents span {
+  margin-bottom: .45rem;
+  color: #835e4b;
+  font: .8rem/1.3 var(--sans);
+  letter-spacing: 0;
+}
+#invitation .family-note { color: #7e574e; margin-top: 1.55rem; }
+#invitation .family-veil {
+  justify-content: center;
+  gap: .2rem;
+  border: 1px solid #c4a779;
+  background: linear-gradient(112deg,#fcf5e3ed,#f2e3c8ef 62%,#eadabcfa);
+  box-shadow: inset 0 -8px 24px #78634820, inset 0 0 0 5px #fff7e870;
+}
+.vellum-monogram {
+  width: 6.9rem;
+  height: 8.5rem;
+  border: 1px solid #a48c63;
+  outline: 1px solid #b5a079;
+  outline-offset: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: #875c4d;
+  font: italic 2.2rem var(--serif);
+  margin-bottom: 1.1rem;
+}
+.vellum-monogram i {font-size: .45em; color: #947956;}
+#invitation .vellum-signature {font: 2.3rem/1.2 'Great Vibes',cursive; color: #865f50;}
+#invitation .vellum-families {font: 1.25rem/1.3 var(--serif); color: #565e49;}
+
+.calendar-mount {
+  max-width: 24.5rem;
+  margin: .5rem auto 0;
+  padding-bottom: 6px;
+  background: repeating-linear-gradient(to bottom, #d6cbb2 0 1px, #f7efdf 1px 3px);
+  border-radius: 3px;
+  box-shadow: 0 14px 23px -13px #71574666;
+}
+#our-day .calendar-stage {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 1px solid #ad9876;
+  box-shadow: none;
+  background: #fcf5e8;
+}
+#our-day .calendar-paper, #our-day .calendar-page {
+  background: linear-gradient(to bottom, #e2d6bd 0, #f7eddb 11px, #fffaf0 31px, #fcf6eb 82%, #f5ebd8);
+  padding: 2.15rem clamp(1rem, 5.3vw, 2rem) 1.55rem;
+  min-height: auto;
+}
+#our-day .calendar-rings {
+  padding: 0 19%;
+  inset-block-start: 3px;
+}
+#our-day .calendar-rings i {
+  width: 12px;
+  height: 18px;
+  border: 2px solid #7d7358;
+  background: linear-gradient(90deg, #b99e78, #f2e1bd 47%, #9a865f);
+  box-shadow: 0 1px 3px #514c36aa;
+}
+.almanac-month {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 .1rem .72rem;
+  border-bottom: 1px solid #a28164;
+}
+.almanac-month h3, .almanac-title {
+  color: #9d544a;
+  font: italic clamp(3.05rem, 9.8vw, 4.25rem)/.96 var(--serif);
+  letter-spacing: -.045em;
+}
+.almanac-month span:last-child {
+  color: #52604c;
+  font: 1.6rem/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: .02em;
+}
+.almanac-grid {
+  width: 100%;
+  margin: .75rem 0 .65rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #384c3f;
+  font: 1.22rem/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.almanac-grid th {
+  padding-bottom: .45rem;
+  font: .8125rem/1.2 var(--sans);
+  color: #78604e;
+}
+.almanac-grid td {
+  height: 1.92rem;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+.almanac-grid time {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.02rem;
+  height: 1.77rem;
+  border-radius: 49% 56% 49% 60% / 53% 48% 57% 45%;
+  background: #a25147;
+  color: #fffaf1;
+}
+.almanac-rule {display:block; margin: .75rem 0 .85rem; width: 100%; height: 1px; background:#ad9a7d99;}
+.ceremony-line time { font: italic 1.5rem/1.25 var(--serif); color: #874c42; }
+.ceremony-line p {margin: .38rem auto 0; color: #4d5c4b; font: 1.06rem/1.4 var(--serif);}
+#our-day .calendar-page {
+  display: block;
+  transform-origin: 50% 0%;
+  color: #334f40;
+  background: linear-gradient(to bottom,#b8c3ab 0,#d5ddc7 27px,#dfe7cf 58%,#ccd4bc);
+  box-shadow: inset 0 -3px 5px #48583c27;
+}
+#our-day [data-motion=calendar]:not(.motion-enhanced)>.calendar-page {display:none;}
+#our-day .calendar-page .almanac-title, #our-day .calendar-page th {color:#465e4c;}
+.calendar-floret {display:flex;align-items:center;justify-content:center;gap:.75rem;margin-top:1.2rem;color:#7e8057;}
+.calendar-floret svg {width:2.3rem;height:2.3rem;}
+.calendar-floret i {width:20%;height:1px;background:#8f926b85;}
+#our-day .keep-date {margin:1rem auto 0;color:#654e42;border-color:#9f785b;font: .9375rem var(--sans);}
+#our-day .countdown {margin-top:1.5rem;gap:clamp(.75rem,4.5vw,2.4rem);color:#3d5544;}
+#our-day .countdown strong {font-variant-numeric:lining-nums tabular-nums;}
+#our-day .countdown span {font: .8rem var(--sans);letter-spacing:0;color:#605c4f;}
+
+@media (min-width: 900px) {
+  #invitation {display:grid;grid-template-columns:minmax(0,25rem) minmax(0,29rem);justify-content:center;align-items:center;gap:5vw;padding-block:7.5rem;}
+  #invitation .section-heading {text-align:start;margin:0;padding:0;}
+  #invitation .dedication-frame {margin:0;}
+}
+@media (max-width: 359px) {
+  #invitation .family-writing {padding-inline:.65rem;}
+  #invitation .family-note {font-size:1.075rem;}
+  #our-day .calendar-paper, #our-day .calendar-page {padding-inline:.85rem;}
+  .almanac-grid {font-size:1.15rem;}
+}

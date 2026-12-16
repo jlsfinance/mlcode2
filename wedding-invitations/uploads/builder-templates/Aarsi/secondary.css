@@ -1,0 +1,61 @@
+/* A wet velvet edge meets the calendar, and a thin glassine leaf lifts into the album. */
+#ac-story #family .af-family-inner::after,
+#ac-story #moments::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  mask-image:url("assets/velvet-deckle.png");
+  mask-repeat:repeat-x;
+  mask-size:clamp(380px,72vw,870px) 100%;
+  mask-position:24px center;
+}
+
+#ac-story #family .af-family-inner::after {
+  left:50%;
+  right:auto;
+  bottom:-1px;
+  width:100vw;
+  height:clamp(64px,8vw,105px);
+  transform:translateX(-50%);
+  background:linear-gradient(to bottom,#708573,#426253 49%,#23483d 79%,#193d35 97%);
+}
+
+#ac-story #date {
+  background-color:#193d35;
+}
+#ac-story #date::before,
+#ac-story #date::after {
+  mask-image:linear-gradient(to bottom,transparent,#000 clamp(45px,7vw,82px));
+}
+
+#ac-story #celebrations::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 -1px;
+  height:clamp(20px,3vw,42px);
+  pointer-events:none;
+  background:linear-gradient(to bottom,transparent,#193d35);
+}
+
+#ac-story #moments::before {
+  inset:-1px 0 auto;
+  height:clamp(54px,7.1vw,90px);
+  transform:scaleY(-1);
+  mask-size:clamp(480px,91vw,1080px) 100%;
+  background:linear-gradient(to bottom,#acb19a,#687c69 42%,#36564a 72%,#193d35 97%);
+}
+
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    #ac-story #family .af-family-inner::after,
+    #ac-story #moments::before {
+      animation:ac-velvet-edge 1s linear both;
+      animation-timeline:view(block);
+      animation-range:entry 0% exit 100%;
+    }
+  }
+}
+@keyframes ac-velvet-edge {
+  from { mask-position:4px center; }
+  to { mask-position:52px center; }
+}

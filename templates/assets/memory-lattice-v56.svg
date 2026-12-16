@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="600" viewBox="0 0 240 600" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="10" y1="0" x2="230" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#f0ddb0"/><stop offset=".35" stop-color="#b68347"/><stop offset=".6" stop-color="#e2c188"/><stop offset="1" stop-color="#946435"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#172b20" stop-opacity=".91"/><stop offset=".5" stop-color="#3c4930" stop-opacity=".83"/><stop offset="1" stop-color="#192d20" stop-opacity=".95"/></linearGradient>
+    <g id="leaf" fill="url(#gold)" fill-opacity=".3" stroke="url(#gold)" stroke-width="1.2"><path d="M0 0C-24-5-39-25-36-49C-13-43 2-24 0 0Z"/><path d="M0 0-32-44M-8-12-25-17M-17-26-19-38"/></g>
+    <g id="maple" fill="#b98c50" fill-opacity=".28" stroke="url(#gold)" stroke-width="1.25" stroke-linejoin="round"><path d="m0 27-3-21-15 8 3-13-19-9 13-5-6-16 17 6 10-25 10 25 17-6-6 16 13 5-19 9 3 13-15-8Z"/><path d="M0 25V-38M0-4-22-23M0 3-26-7M0-4 22-23M0 3 26-7"/></g>
+  </defs>
+  <path fill="url(#glass)" d="M0 0h240v600H0z"/>
+  <g stroke="url(#gold)"><path stroke-width="3" d="M3 3h234v594H3z"/><path stroke-width=".8" d="M11 11h218v578H11z"/><path stroke-width="1.4" d="M25 91V47c25 0 38-8 38-22h114c0 14 13 22 38 22v506c-25 0-38 8-38 22H63c0-14-13-22-38-22V91Z"/><path opacity=".5" d="M19 91h202M19 509h202"/>
+    <path stroke-width="1.5" d="M119 546c-31-39-55-62-49-95 7-42 72-51 79-94 7-41-34-56-32-95 2-37 60-43 63-82 4-39-43-56-58-92M121 547c34-59 4-65 13-106 9-39 53-49 53-90 0-43-39-46-49-78-14-44 1-60-24-90-17-20-50-36-51-64"/>
+    <path opacity=".65" d="M81 450c-48 2-43-63-14-57 22 4 7 39-8 23M167 350c52-3 50-61 25-60-26 1-12 40 4 26M145 216c-48-6-57 33-39 40 20 8 31-16 15-20M146 149c35-9 35-46 17-47-21-1-23 23-8 25"/>
+  </g>
+  <use href="#leaf" transform="translate(79 440) rotate(-24)"/><use href="#leaf" transform="translate(103 401) scale(-1 1) rotate(12)"/><use href="#leaf" transform="translate(146 369) rotate(18)"/><use href="#leaf" transform="translate(133 296) scale(-1 1) rotate(-9)"/><use href="#leaf" transform="translate(128 252) rotate(-12)"/><use href="#leaf" transform="translate(176 193) scale(-1 1) rotate(-4)"/>
+  <use href="#maple" transform="translate(118 99) scale(.75)"/><use href="#maple" transform="translate(91 338) rotate(-25) scale(.72)"/><use href="#maple" transform="translate(153 477) rotate(24) scale(.74)"/>
+  <g fill="#e6c994"><circle cx="120" cy="43" r="3"/><circle cx="120" cy="557" r="3"/><circle cx="120" cy="59" r="1.5"/><circle cx="120" cy="541" r="1.5"/></g>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "width": 1536,
+  "height": 1024,
+  "durationMs": 2600,
+  "frames": [
+    {
+      "src": "curtain-frame-00.webp",
+      "at": 0.0
+    },
+    {
+      "src": "curtain-frame-01.webp",
+      "at": 0.3333
+    },
+    {
+      "src": "curtain-frame-03.webp",
+      "at": 0.6667
+    },
+    {
+      "src": "curtain-frame-06.webp",
+      "at": 1.0
+    }
+  ]
+}

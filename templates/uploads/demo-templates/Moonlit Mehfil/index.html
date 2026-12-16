@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+
+
+
+
+  
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Moonlit Mehfil &mdash; A Cinematic Wedding Invitation</title>
+  <meta name="description" content="A cinematic 3D wedding invitation. Scroll through scenes, feel the moonlit night before you arrive." />
+  <meta name="theme-color" content="#030506" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  <link rel="preload" as="image" href="assets/cinema/noor-palace-lake.jpg" />
+  <link data-full-rel="preload" as="image" data-full-href="assets/cinema/noor-couple-portrait.jpg" />
+  <link data-full-rel="preload" as="image" data-full-href="assets/cinema/svg/ember.svg" fetchpriority="low" />
+  <link data-full-rel="preload" as="image" data-full-href="assets/cinema/moon.png" data-ea-required-art="opening" />
+  <link data-full-rel="preload" as="image" data-full-href="assets/cinema/svg/lantern.svg" data-ea-required-art="opening" />
+  
+  
+  
+
+  
+
+  <!--
+    Public DEMO bridge. The demo page must ALWAYS show the original demo
+    content (Zoya & Ayaan) â€” never the visitor's local builder draft. We just
+    copy the default JSON into the live #wedding-config tag. The editable
+    twin at builder-templates/Moonlit Mehfil/ is the one that reads the
+    builder draft (and only when ?builder=1).
+  -->
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="../../../lib/music-config.js"></script>
+<script src="../../../lib/template-music.js"></script>
+<script src="../../builder-templates/shared/music-controller.js?v=customer-music-1"></script>
+<script src="/wedding-invitations/uploads/builder-templates/shared/demo-music.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+  if (!params.has('cardPreview')) return;
+  var root = document.documentElement;
+  root.classList.add('card-preview');
+  root.setAttribute('data-card-template', 'moonlit-mehfil');
+  if (params.has('staticPreview') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData)) root.classList.add('static-card-preview');
+})();
+</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/legacy-card-preview.css">
+<script src="/wedding-invitations/config/product.js?v=saas-1"></script>
+<script src="../../builder-templates/shared/legacy-guest.js?v=saas-1"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=mm-55-invite-redesign" />
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/guest-guide.css" />
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/Moonlit%20Mehfil/guest-guide.css" />
+<script type="application/json" id="wedding-config-default">
+  {
+    "couple": {
+      "bride": "Zoya",
+      "groom": "Ayaan",
+      "date": "2026-12-18",
+      "venue": "Noor Mahal Courtyard, Udaipur",
+      "whatsapp": "",
+      "hashtag": "#ZoyaAyaanNoor",
+      "tagline": "An evening sealed in moonlight"
+    },
+    "events": [
+      { "name": "Mehfil-e-Mehendi", "date": "2026-12-16", "time": "5:30 PM", "venue": "Saffron Terrace", "desc": "Henna, marigolds, close family, and the first music of the celebration.", "image": "assets/cinema/noor-mehendi-marigold.jpg", "icon": "\u274b" },
+      { "name": "Shaam-e-Sangeet", "date": "2026-12-17", "time": "7:30 PM", "venue": "Mirror Hall", "desc": "A floral stage, candlelight, choreography, and late-night desserts.", "image": "assets/cinema/noor-floral-stage.jpg", "icon": "\u266a" },
+      { "name": "Nikah & Vows", "date": "2026-12-18", "time": "11:30 AM", "venue": "Moon Courtyard", "desc": "A serene ceremony framed with white florals and warm aisle light.", "image": "assets/cinema/noor-white-aisle.jpg", "icon": "\u263e" },
+      { "name": "Daawat", "date": "2026-12-18", "time": "8:00 PM", "venue": "Garden Lawns", "desc": "Dinner, speeches, and one more dance with the palace glowing behind you.", "image": "assets/cinema/noor-palace-lake.jpg", "icon": "\u2726" }
+    ],
+    "story": [
+      { "kicker": "How we met", "title": "An evening, a lake,\nand a stranger who stayed", "copy": "It was supposed to be a quick dinner with mutual friends. Two hours in, {groom} stopped pretending to look at his phone, and {bride} stopped pretending she didn't notice.", "mood": "Udaipur \u00b7 First evening \u00b7 2023", "image": "assets/cinema/noor-palace-lake.jpg" },
+      { "kicker": "Falling slowly", "title": "A hundred dinners,\none thousand voice notes", "copy": "Long walks after long days. Lanterns on the roof, playlists made at 2 a.m., jokes only the two of them understood. Somewhere along the way, every story started with 'we'.", "mood": "Together \u00b7 The early days", "image": "assets/cinema/noor-white-aisle.jpg" },
+      { "kicker": "The yes", "title": "Marigolds, a ring,\nand a very long pause", "copy": "On the morning of her birthday, in a garden full of yellow flowers, {groom} finally asked the question he'd been carrying for months. {bride} cried first, then laughed, then said yes \u2014 twice.", "mood": "Spring \u00b7 The proposal \u00b7 2025", "image": "assets/cinema/noor-mehendi-marigold.jpg" },
+      { "kicker": "And now", "title": "Two families,\none beautiful night", "copy": "Eighteenth of December, under a sky full of lanterns. Everyone we love, in one place, watching us say the only word that matters. This is the story we've been writing all along.", "mood": "December 2026 \u00b7 {venueShort}", "image": "assets/cinema/noor-couple-portrait.jpg" }
+    ],
+    "gallery": {
+      "photos": [
+        "assets/cinema/noor-palace-lake.jpg",
+        "assets/cinema/noor-couple-portrait.jpg",
+        "assets/cinema/noor-floral-stage.jpg",
+        "assets/cinema/noor-mehendi-marigold.jpg",
+        "assets/cinema/noor-mehendi-rings.jpg",
+        "assets/cinema/noor-candle-detail.jpg",
+        "assets/cinema/noor-white-aisle.jpg",
+        "assets/cinema/palace-facade-night.jpg"
+      ]
+    }
+  }
+  </script>
+<script id="wedding-config" type="application/json">{}</script>
+<script>
+(function () {
+  if (!window.EA_LEGACY) { document.documentElement.style.display = 'none'; return; }
+  var seed = {};
+  try { seed = JSON.parse(document.getElementById("wedding-config-default").textContent); } catch (_) {}
+  var guest = window.EA_LEGACY.init({ demo: true, templateId: "moonlit-mehfil", configKey: "everafter-moonlit-mehfil-config", defaults: seed, selector: "#rsvp .rsvp-btn.primary" });
+  document.getElementById("wedding-config").textContent = JSON.stringify(guest.config);
+})();
+</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="moonlit-mehfil"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/Moonlit%20Mehfil/editor/presentation.js"></script>
+<script defer src="/wedding-invitations/config/template-presentation-classic.js"></script>
+<script defer src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script defer src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="moonlit-mehfil"></script>
+  <div id="cinematicRoot"></div>
+  <noscript>
+    <div style="min-height:100vh;display:grid;place-items:center;color:#fff7e8;background:#030506;padding:32px;text-align:center;font-family:serif">
+      <div>
+        <p style="font-family:'Great Vibes',cursive;font-size:3rem;color:#edc36e">Moonlit Mehfil</p>
+        <p>Please enable JavaScript to view this cinematic invitation.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <script src="/wedding-invitations/uploads/builder-templates/shared/card-preview.js"></script>
+  <script src="assets/vendor/react.production.min.js?v=mm-1"></script>
+  <script src="assets/vendor/react-dom.production.min.js?v=mm-1"></script>
+  <script src="assets/vendor/framer-motion.js?v=mm-1"></script>
+  <script src="cinematic-site.js?v=mm-55-invite-redesign"></script>
+  <!-- Demo replies stay in the shared preview dialog. -->
+</body>
+</html>

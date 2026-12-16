@@ -1,0 +1,44 @@
+.ap-section-head, .ap-venue-note, .ap-print figcaption, .ap-cover-date,
+.ac-agenda, .ap-reading, #ap-viewer figcaption { overflow-wrap: anywhere; }
+.ap-cover-date { max-width: 80%; }
+.ap-prints > *, .ac-agenda dd { min-width: 0; }
+.ap-print figcaption, .ap-venue-note { white-space: pre-line; }
+
+/* Short entries retain the centred composition. An entry longer than its
+   paper can be read in full, without moving the book's hinge. */
+.ap-reading {
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; min-height: 0; overflow: auto; scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+.ap-reading > * { flex: none; max-width: 100%; white-space: pre-line; }
+.ap-reading > strong { margin-top: .68rem; font: 600 .91rem/1.4 var(--sans); }
+.ap-reading > span, .ap-reading > [data-ea-event-field="dress"] { font: 400 .85rem/1.45 var(--sans); }
+.ap-reading > [data-ea-event-field="dress"] { margin: .5rem 0 0; }
+.ap-reading img.ap-engraving { object-fit: contain; aspect-ratio: 320/168; }
+.ap-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; margin-top: 6px; }
+.ap-links a { padding: 7px 2px; font: 600 .76rem/1.5 var(--sans); color: var(--print); text-underline-offset: 3px; }
+#ac-story .ap-reading :focus-visible { outline-offset: -2px; }
+.ap-leaf[data-ap-active] .ap-reading { pointer-events: auto; }
+
+/* The editor can select the exterior even in a motion-free preview. */
+.ap-programme:not(.ap-bound) .ap-cover[data-inspecting-cover] {
+  display: block; position: relative; width: var(--ap-w); height: var(--ap-h);
+  border-radius: 4px 8px 8px 3px; margin: 22px auto;
+}
+
+.ap-mount a[data-enlarge] { display: block; cursor: zoom-in; }
+#ap-viewer {
+  width: fit-content; max-width: 96vw; max-height: 96dvh; margin: auto;
+  padding: 12px; border: 1px solid #c6b693; border-radius: 4px;
+  background: #143c36; color: #fff5dd;
+}
+#ap-viewer::backdrop { background: #0b2522e0; }
+#ap-viewer .ac-close {
+  position: absolute; top: 18px; right: 18px; color: #173b34;
+  background: #fff5dd; border-radius: 50%; cursor: pointer;
+}
+#ap-viewer figure { margin: 0; }
+#ap-viewer img { display: block; max-width: 89vw; max-height: 76dvh; margin-inline: auto; object-fit: contain; }
+#ap-viewer figcaption { margin: 12px 0 3px; max-width: 89vw; white-space: pre-line; font: italic 500 1.5rem/1.15 var(--serif); }
+html:has(#ap-viewer[open]) { overflow: hidden; }

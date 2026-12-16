@@ -1,0 +1,153 @@
+@font-face{font-family:Caslon;src:url(assets/caslon-display.woff2);font-display:swap}
+@font-face{font-family:Pinyon;src:url(assets/PinyonScript-Regular.woff2);font-display:swap}
+@font-face{font-family:Cinzel;src:url(assets/cinzel-latin-500-normal.woff2);font-display:swap}
+@font-face{font-family:Garamond;src:url(assets/cormorant-garamond-latin-500-italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:Tiro;src:url(assets/tiro-devanagari-sanskrit-devanagari-400-normal.woff2);font-display:swap}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body,main,p,h1{margin:0}
+html,body{height:100%;overflow:hidden;background:#020917;color:#ffedc5}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at center,#13344c 0%,#041124 58%,#010713)}
+img,canvas{display:block;user-select:none;pointer-events:none;-webkit-user-drag:none}
+button{color:inherit;cursor:pointer;font:inherit;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #ffecb4;outline-offset:-4px;border-radius:5px}
+#mayur{
+  --ivory:#ffefce;--gold:#f9ca7c;--wine:#6d1738;
+  position:relative;isolation:isolate;container-type:size;
+  height:100vh;height:100dvh;width:min(100vw,56.4vh);width:min(100vw,56.4dvh);
+  overflow:hidden;overflow:clip;background:#071526;text-align:center;
+  box-shadow:0 0 80px #000a;user-select:none;-webkit-user-select:none;
+  font-family:Caslon,Tiro,Georgia,serif;
+}
+#mayur::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 10cqw #05071727;pointer-events:none}
+#folio,#pichola,.camera,.case,.face,.embroidery,.gleam,.boughs,#dust,#sky{position:absolute;inset:0;width:100%;height:100%}
+#pichola{background:#102448}
+.case{perspective:180cqw;perspective-origin:50% 48%;transform-origin:center 49%}
+.leaf{position:absolute;top:0;bottom:0;width:50%}
+.west{left:0;transform-origin:0 50%;--side:1}
+.east{right:0;transform-origin:100% 50%;--side:-1}
+.face{background:#08172b;overflow:hidden;box-shadow:0 0 1.3cqw #070812;backface-visibility:hidden}
+.embroidery,.gleam,.inscription,.instructions{position:absolute;left:0;width:200%}
+.embroidery{object-fit:fill}
+.east :is(.embroidery,.gleam,.inscription,.instructions){left:-100%}
+.leaf .edge{
+  position:absolute;height:100%;width:8cqw;top:0;z-index:1;transform:scaleX(0);
+  background:linear-gradient(to right,#664225,#dbae61 16%,#fff0b4 25%,#835023 46%,#b98d43 70%,#3c2a20);
+  box-shadow:1px 0 8px #160a0344;
+}
+.west .edge{left:99.85%;transform-origin:left}
+.east .edge{right:99.85%;transform-origin:right}
+.face .shade{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(to right,transparent 30%,#040411);
+}
+.east .shade{transform:scaleX(-1)}
+.gleam{
+  opacity:.38;mix-blend-mode:screen;
+  background:linear-gradient(114deg,transparent 22%,#eec4840e 43%,#ffe2a632 50%,#f4d28b0c 59%,transparent 85%);
+  animation:threadshine 10s ease-in-out infinite;
+}
+@keyframes threadshine{0%,9%{transform:translateX(-135%)}82%,100%{transform:translateX(135%)}}
+.inscription,.blessing{
+  text-shadow:0 2px 5px #03040dd6;text-wrap:balance;
+  overflow-wrap:anywhere;display:flex;align-items:center;flex-direction:column;
+}
+.inscription{height:34%;top:10.7%;justify-content:center}
+.dedication,.details{font:500 max(9px,min(3.1cqw,1.65cqh))/1.4 Cinzel,Tiro,serif;letter-spacing:.155em;color:var(--gold)}
+.dedication{max-width:72%;text-transform:uppercase}
+.details{display:flex;align-items:center;justify-content:center;column-gap:2.9cqw;letter-spacing:.058em;color:var(--ivory);max-width:87%}
+.details b{width:.86cqw;height:.86cqw;transform:rotate(45deg);background:var(--gold);flex:none}
+.pair,#names{font-weight:400;line-height:1;font-size:min(16.2cqw,8.18cqh);letter-spacing:-.035em}
+.pair{width:max-content;white-space:nowrap;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;row-gap:1.23cqh;margin:1.5cqh 0 2.28cqh}
+.pair [data-bride]{grid-column:span 2;padding-right:11cqw}
+[data-and]{font:italic .44em/1 Garamond,serif;color:#edc069;letter-spacing:0}
+.pair [data-and]{align-self:center;margin:0 .36em .13em .78em}
+[data-groom]{color:#f8ce80;font:400 1.095em/.98 Pinyon,Tiro,cursive;letter-spacing:0}
+.pair [data-groom]{padding-right:.06em}
+.pair.single [data-bride],.pair.single [data-groom]{padding:0}
+.pair.single{margin:3cqh 0}
+.instructions{top:70%;display:grid;place-items:center;font:italic min(5.45cqw,2.7cqh)/1.32 Garamond,Georgia,serif;text-shadow:0 1px 4px #000}
+.instructions span{padding:.22em 0;color:#ffe5ab}
+.instructions span::after{content:"";display:block;margin:.14em auto;width:54%;height:1px;background:linear-gradient(90deg,transparent,#e1b571,transparent)}
+/* Strings of pearls suspended from the two upper lotus branches. */
+.latkan{
+  position:absolute;top:9.1%;left:42%;height:8.25%;width:1px;
+  background:linear-gradient(#dbb472,#846232 58%,#eed18d);
+  transform-origin:top;animation:swing 4.95s ease-in-out infinite alternate;
+  filter:drop-shadow(1px 2px 1px #030714);
+}
+.east .latkan{left:auto;right:42%;animation-delay:-2.4s;animation-duration:5.4s}
+@keyframes swing{0%{transform:rotate(-8deg)}40%{transform:rotate(2deg)}100%{transform:rotate(9deg)}}
+.latkan i{
+  position:absolute;left:50%;translate:-50% 0;border-radius:50%;width:.98cqw;aspect-ratio:1;
+  background:radial-gradient(circle at 34% 22%,#fff,#ffd98c 30%,#77401b 62%,#f3d29d);
+}
+.latkan i:nth-child(2){top:45%;width:1.4cqw}
+.latkan i:last-child{bottom:0;width:1.85cqw}
+.latkan i:last-child::after{
+  content:"";position:absolute;left:50%;top:75%;translate:-50% 0;width:2.18cqw;height:3.17cqw;
+  border:1px solid #d59d4c;border-radius:60% 60% 49% 49% / 80% 80% 40% 40%;
+  background:radial-gradient(ellipse at 32% 33%,#fff1d1,#d84d50 16%,#630518 52%,#e37a55 76%);
+}
+/* A gold bar through two offset knuckles physically joins the leaves. */
+.lock,.sleeve{position:absolute;top:48%;width:0;height:0}
+.lock{left:50%;z-index:2}
+.west .sleeve{right:0;--drop:13.8cqw}
+.east .sleeve{left:0;--drop:18.1cqw}
+.sleeve{transform:translateY(var(--drop))}
+.sleeve i{
+  display:block;position:absolute;width:7.8cqw;height:3.98cqw;right:-1.82cqw;
+  border-radius:2.4cqw .67cqw .67cqw 2.4cqw;
+  background:radial-gradient(circle at 22% 50%,#fff6b3 0 3%,#b9853c 7%,#593118 14%,transparent 17%),
+    linear-gradient(#a46b2b,#fff7be 13%,#c68a42 27%,#78471e 66%,#d9aa5f 85%,#713206);
+  box-shadow:0 .5cqw .6cqw #030415b3;
+}
+.sleeve i::before,.lock::before,.lock::after{
+  position:absolute;content:"";right:0;width:3.64cqw;height:100%;border-radius:.45cqw;
+  background:linear-gradient(#fff6bf96,transparent 20%,transparent 80%,#4326049c),
+    linear-gradient(90deg,#582809,#edbf67 13%,#fee7a1 23%,#986227 55%,#ce9342 75%,#522604);
+}
+.lock::before,.lock::after{height:3.98cqw;left:-1.82cqw;top:13.8cqw;pointer-events:none;z-index:2}
+.lock::after{top:18.1cqw}
+#mayur[data-scene=unfolding] .lock::before,#mayur[data-scene=unfolding] .lock::after{display:none}
+.east .sleeve i{transform:scaleX(-1);left:-1.82cqw}
+#pin{position:absolute;left:-14.5cqw;top:-9.5cqw;width:29cqw;height:43.5cqw;touch-action:none;cursor:grab;transform-origin:50% 22%;outline-offset:1px}
+#pin:active{cursor:grabbing}
+#pin::after{position:absolute;content:"";left:0;right:0;top:84%;height:calc(26cqh - 26cqw)}
+#pin img{width:100%;height:100%;filter:drop-shadow(.24cqw .7cqw .48cqw #000b)}
+.ruby{position:absolute;top:10.5%;left:40%;width:20%;height:22%;border-radius:50%;box-shadow:0 0 4cqw #ff075e;animation:ruby 3.4s ease-in-out infinite}
+@keyframes ruby{0%,100%{opacity:0}50%{opacity:.58}}
+.arrows{position:absolute;top:calc(21.45cqh - 4.25cqw);left:-1.2cqw;pointer-events:none}
+.arrows i{display:block;width:2.4cqw;height:2.4cqw;border:solid #f6d394;border-width:1.3px 0 0 1.3px;transform:rotate(45deg);animation:beckon 2.6s ease-in-out infinite}
+.arrows i+i{animation-delay:-.33s}
+@keyframes beckon{0%,85%,100%{translate:0 1cqw;opacity:.22}40%{translate:0 -1.4cqw;opacity:1}}
+#mayur:not([data-scene=sealed]) .arrows{opacity:0}
+.action{isolation:isolate;position:absolute;right:max(1.15cqw,env(safe-area-inset-right));bottom:env(safe-area-inset-bottom);font:italic clamp(14px,3.9cqw,20px)/1 Garamond,serif;padding:16px 14px;min-height:44px;text-shadow:0 1px 3px #000,0 0 6px #000,0 0 10px #000;color:#fff3d5}
+.action::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#04071296,transparent);z-index:-1}
+.action:after{content:"";display:block;height:1px;margin-top:3px;background:currentColor;opacity:.68}
+#unavailable{position:absolute;bottom:2%;left:5%;right:5%;background:#071526;padding:10px;font-size:16px}
+.landscape,.boughs{position:absolute;width:max(100%,46.14cqh);height:auto;aspect-ratio:852/1847;left:50%;translate:-50% 0}
+.landscape{bottom:0}
+#portrait{width:100%;height:100%}
+.boughs{background:url(assets/pichola.webp) center top /100% auto no-repeat;bottom:auto;mask-image:linear-gradient(#000 0 17%,transparent 37%)}
+#water{position:absolute;inset:57.22% 0 auto;width:100%;height:30.6%}
+.lamp{position:absolute;top:85.4%;left:7.8%;width:18%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#ffef9e93,#f589204f 33%,transparent);mix-blend-mode:screen;animation:flame 1.65s ease-in-out infinite alternate}
+.lamp+.lamp{left:92%;animation-delay:-.7s;animation-duration:1.3s}
+@keyframes flame{0%,50%,86%{opacity:.53;scale:.93}36%,77%,100%{opacity:.93;scale:1.12}}
+.blessing{position:absolute;top:5.8%;left:0;width:100%}
+.prayer{max-width:78%;font:400 min(4.2cqw,2.2cqh)/1.45 Tiro,serif;color:#ffdc91}
+.prayer img{width:min(10.7cqw,5.4cqh);height:auto;margin:0 auto 1.25cqh;filter:brightness(0) saturate(100%) invert(89%) sepia(21%) saturate(933%) hue-rotate(327deg)}
+#names{margin:2.8cqh 0 3.05cqh;width:max-content;display:flex;align-items:baseline;justify-content:center;gap:.16em;font-size:min(14.25cqw,7cqh);outline:none;white-space:nowrap}
+#names i{align-self:center}
+#names.stacked{display:grid;grid-template-columns:auto auto;row-gap:.7cqh;column-gap:.24em;align-items:center;justify-items:center;margin:1.8cqh 0 2.7cqh;font-size:min(12cqw,5cqh)}
+#names.stacked [data-bride]{grid-column:span 2}
+#names.stacked i{justify-self:end}
+#names em{font-size:1.175em}
+.blessing .details{font-size:min(3.3cqw,1.63cqh)}
+[data-script] :is([data-bride],[data-groom]){font-family:Tiro,serif;line-height:1.24;letter-spacing:0}
+#mayur:not([data-scene=open]):not([data-scene=unfolding]) #pichola{visibility:hidden}
+[data-asleep] *,#mayur:not([data-scene=open]):not([data-scene=unfolding]) #pichola *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#mayur *{animation:none!important}}
+@container (min-aspect-ratio: 1/2){.arrows{top:calc(22.3cqh - 4.25cqw)}}
+@media(max-height:480px){.action{padding:10px;font-size:12px}.instructions{font-size:3cqh}}

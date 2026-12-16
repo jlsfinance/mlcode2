@@ -1,0 +1,14 @@
+/* The original toran is separated at its real hanging joints, not moved as a flat image. */
+.opening.floral-enhanced>img.hero-toran{visibility:hidden}
+.opening .hero-floral-art{overflow:visible;aspect-ratio:12/5;contain:layout style;isolation:isolate}
+.hero-floral-art .toran-pendant{transform-box:view-box;will-change:auto}
+.hero-floral-art .toran-pendant-motion{transform-box:view-box;will-change:auto}
+.hero-floral-art .toran-base,.hero-floral-art .toran-pendant-reveal{opacity:1}
+.opening.floral-staged:not(.opening-finished) .hero-floral-art .toran-base,
+.opening.floral-staged:not(.opening-finished) .hero-floral-art .toran-pendant-reveal{opacity:0}
+.hero-florals-running .toran-pendant-motion{will-change:transform}
+@media print{.hero-floral-art .toran-pendant-motion{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-floral-art .toran-pendant-motion{transform:none!important;will-change:auto}.opening .hero-floral-art .toran-base,.opening .hero-floral-art .toran-pendant-reveal{opacity:1!important;transform:none!important}}
+/* Reserve the longest pearl pendant even before artwork enhancement loads. */
+#opening .hero-copy,
+#opening.hero-expanded .hero-copy{padding-top:max(145px,calc(45.84% - 4px))}

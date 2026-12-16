@@ -1,0 +1,47 @@
+/* Small contextual demonstrations; they never intercept the guest's gesture. */
+.gesture-hand{display:block;width:30px;height:36px;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 1px 2px #4b351f2e)}
+.tap-coach{position:absolute;right:-13px;bottom:-19px;pointer-events:none;opacity:1;transition:opacity .25s;animation:show-tap 2.2s ease-in-out .5s 3 both}
+.tap-ring{position:absolute;inset:9%;border:1px solid #f5dfb1;border-radius:50%;pointer-events:none;opacity:0;animation:tap-ring 2.2s ease-out .5s 3}
+.clasp.gesture-used .tap-coach,.clasp.gesture-used .tap-ring{opacity:0;animation:none}
+.scroll-cue{left:50%;right:auto;translate:-50% 0;bottom:.5%;min-height:44px;flex-direction:row;gap:6px;font-size:14px;white-space:nowrap;max-width:130px;transition:opacity .4s}
+.explore-hand{width:21px;height:27px}
+.entered .explore-hand{animation:show-scroll 2.5s ease-in-out .5s 3 both}
+.scroll-cue.gesture-used .explore-hand{animation:none}
+.scroll-cue.gesture-used{opacity:0!important;pointer-events:none}
+.scratch-demo{display:grid;place-items:center;width:40px;height:38px;animation:show-rub 2.6s ease-in-out 2 both;animation-play-state:paused}
+.date-section.gesture-ready .scratch-demo{animation-play-state:running}
+.scratch-demo .gesture-hand{width:27px;height:33px}
+.foil-caption>.scratch-label{font-size:12px;letter-spacing:.08em}
+.date-revealed .scratch-demo{display:none}
+.date-instruction{white-space:pre-line}
+.memory-fan{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;outline-offset:5px}
+.memory-fan .memory{transition:transform .4s ease,box-shadow .4s ease;touch-action:pan-y pinch-zoom}
+.memory[data-fan-position=left]{transform:translateX(-77%) rotate(-13deg);z-index:1}
+.memory[data-fan-position=right]{transform:translateX(-23%) rotate(13deg);z-index:2}
+.memory[data-fan-position=center]{transform:translateX(calc(-50% + var(--swipe-drag,0px))) rotate(1deg);z-index:3}
+.memory[data-fan-position]:focus-visible{z-index:4;outline:2px solid #966d33;outline-offset:4px}
+.fan-dragging,.fan-dragging .memory{cursor:grabbing}.fan-dragging .memory{transition:none}
+.gallery-coaching{min-height:52px;display:flex;align-items:center;justify-content:center;gap:12px;margin:4px auto 0;pointer-events:none;color:#657054}
+.gallery-coaching p{display:flex;flex-direction:column;gap:4px;text-align:left;line-height:1.25}
+.swipe-label{font-family:Manrope,Arial,sans-serif;font-size:12px;letter-spacing:.025em;max-height:20px;overflow:hidden;transition:opacity .3s,max-height .3s}
+.photo-tap-label{font-size:16px;color:#665b45}
+.swipe-coach{width:44px;overflow:hidden;display:grid;place-items:center;opacity:1;transition:opacity .3s,width .3s}
+.swipe-coach .gesture-hand{width:26px;height:32px;animation:show-swipe 2.8s ease-in-out 2 both;animation-play-state:paused}
+.gesture-ready .swipe-coach .gesture-hand{animation-play-state:running}
+.gallery-used .swipe-coach,.gallery-used .swipe-label{opacity:0}
+.gallery-used .swipe-coach{width:0}.gallery-used .swipe-label{max-height:0}.gallery-used .gallery-coaching{gap:0}
+.gallery-used .swipe-coach .gesture-hand{animation:none}
+.gallery-navigation{display:flex;align-items:center;justify-content:center;gap:22px;margin:5px auto 0;max-width:290px}
+.gallery-step{background:transparent;border:0;border-bottom:1px solid #b59c6f;min-width:70px;min-height:44px;font-size:16px;line-height:1.2;padding:8px 6px;color:#486044}
+.gallery-step:hover{background:#c4ac7912}.gallery-step:active{background:#c4ac7926}
+.photo-position{font-family:Manrope,Arial,sans-serif;font-size:12px;min-width:38px;color:#766b53;font-variant-numeric:tabular-nums}
+@keyframes show-tap{0%,65%,100%{translate:0 5px;scale:1}25%,42%{translate:-3px -2px;scale:.94}}
+@keyframes tap-ring{0%,15%,100%{opacity:0;scale:.75}35%{opacity:.7;scale:1}65%{opacity:0;scale:1.45}}
+@keyframes show-scroll{0%,80%,100%{translate:0 5px;opacity:.8}40%{translate:0 -6px;opacity:1}65%{translate:0 -8px;opacity:.2}}
+@keyframes show-rub{0%,100%{translate:-7px 1px;rotate:-12deg}30%{translate:8px -2px;rotate:5deg}60%{translate:-8px 2px;rotate:-10deg}80%{translate:5px -1px;rotate:3deg}}
+@keyframes show-swipe{0%,100%{translate:8px 0;rotate:8deg}38%,56%{translate:-10px 0;rotate:-8deg}80%{translate:8px 0;rotate:8deg}}
+.gentle .tap-coach,.gentle .tap-ring,.gentle .explore-hand,.gentle .scratch-demo,.gentle .swipe-coach .gesture-hand{animation:none!important}
+.gentle .memory-fan .memory{transition:none}
+@media(max-width:359px){.scroll-cue{font-size:13px;gap:4px;max-width:112px}.explore-hand{width:18px;height:24px}.gallery-coaching{gap:9px}.photo-tap-label{font-size:15px}.gallery-navigation{gap:18px}.memory-fan{height:290px;margin-top:28px}.memory{height:250px}}
+@media(orientation:landscape) and (max-height:560px){.tap-coach{right:-12px;bottom:-18px}.tap-coach .gesture-hand{width:26px;height:32px}}
+@media(prefers-reduced-motion:reduce){.tap-coach,.tap-ring,.explore-hand,.scratch-demo,.swipe-coach .gesture-hand{animation:none!important}.memory-fan .memory{transition:none!important}}

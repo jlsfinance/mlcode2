@@ -1,0 +1,14 @@
+/* Replace the old letter icon without restyling the approved wordmark or layout. */
+.everafter-brand__emblem {
+  display: block;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+}

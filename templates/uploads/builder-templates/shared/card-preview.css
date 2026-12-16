@@ -1,0 +1,14 @@
+/* Catalogue cards contain the actual invitation hero, with its own artwork. */
+html.card-preview #gate,
+html.card-preview #entry-veil,
+html.card-preview section:not(#home),
+html.card-preview #closing,
+html.card-preview .controls,
+html.card-preview #nav-menu,
+html.card-preview .skip-link,
+html.card-preview dialog { display: none !important; }
+html.card-preview,
+html.card-preview body { overflow: hidden !important; }
+html.static-card-preview *,
+html.static-card-preview *::before,
+html.static-card-preview *::after { animation: none !important; transition: none !important; }

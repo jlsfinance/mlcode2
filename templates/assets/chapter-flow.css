@@ -1,0 +1,9 @@
+/* A zero-height join spans both scenes, so their clipped artworks dissolve
+   through the next scene's colour instead of meeting at a horizontal cut. */
+.chapter-bridge{position:relative;z-index:8;height:0;pointer-events:none;isolation:isolate}
+.chapter-bridge>span{position:absolute;display:block;left:0;right:0;pointer-events:none}
+.bridge-out{top:calc(-1 * var(--blend-before,0px));height:calc(var(--blend-before,0px) + 1px);background:linear-gradient(180deg,rgb(var(--blend-rgb)/0),rgb(var(--blend-rgb)/.06) 18%,rgb(var(--blend-rgb)/.22) 38%,rgb(var(--blend-rgb)/.58) 63%,rgb(var(--blend-rgb)/.9) 86%,rgb(var(--blend-rgb)/1))}
+.bridge-in{top:0;height:var(--blend-after,0px);background:linear-gradient(180deg,rgb(var(--blend-rgb)/1),rgb(var(--blend-rgb)/.9) 14%,rgb(var(--blend-rgb)/.58) 37%,rgb(var(--blend-rgb)/.22) 62%,rgb(var(--blend-rgb)/.06) 82%,rgb(var(--blend-rgb)/0))}
+.opening-locked .chapter-bridge{visibility:hidden}
+/* The same quiet dissolve remains in gentle motion; it has no timed motion
+   and never changes scrolling, content geometry, or the entrance film. */

@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" class="royal-pending">
+<head>
+  <meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#681f2b">
+  <meta name="description" content="Step through the royal gates. A wedding invitation filled with love, tradition, and a little magic.">
+  <title>Rahul & Priya — Royal Gateway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+
+
+
+
+
+
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body class="gate-locked">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:wght@600&family=Inter:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="reference.css">
+<link rel="stylesheet" href="story-reference.css">
+<link rel="stylesheet" href="venues-reference.css">
+<link rel="stylesheet" href="countdown-reference.css">
+<link rel="stylesheet" href="gate-doors.css">
+<link rel="stylesheet" href="corrections.css">
+<link rel="stylesheet" href="hero-refined.css">
+<link rel="stylesheet" href="portrait-fidelity.css">
+<link rel="stylesheet" href="gallery-fidelity.css">
+<link rel="stylesheet" href="plaque-fidelity.css">
+<link rel="stylesheet" href="section-fidelity.css">
+<link rel="stylesheet" href="countdown-fidelity.css">
+<script defer src="/wedding-invitations/lib/music-config.js"></script>
+<script defer src="/wedding-invitations/lib/template-music.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/music-controller.js"></script>
+<script defer src="/wedding-invitations/config/product.js"></script>
+<script defer src="/wedding-invitations/lib/template-options.js"></script>
+<script defer src="/wedding-invitations/config/wedding-keepsake-defaults.js"></script>
+<script defer src="/wedding-invitations/lib/wedding-keepsake-model.js"></script>
+<script defer src="/wedding-invitations/config/royal-gateway-defaults.js"></script>
+<script defer src="/wedding-invitations/lib/royal-gateway-model.js"></script>
+<script defer src="runtime.js"></script>
+<script src="royal-motion.js?v=20261103-5" defer></script>
+<script src="app.js?v=20261103-5" defer></script>
+<script src="gate-doors.js?v=opening-art-1" defer></script>
+<script src="plaque-fidelity.js?v=20261103-5" defer></script>
+<script src="event-fidelity.js" defer></script>
+<link rel="stylesheet" href="royal-experience.css?v=20261103-5">
+<script src="royal-experience.js?v=20261103-5" defer></script>
+<link rel="stylesheet" href="royal-finishes.css?v=20261103-5">
+<script src="royal-finishes.js?v=20261103-5" defer></script>
+<link rel="stylesheet" href="royal-response.css?v=20261103-5">
+<script src="royal-response.js?v=20261103-5" defer></script>
+<link rel="stylesheet" href="dynamic.css">
+<script>window.__royalLoadTimeout=setTimeout(function(){function fail(){if(document.documentElement.dataset.invitationReady)return;document.documentElement.classList.remove("royal-pending");document.documentElement.dataset.invitationReady="error";document.body.className="";document.body.textContent="This invitation could not open. Please refresh and try again.";}if(document.body)fail();else document.addEventListener("DOMContentLoaded",fail,{once:true});},15000);</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="royal-gateway"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Royal%20Gateway/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="royal-gateway"></script>
+<div id="entrance" class="entrance" role="dialog" aria-modal="true" aria-label="Welcome to our wedding invitation">
+  <div class="gateway-scene" aria-hidden="true" data-ea-required-art></div>
+  <button id="enter-invitation" class="gate-tap" aria-label="Open the palace gates"><span class="tap-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><span class="tap-label">TAP TO OPEN</span></button>
+  <div class="gate-copy"><p>THE WEDDING OF</p><h1><span data-groom>Rahul</span><i>&</i><span data-bride>Priya</span></h1></div>
+  <button id="skip-intro" class="gate-skip">Skip entrance</button>
+</div>
+  <main id="main-content" tabindex="-1">
+    <div id="petals" aria-hidden="true"></div>
+    <section id="home" class="hero"><div class="hero-art" aria-hidden="true"></div><div class="hero-rays" aria-hidden="true"></div><div class="hero-copy"><p class="script">Shubh Vivah</p><h2><span data-groom>Rahul</span><span class="ampersand">&</span><span data-bride>Priya</span></h2></div><div class="palace-scene"><div class="palace-sun" aria-hidden="true"><div class="sun-disc"></div></div><img class="palace-cutout" src="assets/reference/grand-palace.webp" alt="Grand Rajasthani palace gate" data-ea-required-art><div class="palace-sheen" aria-hidden="true"></div></div><a href="#invitation" class="scroll-cue" aria-label="Scroll down to see the invitation"><span>SCROLL NOW</span><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1v23m-7-7 7 7 7-7"/></svg></a></section>
+
+    <div class="parchment"><div class="fan fan-left" aria-hidden="true"></div><div class="fan fan-right" aria-hidden="true"></div>
+      <section id="invitation" class="invitation section-pad"><div class="date-plaque reveal"><div><span><span data-weekday>Saturday</span>, <strong data-date-long>12 December 2026</strong></span></div></div><p class="plaque-venue" data-venue-name>Shubh Vivah Banquet Hall</p>
+        <div class="section-heading reveal"><img class="rosette" src="assets/reference/jewel-rosette.webp" alt=""><p class="script">Together with their families</p><p class="invitation-message">request the honour of your presence to celebrate the union of two souls and the joining of two families.</p><div class="ornamental-line" aria-hidden="true"><span>◆</span></div></div>
+        <div class="countdown reveal"><p class="eyebrow">Counting the moments</p><div class="countdown-items"><div><strong id="days">35</strong><span>DAYS</span></div><div><strong id="hours">00</strong><span>HOURS</span></div><div><strong id="minutes">00</strong><span>MINUTES</span></div><div><strong id="seconds">00</strong><span>SECONDS</span></div></div></div>
+        <div class="scratch-card reveal"><h3>Save the Date</h3><p class="scratch-instruction">Scratch the card below to reveal it</p><div class="scratch-area"><div class="revealed-date"><span class="small-star">✦</span><span class="script">We're Getting Married!</span><strong data-date-long>12 December 2026</strong><span data-wedding-time-row><span data-wedding-time>7:00 PM</span><span data-wedding-time-suffix> onwards</span></span><span class="ea-scratch-note">Save the date and join us in celebration</span><span class="small-star">✦</span></div><canvas id="scratch-canvas" aria-label="Scratch to reveal our wedding date"></canvas></div><button id="reveal-date" class="text-button">Reveal</button><p id="scratch-status" class="sr-only" role="status"></p></div>
+      </section>
+
+      <section id="couple" class="couple section-pad"><div class="section-heading reveal"><p class="script">With the blessings of our elders</p><h2>The Royal Couple</h2><div class="ornamental-line" aria-hidden="true"><span>❖</span></div></div><div class="couple-grid"><article class="person reveal"><div class="painted-frame door-frame"><div class="portrait-window"><img class="portrait-photo groom-photo" src="assets/reference/gallery/couple.jpg" alt="Rahul Verma" style="object-position:22% center"></div><img class="jharokha" src="assets/royal-couple-1.svg" alt=""><div class="portrait-door door-left" aria-hidden="true"></div><div class="portrait-door door-right" aria-hidden="true"></div></div><p class="person-role script">The Groom</p><h3 data-groom-full>Rahul Verma</h3><p id="groom-lineage">Son of Suresh Verma &amp; Anita Verma</p></article><article class="person reveal"><div class="painted-frame door-frame"><div class="portrait-window"><img class="portrait-photo bride-photo" src="assets/reference/gallery/couple.jpg" alt="Priya Sharma" style="object-position:78% center"></div><img class="jharokha" src="assets/royal-couple-2.svg" alt=""><div class="portrait-door door-left" aria-hidden="true"></div><div class="portrait-door door-right" aria-hidden="true"></div></div><p class="person-role script">The Bride</p><h3 data-bride-full>Priya Sharma</h3><p id="bride-lineage">Daughter of Rakesh Sharma &amp; Sunita Sharma</p></article></div></section>
+
+      <section id="story" class="story section-pad"><div class="section-heading reveal"><p class="script">Once upon a time</p><h2>Our Love Story</h2><div class="ornamental-line" aria-hidden="true"><span>❖</span></div></div><ol class="story-timeline">
+        <li class="story-row reveal"><div class="story-art door-frame" aria-hidden="true"><div class="story-window"><span>2019</span><div class="story-leaf story-leaf-left"></div><div class="story-leaf story-leaf-right"></div></div><img src="assets/royal-story-1.svg" alt=""></div><div class="story-copy"><span class="story-date script">March 2019</span><h3>We First Met</h3><p>A mutual friend's birthday party in Delhi — Rahul spilled chai on Priya's dupatta.</p></div></li>
+        <li class="story-row story-row-reverse reveal"><div class="story-art door-frame" aria-hidden="true"><div class="story-window"><span>2021</span><div class="story-leaf story-leaf-left"></div><div class="story-leaf story-leaf-right"></div></div><img src="assets/royal-story-2.svg" alt=""></div><div class="story-copy"><span class="story-date script">June 2021</span><h3>First Trip Together</h3><p>A weekend in Manali that turned into a week — neither of us wanted to come back.</p></div></li>
+        <li class="story-row reveal"><div class="story-art door-frame" aria-hidden="true"><div class="story-window"><span>2025</span><div class="story-leaf story-leaf-left"></div><div class="story-leaf story-leaf-right"></div></div><img src="assets/royal-story-3.svg" alt=""></div><div class="story-copy"><span class="story-date script">December 2025</span><h3>The Proposal</h3><p>On a rooftop in Udaipur, under fairy lights, with both families secretly watching.</p></div></li>
+      </ol></section><section id="families" class="families section-pad"><div class="section-heading reveal"><p class="script">With love and blessings</p><h2>Our Family</h2><div class="ornamental-line" aria-hidden="true"><span>❖</span></div></div><div class="family-group"><h3 class="script family-group-title reveal">The Groom's Family</h3><div class="family-grid"><article class="family-card reveal"><div class="painted-frame small-frame door-frame"><div class="family-window"><img class="family-portrait" src="assets/reference/family-man.webp" alt="Suresh Verma, father of the groom" loading="lazy"><div class="portrait-door door-left" aria-hidden="true"></div><div class="portrait-door door-right" aria-hidden="true"></div></div><img class="jharokha" src="assets/royal-family-1.svg" alt=""></div><p class="family-ribbon"><span>Father of the Groom</span></p><h4 class="family-name">Suresh Verma</h4></article><article class="family-card reveal"><div class="painted-frame small-frame door-frame"><div class="family-window"><img class="family-portrait" src="assets/reference/family-woman.webp" alt="Anita Verma, mother of the groom" loading="lazy"><div class="portrait-door door-left" aria-hidden="true"></div><div class="portrait-door door-right" aria-hidden="true"></div></div><img class="jharokha" src="assets/royal-family-2.svg" alt=""></div><p class="family-ribbon"><span>Mother of the Groom</span></p><h4 class="family-name">Anita Verma</h4></article><article class="family-card reveal"><div class="painted-frame small-frame door-frame"><div class="family-window"><img class="family-portrait" src="assets/reference/family-man.webp" alt="Rohan Verma, brother of the groom" loading="lazy"><div class="portrait-door door-left" aria-hidden="true"></div><div class="portrait-door door-right" aria-hidden="true"></div></div><img class="jharokha" src="assets/royal-family-3.svg" alt=""></div><p class="family-ribbon"><span>Brother of the Groom</span></p><h4 class="family-name">Rohan Verma</h4></article></div></div><div class="family-group"><h3 class="script family-group-title reveal">The Bride's Family</h3><div class="family-grid"><article class="family-card reveal"><div class="painted-frame small-frame door-frame"><div class="family-window"><img class="family-portrait" src="assets/reference/family-man.webp" alt="Rakesh Sharma, father of the bride" loading="lazy"><div class="portrait-door door-left" aria-hidden="true"></div><div class="portrait-door door-right" aria-hidden="true"></div></div><img class="jharokha" src="assets/royal-family-1.svg" alt=""></div><p class="family-ribbon"><span>Father of the Bride</span></p><h4 class="family-name">Rakesh Sharma</h4></article><article class="family-card reveal"><div class="painted-frame small-frame door-frame"><div class="family-window"><img class="family-portrait" src="assets/reference/family-woman.webp" alt="Sunita Sharma, mother of the bride" loading="lazy"><div class="portrait-door door-left" aria-hidden="true"></div><div class="portrait-door door-right" aria-hidden="true"></div></div><img class="jharokha" src="assets/royal-family-2.svg" alt=""></div><p class="family-ribbon"><span>Mother of the Bride</span></p><h4 class="family-name">Sunita Sharma</h4></article><article class="family-card reveal"><div class="painted-frame small-frame door-frame"><div class="family-window"><img class="family-portrait" src="assets/reference/family-woman.webp" alt="Nisha Sharma, sister of the bride" loading="lazy"><div class="portrait-door door-left" aria-hidden="true"></div><div class="portrait-door door-right" aria-hidden="true"></div></div><img class="jharokha" src="assets/royal-family-3.svg" alt=""></div><p class="family-ribbon"><span>Sister of the Bride</span></p><h4 class="family-name">Nisha Sharma</h4></article></div></div></section>
+
+      <section id="celebrations" class="celebrations section-pad"><div class="section-heading reveal"><p class="script">5 days of celebration</p><h2>The Royal Festivities</h2><div class="ornamental-line" aria-hidden="true"><span>❖</span></div></div><div class="event-timeline"><img class="timeline-car" src="assets/reference/timeline-car.webp" alt="Decorated wedding car"><article class="event  reveal unroll-scroll"><div class="event-scroll"><div class="velvet-body"></div><img class="scroll-top" src="assets/reference/scroll/top.webp" alt=""><img class="scroll-bottom" src="assets/reference/scroll/bottom.webp" alt=""><div class="event-copy"><span class="event-symbol">🌼</span><p class="eyebrow">EVENT 1</p><h3>Haldi</h3><p class="script">Family only</p><div class="event-divider">◆</div><p data-event-date="haldi">December 2026</p><p data-event-time="haldi">7:00 PM</p><p data-event-venue="haldi">Sharma Residence</p><small>DRESS CODE</small><p>Yellow</p></div></div><div class="timeline-node" aria-hidden="true">✧</div><div class="event-date"><span class="script" data-event-date-short="haldi">December 2026</span></div></article><article class="event reverse reveal unroll-scroll"><div class="event-scroll"><div class="velvet-body"></div><img class="scroll-top" src="assets/reference/scroll/top.webp" alt=""><img class="scroll-bottom" src="assets/reference/scroll/bottom.webp" alt=""><div class="event-copy"><span class="event-symbol">🎨</span><p class="eyebrow">EVENT 2</p><h3>Mehndi</h3><div class="event-divider">◆</div><p data-event-date="mehndi">December 2026</p><p data-event-time="mehndi">7:00 PM</p><p data-event-venue="mehndi">The Grand Lawns</p><small>DRESS CODE</small><p>Green & Gold</p></div></div><div class="timeline-node" aria-hidden="true">✧</div><div class="event-date"><span class="script" data-event-date-short="mehndi">December 2026</span></div></article><article class="event  reveal unroll-scroll"><div class="event-scroll"><div class="velvet-body"></div><img class="scroll-top" src="assets/reference/scroll/top.webp" alt=""><img class="scroll-bottom" src="assets/reference/scroll/bottom.webp" alt=""><div class="event-copy"><span class="event-symbol">🎶</span><p class="eyebrow">EVENT 3</p><h3>Sangeet</h3><div class="event-divider">◆</div><p data-event-date="sangeet">December 2026</p><p data-event-time="sangeet">7:00 PM</p><p data-event-venue="sangeet">The Grand Lawns</p><small>DRESS CODE</small><p>Festive Indo-Western</p></div></div><div class="timeline-node" aria-hidden="true">✧</div><div class="event-date"><span class="script" data-event-date-short="sangeet">December 2026</span></div></article><article class="event reverse reveal unroll-scroll"><div class="event-scroll"><div class="velvet-body"></div><img class="scroll-top" src="assets/reference/scroll/top.webp" alt=""><img class="scroll-bottom" src="assets/reference/scroll/bottom.webp" alt=""><div class="event-copy"><span class="event-symbol">💍</span><p class="eyebrow">EVENT 4</p><h3>Wedding</h3><div class="event-divider">◆</div><p data-event-date="wedding">December 2026</p><p data-event-time="wedding">7:00 PM</p><p data-event-venue="wedding">Shubh Vivah Banquet Hall</p><small>DRESS CODE</small><p>Traditional Formal</p></div></div><div class="timeline-node" aria-hidden="true">✧</div><div class="event-date"><span class="script" data-event-date-short="wedding">December 2026</span></div></article><article class="event  reveal unroll-scroll"><div class="event-scroll"><div class="velvet-body"></div><img class="scroll-top" src="assets/reference/scroll/top.webp" alt=""><img class="scroll-bottom" src="assets/reference/scroll/bottom.webp" alt=""><div class="event-copy"><span class="event-symbol">🥂</span><p class="eyebrow">EVENT 5</p><h3>Reception</h3><div class="event-divider">◆</div><p data-event-date="reception">December 2026</p><p data-event-time="reception">7:00 PM</p><p data-event-venue="reception">Shubh Vivah Banquet Hall</p><small>DRESS CODE</small><p>Formal</p></div></div><div class="timeline-node" aria-hidden="true">✧</div><div class="event-date"><span class="script" data-event-date-short="reception">December 2026</span></div></article></div></section>
+
+      <section id="gallery" class="gallery section-pad"><div class="section-heading reveal"><p class="script">Moments to treasure</p><h2>Royal Gallery</h2><div class="ornamental-line" aria-hidden="true"><span>❖</span></div></div><div class="gallery-shell reveal"><div id="gallery-track" class="gallery-track" tabindex="0" aria-label="Wedding gallery"><figure class="gallery-slide"><div class="gallery-frame"><img class="gallery-photo" src="assets/reference/gallery/couple.jpg" alt="The Royal Couple" loading="lazy"><img class="gallery-overlay" src="assets/gallery-frame.svg" alt=""></div><figcaption>The Royal Couple</figcaption></figure><figure class="gallery-slide"><div class="gallery-frame"><img class="gallery-photo" src="assets/reference/gallery/courtyard.jpg" alt="The Palace Courtyard" loading="lazy"><img class="gallery-overlay" src="assets/gallery-frame.svg" alt=""></div><figcaption>The Palace Courtyard</figcaption></figure><figure class="gallery-slide"><div class="gallery-frame"><img class="gallery-photo" src="assets/reference/gallery/mandap.jpg" alt="The Wedding Mandap" loading="lazy"><img class="gallery-overlay" src="assets/gallery-frame.svg" alt=""></div><figcaption>The Wedding Mandap</figcaption></figure><figure class="gallery-slide"><div class="gallery-frame"><img class="gallery-photo" src="assets/reference/gallery/haldi.jpg" alt="Haldi Morning" loading="lazy"><img class="gallery-overlay" src="assets/gallery-frame.svg" alt=""></div><figcaption>Haldi Morning</figcaption></figure><figure class="gallery-slide"><div class="gallery-frame"><img class="gallery-photo" src="assets/reference/gallery/lake.jpg" alt="Lakeside Evening" loading="lazy"><img class="gallery-overlay" src="assets/gallery-frame.svg" alt=""></div><figcaption>Lakeside Evening</figcaption></figure><figure class="gallery-slide"><div class="gallery-frame"><img class="gallery-photo" src="assets/reference/gallery/jharokha.jpg" alt="The Jharokha" loading="lazy"><img class="gallery-overlay" src="assets/gallery-frame.svg" alt=""></div><figcaption>The Jharokha</figcaption></figure><figure class="gallery-slide"><div class="gallery-frame"><img class="gallery-photo" src="assets/reference/gallery/gate.jpg" alt="The Palace Gates" loading="lazy"><img class="gallery-overlay" src="assets/gallery-frame.svg" alt=""></div><figcaption>The Palace Gates</figcaption></figure></div></div><div class="gallery-banner"><p id="gallery-caption" class="gallery-caption script"></p><span id="gallery-counter" class="gallery-counter"></span></div><div class="gallery-progress" aria-hidden="true"><i></i></div><div class="gallery-controls"><button id="gallery-prev" class="gallery-arrow" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div id="gallery-dots" class="gallery-dots" aria-label="Choose gallery picture"></div><button id="gallery-next" class="gallery-arrow" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></section>
+
+      <section id="venue" class="venue venue-reference section-pad">
+  <div class="section-heading reveal"><p class="script">Where hearts unite</p><h2>The Venues</h2><div class="ornamental-line" aria-hidden="true"><span>◆</span></div></div>
+  <div class="venue-stack">
+    <article class="venue-card reveal">
+      <div class="venue-copy">
+        <p class="script">Join us at</p>
+        <h3>Sharma Residence</h3>
+        <div class="ornamental-line" aria-hidden="true"><span>❖</span></div>
+        <dl class="venue-details">
+          <div><dt><span aria-hidden="true">✧</span> Celebration</dt><dd>Haldi</dd></div>
+          <div><dt><span aria-hidden="true">⌖</span> Address</dt><dd>B-12, Green Park, New Delhi</dd></div>
+          <div><dt><span aria-hidden="true">◇</span> Date</dt><dd data-venue-haldi-date>Wednesday, 9 December 2026</dd></div>
+          <div><dt><span aria-hidden="true">◷</span> Time</dt><dd>10:00 AM</dd></div>
+        </dl>
+        <a class="gold-button" href="https://www.google.com/maps/search/?api=1&amp;query=B-12%2C%20Green%20Park%2C%20New%20Delhi" target="_blank" rel="noopener">Get Directions <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="venue-map"><iframe allowfullscreen title="Map of Sharma Residence" loading="lazy" data-map-src="https://maps.google.com/maps?q=Sharma%20Residence%2C%20B-12%2C%20Green%20Park%2C%20New%20Delhi&amp;z=15&amp;output=embed"></iframe><div class="venue-map-overlay" aria-hidden="true"><span>⌖</span><b>Sharma Residence<small>B-12, Green Park, New Delhi</small></b></div></div>
+    </article>
+    <article class="venue-card reveal">
+      <div class="venue-copy">
+        <p class="script">Join us at</p>
+        <h3>The Grand Lawns</h3>
+        <div class="ornamental-line" aria-hidden="true"><span>❖</span></div>
+        <dl class="venue-details">
+          <div><dt><span aria-hidden="true">✧</span> Celebrations</dt><dd>Mehndi &amp; Sangeet</dd></div>
+          <div><dt><span aria-hidden="true">⌖</span> Address</dt><dd>Sector 44, Gurugram</dd></div>
+        </dl>
+        <a class="gold-button" href="https://www.google.com/maps/search/?api=1&amp;query=Sector%2044%2C%20Gurugram" target="_blank" rel="noopener">Get Directions <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="venue-map"><iframe allowfullscreen title="Map of The Grand Lawns" loading="lazy" data-map-src="https://maps.google.com/maps?q=The%20Grand%20Lawns%2C%20Sector%2044%2C%20Gurugram&amp;z=15&amp;output=embed"></iframe><div class="venue-map-overlay" aria-hidden="true"><span>⌖</span><b>The Grand Lawns<small>Sector 44, Gurugram</small></b></div></div>
+    </article>
+    <article class="venue-card reveal">
+      <div class="venue-copy">
+        <p class="script">Join us at</p>
+        <h3 data-venue-name>Shubh Vivah Banquet Hall</h3>
+        <div class="ornamental-line" aria-hidden="true"><span>❖</span></div>
+        <dl class="venue-details">
+          <div><dt><span aria-hidden="true">✧</span> Celebrations</dt><dd>Wedding &amp; Reception</dd></div>
+          <div><dt><span aria-hidden="true">⌖</span> Address</dt><dd data-venue-address>MG Road, Gurugram</dd></div>
+        </dl>
+        <p class="venue-note">Sample venue · customise with your celebration’s address</p>
+        <a id="directions-link" class="gold-button" href="https://www.google.com/maps/search/?api=1&amp;query=MG%20Road%2C%20Gurugram" target="_blank" rel="noopener">Get Directions <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="venue-map"><iframe allowfullscreen id="wedding-map" title="Map of Shubh Vivah Banquet Hall" loading="lazy" data-map-src="https://maps.google.com/maps?q=28.4595%2C77.0266&amp;z=15&amp;output=embed"></iframe><div class="venue-map-overlay" aria-hidden="true"><span>⌖</span><b><span data-venue-name>Shubh Vivah Banquet Hall</span><small data-venue-address>MG Road, Gurugram</small></b></div></div>
+    </article>
+  </div>
+</section>
+
+      <section id="rsvp" class="rsvp section-pad"><div class="section-heading reveal"><p class="script">Kindly respond</p><h2>RSVP</h2><div class="ornamental-line" aria-hidden="true"><span>◆</span></div></div><div class="rsvp-card reveal"><div class="rsvp-seal" aria-hidden="true">R&amp;P</div><h3 class="script">Will you join us?</h3><p class="rsvp-names"><span data-groom>Rahul</span> <span class="ea-name-separator">&amp;</span> <span data-bride>Priya</span></p><form id="rsvp-form"><label for="guestName">YOUR NAME</label><input id="guestName" name="guestName" placeholder="Full name" autocomplete="name" required maxlength="100"><fieldset><legend>WILL YOU ATTEND?</legend><div class="attendance-options"><label><input type="radio" name="attendance" value="yes" checked><span>Joyfully accept</span></label><label><input type="radio" name="attendance" value="no"><span>Regretfully decline</span></label></div></fieldset><label for="guests">NUMBER OF GUESTS</label><div class="guest-stepper"><span>Including you</span><button id="guests-minus" type="button" aria-label="Fewer guests">−</button><span id="guest-count">1</span><input id="guests" name="guests" type="number" value="1" min="1" max="10" hidden><button id="guests-plus" type="button" aria-label="More guests">＋</button></div><label for="message">BLESSINGS FOR THE COUPLE</label><textarea id="message" name="message" placeholder="Write your wishes…" rows="3" maxlength="1000"></textarea><button class="gold-button" type="submit">SEND RSVP <span aria-hidden="true">♡</span></button><p class="preview-note">Preview only · replies are saved on this device.</p></form><div id="rsvp-feedback" aria-live="polite"></div></div></section>
+
+      <section id="wishes" class="wishes section-pad"><div class="wishes-panel reveal"><h2>Wishes Wall</h2><div id="wishes-list"><blockquote class="demo-wish"><p>“So happy for you both! Wishing you a lifetime of love and laughter.”</p><cite>— Anjali Mehta, Priya’s college friend</cite></blockquote><blockquote class="demo-wish"><p>“Finally! Can’t wait to dance at your sangeet, bhai.”</p><cite>— Vikram Singh, Rahul’s cousin</cite></blockquote><blockquote class="demo-wish"><p>“May your journey together be as beautiful as your love story.”</p><cite>— The Kapoor Family, Family friends</cite></blockquote></div><form id="wish-form" class="wish-form"><label><span class="sr-only">Your name</span><input name="wishName" required maxlength="100" placeholder="Your name"></label><label><span class="sr-only">Your wish</span><textarea name="wishMessage" required maxlength="1000" placeholder="Leave a wish for the couple" rows="3"></textarea></label><button class="wine-button" type="submit">Leave a Wish</button><p class="preview-note">Preview wishes are saved on this device.</p><p id="wish-feedback" role="status"></p></form></div></section><section id="contacts" class="contacts section-pad"><div class="section-heading reveal"><p class="script">For any assistance</p><h2>Contact Us</h2><div class="ornamental-line" aria-hidden="true"><span>❖</span></div></div><div class="contact-grid"><article><h3>Rohan Verma</h3><p class="script">Groom’s Brother</p><p class="contact-number">+91 98765 43210</p><div class="contact-actions"><button disabled title="Sample contact details">♧ CALL</button><button disabled title="Sample contact details">♧ WHATSAPP</button></div></article><article><h3>Nisha Sharma</h3><p class="script">Bride’s Sister</p><p class="contact-number">+91 91234 56789</p><div class="contact-actions"><button disabled title="Sample contact details">♧ CALL</button><button disabled title="Sample contact details">♧ WHATSAPP</button></div></article></div><p class="contact-note">Sample contact details · add real numbers before sharing with guests.</p></section><footer class="desert-footer"><div class="footer-copy reveal"><img class="rosette" src="assets/reference/jewel-rosette.webp" alt=""><p class="script">We await your gracious presence</p><h2><span data-groom>Rahul</span> <i class="ea-name-separator">&amp;</i> <span data-bride>Priya</span></h2><div class="ornamental-line" aria-hidden="true"><span>◆</span></div><span class="footer-date"><span data-weekday>Saturday</span>, <span data-date-long>12 December 2026</span></span><p class="footer-hashtag" data-hashtag>#RahulWedsPriya</p></div><div class="footer-bottom"><button id="personalise-button">Personalise invitation</button><button id="add-to-calendar">Add to my calendar</button><button id="replay-gates">Replay entrance</button><button id="back-top">Back to top</button></div></footer>
+    </div>
+  </main>
+  <button id="music-toggle" class="music-toggle" aria-pressed="false" aria-label="Play invitation music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.5"/><ellipse cx="16.5" cy="16" rx="3.5" ry="2.5"/></svg><span id="music-label">Music off</span></button>
+  <dialog id="personalise-dialog"><div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Your wedding details</h2></div><button id="close-editor" class="close-button" aria-label="Close wedding details">×</button></div><p class="editor-note">Try your details in this preview. Changes are saved on this device.</p><form id="personalise-form"><div class="form-grid"><label>Groom’s name<input name="groom" required maxlength="40"></label><label>Bride’s name<input name="bride" required maxlength="40"></label><label>Wedding date<input type="date" name="weddingDate" required></label><label>Wedding time<input type="time" name="weddingTime" required></label><label>Groom’s family<input name="groomFamily" maxlength="100"></label><label>Bride’s family<input name="brideFamily" maxlength="100"></label></div><label>Venue name<input name="venue" required maxlength="120"></label><label>Venue address<input name="address" required maxlength="250"></label><p class="editor-note">The story, portraits, other venues, family members, wishes and contact numbers remain sample content. Share the final details to complete them.</p><div class="dialog-actions"><button type="button" id="reset-demo" class="text-button">Reset sample</button><button class="gold-button" type="submit">Preview my invitation ↗</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+
+
+
+
+  <meta charset="utf-8">
+  
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#273b2e">
+  <meta name="description" content="An autumn garden comes alive with our families, our memories, and a celebration of love. Patjhad wedding invitation.">
+  <title>Patjhad · An autumn wedding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link data-full-rel="preload" as="image" data-full-href="assets/hero.webp">
+  <link data-full-rel="preload" as="image" data-full-href="assets/entry-leaf-v2.webp">
+  <link data-full-rel="preload" as="image" data-full-href="assets/entry-maple-russet-v3.webp">
+  <link data-full-rel="preload" as="image" data-full-href="assets/entry-oak-v3.webp">
+  <link data-full-rel="preload" as="image" data-full-href="assets/heart-leaf-copper-v5.webp">
+  <link data-full-rel="preload" as="image" data-full-href="assets/heart-leaf-ochre-v5.webp">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload" as="font" href="assets/fonts-v42/pinyon-script-latin-400.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts-v42/cormorant-garamond-latin-500-600.woff2" type="font/woff2" crossorigin>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body class="locked">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<script src="../../../lib/template-options.js"></script>
+<script src="editor/definition.js"></script>
+<script src="../../../lib/legacy-template-options.js"></script>
+<script src="../../../lib/music-config.js"></script>
+<script src="../../../lib/template-music.js"></script>
+<script src="../shared/music-controller.js?v=customer-music-1"></script>
+<script>if(new URLSearchParams(window.EA_RENDER_QUERY||location.search).has('cardPreview')){document.documentElement.classList.add('card-preview');if(new URLSearchParams(window.EA_RENDER_QUERY||location.search).has('staticPreview'))document.documentElement.classList.add('static-card-preview');}</script>
+<link rel="stylesheet" href="../shared/card-preview.css?v=first-page-1">
+<script src="../shared/card-preview.js?v=first-page-1" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css?v=autumn-1">
+<link rel="stylesheet" href="theme.css?v=autumn-cinematic-16">
+<link rel="stylesheet" href="entry.css?v=autumn-heart-reveal-17">
+<link rel="stylesheet" href="forest.css?v=autumn-letter-22">
+<link rel="stylesheet" href="cinema.css?v=autumn-restrained-22">
+<link rel="stylesheet" href="events-cinema.css?v=autumn-scenes-22">
+<link rel="stylesheet" href="living-events.css?v=autumn-film-24">
+<link rel="stylesheet" href="living-letter.css?v=autumn-film-24">
+<link rel="stylesheet" href="finale.css?v=autumn-film-24">
+<link rel="stylesheet" href="tender-scenes.css?v=autumn-moments-27">
+<link rel="stylesheet" href="tender-events.css?v=autumn-moments-27">
+<link rel="stylesheet" href="tender-finale.css?v=autumn-moments-27">
+<link rel="stylesheet" href="cinema-home-v32.css?v=39">
+<link rel="stylesheet" href="cinema-middle-v32.css?v=32">
+<link rel="stylesheet" href="cinema-events-v32.css?v=32">
+<link rel="stylesheet" href="cinema-finale-v32.css?v=32">
+<link rel="stylesheet" href="assets/fonts-v42/fonts.css?v=42">
+<link rel="stylesheet" href="invitation-v40.css?v=44">
+<link rel="stylesheet" href="conservatory-v46.css?v=46">
+<link rel="stylesheet" href="events-chapters-v48.css?v=48">
+<link rel="stylesheet" href="events-cards-v49.css?v=49">
+<link rel="stylesheet" href="events-living-v50.css?v=50">
+<link rel="stylesheet" href="events-palettes-v54.css?v=54">
+<link rel="stylesheet" href="events-openings-v54.css?v=54">
+<link rel="stylesheet" href="events-paper-v55.css?v=55">
+<link rel="stylesheet" href="lower-middle-v51.css?v=51">
+<link rel="stylesheet" href="lower-finale-v51.css?v=51">
+<link rel="stylesheet" href="gallery-cabinet-v56.css?v=56">
+<link rel="stylesheet" href="gallery-carousel-v60.css?v=64.1">
+<link rel="stylesheet" href="guest-cards-v68.css?v=69">
+<link rel="stylesheet" href="finale-clock-v70.css?v=70">
+<link rel="stylesheet" href="finale-atmosphere-v70.css?v=72">
+<link rel="stylesheet" href="finale-lanterns-v72.css?v=72">
+<script defer src="../Sargam/vendor/motion-13.2.0.js"></script>
+<script defer src="../shared/model.js?v=autumn-1"></script>
+<script defer src="config.js?v=autumn-film-32"></script>
+<script defer src="../shared/guest.js?v=autumn-cube-57"></script>
+<script defer src="../shared/scene-video.js?v=autumn-living-1"></script>
+<script defer src="leaf-bed.js?v=autumn-current-4"></script>
+<script defer src="entry.js?v=autumn-heart-reveal-17"></script>
+<script defer src="body.js?v=guest-cards-65"></script>
+<script defer src="finale-lanterns-v72.js?v=73"></script>
+<script defer src="finale.js?v=74"></script>
+<script defer src="butterfly-flight-v44.js?v=44"></script>
+<script defer src="invitation-v40.js?v=45"></script>
+<script defer src="events-opening-v48.js?v=55"></script>
+<script defer src="gallery-cube-v57.js?v=64"></script>
+<script defer src="scene.js?v=75"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="patjhad"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/Patjhad/editor/presentation.js"></script>
+<script defer src="/wedding-invitations/config/template-presentation-classic.js"></script>
+<script defer src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script defer src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="patjhad"></script>
+  <a class="skip-link" href="#invitation">Read the invitation</a>
+  <section id="gate" class="garden-gate" aria-label="Open your invitation">
+    <div class="gate-landscape" aria-hidden="true"><img class="gate-garden" data-full-src="assets/hero.webp" alt="" fetchpriority="high" data-ea-required-art="opening"></div>
+    <div class="gate-copy">
+      <p class="gate-wordmark" data-bind="gate.wordmark">Some things are worth discovering.</p>
+      <h2 class="gate-promise">Two hearts.<br>One beautiful season.</h2>
+    </div>
+    <div id="entry-leaf-motion">
+      <button id="open-letter" class="entry-leaf-button" type="button" aria-label="Touch our heart leaves to open the invitation" aria-describedby="entry-instruction">
+        <span class="entry-heart-leaf entry-heart-leaf--bride"><img data-full-src="assets/heart-leaf-copper-v5.webp" alt="" draggable="false" data-ea-required-art="opening"><span class="entry-leaf-name" data-bind="couple.bride">Shaurya</span></span>
+        <span class="entry-heart-leaf entry-heart-leaf--groom"><img data-full-src="assets/heart-leaf-ochre-v5.webp" alt="" draggable="false" data-ea-required-art="opening"><span class="entry-leaf-name" data-bind="couple.groom">Kabir</span></span>
+      </button>
+    </div>
+    <div id="entry-light-reveal" aria-hidden="true">
+      <div class="entry-light-halo"></div>
+      <div class="entry-light-rays"></div>
+      <img id="entry-light-leaf" data-full-src="assets/heart-leaf-ochre-v5.webp" alt="" draggable="false">
+      <span class="entry-light-word">Family</span>
+      <div id="entry-family-stack"></div>
+    </div>
+    <div class="gate-guidance">
+      <svg class="entry-hand" width="30" height="39" viewBox="0 0 30 39" aria-hidden="true" fill="none"><path d="M11.5 21V9.5a2 2 0 0 1 4 0v10-4a1.8 1.8 0 0 1 3.6 0v4-2a1.7 1.7 0 0 1 3.4 0v3-1a1.7 1.7 0 0 1 3.4 0v5.8c0 4.5-3.1 7.7-7.2 7.7h-1.2c-2.6 0-4.7-1.3-6.2-3.5l-4.4-6.7a2 2 0 0 1 3-2.6l1.6 1.6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="entry-hand-halo" d="M7 10a6.5 6.5 0 1 1 13 0" stroke="currentColor" stroke-width=".8" stroke-linecap="round"/></svg>
+      <p id="entry-instruction" class="gate-hint" data-bind="gate.hint">Touch our hearts.</p>
+    </div>
+    <p class="entry-date" data-date>21 November 2026</p>
+    <div id="leaf-bed-shell"><canvas id="leaf-bed" aria-hidden="true"></canvas></div>
+    <div class="brush-guidance">
+      <svg class="brush-hand" width="54" height="39" viewBox="0 0 54 39" aria-hidden="true" fill="none"><path d="M21.5 21V9.5a2 2 0 0 1 4 0v10-4a1.8 1.8 0 0 1 3.6 0v4-2a1.7 1.7 0 0 1 3.4 0v3-1a1.7 1.7 0 0 1 3.4 0v5.8c0 4.5-3.1 7.7-7.2 7.7h-1.2c-2.6 0-4.7-1.3-6.2-3.5l-4.4-6.7a2 2 0 0 1 3-2.6l1.6 1.6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 19H12M42 19H49M46 16L49 19L46 22" stroke="currentColor" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p>Brush the leaves aside</p><small>A little story is waiting underneath.</small>
+      <button id="clear-leaves" type="button">Or let the breeze help</button>
+    </div>
+    <div id="entry-gust" aria-hidden="true"></div>
+    <button id="enter-direct" class="enter-direct" type="button">Skip opening</button>
+    <p id="load-message" role="status">Preparing your invitation…</p>
+  </section>
+  <div id="opening-veil" class="opening-veil" aria-hidden="true" hidden></div>
+  <div id="entry-reveal-light" aria-hidden="true" hidden></div>
+
+  <main id="invitation-page" inert>
+    <section id="home" class="hero">
+      <div class="hero-art"><picture><source class="hero-wide-source" media="(min-width:760px), (orientation:landscape)" srcset="assets/autumn-clearing-desktop-v32.webp"><img class="hero-garden" src="assets/autumn-clearing-mobile-v32.webp" alt="Soft autumn light through a heritage garden, with a leaf-strewn path and warm candles"></picture></div>
+      <div class="hero-lantern-scene" aria-hidden="true" hidden>
+        <span class="hero-lantern hero-lantern--left"><img src="assets/hanging-lantern-v29.webp" width="1024" height="1536" alt="" draggable="false"><i class="hero-candle-warmth"></i></span>
+        <span class="hero-lantern hero-lantern--right"><img src="assets/hanging-lantern-v29.webp" width="1024" height="1536" alt="" draggable="false"><i class="hero-candle-warmth"></i></span>
+      </div>
+      <div class="hero-canopy-scene" aria-hidden="true">
+        <span class="hero-canopy hero-canopy--near"><img src="assets/canopy-still-v32.webp" width="768" height="512" alt="" draggable="false"></span>
+        <span class="hero-canopy hero-canopy--far"><img src="assets/canopy-still-v32.webp" width="768" height="512" alt="" draggable="false"></span>
+        <span class="hero-sapling hero-sapling--left"><img src="assets/maple-sapling-v33.webp" width="640" height="960" alt="" draggable="false"></span>
+        <span class="hero-sapling hero-sapling--right"><img src="assets/maple-sapling-v33.webp" width="640" height="960" alt="" draggable="false"></span>
+        <span class="hero-flowers hero-flowers--left" data-still-src="assets/garden-roses-still-v34.webp" data-motion-src="assets/garden-roses-motion-v34.webp"><img src="assets/garden-roses-still-v34.webp" width="512" height="768" alt="" draggable="false"></span>
+        <span class="hero-flowers hero-flowers--right" data-still-src="assets/garden-roses-still-v34.webp" data-motion-src="assets/garden-roses-motion-v34.webp"><img src="assets/garden-roses-still-v34.webp" width="512" height="768" alt="" draggable="false"></span>
+        <span class="hero-sunlight"></span>
+      </div>
+      <div id="falling-leaves" class="falling-leaves" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="hero-blessing" data-bind="invite.blessing">With the blessings of our families</p>
+        <h1 id="hero-title" tabindex="-1"><span data-bind="couple.bride">Shaurya</span><em>&amp;</em><span data-bind="couple.groom">Kabir</span></h1>
+        <p class="hero-date" data-date>21 November 2026</p>
+        <p class="hero-venue" data-bind="couple.venue">The Maple House, Dehradun</p>
+      </div>
+      <a class="hero-scroll" data-next-section="home" href="#invitation" aria-label="Continue to invitation"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 4v15m-5-5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+
+    <section id="invitation" class="autumn-scroll-section" data-invitation-scene="v40" aria-labelledby="autumn-scroll-title">
+      <div class="autumn-scroll-garden" aria-hidden="true"><img data-full-src="assets/invitation-garden-v40.webp" width="1024" height="1536" alt="" loading="lazy"></div>
+      <div class="autumn-scroll-daylight" aria-hidden="true"></div>
+      <header class="autumn-scroll-heading"><h2 id="autumn-scroll-title">An autumn promise.</h2><p>A new chapter, with everyone we love.</p></header>
+      <div class="autumn-scroll-stage">
+        <div class="autumn-scroll-spotlight" aria-hidden="true"></div>
+        <span class="autumn-scroll-trigger" aria-hidden="true"></span>
+        <div class="autumn-scroll-paper">
+          <img class="autumn-scroll-vellum" data-full-src="assets/invitation-vellum-v40.webp" width="768" height="1152" alt="" loading="lazy" aria-hidden="true">
+          <div class="autumn-scroll-copy">
+            <p class="autumn-scroll-blessing" data-bind="invite.blessing">With the blessings of our families</p>
+            <p class="autumn-scroll-invite">We invite you to celebrate<br>the wedding of</p>
+            <div class="autumn-scroll-families">
+              <div class="autumn-scroll-person"><h3 data-bind="couple.bride">Shaurya</h3><p class="autumn-scroll-parents"><span data-parents="bride"></span></p></div>
+              <span class="autumn-scroll-and" aria-hidden="true">&amp;</span>
+              <div class="autumn-scroll-person"><h3 data-bind="couple.groom">Kabir</h3><p class="autumn-scroll-parents"><span data-parents="groom"></span></p></div>
+            </div>
+            <div class="autumn-scroll-rule" aria-hidden="true"><img data-full-src="assets/invitation-clasp-v40.webp" width="384" height="384" alt="" loading="lazy"></div>
+            <p class="autumn-scroll-date" data-date>21 November 2026</p>
+            <p class="autumn-scroll-venue" data-bind="couple.venue">The Maple House, Dehradun</p>
+            <p class="autumn-scroll-signoff">Your presence will make it unforgettable.</p>
+          </div>
+          <div class="autumn-scroll-butterflies" aria-hidden="true">
+            <span class="autumn-scroll-butterfly autumn-scroll-butterfly--one" aria-hidden="true">
+              <span class="autumn-scroll-wing autumn-scroll-wing--left"><img data-full-src="assets/autumn-butterfly-v42.webp" width="384" height="384" alt="" loading="lazy" draggable="false"></span>
+              <span class="autumn-scroll-wing autumn-scroll-wing--right"><img data-full-src="assets/autumn-butterfly-v42.webp" width="384" height="384" alt="" loading="lazy" draggable="false"></span>
+              <img class="autumn-scroll-butterfly-body" data-full-src="assets/autumn-butterfly-v42.webp" width="384" height="384" alt="" loading="lazy" draggable="false">
+            </span>
+            <span class="autumn-scroll-butterfly autumn-scroll-butterfly--two" aria-hidden="true">
+              <span class="autumn-scroll-wing autumn-scroll-wing--left"><img data-full-src="assets/autumn-butterfly-v42.webp" width="384" height="384" alt="" loading="lazy" draggable="false"></span>
+              <span class="autumn-scroll-wing autumn-scroll-wing--right"><img data-full-src="assets/autumn-butterfly-v42.webp" width="384" height="384" alt="" loading="lazy" draggable="false"></span>
+              <img class="autumn-scroll-butterfly-body" data-full-src="assets/autumn-butterfly-v42.webp" width="384" height="384" alt="" loading="lazy" draggable="false">
+            </span>
+          </div>
+        </div>
+        <img class="autumn-scroll-roller autumn-scroll-roller--upper" data-full-src="assets/invitation-roller-slim-v40.webp" width="1400" height="467" alt="" loading="lazy" aria-hidden="true">
+        <div class="autumn-scroll-track" aria-hidden="true"><div class="autumn-scroll-roller--lower"><img data-full-src="assets/invitation-roller-slim-v40.webp" width="1400" height="467" alt="" loading="lazy"><span class="autumn-scroll-rolling-light"></span></div></div>
+        <span class="autumn-scroll-clasp" aria-hidden="true"><img data-full-src="assets/invitation-clasp-v40.webp" width="384" height="384" alt="" loading="lazy"></span>
+
+      </div>
+      <div class="autumn-scroll-leaves" aria-hidden="true"><img class="autumn-scroll-drift autumn-scroll-drift--one" data-full-src="assets/entry-maple-russet-v3.webp" alt="" loading="lazy"><img class="autumn-scroll-drift autumn-scroll-drift--two" data-full-src="assets/entry-oak-v3.webp" alt="" loading="lazy"><img class="autumn-scroll-drift autumn-scroll-drift--three" data-full-src="assets/entry-leaf-v2.webp" alt="" loading="lazy"></div>
+    </section>
+
+    <section id="events" class="celebrations season-celebrations" data-event-layout="chapters" aria-labelledby="events-heading">
+      <header class="section-intro"><h2 id="events-heading">A season to celebrate.</h2><p>A little henna, a little music, a lifetime of togetherness.</p></header>
+      <div id="events-list"></div>
+    </section>
+
+    <section id="story" class="story-section canopy-story" aria-labelledby="story-heading">
+      <div class="portrait-keepsake">
+        <div class="gif-detail portrait-bough portrait-bough-far" data-gif-src="assets/bough-motion-v23.webp" data-still-src="assets/bough-still-v23.webp" aria-hidden="true"><img data-full-src="assets/bough-still-v23.webp" width="512" height="512" alt="" loading="lazy"></div>
+        <div class="portrait-reveal"><figure class="story-portrait" data-photo-frame><img id="story-photo" data-full-src="assets/portrait.webp" width="1024" height="1536" alt="The couple sharing a moment in an autumn garden" loading="eager" decoding="async"></figure></div>
+        <div class="gif-detail portrait-bough portrait-bough-near" data-gif-src="assets/bough-motion-v23.webp" data-still-src="assets/bough-still-v23.webp" aria-hidden="true"><img data-full-src="assets/bough-still-v23.webp" width="512" height="512" alt="" loading="lazy"></div>
+        <div class="portrait-vow" aria-hidden="true"><img data-full-src="assets/autumn-vow-knot-v51.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></div>
+        <p class="canopy-names"><span data-bind="couple.bride"></span><em>&amp;</em><span data-bind="couple.groom"></span></p>
+      </div>
+      <div class="story-copy"><p class="chapter-note">Two paths, one place to belong</p><h2 id="story-heading" data-bind="story.title">The way we found each other.</h2><p data-bind="story.text"></p><div id="story-tags" class="story-tags"></div></div>
+    </section>
+
+    <section id="gallery" class="album-section projection-section memory-cabinet-section memory-frame-section" data-gallery-layout="cube" aria-labelledby="album-heading">
+      <div class="memory-introduction">
+        <svg class="cabinet-flourish" viewBox="0 0 160 70" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width=".8"><path d="M9 44c31 13 48 1 70-17 22 18 40 30 72 17M30 48c-4-15-14-17-22-13 6 8 14 13 22 13Zm23-7c-4-16-15-20-22-15 4 10 12 17 22 15Zm16-11C65 15 55 12 49 15c4 12 10 17 20 15Zm61 18c4-15 14-17 22-13-6 8-14 13-22 13Zm-23-7c4-16 15-20 22-15-4 10-12 17-22 15ZM91 30c4-15 14-18 20-15-4 12-10 17-20 15Z"/><path d="m80 34-3-13-9 2 4-10-4-5 9 2 3-9 3 9 9-2-4 5 4 10-9-2Z"/><path d="M58 53h44M70 58h20"/></g><circle cx="80" cy="48" r="2" fill="currentColor"/></svg>
+        <header class="section-intro"><h2 id="album-heading">Held in the light.</h2><p>Some moments deserve another showing.</p></header>
+      </div>
+      <div id="gallery-list" hidden inert aria-hidden="true"></div>
+      <div class="memory-cube-stage" role="group" aria-label="Wedding photographs"></div>
+    </section>
+
+    <section id="travel" class="travel-section grove-visit" data-guide-layout="cards" aria-labelledby="travel-heading">
+      <figure class="travel-stilllife" aria-hidden="true"><img data-full-src="assets/travel-stilllife-v5.webp" alt="" loading="lazy" decoding="async"></figure>
+      <span class="arrival-maple" aria-hidden="true"><img data-full-src="assets/keepsake-bough-v18.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></span>
+      <div class="travel-content"><header><h2 id="travel-heading" data-bind="travel.title">The garden is waiting.</h2><p data-bind="travel.intro"></p><p class="travel-address" data-bind="travel.address"></p><a id="venue-map" class="text-link" href="#">Open the map</a></header><div class="guest-folio"><h3 class="guest-folio-title">Before you arrive</h3><div id="guest-guide"></div></div></div>
+    </section>
+
+    <section id="countdown" class="countdown-section autumn-clock" aria-labelledby="countdown-title">
+      <div class="gif-detail gif-canopy" data-gif-src="assets/canopy-breeze-v19.gif" data-still-src="assets/canopy-breeze-v19-still.webp" aria-hidden="true"><img data-full-src="assets/canopy-breeze-v19-still.webp" width="304" height="190" alt="" loading="lazy"></div>
+      <h2 id="countdown-title">One autumn day.</h2>
+      <div class="countdown-values" aria-label="Time until the wedding"><div><span id="days">00</span><small>days to go</small></div><div><span id="hours">00</span><small>hours</small></div><div><span id="minutes">00</span><small>minutes</small></div><div><span id="seconds">00</span><small>seconds</small></div></div>
+      <span class="clock-keepsake" aria-hidden="true"><img data-full-src="assets/entry-maple-russet-v3.webp" width="512" height="512" alt="" loading="lazy" decoding="async"></span>
+      <p data-date></p><div class="calendar-actions"><a id="google-calendar" href="#">Google Calendar</a><a id="apple-calendar" href="#" download="our-wedding.ics">Apple / Outlook</a></div>
+    </section>
+
+    <section id="rsvp" class="rsvp-section wish-tree-reply" aria-labelledby="rsvp-heading">
+      <div class="rsvp-art"><img class="rsvp-garden" data-full-src="assets/rsvp-garden-plate-v72.webp" alt="" loading="lazy"></div>
+      <div class="gif-detail gif-grove-embers" data-gif-src="assets/lantern-garden-panorama-v20.gif" data-still-src="assets/lantern-garden-panorama-v20-still.webp" aria-hidden="true"><img data-full-src="assets/lantern-garden-panorama-v20-still.webp" width="420" height="280" alt="" loading="lazy"></div>
+      <div class="rsvp-copy"><h2 id="rsvp-heading" data-bind="rsvp.heading">Come, be part of our autumn.</h2><p data-bind="rsvp.subtext"></p><figure class="rsvp-stationery" aria-hidden="true"><img data-full-src="assets/autumn-reply-stilllife-v51.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></figure><button id="rsvp-button" class="button" type="button" data-bind="rsvp.btnText">Send your RSVP</button><p id="rsvp-note" class="small"></p></div>
+    </section>
+
+    <footer id="closing" class="closing-section"><span class="closing-bough" aria-hidden="true"><img data-full-src="assets/keepsake-bough-v18.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></span><div class="gif-detail gif-lantern" data-gif-src="assets/lantern-breath-v19.gif" data-still-src="assets/lantern-breath-v19-still.webp" aria-hidden="true"><img data-full-src="assets/lantern-breath-v19-still.webp" width="240" height="300" alt="" loading="lazy"></div><p data-bind="closing.line">Through every season, with all our love.</p><p class="closing-names"><span data-bind="couple.bride"></span><em>&amp;</em><span data-bind="couple.groom"></span></p><p class="closing-hashtag" data-bind="couple.hashtag"></p><button id="replay-opening" type="button">Feel the autumn again</button></footer>
+  </main>
+  <nav id="nav-menu" class="nav-menu" aria-label="Invitation chapters" hidden></nav>
+  <div class="controls"><button id="music-button" type="button" aria-pressed="false">Music off</button><button id="menu-button" type="button" aria-expanded="false" aria-controls="nav-menu">Menu +</button></div>
+  <audio id="music" loop preload="none"></audio>
+  <noscript><style>.locked{overflow:auto}#gate{display:none}#invitation-page{display:block}</style><p class="load-error">Please enable JavaScript to open your invitation and view the celebration details.</p></noscript>
+</body>
+</html>

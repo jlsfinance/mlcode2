@@ -1,0 +1,11 @@
+#reply [data-reply-subtext] { margin: 18px auto 0; max-width: 40rem; font: 1.5rem/1.45 var(--serif); white-space: pre-line; }
+#reply [data-reply-deadline] { margin-top: 16px; color: var(--ink); font: 1rem/1.5 var(--sans); }
+#reply .reply-occasions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#reply-form, #reply .section-heading { min-width: 0; overflow-wrap: anywhere; }
+#reply [hidden], #sound[hidden] { display: none !important; }
+#reply-form[aria-busy] { cursor: progress; }
+#reply .reply-submit:disabled { cursor: default; opacity: .75; }
+#guide-open { margin-left: auto; }
+/* Keep an uploaded track's shared player in the original sound control's corner. */
+body [data-ea-music-control] { right: auto !important; left: 15px !important; }
+html:not([data-entry=arrived]) [data-ea-music-control] { visibility: hidden; }

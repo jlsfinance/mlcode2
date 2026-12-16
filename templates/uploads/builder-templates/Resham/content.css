@@ -1,0 +1,40 @@
+:root {
+  --rs-serif: 'Cormorant Garamond', Gurmukhi, Georgia, serif;
+  --rs-script: 'Great Vibes', 'Cormorant Garamond', Gurmukhi, cursive;
+  --rs-sans: Manrope, Gurmukhi, Arial, sans-serif;
+}
+.rs-lines { white-space: pre-line; }
+.rsf-inscription, .rs-guest-leaf, .rs-destinations, .rs-places-inner, .rs-signature-panel,
+.rs-response-slip, .rsd-caption, .rs-chapter-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rsf-parents:has([data-household][hidden]) [data-household] { grid-column: 1 / -1; border: 0; }
+.rsd-count small { font-size: inherit; }
+.rsd-count { flex-wrap: wrap; }
+.rs-stop :is([data-location-address],[data-location-state],[data-venue-note]):not(.rs-private-place) {
+  margin: .48em 0;
+  font: 500 .95rem/1.5 var(--rs-sans);
+}
+.rs-stop:has(+ [hidden]) { border-left-color: transparent; padding-bottom: 0; }
+.rsf-parents.rs-long h3, .rsf-parents.rs-long > div + div h3 {
+  font-size: max(1.4rem, calc(clamp(28px,8.6cqw,44px) * var(--rs-name-scale)));
+}
+.rs-signature-panel h2.rs-long { font-size: max(2rem, calc(clamp(2.75rem,9.5vw,5.25rem) * var(--rs-name-scale))); }
+.rs-response-slip i.rs-long { font-size: max(1rem, calc(1.85rem * var(--rs-name-scale))); }
+#rs-names h1.rs-long { font-size: max(1.35rem, calc(clamp(34px,13.2cqw,90px) * var(--rs-name-scale))); }
+@media (min-aspect-ratio: 6/5) {
+  #rs-names h1.rs-long { font-size: max(1.35rem, calc(clamp(36px,min(6.6vw,10.4vh),94px) * var(--rs-name-scale))); }
+}
+#rs-names h1.rs-long > :is([data-bride],[data-groom]) {
+  display: inline-block;
+  vertical-align: middle;
+  padding-block: .35em;
+  margin-block: -.35em;
+  max-width: 44%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rs-date :is(time,[data-separator]) { flex: none; }
+.rs-date [data-city] { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rs-blessing { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }

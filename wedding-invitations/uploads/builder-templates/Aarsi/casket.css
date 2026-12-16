@@ -1,0 +1,68 @@
+/* The projected top of the seated lid shares its rear tangent with the tray. */
+.aa-jewel {
+  --aa-case-ratio: 2.18;
+  --aa-hinge-angle: 60deg;
+  --aa-tray-light: .32;
+  --aa-interior-shade: .72;
+  --aa-lid-catch: .06;
+  --aa-glass-light: .27;
+  --aa-glass-print: 0;
+  --aa-shaft-opacity: 0;
+  aspect-ratio: var(--aa-case-ratio);
+  pointer-events:none;
+}
+.aa-casket {width:100%;height:100%;position:relative;isolation:isolate;}
+.aa-casket img {display:block;user-select:none;-webkit-user-drag:none;}
+.aa-contact {
+  position:absolute;left:2%;top:68%;width:98%;height:38%;
+  border-radius:50%;transform:rotate(-2deg);
+  background:radial-gradient(ellipse closest-side,#15221e8c 12%,#1a1c1961 54%,#32292324 79%,transparent);
+  filter:blur(3px);pointer-events:none;
+}
+.aa-tray {
+  position:absolute;left:0;top:0;width:100%;height:100%;
+  filter:brightness(calc(.92 + var(--aa-tray-light)*.08));
+}
+.aa-tray-shade {
+  position:absolute;top:1%;left:1%;width:98%;height:62%;
+  background:radial-gradient(ellipse at center,#080e0cd9 7%,#111512ca 58%,#24191675 78%,transparent 98%);
+  border-radius:50%;opacity:var(--aa-interior-shade);
+}
+.aa-hinge {
+  position:absolute;left:0;top:.4%;width:100%;aspect-ratio:1.48;
+  transform-origin:50% 0%;
+  transform:rotateX(var(--aa-hinge-angle));
+  transform-style:preserve-3d;
+  pointer-events:none;
+}
+.aa-lid-edge,.aa-lid-front,.aa-lid-inside {
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.aa-lid-edge {
+  backface-visibility:visible;-webkit-backface-visibility:visible;
+  border-radius:50%;background:linear-gradient(105deg,#a49379,#c3b7a4 22%,#6b6961 47%,#bfb69e);
+  transform:translateZ(-.25px) scale(.997);
+}
+.aa-lid-front {visibility:var(--aa-front-face,visible);transform:translateZ(1px);}
+.aa-lid-inside {visibility:var(--aa-back-face,hidden);transform:rotateX(180deg) translateZ(1.1px);}
+.aa-lid-front img,.aa-lid-inside img {width:100%;height:100%;}
+.aa-silver-light,.aa-glass-light,.aa-reflection {position:absolute;pointer-events:none;border-radius:50%;}
+.aa-silver-light {
+  inset:1.65%;
+  background:linear-gradient(110deg,transparent 20%,#ffe4ba5c 40%,#fff6df78 46%,transparent 66%);
+  mix-blend-mode:screen;opacity:var(--aa-lid-catch);
+}
+.aa-reflection {
+  inset:7.2% 5.7%;
+  opacity:var(--aa-glass-print);
+}
+.aa-glass-light {
+  inset:7.2% 5.7%;opacity:var(--aa-glass-light);
+  background:linear-gradient(128deg,transparent 20%,#f4efe68c 42%,#fff4e7c2 47%,#ffffff12 61%,transparent 72%);
+}
+.aa-pin {
+  position:absolute;left:42.5%;top:0;width:15%;height:3.6%;max-height:6px;
+  border-radius:20%;opacity:var(--aa-shaft-opacity);
+  background:repeating-linear-gradient(90deg,transparent 0 26%,#504a40aa 26% 28%,#a39a86aa 28% 30%),linear-gradient(#7d7769,#c8bfa9 26%,#eee1c6 42%,#8b8270 65%,#5c5448);
+}
+@media(prefers-reduced-motion:reduce){.aa-silver-light {display:none;}}

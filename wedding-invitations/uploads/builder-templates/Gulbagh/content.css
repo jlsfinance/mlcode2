@@ -1,0 +1,96 @@
+/* The title pages share the responsive name layout with the painted cover. */
+.gulbagh-lines { white-space: pre-line; }
+.cover-titles, .spread-dedication, .family-writing, .date-caption, .guest-notes,
+.venue-addresses, .places-footer, .farewell-copy, #guide-title { overflow-wrap: anywhere; }
+.folio-leaf > [data-leaf-place], .cover-dateline [data-city], .spread-date [data-city] {
+  min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere;
+}
+.cover-dateline time, .spread-date time, .cover-dateline i, .spread-date i { flex-shrink: 0; }
+#opening-title.gulbagh-long { font-size: calc(16.4cqw * var(--name-scale)); }
+#opening-title.gulbagh-long:not([data-name-stack]) em { font-size: calc(19.5cqw * var(--name-scale)); }
+#hero-title.gulbagh-long { font-size: max(1.45rem, calc(min(9vw, 14svh) * var(--name-scale))); }
+/* The column centres a shrink-to-fit heading. Give both names the full
+   writing area so the second line doesn't inherit the first one's width. */
+:is(#opening-title, #hero-title):is(.gulbagh-long, :has([data-ea-custom-style])):not([data-name-stack]) {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-inline: 5%;
+  line-height: 1.1;
+}
+:is(#opening-title, #hero-title):not([data-name-stack]) > span:has(> [data-join]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: .46em;
+  margin-top: .55em;
+}
+:is(#opening-title, #hero-title):not([data-name-stack]) [data-join] {
+  font-size: 1.32em;
+  line-height: 1;
+}
+:is(#opening-title, #hero-title):not([data-name-stack]) [data-groom] {
+  min-width: 0;
+  margin-left: 0;
+}
+/* The second name sits in the small ampersand wrapper. Keep its original
+   script scale and tracking when it moves out, and adjust the serif name for
+   the wrapper when it moves in. Layers multiply these bases independently. */
+[data-ea-names-reversed] #hero-title:not([data-name-stack]) { margin-top: .45em; }
+[data-ea-names-reversed] #hero-title:not([data-name-stack]) [data-bride] {
+  --ea-row-base: calc(3.65em * .33);
+  font-size: var(--ea-row-base);
+  letter-spacing: -.015em;
+}
+[data-ea-names-reversed] #hero-title:not([data-name-stack]) [data-groom] {
+  --ea-row-base: calc(1em / .33);
+  font-size: var(--ea-row-base);
+  letter-spacing: -.055em;
+  line-height: 1.1;
+}
+[data-ea-names-reversed] #opening-title.gulbagh-long { --cover-scale: var(--name-scale); }
+[data-ea-names-reversed] #opening-title:not([data-name-stack]) [data-bride] {
+  --ea-row-base: calc(19.5cqw * var(--cover-scale, 1));
+  font-size: var(--ea-row-base);
+  letter-spacing: -.015em;
+}
+[data-ea-names-reversed] #opening-title:not([data-name-stack]) [data-groom] {
+  --ea-row-base: calc(16.4cqw * var(--cover-scale, 1));
+  font-size: var(--ea-row-base);
+  letter-spacing: -.055em;
+}
+#hero-title.gulbagh-long:not([data-name-stack]) { margin-bottom: .48em; }
+:is(#opening-title, #hero-title).gulbagh-long :is([data-bride], [data-groom]) {
+  display: inline-block; max-width: 88%; vertical-align: bottom;
+  white-space: normal; overflow-wrap: anywhere;
+  padding: .26em .05em; margin-block: -.26em;
+}
+.dedication-names.gulbagh-long strong {
+  font-size: max(1.2rem, calc(min(9.7vw, 3.8rem) * var(--name-scale)));
+}
+.dedication-names.gulbagh-long em { line-height: 1.09; }
+.dedication-names > div, .parents > p, .palette > div, .bookmark > div > p, .places-footer a span { min-width: 0; }
+.parents > p:has(+ [hidden]), .parents > [hidden] + p { grid-column: 1 / -1; border: 0; }
+.date-caption p > time { display: inline; font: inherit; color: inherit; }
+#guest-guide .bookmark p { grid-column: 2; }
+#guest-guide .bookmark p + p { margin-top: 6px; }
+#places .places-footer a { max-width: 100%; }
+#places .places-footer [data-map="night"] { display: flex; width: fit-content; margin-top: 12px; }
+#places .places-footer [data-venue-note] { margin-bottom: 12px; }
+#with-love .farewell-copy > * { max-width: 100%; }
+#with-love .farewell-copy .farewell-names.gulbagh-long { font-size: max(1.75rem, calc(3rem * var(--name-scale))); }
+#guide-title.gulbagh-long { font-size: max(1.45rem, calc(3rem * var(--name-scale))); }
+@media (max-aspect-ratio: 1/1) {
+  #hero-title.gulbagh-long { font-size: max(1.65rem, calc(min(15vw, 8.2svh) * var(--name-scale))); }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .cover-dateline.gulbagh-extended {
+    flex-direction: column;
+    gap: 0;
+  }
+  .cover-dateline.gulbagh-extended i { display: none; }
+}
+@media (orientation: landscape) and (max-width: 599px) {
+  .cover-dateline { gap: .35em; font-size: max(.55rem, 3.2cqw); }
+  #open-letter .folio-open-label { top: calc(100% + 2px); min-height: 34px; }
+}

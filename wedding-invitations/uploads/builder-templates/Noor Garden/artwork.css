@@ -1,0 +1,73 @@
+﻿/* The editable artwork for a CSS surface uses the same source as its layer. */
+.noor-art-sources { display: none; }
+.cover-wall { background-image: var(--noor-art-opening-pattern, url('assets/pattern-light.svg')); }
+.firefly { background-image: var(--noor-art-hero-firefly, url('assets/spark.svg')); }
+.paper-leaf::before { background-image: var(--noor-art-folio-cover, url('assets/folio-cover.webp')); }
+.paper-leaf-back {
+  background-image: var(--noor-art-folio-flap-back, url('assets/folio-cover.webp'));
+  background-position: var(--noor-focus-folio-flap-back, center);
+}
+.invitation-paper {
+  background-image: var(--noor-art-folio-paper, url('assets/invitation-stationery.webp'));
+  background-position: var(--noor-focus-folio-paper, center);
+}
+.blessing {
+  background-image: linear-gradient(#fff9edee,#f9f1dfed), var(--noor-art-family-backdrop, url('assets/garden-wide.webp'));
+  background-position: center, var(--noor-focus-family-backdrop, center);
+}
+.celebrations { background-image: var(--noor-art-celebrations-pattern, url('assets/pattern.svg')); }
+.event-card[data-noor-scene] .scroll-paper {
+  background-image: var(--noor-art-scroll-paper);
+  background-position: var(--noor-focus-scroll-paper, center);
+}
+.event-card[data-noor-scene] .event-body {
+  background-image: var(--noor-art-event-paper);
+  background-position: var(--noor-focus-event-paper, center);
+}
+.date-reveal {
+  background-image: var(--noor-art-date-paper, url('assets/date-cream-paper.svg'));
+  background-position: var(--noor-focus-date-paper, center);
+}
+.countdown-section .button { background-image: var(--noor-art-date-calendar-paper, url('assets/gold-foil.webp')); }
+.gallery-section { background-image: var(--noor-art-album-pattern, url('assets/pattern-light.svg')); }
+.album-shell { background-image: var(--noor-art-album-paper, url('assets/album-spread.svg')); }
+.gallery-grid .gallery-item,
+.js .gallery-grid .gallery-item.reveal,
+.js .gallery-grid .gallery-item.reveal.is-in:nth-child(n) {
+  background-image: var(--noor-art-album-card-paper, url('assets/folio-cover.webp'));
+  background-position: var(--noor-focus-album-card-paper, center);
+}
+.venue-section { background-image: var(--noor-art-venue-pattern, url('assets/pattern-light.svg')); }
+.venue-art { background-image: var(--noor-art-venue-card-paper, url('assets/folio-cover.webp')); }
+.rsvp-section { background-image: var(--noor-art-reply-pattern, url('assets/pattern-light.svg')); }
+.rsvp-form { background-image: var(--noor-art-reply-paper, url('assets/event-stationery.svg')); }
+.site-footer {
+  background-image: linear-gradient(#062c27c9,#052620d9), var(--noor-art-closing-backdrop, url('assets/garden-wide.webp'));
+  background-position: center, var(--noor-focus-closing-backdrop, center bottom);
+}
+.site-header #soundToggle { background-image: var(--noor-art-music-medallion, url('assets/control-medallion.svg')); }
+.site-header #menuButton { background-image: var(--noor-art-menu-medallion, url('assets/control-medallion.svg')); }
+.menu-dialog { background-image: var(--noor-art-menu-paper, url('assets/invitation-stationery.webp')); }
+.menu-dialog .dialog-close { background-image: var(--noor-art-menu-close-medallion, url('assets/control-medallion.svg')); }
+
+.noor-crest {
+  display: inline-grid;
+  position: relative;
+  place-items: center;
+}
+.noor-crest > img,
+.noor-crest > [data-monogram] { grid-area: 1 / 1; }
+.noor-crest > [data-monogram] {
+  font-family: Cormorant, Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #695331;
+}
+.family-pair > .family-crest { width: clamp(36px, 11vw, 64px); }
+.family-pair > .noor-crest > img { width: 100%; }
+/* Keep the authored cover identity stationary until the camera begins its arrival. */
+.cover:not(.is-opening) .portal-arrival-copy,
+.gentle-motion .portal-arrival-copy,
+.cover:not(.is-opening) .model-seal { visibility: hidden; }
+.model-ready .cover:not(.is-opening) #openGate > img,
+.model-ready .cover:not(.is-opening) #openGate > [data-monogram] { opacity: 1; }

@@ -1,0 +1,182 @@
+.ea-loading-status {
+  --ea-loading-ink: var(--ink-soft, #654f47);
+  --ea-loading-accent: var(--accent, #765050);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-block-size: 112px;
+  padding: 16px;
+  color: var(--ea-loading-ink);
+  font: 550 15px/1.4 var(--font-sans, system-ui, sans-serif);
+  text-align: center;
+}
+
+.ea-loading-status--compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-block-size: 0;
+  padding: 0;
+  font-size: 13px;
+  text-align: start;
+}
+
+.ea-loading-mark {
+  display: inline-grid;
+  position: relative;
+  place-items: center;
+  flex: none;
+  inline-size: .92em;
+  block-size: .92em;
+  color: inherit;
+}
+
+.ea-loading-mark::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: ea-loading-turn 800ms linear infinite;
+}
+
+.ea-loading-mark--brand {
+  inline-size: 58px;
+  block-size: 58px;
+  color: var(--ea-loading-accent, #765050);
+}
+
+.ea-loading-mark--brand::before {
+  border-width: 2px;
+  border-color: currentColor transparent transparent currentColor;
+  animation-duration: 1200ms;
+}
+
+.ea-loading-mark--brand::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .18;
+}
+
+.ea-loading-mark--brand .everafter-brand__emblem {
+  inline-size: 34px;
+  block-size: 34px;
+}
+
+.ea-loading-status--compact .ea-loading-mark--brand {
+  inline-size: 30px;
+  block-size: 30px;
+}
+
+.ea-loading-status--compact .everafter-brand__emblem {
+  inline-size: 19px;
+  block-size: 19px;
+}
+
+.ea-busy-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  gap: .4em;
+  vertical-align: middle;
+}
+
+.ea-loading-announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ea-loading-boot {
+  min-block-size: 100dvh;
+  background: #fbf6ee;
+}
+
+/* Lock the document without taking ownership of a drawer's or MUI's inline
+   scroll lock. Closing the native dialog restores the previous focus. */
+html:has(.ea-wait-overlay[open]),
+body:has(.ea-wait-overlay[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.ea-wait-overlay {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  inline-size: fit-content;
+  max-inline-size: min(22rem, calc(100vw - 36px));
+  max-block-size: calc(100dvh - 36px);
+  border: 1px solid #eadcd0;
+  border-radius: 22px;
+  outline: none;
+  background: #fbf6ef;
+  box-shadow: 0 14px 46px #4930251a, 0 3px 10px #4930250a;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Some browsers report a supported backdrop filter but omit its blur on
+   native dialogs. Soften page surfaces as well, keeping the top layer sharp. */
+body:has(> .ea-wait-overlay[open]) :where(.root > *, .MuiDialog-container) {
+  filter: blur(5px);
+}
+
+.ea-wait-overlay::backdrop {
+  background: rgba(248, 242, 233, .53);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.ea-wait-overlay .ea-loading-status {
+  --ea-loading-ink: #654f47;
+  --ea-loading-accent: #b87f60;
+  padding: 25px clamp(20px, 6vw, 36px);
+  overflow-wrap: anywhere;
+}
+
+@keyframes ea-loading-turn {
+  to { transform: rotate(1turn); }
+}
+
+.ea-network-status {
+  position: fixed;
+  inset-inline-start: max(16px, env(safe-area-inset-left));
+  inset-block-end: calc(16px + env(safe-area-inset-bottom));
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border: 1px solid #d7c5b7;
+  border-radius: 10px;
+  background: #fffaf4;
+  color: #553d35;
+  box-shadow: 0 4px 18px #392d241a;
+  font: 500 14px/1.45 var(--font-sans);
+  pointer-events: none;
+}
+
+.root:has(.whatsapp-float) .ea-network-status {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 104px - env(safe-area-inset-left) - env(safe-area-inset-right));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ea-loading-mark::before { animation: none; }
+}

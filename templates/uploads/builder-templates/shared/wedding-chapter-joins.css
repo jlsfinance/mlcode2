@@ -1,0 +1,37 @@
+/* An out-of-flow, zero-height overlay preserves scene order and scroll travel. */
+.ea-chapter-join-layer {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.ea-chapter-join {
+  position: absolute;
+  height: 0;
+  pointer-events: none;
+}
+
+.ea-chapter-join::before,
+.ea-chapter-join::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+.ea-chapter-join::before {
+  bottom: -1px;
+  height: calc(var(--ea-join-out, 0px) + 1px);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--ea-join-tone) 20%, transparent) 38%, var(--ea-join-tone));
+}
+
+.ea-chapter-join::after {
+  top: 0;
+  height: var(--ea-join-in, 0px);
+  background: linear-gradient(var(--ea-join-tone), color-mix(in srgb, var(--ea-join-tone) 20%, transparent) 62%, transparent);
+}
+
+body:is(.opening-locked, .waiting, .sealed, .at-the-door, .is-locked) .ea-chapter-join-layer {
+  visibility: hidden;
+}

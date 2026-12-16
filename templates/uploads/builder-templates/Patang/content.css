@@ -1,0 +1,55 @@
+.pg-lines { white-space: pre-line; }
+.pg-letter-ink, .pg-date-city, .pg-route-layout, .pg-palette, .pg-scarf, .pg-letterhead, .pg-signoff { overflow-wrap: anywhere; }
+.pg-letter-ink > p, .pg-family-names > div, .pg-colour, .pg-route-layout > *, .pg-signoff h2 > * { min-width: 0; }
+.pg-letter-ink > p { max-inline-size: 100%; }
+.pg-family-names:has(> [data-join][hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pg-family-names:has(> div[hidden]) > div { grid-column: 1 / -1; }
+.pg-family-names.pg-long strong {
+  height: auto;
+  min-height: 1.47em;
+  font-size: max(1.25rem, calc(clamp(1.85rem,7.9cqw,2.72rem) * var(--name-scale)));
+}
+.pg-signoff h2.pg-long { font-size: max(2rem, calc(clamp(2.8rem,6.8vw,6rem) * var(--name-scale))); }
+
+/* Keep the flying kite and postmark clear of long names on fixed surfaces. */
+.pk-dateline :is(time, b) { flex: none; }
+.pk-dateline [data-city] {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pg-air-mark {
+  grid-template-columns: minmax(0, 1fr);
+  width: max-content;
+  min-width: 11.8%;
+  max-width: 20%;
+  padding-inline: .5em;
+  overflow-wrap: anywhere;
+}
+.pg-top b.pg-long { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: max(1rem, calc(clamp(1.45rem,7cqw,2.55rem) * var(--name-scale))); }
+.pk-names.pg-long :is([data-bride], [data-groom]) {
+  max-width: 100%;
+  white-space: normal; overflow-wrap: anywhere;
+  padding-block: .22em;
+  margin-block: -.22em;
+}
+.pk-names.pg-long { font-size: max(1.6rem,calc(clamp(5rem,min(9.3vw,14.5svh),10rem) * var(--name-scale))); }
+.pk-hero-type .pk-names.pg-long { font-size: max(1.6rem,calc(clamp(5rem,min(9.2vw,13.1svh),9.25rem) * var(--name-scale))); }
+@media (max-aspect-ratio:1/1) {
+  .pk-cover-type .pk-names.pg-long { font-size: max(1.65rem,calc(clamp(3.7rem,min(18.5vw,10svh),7.6rem) * var(--name-scale))); }
+  .pk-hero-type .pk-names.pg-long { font-size: max(1.65rem,calc(clamp(3.15rem,min(14.7vw,8.3svh),6.4rem) * var(--name-scale))); }
+}
+@media (max-height:600px) and (max-aspect-ratio:1/1) {
+  .pk-cover-type .pk-names.pg-long { font-size: max(1.5rem,calc(clamp(2.7rem,9.15svh,3.55rem) * var(--name-scale))); }
+}
+@media (min-aspect-ratio:1/1) and (max-height:570px) {
+  :is(.pk-cover-type,.pk-hero-type) .pk-names.pg-long { font-size: max(1.42rem,calc(clamp(3.15rem,12.5svh,4.7rem) * var(--name-scale))); }
+}
+.pg-route [data-location-address], [data-venue-note] {
+  display: block;
+  margin: .4rem 0;
+  font: 400 .93rem/1.55 var(--sans);
+  color: #40585a;
+}
+.pg-map { max-width: calc(100% - 21px); }

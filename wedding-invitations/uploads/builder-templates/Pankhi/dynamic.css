@@ -1,0 +1,107 @@
+.pg-chapter, .pg-album-heading, .pg-print figcaption, .pg-reading, #pg-viewer figcaption {
+  overflow-wrap: anywhere;
+}
+.pg-events, .pg-chapter, .pg-album-pages > * { min-width: 0; }
+.pg-chapter .pg-programme-note {
+  margin: .8em auto 0;
+  max-width: 36em;
+  letter-spacing: .01em;
+  line-height: 1.5;
+}
+.pg-programme-note, .pg-reading [data-ea-event-field], .pg-print figcaption {
+  white-space: pre-line;
+}
+.pg-reading time .pg-hour, .pg-reading time .pg-day { padding-inline: 0; }
+.pg-embroidery[data-photo] {
+  aspect-ratio: 440 / 212;
+  object-fit: cover;
+  mix-blend-mode: normal;
+  margin: 0 auto 14px;
+}
+.pg-reading > div[data-ea-event-field] {
+  margin-top: .55rem;
+  color: var(--pg-minor);
+  font: 400 .87rem/1.5 var(--sans);
+}
+.pg-reading > div[data-ea-event-field="description"] {
+  color: var(--pg-ink);
+  font: normal 500 1.16rem/1.28 var(--serif);
+}
+.pg-folio:has(.pg-folds) { perspective: none; }
+.pg-folds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  perspective: 1000px;
+  pointer-events: none;
+}
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.15rem;
+  margin: .45rem 0 0;
+}
+.pg-actions a {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  min-height: 44px;
+  font: italic 500 clamp(16px,4vw,19px)/1.2 var(--serif);
+  color: var(--pg-minor);
+  text-underline-offset: 4px;
+}
+.pg-reading [hidden], .pg-runner[hidden], .pg-album[hidden] { display: none; }
+html[data-pk-inline] #pf-story :is(.pg-lid,.pg-veil) { display: none; }
+html[data-pk-inline] #pf-story .pg-event .pg-reading {
+  transform: none;
+  opacity: 1;
+  transition: none;
+}
+
+/* Percentage row gaps would grow with the entire album and overlap the
+   following chapter as more photographs are added. */
+@media (min-width: 780px) {
+  .pg-album-pages {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    row-gap: clamp(38px,7svh,64px);
+  }
+  .pg-print:only-child { grid-column: 1 / -1; }
+}
+.pg-photo a[data-enlarge] { display: block; cursor: zoom-in; }
+.pg-photo a:focus-visible { outline: 3px solid #fff3cf; outline-offset: -4px; }
+#pg-viewer {
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 12px;
+  border: 1px solid #b88f61;
+  border-radius: 4px;
+  background: #452630;
+  color: #fff1d4;
+}
+#pg-viewer::backdrop { background: #241417df; }
+#pg-viewer .pf-close {
+  top: 18px;
+  right: 18px;
+  color: #452630;
+  background: #fff1d4;
+  border-radius: 50%;
+  cursor: pointer;
+}
+#pg-viewer figure { margin: 0; }
+#pg-viewer img {
+  display: block;
+  max-width: 89vw;
+  max-height: 76dvh;
+  margin-inline: auto;
+  object-fit: contain;
+}
+#pg-viewer figcaption {
+  margin: 12px 0 3px;
+  max-width: 89vw;
+  white-space: pre-line;
+  font: italic 500 1.5rem/1.15 var(--serif);
+}
+html:has(#pg-viewer[open]) { overflow: hidden; }

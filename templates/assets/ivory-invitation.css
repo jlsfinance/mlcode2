@@ -1,0 +1,103 @@
+/* Ivory silk, folded date stationery and photograph-free celebration scrolls. */
+#opening{background:#eee6d5;color:#665041}
+#opening::backdrop{background:transparent;backdrop-filter:none}
+#opening #canopy-film{object-fit:cover;object-position:center}
+#opening .opening-glow{background:radial-gradient(ellipse at 50% 30%,#fff8e324,transparent 66%),linear-gradient(0deg,#9c7d4610,transparent 45%);animation:opening-light 11s ease-in-out infinite alternate}
+#opening .opening-identity{inset:13% 18px auto;width:auto;max-width:none;text-align:center;text-shadow:0 1px 12px #fff8}
+#opening .opening-identity .thread-mark{width:35px;height:35px;margin:0 auto 24px;color:#a17d43;opacity:.8}
+#opening .opening-identity .kicker{font-size:.75rem;letter-spacing:.15em}
+#opening .opening-identity h1{font-size:clamp(3.1rem,12.2vw,6.5rem);line-height:1.2;margin:20px auto 23px;white-space:nowrap}
+#opening .opening-identity h1 em{font-size:1.17em;color:#855456}
+#opening .opening-identity h1 i{font-size:.4em;color:#9f7b45;margin-inline:.16em}
+#opening .opening-date{font-size:.8125rem;letter-spacing:.065em}
+#opening #lift-canopy{left:50%;bottom:18%;min-width:240px;gap:17px;padding:12px 18px;font:italic 1.55rem var(--serif);color:#6b5140;text-shadow:0 1px 10px #fff9}
+#opening .stitched-ring{width:54px;height:54px;font:30px var(--serif);border-color:#ad8c56;outline-color:#a7895444;box-shadow:0 4px 18px #96794c15,inset 0 0 16px #e1c48b30;background:#fdf4df44;animation:thread-breathe 6s ease-in-out infinite alternate}
+#opening #lift-canopy:focus-visible{outline:none}
+#opening #lift-canopy:focus-visible .stitched-ring{outline:2px solid #866b3d;outline-offset:6px}
+#opening #opening-description{left:16px;right:16px;bottom:11%;font:italic 1.2rem var(--serif);text-align:center;color:#806249;text-shadow:0 1px 10px #fff8}
+#opening #skip-opening{left:50%;bottom:max(20px,env(safe-area-inset-bottom));font-size:.875rem;color:#6b5340;border-color:#a7895466}
+#opening #skip-opening:focus-visible{outline:none;border-bottom:2px solid #866b3d;color:#4c382c}
+#opening .opening-petals i{background:#b49b64;opacity:.5;width:7px;height:13px}
+#opening .opening-petals i:nth-child(3){left:3%;width:5px}
+#opening .opening-petals i:nth-child(4){left:95%;width:6px}
+#opening .opening-botanicals{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#opening .opening-flower{position:absolute;top:-1%;left:-1%;width:clamp(100px,22vw,220px);opacity:.92}
+#opening .opening-flower-right{left:auto;right:-1%;scale:-1 1}
+#opening .opening-flower>img{width:100%;height:auto;transform-origin:5% 5%;animation:ivory-flower-wind 10s ease-in-out infinite alternate}
+#opening .opening-flower-right>img{animation-delay:-5s;animation-duration:12s}
+#opening .opening-identity,#opening #lift-canopy,#opening #opening-description,#opening #skip-opening{z-index:2}
+@keyframes ivory-flower-wind{from{transform:rotate(-.8deg)}to{transform:rotate(1.2deg) translateY(2px)}}
+
+/* A date kept inside a real pair of folded paper leaves. */
+#our-day{--surface:#f4ead9;--previous:var(--cotton);color:#674d42}
+#our-day .section-heading .kicker{color:#85633a}
+#our-day .section-heading h2 em{color:#9d7065}
+.date-fold-window{position:relative;isolation:isolate;perspective:1400px;overflow:clip;max-width:430px;margin:0 auto;background:#faf1df;box-shadow:0 18px 42px #6f543315}
+.date-fold-paper{position:relative;min-height:510px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px 22px 34px;text-align:center;background:linear-gradient(120deg,#fff9ebd6,#fff3dbbd),url('assets/ivory-event-paper.webp') center/100% 100%}
+.date-fold-paper>.thread-mark{width:29px;height:29px;margin:0 auto 17px;color:#b2935f}
+.date-weekday{font:.8125rem/1.6 var(--sans);letter-spacing:.15em}
+.date-day{font:400 7rem/.95 var(--serif);letter-spacing:-.06em;margin:5px auto 8px;color:#7b4a47}
+.date-month{font:400 2.75rem/1 var(--serif)}
+.date-month em{font-size:1.8rem;color:#9d7a4e}
+.date-fold-paper .fine-rule{margin:23px auto 21px;width:58px;color:#bc9c67}
+.date-ceremony{font:1.28rem/1.45 var(--serif);color:#85634b}
+.date-fold-paper>.calendar-link{margin-top:19px;color:#866338}
+.date-fold-cover{position:absolute;top:0;bottom:0;width:50.1%;display:grid;place-items:center;z-index:3;background-image:url('assets/ivory-event-paper.webp');background-size:200% 100%;backface-visibility:hidden;box-shadow:0 0 20px #8a684528;border:1px solid #bea37455}
+.date-fold-left{left:0;transform-origin:left center;background-position:left center}
+.date-fold-right{right:0;transform-origin:right center;background-position:right center}
+.date-fold-cover>span{font:400 5.6rem 'Great Vibes',cursive;color:#b49561;text-shadow:0 1px #fff;opacity:.75}
+.date-fold-window:not(.motion-enhanced) .date-fold-cover{display:none}
+.date-fold-window.motion-enhanced [data-actor=fold-left],.date-fold-window.motion-enhanced [data-actor=fold-right]{transform:perspective(1400px) rotateY(0deg);opacity:1}
+.date-fold-window.is-settled [data-actor=fold-left]{transform:perspective(1400px) rotateY(-162deg)}
+.date-fold-window.is-settled [data-actor=fold-right]{transform:perspective(1400px) rotateY(162deg)}
+#our-day .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:420px;margin:43px auto 0;color:#8c6a4f}
+#our-day .countdown>i{display:none}
+#our-day .countdown strong{font-size:2.25rem}
+#our-day .countdown span{font-size:.75rem;letter-spacing:.04em}
+
+/* Event information lives inside illustrated stationery, rather than photographs. */
+#celebrations{--surface:#3f303b;--previous:#f4ead9;color:#f3e3c7;padding-bottom:100px}
+#celebrations .section-heading .kicker{color:#c5a774}
+#celebrations .section-heading h2 em{color:#dfc294}
+#celebrations>.edge-threads{opacity:.45}
+#moments{--previous:#3f303b}
+.event-journey{max-width:1000px;margin:0 auto}
+.event-scroll{position:relative;max-width:390px;margin:0 auto;scroll-margin-top:48px;color:#76504b;isolation:isolate}
+.event-scroll-viewport{position:relative;width:100%;perspective:1100px;isolation:isolate}
+.event-paper{position:relative;box-sizing:border-box;min-height:570px;padding:56px 36px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;background:#fbf0da url('assets/ivory-event-paper.webp') center/100% 100%;box-shadow:0 18px 40px #1d101c26;isolation:isolate}
+.event-paper::after{content:'';position:absolute;inset:3px;pointer-events:none;z-index:0;background:linear-gradient(115deg,transparent 24%,#fff6 49%,transparent 72%);background-size:240% 100%;animation:event-paper-light 12s ease-in-out infinite alternate paused;opacity:.45}
+.event-scroll-active .event-paper::after{animation-play-state:running}
+.event-paper>*{position:relative;z-index:1}
+.event-emblem{display:block;width:140px;height:140px;margin:0 auto 15px;object-fit:contain;filter:none}
+.event-paper>h3{font:italic 400 3.35rem/1.05 var(--serif);color:#82525c;letter-spacing:-.02em}
+.event-rule{display:block;width:50px;height:1px;margin:19px auto 18px;background:linear-gradient(90deg,transparent,#bb9b68,transparent)}
+.event-date{font:.9375rem/1.65 var(--sans);letter-spacing:.045em;color:#886247}
+.event-date>span{letter-spacing:.035em}
+.event-venue{font:italic 1.55rem/1.25 var(--serif);margin:19px auto 0;color:#715345;max-width:275px}
+.event-venue small{display:inline-block;font:1.12rem/1.5 var(--serif);margin-top:3px;color:#87634b}
+.event-note{font:italic 1.22rem/1.3 var(--serif);margin-top:18px;color:#896453}
+.event-paper>.calendar-link{margin-top:16px;min-height:44px;color:#836239;font-size:.875rem}
+.event-roll{position:absolute;top:0;left:-10px;right:-10px;height:23px;z-index:5;border-radius:15px;background:linear-gradient(180deg,#b9965a 0%,#f6e2b6 17%,#fff4d6 37%,#e6c58c 70%,#b78d4b 100%);box-shadow:0 5px 10px #34202c30,inset 0 1px 1px #fff8;transform-origin:center;pointer-events:none}
+.event-roll::before,.event-roll::after{content:'';position:absolute;top:-3px;left:6px;width:10px;height:29px;border-radius:40%;background:linear-gradient(90deg,#ad7c39,#f5dda5 42%,#c89951 73%,#9b6d36);box-shadow:inset 1px 0 #fff6}
+.event-roll::after{left:auto;right:6px}
+.event-roll>span::before,.event-roll>span::after{content:'';position:absolute;top:4px;left:-6px;width:12px;height:15px;border-radius:50%;background:radial-gradient(ellipse at 30% 30%,#f7dfa4,#a57b3e);box-shadow:0 1px 3px #24162630}
+.event-roll>span::after{left:auto;right:-6px}
+.event-roll-bottom{top:0;transform:translateY(calc(100% - 23px))}
+.event-scroll:not(.event-scroll-enhanced) .event-roll-bottom{top:auto;bottom:0;transform:none}
+.event-closed-roll{position:absolute;top:-2px;left:-10px;right:-10px;height:27px;z-index:6;border-radius:15px;background:linear-gradient(#c7a668,#fff1cf 38%,#e3c58f 70%,#af8749);transform-origin:center;pointer-events:none}
+.event-closed-roll>span{position:absolute;left:50%;top:-7px;translate:-50% 0;display:grid;place-items:center;width:40px;height:40px;border:1px solid #a78248;background:#eed8ac;border-radius:50%;font:27px var(--serif);color:#a37b41;box-shadow:0 2px 7px #3b262b20}
+.event-scroll:not(.event-scroll-enhanced) .event-closed-roll{display:none}
+.event-scroll-enhanced:not(.event-scroll-settled) .event-paper{clip-path:inset(0 0 100% 0)}
+.event-scroll-enhanced:not(.event-scroll-settled) [data-event-ink]{opacity:0;filter:blur(3px);transform:translateY(12px)}
+.event-scroll-settled .event-paper{clip-path:inset(0)}
+.event-interlude{display:flex;align-items:center;justify-content:center;width:56%;max-width:230px;gap:22px;margin:53px auto 55px;color:#c8a978;opacity:.5}
+.event-interlude>span{flex:1;height:1px;background:currentColor}
+.event-interlude>svg{width:24px;height:24px}
+@keyframes event-paper-light{from{background-position:0% 50%}to{background-position:100% 50%}}
+.motion-paused .event-paper::after{animation-play-state:paused!important}
+.gentle .event-paper::after,.paused-by-user .event-paper::after{animation:none!important}
+@media(min-width:1000px) and (min-height:561px){#opening .opening-identity{inset:13% 20px auto}#opening .opening-identity h1{font-size:6.1rem}#opening .opening-identity .kicker{font-size:.8125rem}#opening .opening-date{font-size:.875rem}#opening #lift-canopy{bottom:18%}.event-scroll{max-width:410px}.event-interlude{margin-block:75px}}
+@media(max-width:760px){#our-day .section-heading h2{font-size:clamp(2.25rem,9.5vw,3.3rem)}.date-fold-window{max-width:390px}.date-fold-paper{min-height:500px;padding:34px 20px 30px}.date-day{font-size:6.7rem}.date-month{font-size:2.5rem}.date-fold-cover>span{font-size:5rem}#our-day .countdown{gap:9px;margin-top:36px}#our-day .countdown strong{font-size:2.05rem}#celebrations{padding-inline:29px}.event-scroll{max-width:360px}.event-paper{padding:54px 30px 38px;min-height:560px}.event-emblem{width:132px;height:132px;margin-bottom:15px}.event-paper>h3{font-size:3.1rem}.event-venue{font-size:1.45rem}.event-venue small{font-size:1.06rem}.event-note{font-size:1.17rem}.event-roll,.event-closed-roll{left:-9px;right:-9px}.event-interlude{margin-block:48px 50px}}
+@media(max-width:359px){#opening .opening-identity{top:11%}#opening .opening-identity h1{font-size:2.9rem}#opening .opening-date{font-size:.75rem;letter-spacing:.025em}#opening #lift-canopy{bottom:20%;font-size:1.4rem}#opening #opening-description{bottom:12%;font-size:1.1rem}.date-fold-paper{min-height:480px;padding:30px 18px}.date-day{font-size:6rem}.date-month{font-size:2.3rem}.date-fold-cover>span{font-size:4.7rem}#our-day .countdown span{font-size:.6875rem}#celebrations{padding-inline:25px}.event-paper{padding:46px 24px 34px;min-height:530px}.event-emblem{width:112px;height:112px;margin-bottom:13px}.event-paper>h3{font-size:2.8rem}.event-rule{margin-block:16px}.event-date{font-size:.875rem}.event-venue{font-size:1.3rem;margin-top:15px}.event-venue small{font-size:1rem}.event-note{font-size:1.12rem;margin-top:15px}.event-paper>.calendar-link{margin-top:12px;font-size:.8125rem}}
+@media(orientation:landscape) and (max-height:560px){#opening .opening-identity{inset:7% 5% auto;width:48%}#opening .opening-identity .thread-mark{width:25px;height:25px;margin-bottom:12px}#opening .opening-identity .kicker{font-size:.6875rem;letter-spacing:.1em}#opening .opening-identity h1{font-size:3.2rem;margin:10px auto 14px}#opening .opening-date{font-size:.75rem;letter-spacing:.025em}#opening #lift-canopy{left:77%;bottom:29%;font-size:1.3rem;min-width:185px;gap:12px}#opening .stitched-ring{width:46px;height:46px}#opening #opening-description{left:56%;right:3%;bottom:14%;font-size:1rem}#opening #skip-opening{left:29%;bottom:7px}.event-scroll{max-width:365px}.event-interlude{margin-block:45px}}
+@media(prefers-reduced-motion:reduce){.event-paper::after{animation:none!important}}

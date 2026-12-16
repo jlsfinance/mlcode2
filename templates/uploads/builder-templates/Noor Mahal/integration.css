@@ -1,0 +1,184 @@
+[hidden] { display: none !important; }
+/* Keep the left-hand music button clear of the two landscape prompts. */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 640px) {
+  body:has(> [data-ea-music-control]:not([hidden])) :is(.skip-opening, .scroll-cue) {
+    translate: max(-50%, calc(max(16px, env(safe-area-inset-left, 0px)) + 56px - 24.5vw)) 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 340px) and (max-width: 510px) {
+  body:has(> [data-ea-music-control]:not([hidden])) .opening-cue > p {
+    font-size: min(5dvh, 16px); line-height: 1.1; margin: 0;
+  }
+  body:has(> [data-ea-music-control]:not([hidden])) .opening-cue > span {
+    display: block; font-size: 12px; line-height: 1.15; margin-top: 2px;
+  }
+}
+[data-noor-bind], [data-noor-layer], [data-noor-split], [data-ea-event-name], [data-ea-event-field] {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.opening::before { background-image: var(--noor-poster, url('assets/opening-poster.webp')); }
+.arch-letter { background-image: var(--noor-letter-paper, url('assets/ivory-arch-paper.webp')); }
+.date-backdrop { background-image: var(--noor-date-backdrop, url('assets/opening-poster.webp')); }
+.date-writing { background-image: var(--noor-date-writing, url('assets/ivory-arch-paper.webp')); }
+.date-left { background-image: var(--noor-date-leaf-left, url('assets/sapphire-silk.webp')); }
+.date-right { background-image: var(--noor-date-leaf-right, url('assets/sapphire-silk.webp')); }
+.gallery-mat { background-image: var(--noor-gallery-mat, url('assets/ivory-arch-paper.webp')); }
+.arrival-note { background-image: linear-gradient(#142c48d9, #142c48eb), var(--noor-arrival-note, url('assets/walima.webp')); }
+.palace-doors { mask-image: var(--noor-door-backing, url('assets/ivory-arch-paper.webp')); }
+.hero-date > [data-noor-bind] { color: inherit; margin: 0; }
+.hero-date [data-noor-layer="cover-city"], .vow-whispers [data-noor-bind] { text-transform: uppercase; }
+.hero.long-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  min-height: 100svh;
+  padding-bottom: 22px;
+}
+.hero.long-identity .hero-art {
+  bottom: auto;
+  max-height: 100svh;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.hero.long-identity .hero-heading {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  padding: clamp(22px, 4svh, 49px) 6% 29svh;
+}
+.hero.long-identity .hero-heading > :is(.arabic, .eyebrow, .hero-names) { position: relative; inset: auto; }
+.hero.long-identity .hero-heading > .hero-names {
+  margin-top: 12px;
+  font: italic 400 clamp(18px, 5.8cqw, 42px)/1.18 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0;
+}
+body[data-template=palace] .long-identity > :is(.hero-date, .scroll-cue) {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: 90%;
+  translate: none;
+  margin: 4px 5%;
+}
+.opening.long-identity .opening-names {
+  font: italic 400 clamp(12px, min(5cqw, 3.7svh), 25px)/1.16 'Cormorant Garamond', Georgia, serif;
+}
+.opening.long-identity .opening-portrait { width: clamp(39px, 8svh, 66px); height: clamp(39px, 8svh, 66px); }
+@media (orientation: portrait) and (max-height: 699px) {
+  .hero:not(.long-identity) .hero-date { bottom: max(11%, 73px); }
+}
+@media (orientation: portrait) and (max-height: 520px) {
+  .opening.long-identity .opening-portrait { position: absolute; inset: 0 7% auto auto; opacity: .27; }
+}
+@media (orientation: portrait) and (max-height: 430px) {
+  .hero:not(.long-identity) .hero-names { font-size: clamp(42px, 15cqw, 54px); }
+  .hero:not(.long-identity) .hero-names > i { margin: 5px 0 4px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .hero:not(.long-identity) .hero-date { bottom: max(13%, 62px); }
+  .opening.long-identity .opening-cue { top: auto; bottom: 56px; }
+}
+@media (orientation: landscape) and (max-height: 360px) {
+  .hero:not(.long-identity) .hero-names { font-size: clamp(39px, 12svh, 48px); }
+}
+.couple-columns b, .vow-whispers b { font-weight: inherit; }
+.couple-columns > div, .vow-whispers > p { min-width: 0; }
+#venue-heading > em, #reply-heading > em { display: block; }
+.vows.long-copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 15svh, 134px);
+  height: auto;
+  min-height: 100svh;
+  padding: clamp(48px, 9svh, 90px) 7% clamp(82px, 14svh, 135px);
+}
+.vows.long-copy > :is(.vows-heading, .vow-whispers) { position: relative; inset: auto; }
+.vows.long-copy .vows-art {
+  inset: 0 0 auto;
+  width: 100%;
+  height: min(100svh, 800px);
+  mask-image: linear-gradient(#000 42%, transparent);
+}
+.js .vows [data-reveal]:not(.revealed),
+.js .arch-letter:not(.arrived) { transition: none; }
+.vows.long-copy .vow-whispers { color: #fdf2db; }
+.vows.long-copy .vow-whispers span { color: #f2dcad; }
+.venue-view.long-copy {
+  display: grid;
+  align-items: end;
+  height: auto;
+  min-height: 460px;
+}
+.venue-view.long-copy > img { position: absolute; inset: 0 0 auto; max-height: 78svh; }
+.venue-view.long-copy .venue-title { position: relative; inset: auto; padding: 36svh 8% 36px; }
+.ceremony-details { justify-content: safe center; }
+.ceremony-details > * { max-width: 100%; }
+.ceremony-when { white-space: normal; }
+.ceremony-description {
+  margin-top: 5px;
+  font: 19px/1.35 'Cormorant Garamond', Georgia, serif;
+}
+.ceremony-motif .custom-ceremony-photo { object-fit: cover; border-radius: 6px; }
+.noor-event-map { text-decoration: none; }
+.ceremony-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 13px; }
+.jharokha-invitation.flowing-copy { height: auto; min-height: var(--noor-frame-height, 480px); aspect-ratio: auto; }
+.flowing-copy .palace-surface {
+  position: relative;
+  min-height: inherit;
+  display: grid;
+  align-items: center;
+  padding: clamp(90px, 21cqw, 132px) 10% 54px;
+}
+.flowing-copy .ceremony-paper { width: 100%; object-fit: fill; }
+.flowing-copy .ceremony-details { position: relative; inset: auto; display: flex; padding: 0; }
+.flowing-copy .ceremony-details > :is(h3, .ceremony-place) { color: #304c6e; }
+.flowing-copy .ceremony-when { color: #5c6571; }
+.flowing-copy .ceremony-attire { color: #8d7654; }
+.flowing-copy .ceremony-calendar { color: #405b78; }
+.flowing-copy .palace-doors { width: 100%; mask-size: 100% 100%; }
+.flowing-copy .palace-door img { object-fit: fill; }
+.ceremonies-ready .flowing-copy .palace-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: max(110px, 28svh) 10% 35px;
+}
+.flowing-copy .palace-open > :is(.palace-open-label, .palace-open-cue) { position: relative; inset: auto; }
+.jharokha-invitation.editor-closed > :is(.palace-doors, .palace-open) { display: block !important; }
+.jharokha-invitation.flowing-copy.editor-closed > .palace-open { display: flex !important; }
+/* The writing can grow on reveal while the door and ribbon keep their attachment points. */
+.date-keepsake {
+  --noor-date-height: 300px;
+  height: auto;
+}
+.date-writing {
+  position: relative;
+  inset: auto;
+  min-height: var(--noor-date-height);
+}
+.date-writing > * { flex-shrink: 0; max-width: 100%; }
+.date-writing .date-weekday { white-space: normal; text-align: center; text-wrap: balance; }
+.date-scene:not(.date-open) .date-writing { height: var(--noor-date-height); overflow: clip; }
+.date-keepsake .date-leaf { bottom: auto; height: var(--noor-date-height); }
+.date-keepsake :is(.date-ribbon, .date-pearl) { top: calc(var(--noor-date-height) / 2); }
+.gentle .date-pearl { transition: none; }
+@media (max-height: 699px) and (orientation: portrait) {
+  .date-keepsake { --noor-date-height: 220px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .date-pearl { transition: none; }
+}
+.photo-choices { margin: 16px auto 12px; }
+.photo-choices > button { color: #4a5870; }
+.noor-attire-guidance { margin-top: 12px; font-style: italic; }
+#reply-event-choices { display: grid; gap: 8px; }
+#reply-event-choices label { display: flex; align-items: center; gap: 8px; }
+#reply-event-choices input[type="checkbox"] {
+  width: auto; min-height: 0; flex: none; padding: 0; margin: 0;
+}
+@media (max-width: 310px) {
+  .countdown { gap: clamp(4px, 3cqw, 10px); }
+}

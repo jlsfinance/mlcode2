@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+
+  <meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2d5bf">
+  <title>Pankhuri · EverAfter</title>
+  <meta name="description" content="A wedding invitation in rose paper and silk.">
+  <link rel="preload" as="image" data-ea-required-art="opening" href="assets/rose-paper.webp" fetchpriority="high">
+  <link rel="preload" as="image" data-ea-required-art="opening" href="assets/bow-satin.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/font-5.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/font-3.woff2" crossorigin>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<link rel="stylesheet" href="pankhuri.css">
+<link rel="stylesheet" href="chapters.css">
+<link rel="stylesheet" href="calendar.css">
+<link rel="stylesheet" href="programme.css">
+<link rel="stylesheet" href="reply.css">
+<link rel="stylesheet" href="finishing.css">
+<link rel="stylesheet" href="dynamic.css">
+<script>
+    document.documentElement.classList.add("js");
+    function failPankhuri() {
+      if (document.documentElement.dataset.invitationReady) return;
+      document.documentElement.dataset.invitationReady = "error";
+      const note = document.createElement("p");
+      note.setAttribute("role","alert");
+      note.textContent = "This invitation could not open. Please refresh or check the link with the couple.";
+      document.body.replaceChildren(note);
+      window.EA_PUBLIC_RENDER_FAILED?.();
+    }
+    function earlyPull(e) { if (e.target.closest("#untie, #skip")) window.pankhuriTap = e.target.closest("button").id; }
+    document.addEventListener("click",earlyPull);
+  </script>
+<script defer src="../shared/card-preview.js"></script>
+<script defer src="../../../lib/music-config.js"></script>
+<script defer src="../../../lib/template-music.js"></script>
+<script defer src="../shared/music-controller.js"></script>
+<script defer src="../shared/demo-music.js"></script>
+<script defer src="editor/definition.js"></script>
+<script defer src="../../../config/wedding-keepsake-defaults.js"></script>
+<script defer src="../../../lib/template-options.js"></script>
+<script defer src="../../../lib/wedding-keepsake-model.js"></script>
+<script defer src="content.js"></script>
+<script defer src="bow.js"></script>
+<script defer src="garden.js"></script>
+<script defer src="pankhuri.js"></script>
+<script defer src="calendar.js"></script>
+<script defer src="programme.js"></script>
+<script defer src="reply.js"></script>
+<script defer src="chapters.js"></script>
+<script defer src="mount.js" onerror="failPankhuri()"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="pankhuri"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Pankhuri/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="pankhuri"></script>
+<div id="pankhuri">
+  <div class="surround" aria-hidden="true"></div>
+  <main id="invitation">
+  <section id="stage" aria-label="Wedding invitation" data-scene="sealed">
+    <section id="garden" aria-labelledby="names">
+      <div class="camera">
+        <div class="sky" aria-hidden="true"></div>
+        <img class="garden-base" src="assets/jaipur.webp" width="940" height="1672" alt="A couple looking out over a palace garden.">
+        <div class="sunrise" aria-hidden="true"></div>
+        <canvas id="birds" aria-hidden="true"></canvas>
+        <div class="drift" aria-hidden="true"></div>
+      </div>
+      <header class="blessing">
+        <div class="prayer">
+          <img class="ganesha" src="assets/ganesh.webp" alt="Ganesh ji" width="40" height="35">
+          <p lang="hi">शुभ विवाह</p>
+        </div>
+        <h1 id="names" tabindex="-1"><span data-bride></span> <small data-join>&amp;</small> <em data-groom></em></h1>
+        <p class="when"><time data-date></time><i aria-hidden="true"></i><span data-city></span></p>
+      </header>
+    </section>
+    <section id="parcel" aria-label="Open your invitation">
+      <div class="sheets" aria-hidden="true">
+        <div class="fold west"><div class="surface"></div></div>
+        <div class="fold east"><div class="surface"></div></div>
+        <div class="fold south"><div class="surface"><i class="shade"></i></div></div>
+        <div class="fold north">
+          <div class="surface"><i class="shade"></i></div>
+          <div class="gold-lettering">
+            <p class="prelude">The wedding of</p>
+            <p class="outside-names"><span data-bride></span> <small data-join>&amp;</small> <em data-groom></em></p>
+            <p class="when"><time data-date></time><i aria-hidden="true"></i><span data-city></span></p>
+          </div>
+          <div class="seal"><img src="assets/lotus.webp" width="292" height="292" alt=""></div>
+        </div>
+      </div>
+      <div id="satin" aria-hidden="true"></div>
+      <button type="button" id="untie" aria-label="Open the invitation. Tap the bow or pull either ribbon down.">
+        <span class="hint"><i aria-hidden="true"></i><span data-label>Pull the ribbon</span></span>
+      </button>
+      <button type="button" id="skip" class="aside-action">Skip opening</button>
+    </section>
+    <a id="continue" href="#family"><span data-label>The invitation</span><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
+    <button id="replay" type="button" class="aside-action" hidden>Replay opening</button>
+
+</section>
+<div id="chapters">
+<section id="family" class="chapter family" aria-labelledby="letter-title">
+  <h2 id="letter-title"><span data-lead>With our</span> <em>families</em></h2>
+  <div class="petal-post" data-reveal="3500">
+    <div class="stationery">
+      <div class="letter-flower" aria-hidden="true"></div>
+      <p class="dear"></p>
+      <p class="personal"></p>
+      <div class="two-families" data-anchor>
+        <div><h3><bdi data-bride></bdi> <span></span></h3><span></span><p></p></div>
+        <i aria-hidden="true">&amp;</i>
+        <div><h3><bdi data-groom></bdi> <span></span></h3><span></span><p></p></div>
+      </div>
+      <p class="with-love">With love,</p>
+      <p class="signature">Both our families</p>
+    </div>
+    <div class="petal-cover lower-paper" aria-hidden="true"></div>
+    <div class="petal-cover upper-paper" aria-hidden="true"></div>
+    <div class="post-seal" aria-hidden="true"><img src="assets/lotus.webp" width="80" height="80" alt=""></div>
+    <div class="paper-rain" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="date" class="chapter pn-date" aria-labelledby="pn-title">
+  <h2 id="pn-title"><span data-lead>Save the</span> <em>date.</em></h2>
+  <div class="pn-folio" data-reveal="6800">
+    <div class="pn-page">
+      <svg viewBox="0 0 340 104" class="pn-border" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="pn-gold" x1="0" y1="0" x2="1" y2=".4">
+            <stop stop-color="#d3a565"/><stop offset=".32" stop-color="#90612b"/><stop offset=".57" stop-color="#f0c67a"/><stop offset="1" stop-color="#986331"/>
+          </linearGradient>
+          <path id="pn-leaf" d="M0 0Q-6-7-1-17Q7-7 0 0Z M0 0L-1-13" stroke="#887337" stroke-width=".65" fill="#b7aa6c"/>
+          <g id="pn-bloom" stroke="#8e3b41" stroke-width=".7">
+            <path fill="#e58e7b" d="M-10-5q3-7 10-5q7-1 10 5q4 7-3 10q-1 8-10 5q-5 0-7-5q-5-7 0-10Z"/>
+            <path fill="#cc6264" d="M-7 2Q-9-5-4-6q6-4 9 1q5 3 1 7q-4 9-11 3q-1-3-2-3Z"/>
+            <path d="M-7 2Q-7-3-2-4Q3-5 5-1Q5 4 0 5Q-5 4-4 0Q-2-5 2-1Q3 2-1 2Z" fill="#e69780"/>
+            <path d="M-9 0Q-4 9 5 3M0-8Q6-5 7 0M-3-2Q0-1 0 1" stroke="#ffe9b9"/>
+          </g>
+          <g id="pn-branch">
+            <path d="M15 102C17 63 35 39 92 32C114 29 123 24 131 18M23 70C22 61 45 37 63 51M50 43Q74 38 79 31" stroke="#947138" stroke-width="1.1"/>
+            <use href="#pn-leaf" transform="translate(16 92) rotate(42) scale(.97)"/>
+            <use href="#pn-leaf" transform="translate(20 74) rotate(-19) scale(.85)"/>
+            <use href="#pn-leaf" transform="translate(24 67) rotate(45) scale(.81)"/>
+            <use href="#pn-leaf" transform="translate(47 45) rotate(-9) scale(.8)"/>
+            <use href="#pn-leaf" transform="translate(54 43) rotate(83) scale(.85)"/>
+            <use href="#pn-leaf" transform="translate(82 34) rotate(48) scale(.72)"/>
+            <use href="#pn-leaf" transform="translate(90 32) rotate(111) scale(.7)"/>
+            <use href="#pn-leaf" transform="translate(102 30) rotate(41) scale(.61)"/>
+            <use href="#pn-leaf" transform="translate(112 28) rotate(85) scale(.67)"/>
+            <use href="#pn-bloom" transform="translate(36 52) rotate(-35) scale(.88)"/>
+            <use href="#pn-bloom" transform="translate(75 36) scale(.65)"/>
+            <use href="#pn-bloom" transform="translate(114 27) scale(.4)"/>
+            <circle cx="131" cy="18" r="1.8" fill="#b68839"/>
+          </g>
+        </defs>
+        <use href="#pn-branch"/><use href="#pn-branch" transform="translate(340) scale(-1 1)"/>
+        <g transform="translate(170 34)" stroke="url(#pn-gold)" stroke-width="1.15" stroke-linecap="round">
+          <path d="M0 10Q-15-1 0-22Q15-1 0 10Z" fill="#f7c7af"/>
+          <path d="M0 10Q-15 10-17-12Q-2-10 0 10Q15 10 17-12Q2-10 0 10Z" fill="#ed998c"/>
+          <path d="M0 10Q-18 12-25-3Q-15-5 0 10Q18 12 25-3Q15-5 0 10Z" fill="#f4d2b2"/>
+          <path d="M0-12V9M-12-7L-3 8M12-7L3 8M-12 13Q0 16 12 13"/>
+        </g>
+      </svg>
+      <div class="pn-month"><h3></h3><span></span></div>
+      <div class="pn-grid">
+        <table>
+          <thead><tr><th scope="col">Su</th><th scope="col">Mo</th><th scope="col">Tu</th><th scope="col">We</th><th scope="col">Th</th><th scope="col">Fr</th><th scope="col">Sa</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <template id="date-marker"><span class="pn-mark" aria-hidden="true"><svg viewBox="0 0 46 42" fill="none"><path d="M23.8 37C20 32 3.1 22.8 3.5 12.5C4 2.3 16-1 22.4 10.4C27.5 1.4 40.2-1.3 42.2 10.7C44 22.5 30.2 30.2 21.9 38" stroke="#b32d46" stroke-width="2.3" stroke-linecap="round" fill="#f8a3a42b"/><path d="M4 17Q-.8 1.8 12.4 1.7M35 26Q47 12 40 6M18.5 33L24.5 39" stroke="#a51a3795" stroke-width=".9"/></svg></span></template>
+        <div class="pn-shade" aria-hidden="true">
+          <div class="pn-silk"><span></span></div>
+          <div class="pn-hem"></div>
+        </div>
+      </div>
+      <p class="pn-chosen"><time></time></p>
+    </div>
+  </div>
+  <a class="pn-save">Add to calendar</a>
+</section>
+
+<div class="arc" aria-hidden="true">
+ <svg viewBox="0 0 400 57" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+   <path d="M-2 54Q15 30 59 29Q64 17 87 22Q94 11 118 18Q143 5 164 13Q184 12 200 2Q216 12 236 13Q257 5 282 18Q306 11 313 22Q336 17 341 29Q385 30 402 54V60H-2Z" fill="currentColor" stroke="#ac7645"/>
+   <path d="M0 60Q15 36 59 35Q64 23 87 28Q94 17 118 24Q143 11 164 19Q184 18 200 8Q216 18 236 19Q257 11 282 24Q306 17 313 28Q336 23 341 35Q385 36 400 60" stroke="#e5b46c"/>
+   <path d="M118 40h48m68 0h48M175 40q8-4 16 3q-10 3-16-3Zm50 0q-8-4-16 3q10 3 16-3Z" stroke="#e3b876" stroke-width=".8"/>
+   <path d="M200 45q-17-2-18-17q15 3 18 17q3-14 18-17q-1 15-18 17Zm0-2q-12-13 0-25q12 12 0 25Z" stroke="#e3b876"/>
+ </svg></div>
+<section class="chapter pk-programme" id="celebrations" aria-labelledby="pk-programme-title">
+  <header class="pk-intro">
+    <h2 id="pk-programme-title"><span data-lead>The</span> <em>celebrations</em></h2>
+  </header>
+
+</section>
+
+<div class="arc return-arc" aria-hidden="true">
+ <svg viewBox="0 0 400 57" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+   <path d="M-2 54Q15 30 59 29Q64 17 87 22Q94 11 118 18Q143 5 164 13Q184 12 200 2Q216 12 236 13Q257 5 282 18Q306 11 313 22Q336 17 341 29Q385 30 402 54V60H-2Z" fill="currentColor" stroke="#ac7645"/>
+   <path d="M0 60Q15 36 59 35Q64 23 87 28Q94 17 118 24Q143 11 164 19Q184 18 200 8Q216 18 236 19Q257 11 282 24Q306 17 313 28Q336 23 341 35Q385 36 400 60" stroke="#e5b46c"/>
+   <path d="M118 40h48m68 0h48M175 40q8-4 16 3q-10 3-16-3Zm50 0q-8-4-16 3q10 3 16-3Z" stroke="#e3b876" stroke-width=".8"/>
+   <path d="M200 45q-17-2-18-17q15 3 18 17q3-14 18-17q-1 15-18 17Zm0-2q-12-13 0-25q12 12 0 25Z" stroke="#e3b876"/>
+ </svg></div>
+<section class="chapter album" id="keepsakes" aria-labelledby="album-title">
+  <h2 id="album-title"><span data-lead>Just the</span> <em>two of us</em></h2>
+
+</section>
+<section class="chapter attire" id="details" aria-labelledby="details-title">
+  <h2 id="details-title"><span data-lead>What to</span> <em>wear</em></h2>
+  <div class="rails" data-reveal="3200">
+    <div class="samples" data-anchor aria-hidden="true">
+      <b></b><b></b><b></b><b></b><b></b>
+    </div>
+    <div class="wardrobe">
+      <div><h3></h3><p></p></div>
+      <div><h3></h3><p></p></div>
+    </div>
+  </div>
+</section>
+<section id="venue" class="chapter destination" aria-labelledby="destination-title">
+  <h2 id="destination-title"><span data-lead></span> <em></em></h2>
+  <div class="palace" data-reveal="3050">
+    <div class="landscape" data-anchor>
+      <img src="assets/palace.webp" loading="lazy" width="830" height="425" alt="Watercolour of the palace and its formal gardens.">
+      <div class="light-wash" aria-hidden="true"></div>
+    </div>
+    <div class="arrive">
+      <h3></h3>
+      <address></address>
+      <p></p>
+      <a class="map-link" rel="noopener noreferrer" target="_blank">Get directions</a>
+    </div>
+  </div>
+</section>
+
+<div class="arc" aria-hidden="true">
+ <svg viewBox="0 0 400 57" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+   <path d="M-2 54Q15 30 59 29Q64 17 87 22Q94 11 118 18Q143 5 164 13Q184 12 200 2Q216 12 236 13Q257 5 282 18Q306 11 313 22Q336 17 341 29Q385 30 402 54V60H-2Z" fill="currentColor" stroke="#ac7645"/>
+   <path d="M0 60Q15 36 59 35Q64 23 87 28Q94 17 118 24Q143 11 164 19Q184 18 200 8Q216 18 236 19Q257 11 282 24Q306 17 313 28Q336 23 341 35Q385 36 400 60" stroke="#e5b46c"/>
+   <path d="M118 40h48m68 0h48M175 40q8-4 16 3q-10 3-16-3Zm50 0q-8-4-16 3q10 3 16-3Z" stroke="#e3b876" stroke-width=".8"/>
+   <path d="M200 45q-17-2-18-17q15 3 18 17q3-14 18-17q-1 15-18 17Zm0-2q-12-13 0-25q12 12 0 25Z" stroke="#e3b876"/>
+ </svg></div>
+<section id="reply" class="chapter pr-reply" aria-labelledby="pr-title">
+  <header class="pr-heading">
+    <h2 id="pr-title"></h2>
+    <p data-subtext></p>
+    <p data-deadline></p>
+  </header>
+  <div class="pr-folio" data-reveal="2400">
+    <div class="pr-paper">
+      <div class="pr-greeting" data-anchor>
+        <svg viewBox="0 0 148 43" class="pr-bloom" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+          <g id="pr-stem">
+            <path d="M74 36C53 43 47 27 25 29Q16 30 12 34M64 37Q49 32 44 20M44 32Q33 22 22 21"/>
+            <path d="M52 35Q41 43 27 36C38 35 40 30 52 35ZM44 31Q38 15 32 17Q31 26 44 31ZM20 30Q12 27 4 37Q16 37 20 30ZM56 33Q43 25 51 15Q58 22 56 33Z" fill="#dab279" fill-opacity=".38"/>
+            <path d="M46 22Q35 10 37 5Q45 10 46 22ZM46 22Q48 5 41 1Q42 13 46 22Z" fill="#bd6566" fill-opacity=".5"/>
+            <path d="M27 22Q18 11 10 15Q14 21 27 22Z" fill="#d3968b"/>
+            <circle cx="24" cy="29" r="1.35" fill="currentColor"/>
+          </g>
+          <use href="#pr-stem" transform="translate(148 0) scale(-1 1)"/>
+          <path d="M74 36Q63 35 60 21Q69 22 74 36Q79 22 88 21Q85 35 74 36M74 36V25"/>
+          <g fill="#f1cbb5" stroke="#a34c4c">
+            <path d="M74 27Q57 24 60 8Q62 9 65 9Q69 2 75 4Q81 2 84 10L89 8Q91 24 74 27Z"/>
+            <path d="M65 9Q74 11 81 19Q67 25 65 9M63 15Q67 23 78 24M84 10Q83 22 73 26M68 9Q73 3 78 10L73 12L71 10Q75 7 76 10M78 10Q82 5 82 13L79 17"/>
+          </g>
+        </svg>
+        <p></p>
+      </div>
+      <form id="pr-form" class="pr-form" hidden>
+        <label class="pr-label" for="pr-name">Your name</label>
+        <input id="pr-name" name="guest" class="pr-line" autocomplete="name" maxlength="80" required pattern=".*\S.*">
+        <fieldset>
+          <legend>Will you be there?</legend>
+          <div class="pr-choices">
+            <label><input type="radio" name="attendance" value="yes" checked required><span>Yes, with joy</span></label>
+            <label><input type="radio" name="attendance" value="no"><span>No, with love</span></label>
+          </div>
+        </fieldset>
+        <div class="pr-attend">
+          <div class="pr-total">
+            <label class="pr-label" for="pr-count">Guests <small>(including you)</small></label>
+            <div class="pr-count">
+              <button type="button" aria-label="One fewer guest" data-change="-1" disabled>−</button>
+              <input id="pr-count" name="count" type="number" inputmode="numeric" min="1" max="20" step="1" value="1" required>
+              <button type="button" aria-label="One more guest" data-change="1">+</button>
+            </div>
+          </div>
+          <fieldset class="pr-events">
+            <legend>Which celebrations?</legend>
+          </fieldset>
+        </div>
+        <label class="pr-label" for="pr-message">A wish for us <small>(optional)</small></label>
+        <textarea rows="2" name="note" id="pr-message" maxlength="500"></textarea>
+        <button type="submit" class="pr-action">Preview reply</button>
+        <p role="status" class="pr-instructions"></p>
+      </form>
+      <div id="pr-review" hidden role="status" tabindex="-1">
+        <h3>Your reply</h3>
+        <p class="pr-text"></p>
+        <p class="pr-instructions"></p>
+        <div class="pr-links">
+          <button id="pr-edit" type="button">Edit reply</button>
+        </div>
+      </div>
+      <noscript><p>Please let our families know whether you can join us, how many guests to expect and which celebrations you’ll attend.</p></noscript>
+    </div>
+    <div class="pr-sleeve" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<footer class="chapter last" id="farewell">
+  <div data-reveal="2350" class="sign-off">
+    <span class="final-mark" aria-hidden="true"><img alt="" src="assets/lotus.webp" width="65" height="65"></span>
+    <p></p>
+    <p class="autograph"><bdi data-bride></bdi> <i data-join>&amp;</i> <bdi data-groom></bdi></p>
+    <a href="#stage" class="return-link">Back to the beginning</a>
+  </div>
+</footer>
+</div>
+</main>
+<div class="tools" hidden>
+  <button type="button" id="sound" aria-pressed="false" aria-label="Play music">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 5.5 20 3v13.7c0 3.2-6.1 4.4-6.4 1.1-.2-2 2.1-3.3 4.8-3V7.2l-8.8 1.9v9c0 3.5-6.2 4.7-6.6 1.4-.2-2.1 2.3-3.5 5-3.1Z"/></svg>
+  </button>
+  <button id="guide-button" type="button" aria-haspopup="dialog" aria-label="Invitation guide">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 6.5h18M3 12h18M6 17.5h12"/></svg>
+  </button>
+  <span id="audio-note" role="status"></span>
+</div>
+<dialog id="guide" aria-labelledby="guide-label">
+  <form method="dialog"><button aria-label="Close guide">×</button></form>
+  <h2 id="guide-label"><bdi data-bride></bdi> <i data-join>&amp;</i> <bdi data-groom></bdi></h2>
+  <nav aria-label="Invitation guide">
+    <a href="#family">Family invitation</a>
+    <a href="#date">Save the date</a>
+    <a href="#celebrations">Celebrations</a>
+    <a href="#keepsakes">Our photographs</a>
+    <a href="#details">What to wear</a>
+    <a href="#venue">Venue &amp; directions</a>
+    <a href="#reply">RSVP</a>
+  </nav>
+  <button type="button" id="restart">Replay opening</button>
+</dialog>
+<audio id="song" preload="none" data-full-src="assets/garden-tones.mp3" loop></audio>
+
+</div>
+</body>
+</html>

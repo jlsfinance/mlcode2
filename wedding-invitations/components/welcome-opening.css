@@ -1,0 +1,59 @@
+﻿/* A letterpress welcome: plum, antique gold, quiet botanical linework. */
+.ea-welcome{--welcome-ink:#ead2a3;--welcome-muted:#c2aa93;position:fixed;inset:0;z-index:10000;color:var(--welcome-ink);isolation:isolate;overflow:hidden;font-family:'Everafter Sans','Inter Tight',system-ui,sans-serif}
+.ea-welcome{display:block}
+.ea-welcome:focus{outline:none}
+.ea-welcome__curtain{position:absolute;inset-inline:0;height:50.1%;z-index:-1;overflow:hidden;background:#392d37;transition:transform 560ms cubic-bezier(.65,0,.25,1)}
+.ea-welcome__curtain--top{top:0;background:radial-gradient(ellipse at 50% 100%,#483640,#392d37 78%)}
+.ea-welcome__curtain--bottom{bottom:0;background:radial-gradient(ellipse at 50% 0,#483640,#392d37 78%)}
+.ea-welcome.is-leaving .ea-welcome__curtain{transition-delay:140ms}
+.ea-welcome.is-leaving .ea-welcome__curtain--top{transform:translateY(-101%)}.ea-welcome.is-leaving .ea-welcome__curtain--bottom{transform:translateY(101%)}
+.ea-welcome__botanical{position:absolute;width:clamp(200px,23vw,390px);height:auto;fill:none;stroke:#c9a878;stroke-width:.8;opacity:.26}
+.ea-welcome__curtain--top .ea-welcome__botanical{top:-30px;right:-38px;transform:rotate(180deg)}.ea-welcome__curtain--bottom .ea-welcome__botanical{bottom:-30px;left:-38px}
+.ea-welcome__brand{position:absolute;top:max(38px,env(safe-area-inset-top))}
+.ea-welcome__brand{left:clamp(36px,4vw,80px);display:flex;align-items:center}
+.ea-welcome__brand-name{font:400 28px/1 'Everafter Welcome','Cormorant Garamond',Georgia,serif;letter-spacing:-.02em}
+.ea-welcome__center{position:absolute;inset:110px 30px 150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ea-welcome__crest{width:68px;height:48px;fill:none;stroke:#d6b47b;stroke-width:.8;margin-bottom:clamp(24px,4vh,44px)}
+.ea-welcome__greetings{display:grid;width:100%}
+.ea-welcome__greeting{grid-area:1 / 1;opacity:0;transform:translateY(13px);transition:opacity 160ms ease,transform 450ms cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.ea-welcome__greeting.is-current{opacity:1;transform:translateY(0);transition-delay:160ms}
+.ea-welcome__word{margin:0;font:400 clamp(46px,7vw,104px)/1.55 'Everafter Welcome','Cormorant Garamond','Nirmala UI',Georgia,serif;letter-spacing:-.03em;text-shadow:0 2px 24px #e3b76d0c}
+.ea-welcome__word:lang(en){font-size:clamp(64px,9vw,138px);line-height:1.17;letter-spacing:-.055em}
+.ea-welcome__language{margin:16px 0 0;font-size:11px;letter-spacing:.12em;color:var(--welcome-muted)}
+.ea-welcome__dedication{margin:38px 0 0;display:flex;align-items:center;gap:20px;font:italic 21px/1.4 'Everafter Welcome','Cormorant Garamond',Georgia,serif;color:#dbc3a5}
+.ea-welcome__dedication::before,.ea-welcome__dedication::after{content:'';width:clamp(22px,4vw,62px);height:1px;background:#c4a36d55}
+.ea-welcome__footer{position:absolute;bottom:max(38px,env(safe-area-inset-bottom));left:clamp(36px,4vw,80px);right:clamp(36px,4vw,80px)}
+.ea-welcome__meter{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:21px}
+.ea-welcome__caption{padding-bottom:4px;font-size:11px;letter-spacing:.08em;color:var(--welcome-muted)}
+.ea-welcome__number{display:inline-flex;align-items:start;gap:6px;font:400 clamp(48px,5vw,76px)/.8 'Everafter Welcome','Cormorant Garamond',Georgia,serif;font-variant-numeric:tabular-nums}
+.ea-welcome__number [data-count]{min-width:2.5ch;text-align:right}.ea-welcome__number small{font:12px/1.4 'Everafter Sans','Inter Tight',system-ui,sans-serif;padding-top:3px;color:var(--welcome-muted)}
+.ea-welcome__track{height:1px;background:#e8cc8c26;overflow:hidden}.ea-welcome__fill{height:100%;background:var(--welcome-ink);transform:scaleX(0);transform-origin:left}
+.ea-welcome__center,.ea-welcome__brand,.ea-welcome__footer{transition:opacity 120ms ease}
+.ea-welcome.is-leaving>:not(.ea-welcome__curtain){opacity:0;pointer-events:none}
+@media(max-width:480px){.ea-welcome__brand{left:28px}.ea-welcome__brand-name{font-size:25px}.ea-welcome__center{inset-inline:24px}.ea-welcome__footer{left:28px;right:28px}.ea-welcome__dedication{font-size:19px;gap:14px}.ea-welcome__botanical{opacity:.18}}
+@media(max-height:650px){.ea-welcome__center{top:96px;bottom:115px}.ea-welcome__crest{width:48px;height:34px;margin-bottom:14px}.ea-welcome__word{font-size:48px}.ea-welcome__word:lang(en){font-size:64px}.ea-welcome__language{margin-top:8px}.ea-welcome__dedication{margin-top:18px}}
+@media(max-height:440px){.ea-welcome__brand{top:24px}.ea-welcome__center{top:70px;bottom:85px}.ea-welcome__crest,.ea-welcome__dedication{display:none}.ea-welcome__footer{bottom:24px}.ea-welcome__number{font-size:40px}.ea-welcome__meter{margin-bottom:12px}}
+
+
+/* The familiar welcome, now revealing its English letters like a written greeting.
+   Indic words stay intact so shaping and vowel marks are never split. */
+.ea-welcome__word { overflow: clip; padding-block: .12em; margin-block: -.12em; }
+.ea-welcome__letter { display: inline-block; opacity: 0; transform: translateY(75%); transition: opacity 600ms ease, transform 850ms cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--letter) * 42ms); }
+.is-current .ea-welcome__letter { opacity: 1; transform: translateY(0); }
+.ea-welcome__crest path { stroke-dasharray: 240; stroke-dashoffset: 240; animation: ea-crest-draw 650ms ease forwards; }
+@keyframes ea-crest-draw { to { stroke-dashoffset: 0; } }
+.ea-welcome__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ea-welcome__recovery { position: absolute; inset-inline: 24px; bottom: 130px; text-align: center; font-size: 12px; color: var(--welcome-ink); }
+.ea-welcome__recovery a { display: inline-block; color: inherit; padding: 12px; text-underline-offset: 4px; }
+.ea-welcome__recovery a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.ea-welcome:has(.ea-welcome__recovery:not([hidden])) .ea-welcome__dedication { visibility: hidden; }
+.ea-welcome.is-quiet .ea-welcome__crest path { animation: none; stroke-dashoffset: 0; }
+.ea-welcome.is-quiet :is(.ea-welcome__greeting,.ea-welcome__letter) { transition: none; }
+.ea-welcome.is-quiet.is-leaving { opacity: 0; transition: opacity 160ms ease; }
+.ea-welcome.is-quiet .ea-welcome__curtain { transition: none; transform: none; }
+@media(prefers-reduced-motion:reduce) {
+  .ea-welcome *, .ea-welcome *::before, .ea-welcome *::after { animation: none !important; transition: none !important; }
+  .ea-welcome__crest path { stroke-dashoffset: 0; }
+  .ea-welcome.is-leaving .ea-welcome__curtain { transform: none; }
+  .ea-welcome.is-leaving { opacity: 0; }
+}

@@ -1,0 +1,55 @@
+/* Fit personal text within the artwork without changing the original motion. */
+.rm-multiline { white-space: pre-line; }
+.gate-dedication, .cinema-copy, .family-message, .envelope-address, .calendar-ceremony,
+.guest-leaf-body, #venue-heading, .venue-cinema-details, .venue-moment-link, .venue-city-link,
+.farewell-copy, .farewell-picture-caption, .guide-names { overflow-wrap: anywhere; }
+.gate-names > span, .cinema-copy > *, .cinema-copy h1 > span, .family-parentage > p,
+.venue-moment-link, .venue-city-link > span { min-width: 0; }
+.guest-palette, .guest-swatches small, .guest-leaf-body > p, .calendar-ceremony,
+.family-person > *, .venue-city-link, .farewell-names > span { max-width: 100%; }
+.gate-dedication .gate-names.rm-long-names {
+  font-size: max(1rem, calc(min(11.8vw, 5.7rem, 10svh) * var(--rm-name-scale)));
+}
+.cinema-copy h1.rm-long-names {
+  font-size: max(1.45rem, calc(min(16vw, 8.8svh, 6rem) * var(--rm-name-scale)));
+  line-height: 1.08;
+}
+.envelope-address.rm-long-names { font-size: max(.85rem, calc(min(6vw, 2rem) * var(--rm-name-scale))); }
+.rm-long-names .family-given { font-size: max(1.05rem, calc(min(10vw, 3.6rem) * var(--rm-name-scale))); }
+.rm-long-names .family-given.second-name { font-size: max(1.12rem, calc(min(11vw, 4rem) * var(--rm-name-scale))); }
+#farewell .farewell-names.rm-long-names {
+  font-size: max(1.6rem, calc(min(20vw, 7rem) * var(--rm-name-scale)));
+  line-height: 1.08;
+}
+.guide-names.rm-long-names { font-size: max(1.25rem, calc(2.5rem * var(--rm-name-scale))); }
+.family-parentage > p:only-child, .family-parentage > p:has(+ [hidden]),
+.family-parentage > [hidden] + p, .venue-cinema-times > [hidden] + div {
+  grid-column: 1 / -1;
+  border-left: 0;
+}
+#venue .venue-cinema-times dt { white-space: normal; }
+.venue-city-link > svg { flex-shrink: 0; }
+.rm-evening-map { display: flex; width: fit-content; margin: 12px auto 0; }
+
+/* The closing message stays near the bottom of the garden. With long copy the
+   garden grows, so the date and message never occupy the same line. */
+@media (max-width: 899px) and (orientation: portrait), (max-width: 899px) and (min-height: 561px) {
+  .farewell-viewport { display: flex; flex-direction: column; row-gap: 32px; }
+  .farewell-picture-caption { position: relative; inset: auto; margin: auto 20px 35px; }
+}
+
+/* Keep the ring tappable at the original position on compact displays. */
+.gate-dedication .gate-date {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (max-height: 650px) {
+  .gate-dedication:has(.rm-long-names) { top: 10%; }
+  .gate-names.rm-long-names > span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+}

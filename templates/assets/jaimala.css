@@ -1,0 +1,166 @@
+@font-face{font-family:Caslon;src:url(assets/caslon-display.woff2);font-display:swap}
+@font-face{font-family:Script;src:url(assets/great-vibes-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Tiro;src:url(assets/tiro-invocation.woff2);font-display:swap}
+@font-face{font-family:Cormorant;src:url(assets/cormorant-garamond-latin-500-italic.woff2);font-display:swap;font-style:italic;font-weight:500}
+* { margin:0; box-sizing:border-box }
+[hidden], .defs { display:none!important }
+body {
+  background:radial-gradient(ellipse at center,#fff4df,#f4dacf 65%,#e8bcb2);
+  color:#6c2426; font-family:Caslon,Georgia,serif;
+}
+button {
+  cursor:pointer; border:0; background:none; font:inherit; padding:0; color:inherit;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+button:focus-visible { outline:2px solid #71213b; outline-offset:-3px }
+#jaimala {
+  position:relative; isolation:isolate; overflow:hidden; container-type:size;
+  width:min(100%,47.4vh); height:100vh; width:min(100%,47.4dvh); height:100dvh; margin:auto;
+  text-align:center; background:#fff1dc; box-shadow:0 0 50px #70261743;
+}
+@media (max-width:565px) and (orientation:portrait) {
+  #jaimala { width:min(100%,56.4dvh) }
+}
+@media (max-height:480px) and (orientation:landscape) {
+  #jaimala { width:55dvh }
+}
+#inner,#case,.silk,#air,#stage,#painting,#film,.sun,.gilding {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+#jaimala img, #case { user-select:none; -webkit-user-drag:none }
+#jaimala img { display:block }
+#air { z-index:3 }
+#case { perspective:170cqh; perspective-origin:50% 66%; pointer-events:auto }
+#inner { z-index:1 }
+html:not(.still) #jaimala[data-scene=sealed] #inner { visibility:hidden }
+#jaimala[data-scene=sealed] #case { background:#fac1b6 }
+#case { z-index:2 }
+#jaimala[data-scene=opening] { background:radial-gradient(ellipse,#cc7661,#922d40 82%,#580f1d) }
+.panel { position:absolute; left:0; width:100%; backface-visibility:hidden }
+#lid { top:0; height:71.129%; transform-origin:50% 0; box-shadow:0 1px 3px #74210a6b }
+#lower { bottom:0; height:28.91%; transform-origin:50% 100% }
+.silk { background:#edb0a4 url(assets/zardozi.webp) center top/100% 140.59% no-repeat }
+#lower .silk { background-position:center bottom; background-size:100% 345.90% }
+.panel::after {
+  content:""; position:absolute; height:1.1cqh; left:0; right:0; bottom:0; pointer-events:none;
+  background:linear-gradient(#fff4bd,#af5726 19%,#6e2316 60%,#f8a85b);
+  opacity:var(--edge,0);
+}
+#lower::after { top:0; bottom:auto; transform:rotate(180deg) }
+.sun { overflow:hidden }
+.sun::before, .sun::after {
+  content:""; position:absolute; top:0; bottom:0; left:-85%; width:74%;
+  background:linear-gradient(105deg,transparent 14%,#ffedb936 40%,#ffffee52 47%,#ffefcd2b 55%,transparent 73%);
+  animation:glide 8s infinite -1s ease-in-out;
+}
+.sun::after {
+  inset:-10% -18% 0 -7%; width:auto; opacity:.65;
+  background:radial-gradient(ellipse at 4% 67%,#91322430,transparent 43%),
+    radial-gradient(ellipse at 72% 24%,#fff7c83d,transparent 55%);
+  animation:light 5s ease-in-out infinite alternate;
+}
+#lower .sun::before { animation-delay:-4.5s }
+@keyframes glide { 0%,8%{ transform:translateX(0) } 77%,100%{ transform:translateX(270%) } }
+@keyframes light { from { transform:translateX(-10%) } to { transform:translateX(13%) } }
+.ganesh { height:auto; width:min(12.6cqw,6.3cqh); margin:auto; filter:sepia(1) saturate(4) hue-rotate(330deg) brightness(.89) }
+[lang=hi] { font:400 min(5cqw,2.52cqh)/1.4 Tiro,serif }
+.engraving {
+  position:absolute; inset:0; color:#69202a; text-shadow:0 1px 0 #fff6dfab;
+  padding-top:14cqh;
+}
+.prayer, #pair span { display:flex; align-items:center; justify-content:center; gap:2cqw }
+.prayer { margin-top:1.05cqh; color:#751c20 }
+.prayer svg, #pair svg { width:10cqw; height:2cqw; fill:#a45a24 }
+.prayer svg:last-child, #pair svg:last-child { transform:scaleX(-1) }
+#pair,#names { font-weight:400; white-space:nowrap; letter-spacing:-.048em; color:#571e25 }
+#pair {
+  position:absolute; inset:25.5cqh 0 auto;
+  font-size:min(21cqw,10.25cqh); line-height:.97;
+}
+#pair span, #names span, em {
+  font:400 1em/1 Script,cursive; color:#881738; letter-spacing:0;
+}
+#pair span { margin:.23cqh auto 1.15cqh; color:#8c401b; font-size:.355em }
+#pair svg { width:8cqw }
+#pair > bdi { display:block }
+#pair em { display:block; font-size:1.14em; padding-right:.15em }
+.details { color:#592421; font-size:min(4.55cqw,2.25cqh); letter-spacing:.022em; white-space:nowrap }
+.details span::before { content:""; display:inline-block; width:.3em; height:.3em; transform:translateY(-.16em) rotate(45deg); background:#ab562b; margin:0 .75em }
+.engraving .details { position:absolute; top:53.7cqh; width:100% }
+
+/* The gold barrel stays fixed to the upper rim. The rosette lifts towards the guest. */
+#unlock {
+  position:absolute; width:40%; left:30%; bottom:0; transform:translateY(34%); height:19cqh;
+  perspective:65cqw; touch-action:none; pointer-events:auto;
+}
+#hint {
+  position:absolute; width:100%; top:2%; left:0; font:italic 500 min(5.25cqw,2.62cqh)/1.2 Cormorant,serif;
+  text-shadow:0 1px #fff1dca3;
+}
+#hint svg { display:block; width:5cqw; height:3.1cqw; margin:0 auto .2cqh; animation:lift 2s infinite ease-in-out }
+@keyframes lift { 0%,100% { transform:translateY(15%); opacity:.4 } 55% { transform:translateY(-24%); opacity:1 } }
+#clasp,#hinge {
+  position:absolute; top:39%; left:50%; width:min(23cqw,10.6cqh); transform:translateX(-50%);
+  background:url(assets/lock.webp) center/contain no-repeat;
+  aspect-ratio:199 / 230; filter:drop-shadow(0 .5cqh .32cqh #722e0b7a);
+}
+#hinge { clip-path:inset(0 0 84.5%); z-index:1; }
+#clasp {
+  transform-origin:50% 8%; clip-path:inset(14.8% -30% -36%); overflow:hidden;
+  animation:tilt 3.6s ease-in-out infinite alternate;
+}
+#clasp i {
+  position:absolute; inset:36% 26% 16%; border-radius:50%;
+  background:linear-gradient(125deg,transparent 23%,#fff9d8ab,transparent 65%) 100% / 320% 100% no-repeat;
+  animation:fire 3.6s ease-in-out infinite;
+}
+@keyframes fire { 0%,18% { background-position:100% } 55%,100% { background-position:0 } }
+@keyframes tilt { from { transform:translateX(-50%) rotateX(0) } to { transform:translateX(-50%) rotateX(13deg) } }
+#skip {
+  position:absolute; z-index:3; bottom:calc(.5cqh + env(safe-area-inset-bottom)); right:1.8cqw;
+  min-height:min(44px,10cqh); padding:0 2.8cqw; color:#541f1a;
+  font:italic 500 min(4.45cqw,2.25cqh)/1 Cormorant,serif;
+  text-decoration:underline; text-underline-offset:.16em;
+}
+#skip::before {
+  content:""; position:absolute; inset:12% 0; border-radius:5em; z-index:-1;
+  background:#ffefdbed; box-shadow:0 1px 6px #832f1630;
+}
+
+/* The artwork and the actual video occupy the identical frame throughout the camera move. */
+#stage { overflow:visible; background:#ffe8cd; transform-origin:50% 54% }
+#film,#painting { object-fit:fill }
+/* Keep the decoded surface at its encoded ratio: some WebKit players
+   letterbox the video even with object-fit:fill. Match the poster in CSS. */
+#film {
+  width:auto; height:100%; aspect-ratio:614/1300; opacity:0;
+  transform-origin:0 50%; transform:scaleX(var(--film-scale,1));
+}
+#film.live { opacity:1 }
+.gilding {
+  box-shadow:0 0 0 2px #e9a546, 0 0 0 4px #894117,0 0 0 6px #ffd077, 0 0 0 8px #ce8433,0 0 6cqw 1.5cqw #500a13bc;
+  border:.8cqw double #d59e5e;
+}
+#jaimala[data-scene=open] .gilding, .still .gilding { display:none }
+#title { position:absolute; top:5.8%; width:100% }
+#title .ganesh { width:min(10cqw,4.8cqh); margin-bottom:.8cqh }
+#title [lang=hi] { font-size:min(4.45cqw,2.25cqh); color:#933129 }
+#names { line-height:1.16; margin:2.1cqh auto 1.18cqh; font-size:min(14.7cqw,7.7cqh); outline:none }
+#names em { font-size:1.19em; padding-right:.07em }
+#names span { display:inline-block; font-size:.44em; color:#9b5727; vertical-align:.13em; margin:0 .18em 0 .31em }
+#title .details { font-size:min(4.07cqw,2.14cqh) }
+#controls { pointer-events:none;
+  position:absolute; display:flex; justify-content:flex-end; z-index:4;
+  bottom:max(1.6cqh, env(safe-area-inset-bottom)); left:3cqw; right:3cqw;
+}
+#controls div { display:flex; gap:1.5cqw }
+#controls button { pointer-events:auto;
+  display:grid; place-items:center; width:max(36px,min(11.4cqw,5.7cqh)); aspect-ratio:1;
+  border-radius:50%; background:#fff5e5e8; border:1px solid #dca97098; box-shadow:0 2px 6px #8a401722;
+}
+#controls svg { width:48%; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
+#motion:not(.paused) .play, #motion.paused .pause { display:none }
+.frozen *,.frozen *::before,.frozen *::after { animation-play-state:paused!important }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important }
+}

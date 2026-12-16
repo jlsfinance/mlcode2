@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 72" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <radialGradient id="sl-glow" cx="50%" cy="56%" r="48%">
+      <stop offset="0%" stop-color="#fff8c4"></stop>
+      <stop offset="22%" stop-color="#ffe79a"></stop>
+      <stop offset="55%" stop-color="#ff9b3d" stop-opacity="0.92"></stop>
+      <stop offset="100%" stop-color="#7a2e0a" stop-opacity="0.95"></stop>
+    </radialGradient>
+    <radialGradient id="sl-halo" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.7"></stop>
+      <stop offset="55%" stop-color="#edc36e" stop-opacity="0.16"></stop>
+      <stop offset="100%" stop-color="#edc36e" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="sl-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1c976"></stop>
+      <stop offset="60%" stop-color="#8b4513"></stop>
+      <stop offset="100%" stop-color="#3a1c0a"></stop>
+    </linearGradient>
+  </defs>
+  
+  <circle cx="24" cy="42" r="22" fill="url(#sl-halo)"></circle>
+  
+  <line x1="24" y1="2" x2="24" y2="10" stroke="#c89539" stroke-width="0.6" opacity="0.7"></line>
+  
+  <path d="M10 14 Q24 7 38 14 L38 17 L10 17 Z" fill="url(#sl-rim)"></path>
+  
+  <path d="M9 18&#xA;           Q9 14 14 14&#xA;           L34 14&#xA;           Q39 14 39 18&#xA;           L37 52&#xA;           Q37 58 31 60&#xA;           L17 60&#xA;           Q11 58 11 52 Z" fill="url(#sl-glow)" stroke="#c89539" stroke-width="0.5"></path>
+  
+  <line x1="17" y1="14" x2="17" y2="60" stroke="#5a2e14" stroke-width="0.6" opacity="0.55"></line>
+  <line x1="24" y1="14" x2="24" y2="60" stroke="#5a2e14" stroke-width="0.6" opacity="0.55"></line>
+  <line x1="31" y1="14" x2="31" y2="60" stroke="#5a2e14" stroke-width="0.6" opacity="0.55"></line>
+  
+  <line x1="10" y1="28" x2="38" y2="28" stroke="rgba(237,195,110,0.6)" stroke-width="0.6"></line>
+  <line x1="10" y1="44" x2="38" y2="44" stroke="rgba(237,195,110,0.6)" stroke-width="0.6"></line>
+  
+  <path d="M11 58 Q24 64 37 58 L34 62 L14 62 Z" fill="url(#sl-rim)"></path>
+  
+  <ellipse cx="24" cy="38" rx="3.2" ry="9" fill="#fff8c4" opacity="0.92"></ellipse>
+  <ellipse cx="24" cy="38" rx="1.6" ry="6" fill="#ffffff" opacity="0.7"></ellipse>
+  
+  <line x1="24" y1="62" x2="24" y2="68" stroke="#c89539" stroke-width="0.5" opacity="0.6"></line>
+  <circle cx="24" cy="69" r="1.4" fill="#c89539" opacity="0.7"></circle>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 144" preserveAspectRatio="none">
+  <defs>
+    <filter id="soft" x="-10%" y="-50%" width="120%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2 11"/>
+    </filter>
+  </defs>
+  <!-- A broad wash of light followed by the denser, slightly bowed paper edge. -->
+  <g fill="white" filter="url(#soft)">
+    <path opacity=".22" d="M-30 62 Q190 79 438 47 T1030 28 V194 H-30Z"/>
+    <path d="M-30 91 Q187 101 444 69 T1030 52 V194 H-30Z"/>
+  </g>
+</svg>

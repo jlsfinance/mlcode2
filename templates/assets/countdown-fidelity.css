@@ -1,0 +1,19 @@
+/* Reference palette and exact 100:150 jharokha timer proportions. */
+.countdown-items > div {
+  aspect-ratio: 100 / 150;
+  container-type: inline-size;
+  box-shadow: 0 8px 10px rgb(60 20 0 / 35%);
+}
+.countdown-items strong {
+  font: 700 34cqw/1 'Cinzel Decorative', Georgia, serif;
+  color: #f5d980;
+  text-shadow: 0 2px 3px rgb(40 0 0 / 70%);
+}
+.countdown-items span {
+  bottom: 7.5%;
+  font: 400 10.5cqw/1 'Cinzel Decorative', Georgia, serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: none;
+}

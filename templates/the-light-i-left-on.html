@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#203b50">
+  <meta name="description" content="A little room, a book full of you, and the things I kept close.">
+  <title>The Light I Left On — a little world for you</title>
+  
+  <link data-full-rel="preload" data-full-href="assets/clean-facade.webp" as="image">
+  <link data-full-rel="preload" data-full-href="assets/wisteria-left-hd.webp" as="image">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+
+</head>
+<body data-state="loading" data-world="opening">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<script src="../../../lib/music-config.js"></script>
+<script src="../../../lib/template-music.js"></script>
+<script src="../shared/music-controller.js?v=customer-music-1"></script>
+<script>document.documentElement.classList.add('has-js');</script>
+<link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="memory-book.css">
+<link rel="stylesheet" href="phone-world.css">
+<link rel="stylesheet" href="after-memories.css">
+<link rel="stylesheet" href="keepsake-box.css">
+<link rel="stylesheet" href="letter-writing.css">
+<link rel="stylesheet" href="promise-story.css">
+<link rel="stylesheet" href="plans-story.css">
+<link rel="stylesheet" href="memory-atmosphere.css">
+<script src="../shared/card-preview.js"></script>
+<script src="scene-layout.js"></script>
+<script type="module" src="scene-bootstrap.js"></script>
+<script src="memory-book.js" defer></script>
+<script src="phone-world.js" defer></script>
+<script src="keepsake-box.js" defer></script>
+<script src="letter-writing.js" defer></script>
+<script src="promise-story.js" defer></script>
+<script src="plans-story.js" defer></script>
+<script src="memory-atmosphere.js" defer></script>
+<script src="after-memories.js" defer></script>
+<script src="journey.js" defer></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="the-light-i-left-on"></script>
+<script src="/wedding-invitations/config/apology-light-copy.js"></script>
+<script src="/wedding-invitations/uploads/builder-templates/The%20Light%20I%20Left%20On/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-cinematic.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="the-light-i-left-on"></script>
+<main class="light-world">
+  <div class="story-track" data-story-track>
+  <section class="experience" id="our-book" data-memory-section="album" data-viewport aria-label="A little world for you">
+    <canvas data-scene aria-hidden="true"></canvas>
+    <div class="scene-shade" aria-hidden="true"></div>
+    <header class="invitation">
+      <p class="eyebrow" data-story="openingText1">THE LIGHT I LEFT ON</p>
+      <h1 data-story="openingTitle">Come a little<br><em>closer.</em></h1>
+      <span class="fine-rule" aria-hidden="true"></span>
+    </header>
+    <button class="door-trigger" data-begin type="button" disabled aria-label="Knock gently and step inside" aria-describedby="scene-status"><span data-begin-label class="sr-only">Knock gently</span></button>
+    <div class="prompt"><span class="breathing-ring" aria-hidden="true"></span><p id="scene-status" data-status role="status" aria-live="polite">Lighting a little world for you…</p></div>
+    <p class="demo-caption" data-story="openingText5">Demo photographs</p>
+    <section class="final-copy" data-final hidden aria-hidden="true">
+      <h2 class="sr-only" data-reveal-title tabindex="-1" data-story="openingText6">A handwritten Sorry, with a pencil teddy. For <span data-to data-copy="to">Aanya</span>.</h2>
+      <p data-story="openingText7">For <span data-to data-copy="to">Aanya</span>,<br><em>with a little courage, <span data-from data-copy="from">Rohan</span>.</em></p>
+    </section>
+    <section class="unavailable" aria-label="Static letter preview">
+      <img loading="lazy" src="assets/sorry-paper.webp" alt="Cream folded paper with Sorry handwritten above a pencil drawing of a teddy bear.">
+      <p data-story="openingText8">A little note, held close.<br>The rest of it is here for you.</p>
+    </section>
+
+    <button class="journey-continue" data-continue type="button" hidden data-story="openingText9">Let's sit on the sofa? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button>
+    <img class="journey-fallback" data-journey-fallback loading="lazy" src="assets/story-lights-3.webp" width="1024" height="1536" alt="A warmly lit room with a soft sofa and a place for us." hidden>
+    <div class="journey-moving" data-journey-moving hidden>
+      <p class="journey-eyebrow" data-story="openingText10">A LITTLE CLOSER, A LITTLE QUIETER</p>
+      <p class="journey-status" data-journey-status role="status">Come, sit with me.</p>
+      <p class="journey-scroll-hint" data-story="openingText12">Scroll whenever you like <span aria-hidden="true">↓</span></p>
+    </div>
+    <nav class="controls" aria-label="Scene controls">
+      <button class="sound-control" data-sound type="button" aria-label="Turn on scene sounds" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-6 4H2v6h3l6 4Z"/><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m16 9 6 6m0-6-6 6"/></svg><span data-sound-label data-story="openingText13">Sound off</span></button>
+      <button data-skip type="button" disabled data-story="openingText14">Skip opening<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button>
+      <button data-replay type="button" hidden data-story="openingText15">Once more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a8 8 0 1 1 0 5M5 4v6h6"/></svg></button>
+    </nav>
+<!-- MEMORY_BOOK_START -->
+<section class="memory-book-reader" data-memory-book hidden inert aria-label="Our bound memory album">
+  <header class="memory-book-dedication"><p data-story="albumText1">For <span data-to data-copy="to">Aanya</span> <i aria-hidden="true">·</i> just us</p></header>
+  <div class="memory-book-frame" data-book-frame>
+    <div class="memory-book-ground" aria-hidden="true"></div>
+    <div class="memory-book-binding" aria-hidden="true"></div>
+    <div class="memory-book-paper-edges" aria-hidden="true"></div>
+    <div class="memory-book-leaves" data-book-pages>
+      <div class="memory-book-leaf" data-book-leaf="0" data-side="right">
+        <article class="memory-page memory-leaf-front" data-book-page="0" aria-labelledby="memory-page-title-1">
+          <header class="memory-page-heading"><span data-story="albumText2">one / a little more you</span><h2 id="memory-page-title-1" data-story="albumText3">The little things</h2></header>
+          <div class="memory-page-photos">
+            <figure class="memory-photo memory-photo-wide"><button type="button" class="memory-photo-image" data-book-photo="0" aria-expanded="false" aria-controls="memory-photo-note-0" aria-label="Read the little note behind this photo"><img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" decoding="async" data-photo="0"><span class="memory-photo-note" id="memory-photo-note-0" hidden data-memory-note="0">Your smile makes ordinary days feel softer.</span></button><figcaption data-caption="0">Your smile.<br> My favourite hello.</figcaption></figure>
+            <figure class="memory-photo"><button type="button" class="memory-photo-image" data-book-photo="1" aria-expanded="false" aria-controls="memory-photo-note-1" aria-label="Read the little note behind this photo"><img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" loading="lazy" decoding="async" data-photo="1"><span class="memory-photo-note" id="memory-photo-note-1" hidden data-memory-note="1">Five more minutes? Always with you.</span></button><figcaption data-caption="1">Five more?<br> With you.</figcaption></figure>
+            <figure class="memory-photo"><button type="button" class="memory-photo-image" data-book-photo="2" aria-expanded="false" aria-controls="memory-photo-note-2" aria-label="Read the little note behind this photo"><img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" loading="lazy" decoding="async" data-photo="2"><span class="memory-photo-note" id="memory-photo-note-2" hidden data-memory-note="2">My favourite way to end a day: beside you.</span></button><figcaption data-caption="2">A softer ending<br> to any day.</figcaption></figure>
+          </div>
+          <svg class="memory-page-botanical" viewBox="0 0 42 68" aria-hidden="true"><path d="M19 63C25 44 14 29 26 6M21 49C8 47 8 35 9 31C18 34 22 40 21 49ZM20 38C31 36 35 26 34 21C24 24 21 29 20 38ZM23 24C14 21 15 12 16 9C24 12 24 18 23 24Z"/></svg>
+          <span class="memory-page-folio" aria-hidden="true">01</span>
+        </article>
+        <div class="memory-leaf-back" aria-hidden="true"><div class="memory-back-print"><svg class="memory-endpaper-sprig" viewBox="0 0 120 180" aria-hidden="true"><path d="M58 158C70 125 47 100 66 66C73 52 75 39 73 21"/><path d="M62 139C40 134 30 117 33 101C49 106 61 118 62 139ZM61 122C78 119 90 106 89 92C74 96 64 108 61 122ZM57 100C39 94 34 80 38 65C51 72 58 86 57 100ZM64 76C81 73 91 61 89 47C75 50 67 61 64 76ZM73 47C60 40 56 28 61 16C71 23 75 34 73 47Z"/></svg></div></div>
+      </div>
+      <div class="memory-book-leaf" data-book-leaf="1" data-side="right">
+        <article class="memory-page memory-leaf-front" data-book-page="1" aria-labelledby="memory-page-title-2">
+          <header class="memory-page-heading"><span data-story="albumText4">two / the days between</span><h2 id="memory-page-title-2" data-story="albumText5">My favourite kind<br> of ordinary</h2></header>
+          <div class="memory-page-photos">
+            <figure class="memory-photo memory-photo-wide"><button type="button" class="memory-photo-image" data-book-photo="3" aria-expanded="false" aria-controls="memory-photo-note-3" aria-label="Read the little note behind this photo"><img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" loading="lazy" decoding="async" data-photo="3"><span class="memory-photo-note" id="memory-photo-note-3" hidden data-memory-note="3">The little jokes only we understood.</span></button><figcaption data-caption="3">The silly parts.<br> The soft parts. Ours.</figcaption></figure>
+            <figure class="memory-photo"><button type="button" class="memory-photo-image" data-book-photo="4" aria-expanded="false" aria-controls="memory-photo-note-4" aria-label="Read the little note behind this photo"><img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" loading="lazy" decoding="async" data-photo="4"><span class="memory-photo-note" id="memory-photo-note-4" hidden data-memory-note="4">No plan. Just a slow walk with you.</span></button><figcaption data-caption="4">One walk.<br> Kept close.</figcaption></figure>
+            <figure class="memory-photo"><button type="button" class="memory-photo-image" data-book-photo="5" aria-expanded="false" aria-controls="memory-photo-note-5" aria-label="Read the little note behind this photo"><img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" loading="lazy" decoding="async" data-photo="5"><span class="memory-photo-note" id="memory-photo-note-5" hidden data-memory-note="5">Doing nothing. Feeling at home.</span></button><figcaption data-caption="5">Doing nothing.<br> Still everything.</figcaption></figure>
+          </div>
+          <svg class="memory-page-botanical" viewBox="0 0 42 68" aria-hidden="true"><path d="M19 63C25 44 14 29 26 6M21 49C8 47 8 35 9 31C18 34 22 40 21 49ZM20 38C31 36 35 26 34 21C24 24 21 29 20 38ZM23 24C14 21 15 12 16 9C24 12 24 18 23 24Z"/></svg>
+          <span class="memory-page-folio" aria-hidden="true">02</span>
+        </article>
+        <div class="memory-leaf-back" aria-hidden="true"><div class="memory-back-print"><svg class="memory-endpaper-sprig" viewBox="0 0 120 180" aria-hidden="true"><path d="M58 158C70 125 47 100 66 66C73 52 75 39 73 21"/><path d="M62 139C40 134 30 117 33 101C49 106 61 118 62 139ZM61 122C78 119 90 106 89 92C74 96 64 108 61 122ZM57 100C39 94 34 80 38 65C51 72 58 86 57 100ZM64 76C81 73 91 61 89 47C75 50 67 61 64 76ZM73 47C60 40 56 28 61 16C71 23 75 34 73 47Z"/></svg></div></div>
+      </div>
+      <div class="memory-book-leaf" data-book-leaf="2" data-side="right">
+        <article class="memory-page memory-leaf-front" data-book-page="2" aria-labelledby="memory-page-title-3">
+          <header class="memory-page-heading"><span data-story="albumText6">three / through it all</span><h2 id="memory-page-title-3" data-story="albumText7">Still my favourite<br> person</h2></header>
+          <div class="memory-page-photos">
+            <figure class="memory-photo memory-photo-wide"><button type="button" class="memory-photo-image" data-book-photo="6" aria-expanded="false" aria-controls="memory-photo-note-6" aria-label="Read the little note behind this photo"><img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" loading="lazy" decoding="async" data-photo="6"><span class="memory-photo-note" id="memory-photo-note-6" hidden data-memory-note="6">You were already my favourite person.</span></button><figcaption data-caption="6">Still the person<br> I look for first.</figcaption></figure>
+            <figure class="memory-photo"><button type="button" class="memory-photo-image" data-book-photo="7" aria-expanded="false" aria-controls="memory-photo-note-7" aria-label="Read the little note behind this photo"><img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" loading="lazy" decoding="async" data-photo="7"><span class="memory-photo-note" id="memory-photo-note-7" hidden data-memory-note="7">So many small days I hope we still share.</span></button><figcaption data-caption="7">One more day.<br> Our own pace.</figcaption></figure>
+            <figure class="memory-photo"><button type="button" class="memory-photo-image" data-book-photo="8" aria-expanded="false" aria-controls="memory-photo-note-8" aria-label="Read the little note behind this photo"><img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" loading="lazy" decoding="async" data-photo="8"><span class="memory-photo-note" id="memory-photo-note-8" hidden data-memory-note="8">No hurry. I just wanted you to feel loved.</span></button><figcaption data-caption="8">Still you.<br> Still my person.</figcaption></figure>
+          </div>
+          <svg class="memory-page-botanical" viewBox="0 0 42 68" aria-hidden="true"><path d="M19 63C25 44 14 29 26 6M21 49C8 47 8 35 9 31C18 34 22 40 21 49ZM20 38C31 36 35 26 34 21C24 24 21 29 20 38ZM23 24C14 21 15 12 16 9C24 12 24 18 23 24Z"/></svg>
+          <span class="memory-page-folio" aria-hidden="true">03</span>
+        </article>
+        <div class="memory-leaf-back" aria-hidden="true"><div class="memory-back-print"><svg class="memory-endpaper-sprig" viewBox="0 0 120 180" aria-hidden="true"><path d="M58 158C70 125 47 100 66 66C73 52 75 39 73 21"/><path d="M62 139C40 134 30 117 33 101C49 106 61 118 62 139ZM61 122C78 119 90 106 89 92C74 96 64 108 61 122ZM57 100C39 94 34 80 38 65C51 72 58 86 57 100ZM64 76C81 73 91 61 89 47C75 50 67 61 64 76ZM73 47C60 40 56 28 61 16C71 23 75 34 73 47Z"/></svg></div></div>
+      </div>
+    </div>
+    <div class="memory-book-turn-shadow" data-book-turn-shadow aria-hidden="true"></div>
+    <div class="memory-book-cover" data-book-cover aria-hidden="true">
+      <div class="memory-book-cover-front"><img data-book-cover-image alt=""><div class="memory-book-cover-fallback"><span data-story="albumText8">FOR <span data-to data-copy="to">Aanya</span></span><strong data-story="albumText9">The little things<br> <em>about you</em></strong><i data-story="albumText10">kept close, always</i></div></div>
+      <div class="memory-book-cover-back"><div class="memory-cover-endpaper"><svg class="memory-endpaper-sprig" viewBox="0 0 120 180" aria-hidden="true"><path d="M58 158C70 125 47 100 66 66C73 52 75 39 73 21"/><path d="M62 139C40 134 30 117 33 101C49 106 61 118 62 139ZM61 122C78 119 90 106 89 92C74 96 64 108 61 122ZM57 100C39 94 34 80 38 65C51 72 58 86 57 100ZM64 76C81 73 91 61 89 47C75 50 67 61 64 76ZM73 47C60 40 56 28 61 16C71 23 75 34 73 47Z"/></svg></div></div>
+    </div>
+    <div class="memory-book-spine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <p class="memory-book-scroll-hint"><span class="memory-book-tap-guide"><svg class="memory-book-tap-cue" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle class="memory-book-tap-ripple" cx="19" cy="13" r="8"/><g class="memory-book-tap-finger"><path d="M16 30V18C16 14 22 14 22 18V26L24 23C25 21 29 22 29 25L31 24C34 24 35 26 35 29V34C35 37 33 39 32 41H21L15 35C12 32 10 29 12 28C13 27 15 29 16 30Z"/><path d="M22 26V29M29 26V30"/></g></svg><span data-book-hint>Tap a photo for a little note.</span></span><small class="memory-book-swipe-guide"><svg class="memory-book-swipe-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path class="memory-book-swipe-arrow" d="M19 13V4M15 8L19 4L23 8"/><g class="memory-book-swipe-finger"><path d="M16 30V18C16 14 22 14 22 18V26L24 23C25 21 29 22 29 25L31 24C34 24 35 26 35 29V34C35 37 33 39 32 41H21L15 35C12 32 10 29 12 28C13 27 15 29 16 30Z"/><path d="M22 26V29M29 26V30"/></g></svg><span class="memory-book-swipe-copy">Swipe up to keep going</span></small></p>
+</section>
+<!-- MEMORY_BOOK_END -->
+  </section>
+  </div>
+
+  <section class="journey-recovery" data-journey-recovery hidden aria-labelledby="recovery-title">
+    <p class="journey-eyebrow" data-story="albumText12">FOR <span data-to data-copy="to">Aanya</span></p>
+    <h1 id="recovery-title" tabindex="-1" data-story="albumText13">A book full of you.</h1>
+    <p data-story="albumText14">A few little things I never want to forget.</p>
+    <button data-recovery-read type="button" data-story="albumText15">Read our memories</button>
+  </section>
+  <div class="static-journey" data-static-journey>
+    <header><p class="journey-eyebrow" data-story="albumText16">FOR <span data-to data-copy="to">Aanya</span></p><h1 data-story="albumText17">The little things<br><em>about you.</em></h1><p data-story="albumText18">A little room. A few favourite memories.<br>And something I wanted to say.</p></header>
+<section class="static-book-page"><p class="journey-eyebrow" data-story="albumText19">PAGE 1 / 3</p><h2 data-story="albumText20">The little things</h2><figure><img src="assets/photo-placeholder.svg" width="1024" height="1536" loading="lazy" alt="A personal memory" data-photo="0"><figcaption data-caption="0">That smile. Still my favourite part of any room.</figcaption></figure><figure><img src="assets/photo-placeholder.svg" width="1024" height="1536" loading="lazy" alt="A personal memory" data-photo="1"><figcaption data-caption="1">Even an ordinary afternoon feels different with you.</figcaption></figure><figure><img src="assets/photo-placeholder.svg" width="1024" height="1536" loading="lazy" alt="A personal memory" data-photo="2"><figcaption data-caption="2">The day gets softer when I get to share it with you.</figcaption></figure></section><section class="static-book-page"><p class="journey-eyebrow" data-story="albumText21">PAGE 2 / 3</p><h2 data-story="albumText22">My favourite kind of ordinary</h2><figure><img src="assets/photo-placeholder.svg" width="1024" height="1536" loading="lazy" alt="A personal memory" data-photo="3"><figcaption data-caption="3">I would happily lose track of time across this table.</figcaption></figure><figure><img src="assets/photo-placeholder.svg" width="1024" height="1536" loading="lazy" alt="A personal memory" data-photo="4"><figcaption data-caption="4">One more walk. One more story. A little more you.</figcaption></figure><figure><img src="assets/photo-placeholder.svg" width="1024" height="1536" loading="lazy" alt="A personal memory" data-photo="5"><figcaption data-caption="5">I like the little worlds you disappear into.</figcaption></figure></section><section class="static-book-page"><p class="journey-eyebrow" data-story="albumText23">PAGE 3 / 3</p><h2 data-story="albumText24">Still my favourite person</h2><figure><img src="assets/photo-placeholder.svg" width="1024" height="1536" loading="lazy" alt="A personal memory" data-photo="6"><figcaption data-caption="6">There is a kind of light I only notice with you.</figcaption></figure><figure><img src="assets/photo-placeholder.svg" width="1024" height="1536" loading="lazy" alt="A personal memory" data-photo="7"><figcaption data-caption="7">The best part was never getting everything perfect.</figcaption></figure><figure><img src="assets/photo-placeholder.svg" width="1024" height="1536" loading="lazy" alt="A personal memory" data-photo="8"><figcaption data-caption="8">If I could choose the company again, it would be you.</figcaption></figure></section>
+    <section class="static-personal-note"><p class="journey-eyebrow" data-story="letterText1">LITTLE THINGS · A SAVED NOTE</p><h2 data-story="letterText2">Things I never want to forget</h2><p data-story="letterText3">The smile that arrives before the story does.</p><p data-story="letterText4">The way a short walk somehow becomes a whole evening.</p><p data-story="letterText5">How you find a little joy in a completely ordinary day.</p><p data-story="letterText6">That I still want to be the person you tell the little things to.</p><hr><h2 data-story="letterText7">What I wanted to say</h2><p data-story="letterText8">I'm sorry, Aanya. For the moments when you needed me to understand and I made that harder.</p><p data-story="letterText9">I miss us. The easy conversations, the little jokes, being on the same side. I would like to find our way back, gently.</p></section>
+    <section class="static-date"><p class="journey-eyebrow" data-story="dateText1">OUR FIRST DATE · DEMO MEMORY</p><img src="assets/story-first-date-cafe.webp" width="1536" height="1024" alt="A fictional cosy restaurant with a table for two" loading="lazy"><h2 data-story="dateText2">The Olive Room</h2><p data-story="dateText3">Delhi · 18 October · 7:15 PM</p><p data-story="dateText4">Creamy pesto pasta. Chocolate brownie.<br>A conversation I wished would last a little longer.</p><p class="static-demo" data-story="dateText5">Demo venue, date and order — ready to personalise.</p></section>
+    <footer><h2 data-story="albumText25">One more evening,<br><em>someday?</em></h2><p data-story="albumText26">With love, <span data-from data-copy="from">Rohan</span>.</p><button data-static-replay type="button" data-story="albumText27">Visit the doorway again</button></footer>
+  </div>
+  <div class="main-memories" data-main-content hidden>
+<div data-phone-origin>
+<!-- PHONE_WORLD_START -->
+<!-- Two familiar apps. One tap opens the memory; nothing needs completing. -->
+<section class="phone-world" id="our-phone" data-phone-world data-phone-awake="false" data-memory-section="phone" hidden aria-labelledby="pw-section-title">
+  <svg class="pw-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="pw-i-arrow" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"/></symbol>
+    <symbol id="pw-i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="pw-i-notes" viewBox="0 0 48 48"><path d="M13 9h22a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3Z"/><path d="M18 18h12M18 25h12M18 32h7M14 5v9"/><path d="m28 31 2 2 5-6"/></symbol>
+    <symbol id="pw-i-table" viewBox="0 0 48 48"><path d="M10 25h28M14 25v14M34 25v14M19 25l2 14M29 25l-2 14M8 16v15h6M40 16v15h-6M24 25v-9M20 14h8l-1 8h-6Z"/><path d="M24 13c-5-2-5-6-3-7 2 0 3 3 3 5 0-2 2-5 4-4 2 2 0 5-4 6Z"/></symbol>
+    <symbol id="pw-i-tap-hand" viewBox="0 0 44 44"><path d="M16 30V18C16 14 22 14 22 18V26L24 23C25 21 29 22 29 25L31 24C34 24 35 26 35 29V34C35 37 33 39 32 41H21L15 35C12 32 10 29 12 28C13 27 15 29 16 30Z"/><path d="M22 26V29M29 26V30"/></symbol>
+  </defs></svg>
+  <header class="pw-arrival" data-pw-arrival>
+    <p class="pw-eyebrow" data-story="phoneText1">a few things I saved</p>
+    <h2 id="pw-section-title" data-story="phoneText2">A little more <em>of us.</em></h2>
+  </header>
+  <div class="pw-table-track" data-pw-table-track>
+    <div class="pw-table-scene" data-pw-table-scene>
+      <div class="pw-room" aria-hidden="true"></div>
+      <div class="pw-photo-weather" data-pw-photo-weather aria-hidden="true" inert>
+        <img class="pw-falling-print" src="assets/photo-placeholder.svg" alt="" width="128" height="192" decoding="async" draggable="false" data-photo="3">
+        <img class="pw-falling-print" src="assets/photo-placeholder.svg" alt="" width="128" height="192" decoding="async" draggable="false" data-photo="6">
+        <img class="pw-falling-print" src="assets/photo-placeholder.svg" alt="" width="128" height="192" decoding="async" draggable="false" data-photo="8">
+        <img class="pw-falling-print" src="assets/photo-placeholder.svg" alt="" width="128" height="192" decoding="async" draggable="false" data-photo="4">
+      </div>
+      <img class="pw-table-sprig" src="assets/after-pressed-flower.webp" alt="" aria-hidden="true" width="1024" height="1536" decoding="async" draggable="false">
+      <div class="pw-device-stage" data-pw-stage>
+        <div class="pw-device" data-pw-device>
+          <div class="pw-device-edge" aria-hidden="true"></div>
+          <div class="pw-screen" data-pw-screen>
+            <div class="pw-surface" data-pw-surface>
+              <div class="pw-app" data-pw-app inert aria-hidden="true">
+                <div class="pw-statusbar" aria-hidden="true"><span>7:15</span><span class="pw-status-symbols"><svg viewBox="0 0 48 16"><path d="M2 12v2M6 9v5M10 6v8M14 2v12M22 6a10 10 0 0 1 14 0M25 9a6 6 0 0 1 8 0M28 12h2"/><rect x="40" y="3" width="6" height="10" rx="1"/></svg></span></div>
+                <section class="pw-view pw-home" data-pw-view="home" aria-label="Phone home screen">
+                  <div class="pw-home-top"><p class="pw-eyebrow" data-story="phoneText3">for <span data-to data-copy="to">Aanya</span></p><p class="pw-home-clock" aria-hidden="true">19:15</p><p class="pw-home-date" data-story="phoneText4">a little time for us</p></div>
+                  <div class="pw-home-message"><span aria-hidden="true">✳</span><p data-story="phoneText5">It’s always<br>the little <em>things.</em></p></div>
+                  <div class="pw-app-pair"><p class="pw-open-guide" data-pw-guide>Tap a little memory.</p>
+                  <div class="pw-app-grid">
+                    <button class="pw-app-launch" data-pw-launch="notes" type="button" aria-label="Open Keep Notes, a note for you"><span class="pw-app-icon pw-notes-icon"><svg aria-hidden="true"><use href="#pw-i-notes"/></svg><span class="pw-tap-cue" aria-hidden="true"><i class="pw-tap-ripple"></i><svg focusable="false"><use href="#pw-i-tap-hand"/></svg></span></span><span data-story="phoneNotesLabel">Keep Notes</span></button>
+                    <button class="pw-app-launch" data-pw-launch="date" type="button" aria-label="Open Our First Date"><span class="pw-app-icon pw-table-icon"><svg aria-hidden="true"><use href="#pw-i-table"/></svg><span class="pw-tap-cue" aria-hidden="true"><i class="pw-tap-ripple"></i><svg focusable="false"><use href="#pw-i-tap-hand"/></svg></span></span><span data-story="phoneDateLabel">Our First Date</span></button>
+                  </div>
+                  </div>
+                  <p class="pw-scroll-on" data-story="phoneText9">Scroll on <span aria-hidden="true">↓</span></p>
+                </section>
+                <section class="pw-view pw-note-detail" data-pw-view="note" aria-labelledby="pw-notes-title" hidden>
+                  <header class="pw-toolbar"><button class="pw-home-button" data-pw-home type="button" aria-label="Back to phone home"><svg aria-hidden="true"><use href="#pw-i-arrow"/></svg><span data-story="phoneText10">Home</span></button><h2 id="pw-notes-title" data-story="phoneNotesLabel">Keep Notes</h2></header>
+                  <div class="pw-scroll pw-note-page" data-pw-scroll="note" tabindex="0" aria-label="Read your note">
+                    <p class="pw-note-overline" data-story="phoneText12">a note I kept for you</p>
+                    <h3 data-pw-note-title tabindex="-1" data-story="phoneText13"><span data-to data-copy="to">Aanya</span> ♡</h3>
+                    <div class="pw-letter-copy"><p data-story="phoneText14">Your little smile when your favourite song comes on.</p><p data-story="phoneText15">“I’m not hungry.” Then a bite from my plate.</p><p data-story="phoneText16">Both hands wrapped around a warm cup.</p><p data-story="phoneText17">Five minutes together becoming a whole evening.</p><p data-story="phoneText18">One more story before we say goodnight.</p></div>
+                    <p class="pw-handwritten" data-story="phoneText19">I miss these little things.<br>I miss us.</p>
+                    <p class="pw-note-signoff" data-story="phoneText20">with love, <span data-from data-copy="from">Rohan</span></p>
+                  </div>
+                  <footer class="pw-reader-actions"><button class="pw-note-next" data-pw-remember type="button" data-story="phoneText21">Our First Date<svg aria-hidden="true"><use href="#pw-i-chevron"/></svg></button></footer>
+                </section>
+                <section class="pw-view pw-date" data-pw-view="date" aria-labelledby="pw-date-title" hidden>
+                  <header class="pw-toolbar"><button class="pw-home-button" data-pw-home type="button" aria-label="Back to phone home"><svg aria-hidden="true"><use href="#pw-i-arrow"/></svg><span data-story="phoneText22">Home</span></button><h2 id="pw-date-title" tabindex="-1" data-story="phoneDateLabel">Our First Date</h2></header>
+                  <div class="pw-scroll pw-date-page" data-pw-scroll="date" tabindex="0" aria-label="Read our first date memory">
+                    <div class="pw-cafe-hero"><img src="assets/story-first-date-cafe.webp" alt="A softly lit café, with olive walls and a little table for two." width="1536" height="1024" loading="lazy" decoding="async"><span class="pw-demo-pill" data-story="phoneText24">demo memory</span><div><h3 data-story="phoneText25">The Olive Room</h3><p data-story="phoneText26">Delhi · 18 October · 7:15 pm</p></div></div>
+                    <div class="pw-date-inner"><p class="pw-date-thought" data-story="phoneText27">I remember wanting<br>that evening to last.</p>
+                      <h3 class="pw-order-title" data-story="phoneText28">On our table</h3>
+                      <article class="pw-food"><img src="assets/story-date-pasta.webp" alt="Pesto pasta with parmesan on a cream ceramic plate." width="1254" height="1254" loading="lazy" decoding="async"><div><h4 data-story="phoneText29">Pesto pasta</h4><p data-story="phoneText30">A forkful from my plate.</p></div></article>
+                      <article class="pw-food"><img src="assets/story-date-dessert.webp" alt="Chocolate brownie and vanilla ice cream." width="1254" height="1254" loading="lazy" decoding="async"><div><h4 data-story="phoneText31">One brownie</h4><p data-story="phoneText32">Two spoons, of course.</p></div></article>
+                      <p class="pw-date-last" data-story="phoneText33">My favourite part?<br><em>You, across the table.</em></p>
+                      <p class="pw-demo-caption" data-story="phoneText34">A demo evening, until we add ours.</p>
+                    </div>
+                  </div>
+                </section>
+                <div class="pw-home-indicator" aria-hidden="true"></div>
+              </div>
+            </div>
+            <button class="pw-wake" data-pw-wake type="button" aria-label="Wake the phone" disabled><span class="pw-wake-gesture" aria-hidden="true"><i></i><svg focusable="false"><use href="#pw-i-tap-hand"/></svg></span><span class="pw-wake-label" data-story="phoneText35">Tap to wake</span></button>
+            <span class="pw-glint" data-pw-glint aria-hidden="true"></span>
+            <div class="pw-camera" aria-hidden="true"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- PHONE_WORLD_END -->
+</div>
+<div data-after-phone>
+<!-- AFTER_MEMORIES_START -->
+<!-- Five tactile chapters, each entered through ordinary document scroll. -->
+<div class="after-memories" data-after-memories>
+  <svg class="am-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="am-i-tap-hand" viewBox="0 0 44 44"><path d="M16 30V18C16 14 22 14 22 18V26L24 23C25 21 29 22 29 25L31 24C34 24 35 26 35 29V34C35 37 33 39 32 41H21L15 35C12 32 10 29 12 28C13 27 15 29 16 30Z"/><path d="M22 26V29M29 26V30"/></symbol></defs></svg>
+  <section class="am-chapter am-keepsakes" data-am-scene="keepsakes" data-memory-section="keepsakes" aria-labelledby="am-keepsakes-title">
+    <div class="am-memory-weather" data-am-memory-weather aria-hidden="true">
+      <div class="am-memory-weather-pin">
+        <img class="am-falling-print" src="assets/photo-placeholder.svg" alt="" width="128" height="192" loading="lazy" decoding="async" draggable="false" data-photo="3">
+        <img class="am-falling-print" src="assets/photo-placeholder.svg" alt="" width="128" height="192" loading="lazy" decoding="async" draggable="false" data-photo="4">
+        <img class="am-falling-print" src="assets/photo-placeholder.svg" alt="" width="128" height="192" loading="lazy" decoding="async" draggable="false" data-photo="6">
+        <img class="am-falling-print" src="assets/photo-placeholder.svg" alt="" width="128" height="192" loading="lazy" decoding="async" draggable="false" data-photo="8">
+      </div>
+    </div>
+    <header class="am-heading">
+      <p class="am-kicker" data-story="keepsakesText1">03 / kept close</p>
+      <h2 id="am-keepsakes-title" data-story="keepsakesText2">A little box.<br><em>A lot of us.</em></h2>
+      <p data-story="keepsakesText3">A photograph. A little flower.<br>That feeling of not wanting an evening to end.</p>
+    </header>
+    <div class="am-keep-scroll" data-am-track="keepsakes">
+      <div class="am-keep-pin">
+        <div class="am-keep-camera" data-am-keep-camera>
+    <figure class="am-box-scene">
+      <img class="am-box-image" src="assets/after-keepsake-box.webp" alt="An open walnut keepsake box, lined with soft cream linen" width="1024" height="1536" loading="lazy" decoding="async">
+      <div class="am-box-contents" id="keepsake-memories">
+        <button class="am-kept-photo am-memory-object" data-am-memory="photo" data-am-cue-watch type="button" aria-label="Pick up the photograph" disabled>
+          <img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" loading="lazy" decoding="async" data-photo="3">
+          <span class="am-photo-caption" data-story="keepsakesText4">my favourite view.</span><span class="am-tap-cue am-tap-photo" aria-hidden="true"><i></i><svg focusable="false"><use href="#am-i-tap-hand"/></svg></span>
+        </button>
+        <button class="am-receipt am-memory-object" data-am-memory="receipt" data-am-cue-watch type="button" aria-label="Pick up our little restaurant receipt, a demo memory" disabled>
+          <svg class="am-receipt-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 27C11 16 17 10 23 5M13 17C4 18 5 11 14 14M17 12C15 4 22 3 22 8M11 23C15 22 21 18 18 16"/></svg>
+          <strong data-story="keepsakesText5">THE OLIVE ROOM</strong>
+          <i aria-hidden="true"></i>
+          <span class="am-receipt-lines" data-story="keepsakesText6">Two seats.<br>Two spoons.</span>
+          <small data-story="keepsakesText7">Delhi · 18 Oct<br>demo memory</small><span class="am-tap-cue am-tap-receipt" aria-hidden="true"><i></i><svg focusable="false"><use href="#am-i-tap-hand"/></svg></span>
+        </button>
+        <button class="am-box-flower am-memory-object" data-am-memory="flower" data-am-cue-watch type="button" aria-label="Pick up the pressed flower" disabled><img src="assets/after-pressed-flower.webp" alt="A pressed flower tucked beside the photograph" width="1024" height="1536" loading="lazy" decoding="async"><span class="am-tap-cue am-tap-flower" aria-hidden="true"><i></i><svg focusable="false"><use href="#am-i-tap-hand"/></svg></span></button>
+      </div>
+      <div class="kb-lid-space" aria-hidden="true">
+        <div class="kb-lid" data-kb-lid>
+          <div class="kb-lid-face kb-lid-front"><div class="kb-lid-lettering"><svg viewBox="0 0 40 40"><path d="M20 32C-1 18 6 3 19 13 32 0 43 19 20 32Z"/></svg><span data-story="keepsakesText8">kept for you.</span><small data-story="keepsakesText9">the little things</small></div></div>
+          <div class="kb-lid-face kb-lid-back"></div><span class="kb-lid-edge"></span><span class="kb-hasp"></span>
+        </div>
+      </div>
+<svg class="kb-hardware" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="kb-hw-brass-edge" x1="-61" y1="6" x2="62" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7df9b"/><stop offset=".16" stop-color="#a17732"/><stop offset=".37" stop-color="#63451d"/><stop offset=".57" stop-color="#dbb565"/><stop offset=".8" stop-color="#7b5523"/><stop offset="1" stop-color="#392b17"/>
+    </linearGradient>
+    <linearGradient id="kb-hw-brass-face" x1="-52" y1="5" x2="57" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eed49a"/><stop offset=".19" stop-color="#d3b06b"/><stop offset=".37" stop-color="#f2d99b"/><stop offset=".57" stop-color="#bf954d"/><stop offset=".78" stop-color="#c9a05b"/><stop offset="1" stop-color="#8b652d"/>
+    </linearGradient>
+    <radialGradient id="kb-hw-lock-glow" cx="0" cy="0" r="1" gradientTransform="translate(-27 20) rotate(44) scale(70 57)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff4cf" stop-opacity=".43"/><stop offset="1" stop-color="#fff4cf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kb-hw-shackle" x1="-38" y1="-9" x2="38" y2="-9" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#684d28"/><stop offset=".11" stop-color="#c6a466"/><stop offset=".23" stop-color="#f9e7ae"/><stop offset=".42" stop-color="#b08a45"/><stop offset=".66" stop-color="#98713a"/><stop offset=".82" stop-color="#ead097"/><stop offset="1" stop-color="#5c431f"/>
+    </linearGradient>
+    <linearGradient id="kb-hw-shackle-light" x1="-29" y1="-44" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff2c5"/><stop offset=".45" stop-color="#fff2c5" stop-opacity=".58"/><stop offset="1" stop-color="#fff2c5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="kb-hw-key-edge" x1="0" y1="-27" x2="173" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#513b1e"/><stop offset=".17" stop-color="#dfbc77"/><stop offset=".42" stop-color="#85612c"/><stop offset=".61" stop-color="#e9cf91"/><stop offset=".82" stop-color="#9b7438"/><stop offset="1" stop-color="#4c371a"/>
+    </linearGradient>
+    <linearGradient id="kb-hw-key-face" x1="68" y1="-40" x2="113" y2="41" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f2d99c"/><stop offset=".28" stop-color="#e9cd8d"/><stop offset=".49" stop-color="#b58c47"/><stop offset=".63" stop-color="#efd49a"/><stop offset=".8" stop-color="#c39b56"/><stop offset="1" stop-color="#8b652b"/>
+    </linearGradient>
+    <linearGradient id="kb-hw-key-shaft" x1="45" y1="-7" x2="45" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6f5025"/><stop offset=".2" stop-color="#d6b46d"/><stop offset=".38" stop-color="#fff0b9"/><stop offset=".53" stop-color="#d5b16a"/><stop offset=".77" stop-color="#a77c38"/><stop offset="1" stop-color="#60451f"/>
+    </linearGradient>
+    <filter id="kb-hw-lock-shadow" x="-40%" y="-30%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="2" dy="7" stdDeviation="5" flood-color="#24180d" flood-opacity=".33"/>
+      <feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#2c1e0f" flood-opacity=".4"/>
+    </filter>
+    <filter id="kb-hw-key-shadow" x="-20%" y="-70%" width="150%" height="250%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="2" dy="6" stdDeviation="4" flood-color="#22180e" flood-opacity=".29"/>
+    </filter>
+    <path id="kb-hw-heart" d="M0 120C-12 109-68 73-68 35C-68 12-51 0-33 0C-18 0-7 10 0 22C7 10 18 0 33 0C51 0 68 12 68 35C68 73 12 109 0 120Z"/>
+    <!-- Even-odd holes stay genuinely transparent during every key pose. -->
+    <path id="kb-hw-key-bow" fill-rule="evenodd" clip-rule="evenodd" d="M140 40C132 33 101 12 101-9C101-28 111-40 124-40C131-40 137-34 140-28C143-34 149-40 156-40C170-40 180-28 180-9C180 12 148 33 140 40ZM140 24C149 16 166 3 166-10C166-21 162-26 156-26C150-26 145-18 140-12C135-18 130-26 124-26C118-26 115-21 115-10C115 3 131 16 140 24Z"/>
+  </defs>
+
+  <!-- Root may rotate/translate the shackle independently when unlocking. -->
+  <g data-kb-lock="" transform="translate(512 1210)" filter="url(#kb-hw-lock-shadow)">
+    <g data-kb-shackle="">
+      <path d="M-29 18V-13C-29-55 29-55 29-13V18" stroke="#5b4222" stroke-width="16" stroke-linecap="round"/>
+      <path d="M-29 18V-13C-29-55 29-55 29-13V18" stroke="url(#kb-hw-shackle)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M-32 15V-13C-32-49 22-50 25-14" stroke="url(#kb-hw-shackle-light)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M-25 17V-9M25 17V-9" stroke="#725426" stroke-width="1.2" stroke-opacity=".55"/>
+    </g>
+    <g data-kb-lock-body="">
+      <use href="#kb-hw-heart" fill="url(#kb-hw-brass-edge)"/>
+      <use href="#kb-hw-heart" transform="translate(0 2.5) scale(.94 .93)" fill="url(#kb-hw-brass-face)"/>
+      <use href="#kb-hw-heart" transform="translate(0 2.5) scale(.94 .93)" fill="url(#kb-hw-lock-glow)"/>
+      <path d="M-57 35C-58 19-47 9-34 9C-20 9-9 22 0 34C9 22 20 9 34 9C47 9 58 19 57 35" stroke="#fff0bd" stroke-width="1.25" stroke-opacity=".75" stroke-linecap="round"/>
+      <path d="M-55 44C-47 69-18 95 0 111C18 95 47 69 55 44" stroke="#765320" stroke-width="1" stroke-opacity=".4" stroke-linecap="round"/>
+      <!-- The incised border catches a second, finer line of reflected light. -->
+      <path d="M-49 39C-50 24-43 17-33 17C-20 17-7 34 0 42C7 34 20 17 33 17C43 17 50 24 49 39C49 61 18 88 0 104C-18 88-49 61-49 39Z" stroke="#8a672d" stroke-width=".7" stroke-opacity=".4"/>
+      <path d="M-48 40C-47 62-17 88 0 103C17 88 47 62 48 40" stroke="#fbe3ab" stroke-width=".55" stroke-opacity=".55"/>
+      <!-- Bow-shaped shoulders and fine engraved leaves, without printed text. -->
+      <path d="M-39 32C-31 26-25 29-21 35M39 32C31 26 25 29 21 35M-27 76C-20 76-15 81-13 87M27 76C20 76 15 81 13 87M-23 75L-25 69M23 75L25 69M-18 81L-25 82M18 81L25 82" stroke="#86632a" stroke-width=".8" stroke-linecap="round" stroke-opacity=".55"/>
+      <path d="M-39 31C-31 25-25 28-21 34M39 31C31 25 25 28 21 34" stroke="#fff0ba" stroke-width=".55" stroke-opacity=".65"/>
+      <!-- The round entry is centred precisely at (0,51), global (512,1261). -->
+      <circle cx="0" cy="51" r="11.5" fill="#bd9148" stroke="#f2d594" stroke-width=".8"/>
+      <path d="M-7 51A7 7 0 1 1 7 51C7 54 5 56 2.8 57.6L5.2 73H-5.2L-2.8 57.6C-5 56-7 54-7 51Z" fill="#4f391b"/>
+      <path d="M-5.5 51A5.5 5.5 0 1 1 5.5 51C5.5 53.5 3.7 55.5 1.7 56.6L4 71.5H-4L-1.7 56.6C-3.7 55.5-5.5 53.5-5.5 51Z" fill="#251e12"/>
+      <path d="M-6 47.5A6.6 6.6 0 0 1 5.2 46.5" stroke="#6e5228" stroke-width=".85" stroke-linecap="round"/>
+      <path d="M-4.7 73.8H5.4" stroke="#f4dca4" stroke-width=".8" stroke-opacity=".8"/>
+    </g>
+  </g>
+
+  <!-- Canonical insertion tip is (0,0). Apply animation to this whole group. -->
+  <g data-kb-key-art="" class="kb-key-hardware" transform="translate(690 1380) rotate(-24)" filter="url(#kb-hw-key-shadow)">
+    <g data-kb-key-shadow-shape="" aria-hidden="true" opacity=".22" transform="translate(0 1.2)" fill="#493419">
+      <path d="M0-3.5L8-6.5H105V6.5H34V20H27V11H21V25H13V13H7V6.5L0 3.5Z"/>
+      <use href="#kb-hw-key-bow"/>
+    </g>
+    <path d="M0-3.5L8-6.5H105V6.5H34V20H27V11H21V25H13V13H7V6.5L0 3.5Z" fill="url(#kb-hw-key-edge)"/>
+    <path d="M2-2.5L9-5H106V5H32.5V18.5H28.5V9.5H19.5V23.5H14.5V11.5H8.5V5L2 2.5Z" fill="url(#kb-hw-key-face)"/>
+    <path d="M0 0L8-4.5H108V4.5H8Z" fill="url(#kb-hw-key-shaft)"/>
+    <path d="M11-3.1H100" stroke="#fff0b8" stroke-width=".85" stroke-linecap="round" stroke-opacity=".82"/>
+    <path d="M12 3H100" stroke="#705124" stroke-width=".7" stroke-opacity=".6"/>
+    <path d="M16 14V21M30 11.5V17" stroke="#f6dca0" stroke-width=".9" stroke-linecap="round"/>
+    <rect x="92" y="-9" width="7" height="18" rx="2.8" fill="url(#kb-hw-key-shaft)"/>
+    <path d="M94-7.5V7.5" stroke="#f5dca0" stroke-width=".8" stroke-opacity=".65"/>
+    <use href="#kb-hw-key-bow" fill="url(#kb-hw-key-edge)"/>
+    <!-- A narrower inset heart leaves a substantial, softly bevelled rim. -->
+    <path fill-rule="evenodd" d="M140 37C131 29 104 10 104-9C104-26 112-37 124-37C132-37 138-29 140-23C142-29 148-37 156-37C168-37 177-26 177-9C177 10 149 29 140 37ZM140 25.5C150 16.5 168 3 168-10C168-22 163-28 156-28C149-28 144-21 140-15C136-21 131-28 124-28C117-28 113-22 113-10C113 3 130 16.5 140 25.5Z" fill="url(#kb-hw-key-face)"/>
+    <path d="M107-11C107-26 113-34 124-34C131-34 137-25 140-19C143-25 149-34 156-34C166-34 174-25 174-11" stroke="#fff0bc" stroke-width="1" stroke-linecap="round" stroke-opacity=".8"/>
+    <path d="M108-2C112 13 132 28 140 34C148 28 168 13 172-2" stroke="#8c662c" stroke-width=".8" stroke-linecap="round" stroke-opacity=".6"/>
+    <path d="M118-10C118 1 132 13 140 20C148 13 162 1 162-10" stroke="#f7dfa3" stroke-width=".7" stroke-linecap="round" stroke-opacity=".75"/>
+    <path d="M119-31L116-27M163-31L166-27M135 29L140 33L145 29" stroke="#8e6a32" stroke-width=".7" stroke-linecap="round" stroke-opacity=".55"/>
+  </g>
+</svg>
+
+      <div class="kb-controls">
+      <span class="kb-action-hint" aria-hidden="true" data-story="keepsakesText10">Drag the key to the heart lock.</span>
+      <button class="kb-key-button" data-kb-key type="button" aria-label="Drag the heart-shaped key to the lock to open the keepsake box" aria-controls="keepsake-memories" aria-expanded="false" disabled><span class="sr-only" data-story="keepsakesText11">Move the key to the heart lock</span></button>
+      <button class="sr-only kb-assist" data-kb-assist type="button" aria-controls="keepsake-memories" aria-expanded="false" disabled data-story="keepsakesText12">Move the key to the heart lock</button>
+      <span class="kb-key-guide" aria-hidden="true">drag me<svg viewBox="0 0 44 28"><path d="M2 20C15 20 28 16 38 6m-12 1 13-3-3 12"/></svg></span>
+      </div>
+      <span class="sr-only" data-kb-status role="status" aria-live="polite"></span>
+      <figcaption class="am-box-caption"><span data-am-keep-beat>Some little things<br>found a place here.</span><span class="am-keep-caption-cue" data-am-js-only data-story="keepsakesText14">Tap a memory to pick it up.</span></figcaption>
+    </figure>
+        </div>
+        <div class="am-keep-shade" aria-hidden="true"></div>
+      </div>
+    </div>
+    <noscript><div class="am-memory-static"><p><strong>My favourite view.</strong>There are so many lovely things in this photograph. And still, my eyes go straight to you.</p><p><strong>I kept the feeling.</strong>The food was lovely. But what I wanted a little more of was that evening, sitting across from you.</p><p><strong>A little lovely thing.</strong>If I saw this on a walk, you’re the person I’d want to show. I miss sharing the smallest things with you.</p></div></noscript>
+  </section>
+
+  <section class="am-chapter am-letter" data-am-scene="letter" data-memory-section="letter" aria-labelledby="am-letter-title">
+    <div class="am-writing-world" aria-hidden="true"><div class="am-writing-world-pin"><picture class="am-writing-backdrop" data-am-writing-backdrop><source media="(min-width: 700px) and (min-aspect-ratio: 1/1)" srcset="assets/writing-desk-wide-v2-768.webp 768w, assets/writing-desk-wide-v2-1280.webp 1280w, assets/writing-desk-wide-v2-1536.webp 1536w" sizes="100vw"><img src="assets/writing-desk-portrait-v2-768.webp" srcset="assets/writing-desk-portrait-v2-480.webp 480w, assets/writing-desk-portrait-v2-768.webp 768w, assets/writing-desk-portrait-v2-1024.webp 1024w" sizes="100vw" width="1024" height="1536" loading="lazy" decoding="async" alt=""></picture><div class="am-rain-pane"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="am-window-light" data-am-window-light></div></div></div>
+    <header class="am-heading">
+      <p class="am-kicker" data-story="letterText10">04 / a page I meant to write</p>
+      <h2 id="am-letter-title" data-copy="headline">Yeh wali baat,<br><em>dil se.</em></h2>
+    </header>
+    <div class="am-letter-desk" data-am-arrival="letter">
+      <div class="am-letter-underlay" aria-hidden="true"></div>
+      <details class="am-letter-fold" data-am-letter>
+        <summary class="am-letter-seal" data-am-cue-watch aria-label="Open or fold this little letter">
+          <span class="am-folded-paper" aria-hidden="true"><span class="am-fold-upper"></span><span class="am-fold-lower"></span><span class="am-fold-address" data-story="letterText11">For <span data-to data-copy="to">Aanya</span>,<br><em>a little courage, on paper.</em></span><span class="am-paper-seal"><svg viewBox="0 0 40 40"><path d="M20 29C1 17 8 5 20 14 31 4 40 18 20 29Z"/></svg><span class="am-tap-cue am-tap-seal" aria-hidden="true"><i></i><svg focusable="false"><use href="#am-i-tap-hand"/></svg></span></span><span class="am-fold-instruction" data-story="letterText12">Tap the seal to open</span></span>
+          <span class="am-fold-close" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6M6 20h12"/></svg></span>
+          <span class="sr-only" data-story="letterText13">A letter, just for you</span>
+        </summary>
+        <article class="am-letter-sheet" aria-label="A little letter written for you">
+        <span class="am-letter-date" data-story="letterText14">a quiet moment, thinking of you</span>
+        <div class="am-letter-panel am-letter-panel-top">
+        <p class="am-salutation" data-story="letterText15">Dear <span data-to data-copy="to">Aanya</span>,</p>
+        <p data-copy="message">Tumhare saath ek normal sa din bhi favourite memory ban jaata tha.</p>
+
+        </div>
+        <div class="am-letter-panel am-letter-panel-middle">
+
+
+        </div>
+        <div class="am-letter-panel am-letter-panel-bottom">
+
+        <p class="am-letter-signature" data-story="letterText16">with a little courage,<br><span data-from data-copy="from">Rohan</span></p>
+        </div>
+        <svg class="am-letter-heart" viewBox="0 0 120 52" aria-hidden="true"><path d="M5 38c15-5 27-1 40-3 11-1 12-5 12-5-25-19-6-36 3-19 13-15 26 1 1 20 9 0 15-2 19-1 9 1 13 7 33 3"/></svg>
+        </article>
+      </details>
+      <div class="am-pencil" aria-hidden="true"><span></span></div>
+      <img class="am-letter-flower" src="assets/after-pressed-flower.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <section class="am-chapter am-promises" data-am-scene="promises" data-memory-section="promises" aria-labelledby="am-promises-title">
+    <div class="am-promise-world" aria-hidden="true"><div class="am-promise-world-pin"><div class="am-promise-backdrop"></div><div class="am-promise-daylight"></div></div></div>
+    <header class="am-heading">
+      <p class="am-kicker" data-story="promisesText1">05 / the days after today</p>
+      <h2 id="am-promises-title" data-story="promisesText2">A little less saying.<br><em>A little more doing.</em></h2>
+      <p data-story="promisesText3">I can’t undo that moment.<br>I can choose more care in the next one.</p>
+    </header>
+    <div class="am-promise-stage" data-am-arrival="promises">
+      <details class="am-promise-bundle" data-am-promises>
+        <summary class="am-promise-knot" data-am-cue-watch aria-label="Read or fold these three little promises">
+          <span class="am-promise-wrap" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="am-promise-cover-copy" aria-hidden="true"><span data-promise-title>Three little promises.</span><small data-story="promisesText4">to practise, every day.</small></span>
+          <span class="am-promise-band am-promise-band-left" aria-hidden="true"></span><span class="am-promise-band am-promise-band-right" aria-hidden="true"></span>
+          <svg class="am-promise-bow" viewBox="0 0 160 104" aria-hidden="true"><defs><linearGradient id="am-ribbon-silk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bdba91"/><stop offset=".45" stop-color="#7b8560"/><stop offset=".67" stop-color="#a1aa7b"/><stop offset="1" stop-color="#65734f"/></linearGradient></defs><g class="am-bow-left"><path d="M77 49C48 20 15 17 12 35C10 56 42 61 77 49Z"/><path d="M73 50C63 67 48 86 37 95L37 78 22 80C45 63 56 52 73 50Z"/></g><g class="am-bow-right"><path d="M82 49C109 19 145 19 148 35C151 55 119 62 82 49Z"/><path d="M86 50C96 69 110 87 122 95L123 78 138 80C116 61 103 52 86 50Z"/></g><path class="am-bow-knot" d="M71 39Q80 36 90 40L91 55Q80 60 69 55Z"/></svg>
+          <span class="am-tap-cue am-tap-ribbon" aria-hidden="true"><i></i><svg focusable="false"><use href="#am-i-tap-hand"/></svg></span>
+          <span class="am-promise-untie" data-am-js-only data-story="promisesText5">Tap the ribbon to untie.</span>
+          <span class="am-promise-retie" data-am-js-only data-story="promisesText6">Fold these little promises</span>
+        </summary>
+        <div class="am-promise-papers">
+          <span class="am-promise-thread" aria-hidden="true"></span>
+          <article class="am-promise-slip"><span class="am-promise-number" aria-hidden="true">01</span><h3 data-story="promisesText7">Listen, all the way.</h3><p data-promise="0">Tumhari baat poori sununga. Bina beech mein apni safai diye.</p><span class="am-promise-postscript" data-story="promisesText8">understanding, before answering.</span></article>
+          <article class="am-promise-slip"><span class="am-promise-number" aria-hidden="true">02</span><h3 data-story="promisesText9">Make the time.</h3><p data-promise="1">A rushed “later” isn’t the same as being there. I want my time to show that you matter.</p><span class="am-promise-postscript" data-story="promisesText10">the phone down. my attention, here.</span></article>
+          <article class="am-promise-slip"><span class="am-promise-number" aria-hidden="true">03</span><h3 data-story="promisesText11">Care in the little things.</h3><p data-promise="2">Remembering what matters to you. Asking how you are. And staying to hear the real answer.</p><span class="am-promise-postscript" data-story="promisesText12">ordinary days count, too.</span></article>
+        </div>
+      </details>
+      <p class="am-promise-afterword" data-story="promisesText13">Trust takes time.<br><em>I’m willing to give it that.</em></p>
+    </div>
+  </section>
+
+  <section class="am-chapter am-plans" data-am-scene="plans" data-memory-section="plans" aria-labelledby="am-plans-title" data-wish-world="walk">
+    <div class="am-plan-world" aria-hidden="true"><div class="am-plan-world-pin"><img data-am-world-image="walk" src="assets/story-dawn-window.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async"><img data-am-world-image="film" src="assets/story-date-dessert.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><img data-am-world-image="table" src="assets/story-first-date-cafe.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><div class="am-garden-shadows" data-am-garden-shadows><svg viewBox="0 0 220 500"><path d="M8 510C80 345 65 195 190-10M63 330C130 250 160 178 218 156M81 230C40 150 41 76 16 30"/><g><ellipse cx="36" cy="394" rx="13" ry="35" transform="rotate(-33 36 394)"/><ellipse cx="71" cy="346" rx="12" ry="34" transform="rotate(36 71 346)"/><ellipse cx="63" cy="291" rx="12" ry="34" transform="rotate(-30 63 291)"/><ellipse cx="102" cy="223" rx="13" ry="37" transform="rotate(32 102 223)"/><ellipse cx="110" cy="170" rx="13" ry="35" transform="rotate(-31 110 170)"/><ellipse cx="146" cy="97" rx="12" ry="35" transform="rotate(35 146 97)"/><ellipse cx="172" cy="35" rx="11" ry="31" transform="rotate(-27 172 35)"/><ellipse cx="139" cy="242" rx="11" ry="28" transform="rotate(47 139 242)"/><ellipse cx="170" cy="192" rx="11" ry="27" transform="rotate(-23 170 192)"/><ellipse cx="54" cy="156" rx="11" ry="29" transform="rotate(24 54 156)"/></g></svg></div><div class="am-plan-world-shade"></div></div></div>
+    <header class="am-heading">
+      <p class="am-kicker" data-story="plansText1">06 / a few little wishes</p>
+      <h2 id="am-plans-title" data-story="plansText2">Small plans.<br><em>Room for you.</em></h2>
+      <p data-story="plansText3">Three things I’d love to do with you.<br>Whenever it feels right.</p>
+      <p class="am-touch-cue" data-am-js-only data-story="plansText4">Tap a little plan you like.</p>
+    </header>
+    <div class="am-planner">
+      <span class="am-planner-binding" aria-hidden="true"></span>
+      <div class="am-planner-heading"><p data-story="plansText5">SOMEDAY</p><span data-story="plansText6">no date, no deadline</span><svg viewBox="0 0 64 35" aria-hidden="true"><path d="M4 24c16-10 30-7 42-10m-8-9 13 8-11 11"/></svg></div>
+      <ol class="am-plan-list">
+        <li class="am-plan-entry" data-am-plan="walk" data-am-arrival="walk">
+          <span class="am-plan-number" aria-hidden="true">01</span>
+          <button class="am-wish-pick" data-am-wish="walk" data-am-cue-watch type="button" aria-label="Keep a long, slow walk as a little someday" aria-pressed="false" disabled><span class="am-wish-invitation" aria-hidden="true"><span data-story="plansText7">this little someday ↗</span><em>a little someday, with you.</em></span><svg class="am-wish-ring" viewBox="0 0 62 54" aria-hidden="true"><path d="M30 44C17 36 3 23 8 13 13 3 26 6 31 17 36 4 50 4 54 15 59 27 42 41 31 47 21 43 7 33 5 24"/></svg><span class="am-tap-cue am-tap-plan" aria-hidden="true"><i></i><svg focusable="false"><use href="#am-i-tap-hand"/></svg></span><span class="am-plan-kept" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 32C-1 18 6 3 19 13 32 0 43 19 20 32Z"/></svg>a little someday</span></button>
+          <div class="am-plan-words"><h3 data-story="plansText8">A long, slow walk.</h3><p data-story="plansText9">The kind where we take the longer way, just to finish the conversation.</p><span class="am-plan-aside" data-story="plansText10">and then one more round.</span></div>
+          <figure class="am-plan-print am-plan-print-walk"><img src="assets/photo-placeholder.svg" alt="A personal memory" width="1024" height="1536" loading="lazy" decoding="async" data-photo="4"></figure>
+          <p class="am-plan-response" data-am-plan-response="walk" hidden data-story="plansText11">Then let’s take the longer way. I have so many little things to tell you.</p>
+        </li>
+        <li class="am-plan-entry" data-am-plan="film" data-am-arrival="film">
+          <span class="am-plan-number" aria-hidden="true">02</span>
+          <button class="am-wish-pick" data-am-wish="film" data-am-cue-watch type="button" aria-label="Keep a film and snacks as a little someday" aria-pressed="false" disabled><span class="am-wish-invitation" aria-hidden="true"><span data-story="plansText12">this little someday ↗</span><em>a little someday, with you.</em></span><svg class="am-wish-ring" viewBox="0 0 62 54" aria-hidden="true"><path d="M30 44C17 36 3 23 8 13 13 3 26 6 31 17 36 4 50 4 54 15 59 27 42 41 31 47 21 43 7 33 5 24"/></svg><span class="am-tap-cue am-tap-plan" aria-hidden="true"><i></i><svg focusable="false"><use href="#am-i-tap-hand"/></svg></span><span class="am-plan-kept" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 32C-1 18 6 3 19 13 32 0 43 19 20 32Z"/></svg>a little someday</span></button>
+          <div class="am-plan-words"><h3 data-story="plansText13">Your film.<br>My snack duty.</h3><p data-story="plansText14">A sofa, a blanket, and dessert we probably finish before the film begins.</p><span class="am-plan-aside" data-story="plansText15">you get the bigger half.</span></div>
+          <figure class="am-plan-print am-plan-print-film"><img src="assets/story-date-dessert.webp" alt="A chocolate brownie with a scoop of vanilla ice cream" width="1254" height="1254" loading="lazy" decoding="async"></figure>
+          <p class="am-plan-response" data-am-plan-response="film" hidden data-story="plansText16">You pick the film. I’ll make room for your favourite snacks, and you.</p>
+        </li>
+        <li class="am-plan-entry" data-am-plan="table" data-am-arrival="table">
+          <span class="am-plan-number" aria-hidden="true">03</span>
+          <button class="am-wish-pick" data-am-wish="table" data-am-cue-watch type="button" aria-label="Keep a table for two as a little someday" aria-pressed="false" disabled><span class="am-wish-invitation" aria-hidden="true"><span data-story="plansText17">this little someday ↗</span><em>a little someday, with you.</em></span><svg class="am-wish-ring" viewBox="0 0 62 54" aria-hidden="true"><path d="M30 44C17 36 3 23 8 13 13 3 26 6 31 17 36 4 50 4 54 15 59 27 42 41 31 47 21 43 7 33 5 24"/></svg><span class="am-tap-cue am-tap-plan" aria-hidden="true"><i></i><svg focusable="false"><use href="#am-i-tap-hand"/></svg></span><span class="am-plan-kept" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 32C-1 18 6 3 19 13 32 0 43 19 20 32Z"/></svg>a little someday</span></button>
+          <div class="am-plan-words"><h3 data-story="plansText18">A table for two.<br>Again.</h3><p data-story="plansText19">Something warm to eat. Nothing to hurry back to. Your hand across the table.</p><span class="am-plan-aside" data-story="plansText20">a little wish, for later.</span></div>
+          <figure class="am-plan-print am-plan-print-table"><img src="assets/story-first-date-cafe.webp" alt="A warm little restaurant table by the window" width="1536" height="1024" loading="lazy" decoding="async"></figure>
+          <p class="am-plan-response" data-am-plan-response="table" hidden data-story="plansText21">A little dinner, a little laughter. I’d love to look across the table and find you.</p>
+        </li>
+      </ol>
+      <p class="am-wish-status sr-only" data-am-wish-status role="status" aria-live="polite"></p>
+      <p class="am-planner-foot" data-story="plansText22">Blank spaces are for the things<br><em>we haven’t thought of yet.</em></p>
+    </div>
+  </section>
+
+  <section class="am-chapter am-ending" data-am-scene="ending" data-memory-section="sofa" aria-labelledby="am-ending-title">
+    <div class="am-evening-scroll" data-am-track="ending"><div class="am-evening-pin"><div class="am-evening-distance" aria-hidden="true"></div>
+    <div class="am-evening-room" data-am-evening data-am-arrival="room">
+      <picture class="am-sofa-picture"><source media="(min-width: 700px) and (min-aspect-ratio: 1/1)" srcset="assets/after-sofa-evening-wide-v3-off-768.webp 768w, assets/after-sofa-evening-wide-v3-off-1280.webp 1280w, assets/after-sofa-evening-wide-v3-off-1536.webp 1536w" sizes="100vw"><img class="am-sofa-off" src="assets/after-sofa-evening-off.webp" alt="A cozy sofa with a soft blanket, two cushions, and two glasses on the table" width="1024" height="1536" loading="lazy" decoding="async"></picture>
+      <picture class="am-sofa-picture" aria-hidden="true"><source media="(min-width: 700px) and (min-aspect-ratio: 1/1)" srcset="assets/after-sofa-evening-wide-v3-on-768.webp 768w, assets/after-sofa-evening-wide-v3-on-1280.webp 1280w, assets/after-sofa-evening-wide-v3-on-1536.webp 1536w" sizes="100vw"><img class="am-sofa-on" src="assets/after-sofa-evening.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async"></picture>
+      <figure class="am-wall-portrait" aria-hidden="true"><span class="am-wall-portrait-mat"><img src="assets/photo-placeholder.svg" width="1024" height="1536" loading="lazy" decoding="async" alt="" draggable="false" data-photo="0"></span></figure>
+      <span class="am-sofa-teddy" aria-hidden="true"><img src="assets/sofa-teddy.webp" width="256" height="337" loading="lazy" decoding="async" alt="" draggable="false"></span>
+      <div class="am-outside-night" aria-hidden="true"></div><div class="am-seat-warmth" aria-hidden="true"></div><div class="am-glass-reflection am-glass-one" aria-hidden="true"></div><div class="am-glass-reflection am-glass-two" aria-hidden="true"></div>
+      <div class="am-room-warmth" aria-hidden="true"></div><div class="am-settling-throw" aria-hidden="true"></div>
+      <button class="am-lamp-touch" data-am-lamp data-am-cue-watch type="button" aria-label="Turn on the lamp for a little warmth" aria-pressed="false" disabled><span class="sr-only" data-story="endingText1">Touch the lamp</span><span class="am-tap-cue am-tap-lamp" aria-hidden="true"><i></i><svg focusable="false"><use href="#am-i-tap-hand"/></svg></span></button>
+      <p class="am-lamp-cue" data-am-js-only><svg viewBox="0 0 52 28" aria-hidden="true"><path d="M49 9C31 6 24 8 7 19m9 2-11-1 5-10"/></svg><span data-am-lamp-cue data-story="endingText2">Tap the lamp</span></p>
+      <header class="am-heading"><p class="am-kicker" data-story="endingText3">07 / whenever you feel like it</p><h2 id="am-ending-title" data-story="endingText4">Your place<br><em>is still here.</em></h2></header>
+    </div>
+    </div></div>
+    <div class="am-ending-note">
+      <span class="am-ending-thread" aria-hidden="true"></span>
+      <p class="am-lamp-response" data-am-lamp-response role="status" aria-live="polite" hidden data-story="endingText5">A little warmer,<br><em>with you here.</em></p>
+      <p data-story="endingText6">For the long conversations.<br>For the silly ones.<br>For a comfortable little silence.</p>
+      <p class="am-ending-main" data-copy="closing">Kabhi mann ho,<br><em>phir se paas baithna.</em></p>
+      <p class="am-ending-signoff" data-story="endingText7">I’d really like that, <span data-to data-copy="to">Aanya</span>.</p>
+      <p class="am-ending-signature" data-story="endingText8">with love, <span data-from data-copy="from">Rohan</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 32C-1 18 6 3 19 13 32 0 43 19 20 32Z"/></svg></p>
+      <p class="am-ending-small" data-story="endingText9">Take your time. This little room will keep.</p>
+    </div>
+  </section>
+  <dialog class="am-memory-dialog" data-am-memory-dialog aria-labelledby="am-memory-detail-title">
+    <div class="am-memory-close-row"><button class="am-put-back" data-am-put-back type="button" aria-label="Put the memory back in its box" data-story="openingText16"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h13"/></svg>Put it back</button></div>
+    <div class="am-memory-held" data-am-memory-held></div>
+    <div class="am-memory-thought" data-am-memory-thought><h2 id="am-memory-detail-title" tabindex="-1"></h2><p data-am-memory-detail></p></div>
+  </dialog>
+</div>
+<!-- AFTER_MEMORIES_END -->
+</div>
+  </div>
+</main>
+<noscript><style>main{display:none!important}body{overflow:auto!important}</style><p>Please enable JavaScript to open this personal experience.</p></noscript>
+<link rel="stylesheet" href="personalize.css">
+<link rel="stylesheet" href="responsive-scenes.css">
+
+<script src="../../../config/apology-light-defaults.js"></script>
+<script src="editor/definition.js"></script>
+<script src="../../../config/apology-defaults.js"></script>
+<script src="../../../lib/template-options.js"></script>
+<script src="../../../lib/apology-model.js"></script>
+<script src="../../apology-shared/dynamic-content.js"></script>
+<script src="../../apology-shared/experience.js"></script>
+<script src="personalize.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+.finale-card .moonlit-guest-guide {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 29rem);
+  margin: clamp(1.25rem, 5vw, 2.5rem) auto 0;
+  padding-inline: 0;
+}
+
+.finale-card .moonlit-guest-guide :is(.finale-venue-line, .hashtag-line) {
+  display: block;
+  margin: 0 !important;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.finale-card .moonlit-guest-guide .finale-venue-line > span {
+  color: inherit;
+  font: inherit;
+}
+
+.moonlit-guest-guide .finale-map-link {
+  margin-top: .5rem;
+  min-height: 44px;
+}
+
+@media (max-width: 520px), (max-height: 700px) {
+  .finale-card .moonlit-guest-guide :is(.finale-venue-line > span, .hashtag-line) {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+  }
+
+  .moonlit-guest-guide .finale-map-link {
+    font-size: .75rem !important;
+  }
+}
+
+.preloader .pl-name-script[data-full-names] {
+  font-size: clamp(20px, min(7.5vw, 5svh), 48px);
+  line-height: 1.2;
+}
+.preloader .pl-name-script[data-full-names] .amp { display: block; margin-block: .25em; }
+.preloader .pl-names, .preloader .pl-names .pl-name-script {
+  min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-wrap: balance;
+}

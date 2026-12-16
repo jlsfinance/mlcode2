@@ -1,0 +1,38 @@
+/* Retain the original proportions of the ink motif and paper frames. */
+img.pg-event-motif { aspect-ratio: 120 / 84; object-fit: cover; }
+.pg-event-ink, .pg-calendar-action, .pg-print-mount figcaption, #pg-lightbox-caption { overflow-wrap: anywhere; }
+.pg-event-ink [hidden], .pg-calendar-action[hidden] { display: none !important; }
+.pg-event-description, .pg-event-dress {
+  margin-top: .85rem;
+  font: .875rem/1.55 var(--sans);
+  white-space: pre-line;
+}
+.pg-event-dress { font: italic 1.25rem/1.2 var(--serif); }
+.pg-event-map {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin: .38rem auto 0;
+  font: 500 .8rem/1.4 var(--sans);
+  text-underline-offset: .3rem;
+}
+.pg-calendar-action { max-width: 100%; justify-content: center; }
+.pg-print img { object-fit: cover; }
+.pg-print-mount:nth-child(even):not([data-scene-focus]):not([data-scene-state=closed]):not([data-scene-state=closing]) .pg-print {
+  transform: perspective(1000px) rotateX(0deg) rotateZ(.95deg);
+}
+@media (min-width: 701px) {
+  .pg-print-mount:only-child, .pg-event:only-child { grid-column: 1 / -1; }
+  .pg-print-mount:only-child { width: min(100%, 580px); margin-inline: auto; }
+  .pg-prints .pg-print-mount:nth-child(odd) { margin-block-start: 0; }
+}
+@media (max-width: 700px) {
+  .pg-prints .pg-print-mount:nth-child(odd) { width: 94%; margin-inline: auto; }
+}
+
+/* Hold each cut edge below the controls even on a very long programme. */
+.pg-mehndi { --hem: polygon(0 0,100% 0,100% max(93%, 100% - 34px),50% 99%,0 max(93%, 100% - 34px)); }
+.pg-jaggo { --hem: polygon(0 0,100% 0,100% 100%,50% max(94%, 100% - 32px),0 100%); }
+.pg-anand { --hem: polygon(0 0,100% 0,100% max(88%, 100% - 51px),88% max(97%, 100% - 14px),50% 100%,12% max(97%, 100% - 14px),0 max(88%, 100% - 51px)); }
+.pg-reception { --hem: polygon(0 0,100% 0,100% max(96%, 100% - 22px),78% 100%,50% max(96%, 100% - 22px),22% 100%,0 max(96%, 100% - 22px)); }

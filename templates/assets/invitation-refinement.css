@@ -1,0 +1,40 @@
+/* Real cotton paper, native folio frames and living floral artwork. */
+.welcome>.welcome-backdrop{content:'';position:absolute;inset:0;background:url('assets/paper.webp') center/180% 180% no-repeat;opacity:.16;pointer-events:none}
+.welcome{width:100vw;margin-left:calc(50% - 50vw);padding:clamp(48px,8svh,84px) 20px 64px;background:#fbf5e9;--letter-width:430px}
+.welcome::before{display:none}
+.welcome>.welcome-backdrop{z-index:0}
+.welcome>.welcome-content{max-width:640px;margin:0 auto;z-index:4}
+.welcome .section-heading{margin-bottom:28px;max-width:540px}
+.welcome .section-heading>.eyebrow{font-size:.875rem;letter-spacing:.075em;line-height:1.6;margin-bottom:16px}
+.welcome h2{font-size:clamp(2.5rem,8vw,3.7rem);line-height:1.06}
+.welcome .folio{width:100%;max-width:var(--letter-width);aspect-ratio:2/3;container-type:inline-size}
+.welcome .folio-paper{inset:5% 5% 6%;transition:opacity 1.2s ease}
+.welcome .royal-letter{justify-content:center;gap:clamp(10px,3cqw,17px);padding:16px 10px 20px}
+.welcome .royal-letter>[data-line]{margin:0}
+.welcome .royal-letter>.invocation{font-size:clamp(1.35rem,6cqw,1.6rem);line-height:1.15}
+.welcome .blessing{font:clamp(1rem,4.5cqw,1.2rem)/1.4 'Cormorant Garamond',serif}
+.welcome .letter-names{font-size:clamp(2.2rem,11cqw,3rem);gap:8px;line-height:1}
+.welcome .letter-names p>small{font-size:1rem;line-height:1.25;margin-top:5px}
+.welcome .letter-names>i{font-size:1.2rem}
+.welcome .family-pair{gap:12px;font:1rem/1.4 'Cormorant Garamond',serif;width:100%}
+.welcome .family-pair p+p{padding-left:12px}
+.welcome .family-pair small{font:.875rem/1.35 Manrope,sans-serif;letter-spacing:.015em;margin-bottom:7px;white-space:nowrap}
+.welcome .letter-date{font:1rem/1.5 'Cormorant Garamond',serif}
+.welcome .letter-ending{font:italic 1rem/1.35 'Cormorant Garamond',serif;color:#88616c}
+.welcome .folio-cover-copy{inset:22% 8% 25%}
+.welcome .folio-cover-copy>span{font:.875rem/1.5 Manrope,sans-serif;letter-spacing:.065em}
+.welcome .folio-cover-copy>strong{font-size:clamp(2.7rem,14cqw,3.9rem);line-height:.94;margin-top:26px}
+.welcome .folio-open{font:.875rem/1.5 Manrope,sans-serif;padding:0 15px 13%;gap:10px;min-height:44px}
+.welcome .folio-open>img{width:27px;height:33px}
+.welcome .folio [data-line]{transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--line-delay,0ms)}
+.welcome .serif-note{font-size:1.55rem;line-height:1.35;margin-top:30px}
+.welcome>.ambient>.bough{width:24%;max-width:200px;left:-8%;top:13%;opacity:.62}
+.welcome>.ambient>.bough.right{left:auto;right:-8%;top:65%;opacity:.65}
+.welcome>.ambient>.butterfly-film{width:min(100%,720px);left:50%;translate:-50% 0;top:48%;opacity:.65}
+@media(min-width:900px){.welcome>.ambient>.bough{width:20%;max-width:290px;left:1%;top:10%;opacity:.72}.welcome>.ambient>.bough.right{left:auto;right:1%;top:48%}}
+@media(max-width:359px){.welcome{padding-left:16px;padding-right:16px}.welcome .section-heading>.eyebrow{font-size:.875rem;letter-spacing:.02em}.welcome h2{font-size:2.5rem}.welcome .royal-letter{gap:9px;padding:12px 6px 18px}.welcome .family-pair{gap:8px}.welcome .family-pair p+p{padding-left:8px}.welcome .family-pair small{font-size:.875rem;letter-spacing:0}.welcome .folio-cover-copy>span{font-size:.875rem;letter-spacing:.015em}.welcome .folio-cover-copy>strong{margin-top:21px}.welcome .folio-open{padding-bottom:13%;font-size:.875rem}.welcome .serif-note{font-size:1.4rem}}
+/* Short displays use a narrower card and ordinary vertical reading space. */
+@media(max-height:720px) and (min-width:360px){.welcome{--letter-width:390px;padding-top:48px}.welcome .section-heading{margin-bottom:22px}}
+@media(orientation:landscape) and (max-height:560px){.welcome{padding-top:40px;--letter-width:340px}.welcome h2{font-size:2.7rem}.welcome .folio-cover-copy>strong{font-size:3rem}.welcome>.ambient>.bough{width:18%;left:-3%}.welcome>.ambient>.bough.right{left:auto;right:-3%}}
+.gentle .welcome .folio-paper,.gentle .welcome .folio [data-line]{transition:none!important}
+@media(prefers-reduced-motion:reduce){.welcome .folio-paper,.welcome .folio [data-line]{transition:none!important}}

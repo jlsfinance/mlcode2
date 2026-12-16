@@ -1,0 +1,33 @@
+/* First page only: arrival, hover and scroll each own their motion layer. */
+#home{--hero-text-start:0s}
+#home .hero-names{will-change:transform,opacity}
+#home .hero-names h1>span{will-change:auto}
+/* Glint animates each letter's colour. Preserve an authored name colour
+   through that animation, including letters wrapped for selected words. */
+#home .hero-names [data-ea-custom-color] .hero-letter { color: inherit !important; }
+#home .hero-letter{
+ color:oklch(.985 .025 88);
+ text-shadow:0 1px 0 oklch(.62 .13 70),0 2px 0 oklch(.42 .12 45),0 3px 6px oklch(.15 .06 25/.75),0 0 22px oklch(.15 .06 25/.55);
+ opacity:0;translate:none;transform:none;
+ transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+#home:not(.entered) .hero-letter{opacity:0}
+#home .hero-letter:hover{transform:scale(1.1)}
+#home.entered .hero-letter{
+ transform:none;
+ animation:name-glint 6s ease-in-out infinite both;
+ animation-delay:calc(var(--name-delay,.5s) + 1.8s + var(--letter-index)*.08s);
+}
+#home.motion-paused .hero-letter{animation-play-state:paused}
+#home .hero-script,#home .hero-script em,#home .hero-names h1 i{
+ color:oklch(.87 .13 82);
+ text-shadow:0 1px 0 oklch(.4 .11 45),0 2px 5px oklch(.15 .06 25/.8),0 0 16px oklch(.15 .06 25/.5);
+}
+#home .hero-script em{letter-spacing:.04em}
+#home .hero-script{opacity:1;translate:none}
+#home.entered .hero-script{animation:none}
+#home .hero-names h1 i{opacity:1;scale:none}
+#home.entered .hero-names h1 i{animation:none}
+@media(prefers-reduced-motion:reduce){
+ #home .hero-letter,#home .hero-script,#home .hero-names h1 i{animation:none!important;opacity:1!important;translate:none!important;scale:none!important}
+}

@@ -1,0 +1,50 @@
+/* Warm side light and a cast shadow from the garden; the printed figures and
+   typography keep their registration as the light moves along the weave. */
+.pk-daylight {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+}
+.pk-daylight > i, .pk-daylight::before, .pk-daylight::after {
+  position:absolute; display:block; pointer-events:none;
+}
+.pk-daylight > i {
+  inset:-17% -22%;
+  background:url("assets/linen-light.webp") center/100% 100% no-repeat;
+  mix-blend-mode:soft-light;
+  opacity:calc(.25 + .68 * var(--pk-fabric,1));
+  animation:pk-rolling-silk 8.7s ease-in-out -2.1s infinite alternate;
+}
+.pk-daylight::before,.pk-daylight::after {
+  content:""; aspect-ratio:570 / 390;
+  background:url("assets/canopy-shadow.webp") left top / 100% 100% no-repeat;
+  mix-blend-mode:multiply;
+}
+.pk-daylight::before {
+  top:-3.1%; left:-6%; width:clamp(216px,65vw,550px);
+  transform-origin:3% 0%;
+  opacity:calc(.14 + .19 * var(--pk-fabric,1));
+  animation:pk-canopy-near 6.7s cubic-bezier(.43,.04,.48,.98) -1.5s infinite alternate;
+}
+.pk-daylight::after {
+  right:-6%; bottom:-4.5%; width:clamp(237px,69vw,620px);
+  transform-origin:50% 50%;
+  opacity:calc(.13 + .14 * var(--pk-fabric,1));
+  animation:pk-canopy-far 8.4s ease-in-out -4.8s infinite alternate;
+}
+@keyframes pk-rolling-silk {
+  0% { transform:translate3d(-8%,-1.8%,0) rotate(-1.5deg) skewX(-2.8deg); }
+  43% { transform:translate3d(1.5%,2.8%,0) rotate(1deg) skewX(.5deg); }
+  100% { transform:translate3d(9.5%,-1.5%,0) rotate(-.9deg) skewX(3deg); }
+}
+@keyframes pk-canopy-near {
+  0% { transform:translate3d(-3%,2%,0) rotate(-7deg) skewX(-2deg); }
+  48% { transform:translate3d(2.3%,.1%,0) rotate(3.8deg) skewX(1.5deg); }
+  100% { transform:translate3d(5%,3%,0) rotate(10deg) skewX(3deg); }
+}
+@keyframes pk-canopy-far {
+  0% { transform:translate3d(3%,5%,0) rotate(174deg) skewY(-2deg); }
+  53% { transform:translate3d(.2%,-1%,0) rotate(181deg) skewY(2deg); }
+  100% { transform:translate3d(-4%,2%,0) rotate(188deg) skewY(.5deg); }
+}
+html[data-pose="portrait"] .pk-daylight,html:not([data-pose]) .pk-daylight { --pk-fabric:0; }
+html[data-rest] .pk-daylight > i,html[data-rest] .pk-daylight::before,html[data-rest] .pk-daylight::after { animation-play-state:paused; }
+@media(prefers-reduced-motion:reduce) { .pk-daylight { display:none; } }

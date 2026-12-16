@@ -1,0 +1,359 @@
+<!doctype html><html lang="en" class="samaa-moonlit-loading">
+<head>
+
+<meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5eddf">
+<meta name="description" content="Samaa Moonlit. An illustrated Nikah invitation, unfolding through a garden of promises."><title>Samaa Moonlit</title>
+<link rel="preload" href="assets/fonts/wedding-script.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/courtyard/rosewood-screens.webp" as="image">
+<link rel="preload" href="assets/courtyard/portal-frame.webp" as="image">
+<link rel="preload" href="assets/courtyard/jasmine-garden.webp" as="image">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body class="sealed">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="integration.css">
+<style>
+  html.samaa-moonlit-loading body{visibility:hidden}
+  .samaa-boot-label{display:none}
+  html.samaa-moonlit-loading .samaa-boot-label,
+  html[data-invitation-ready="error"] .samaa-boot-label{
+    position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
+    visibility:visible;background:#f7f0e3;color:#29483b;
+    font:1rem/1.5 Georgia,serif;text-align:center;margin:0;padding:24px
+  }
+</style>
+<script>
+  try { history.scrollRestoration = "manual"; } catch {}
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.documentElement;
+    if (!root.classList.contains("samaa-moonlit-loading") || window.SamaaMoonlitScenes) return;
+    if (window.SamaaMoonlitFail) { window.SamaaMoonlitFail(); return; }
+    const message = document.querySelector(".samaa-boot-label");
+    message.textContent = "This invitation could not open. Check the link with the couple.";
+    message.setAttribute("role", "alert");
+    document.body.classList.remove("sealed");
+    document.body.replaceChildren(message);
+    root.dataset.invitationReady = "error";
+    root.classList.remove("samaa-moonlit-loading");
+    window.EA_PUBLIC_RENDER_FAILED?.();
+  }, { once: true });
+</script>
+<script defer src="../../../lib/music-config.js"></script>
+<script defer src="../../../lib/template-music.js"></script>
+<script defer src="../shared/music-controller.js"></script>
+<script src="editor/definition.js" defer></script>
+<script defer src="../../../config/wedding-keepsake-defaults.js"></script>
+<script defer src="../../../lib/template-options.js"></script>
+<script defer src="../../../lib/wedding-keepsake-model.js"></script>
+<script defer src="../shared/guest-guide.js"></script>
+<script defer src="samaa-moonlit-runtime.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="../shared/wedding-chapter-joins.css">
+<script defer src="../shared/wedding-chapter-joins.js" data-ea-chapter-joins="#invitation-app > :is(section, details, footer)"></script>
+<link rel="stylesheet" href="../shared/guest-guide.css">
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="samaa-moonlit"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Samaa%20Moonlit/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="samaa-moonlit"></script><p class="samaa-boot-label" role="status" aria-live="polite">Preparing your invitation…</p><a class="skip-link" href="#invitation">Skip to invitation</a><div class="cover-ui" id="cover-ui" role="dialog" aria-modal="true" aria-labelledby="cover-label"><div class="cover-brand" id="cover-label"><p class="cover-eyebrow">The wedding of</p><h2 class="cover-names"><span data-samaa-bind="couple.bride">Zoya</span><em data-samaa-name-join>&amp;</em><span data-samaa-bind="couple.groom">Ayaan</span></h2><p class="cover-date"><span data-samaa-bind="date.formatted">11 February 2028</span><span class="date-join" aria-hidden="true"> · </span><span data-samaa-bind="venue.city">Udaipur</span></p></div><button class="pearl-clasp" id="enter" aria-label="Release the pearl clasp and enter the courtyard"><span data-samaa-moonlit-art="opening-clasp">✦</span></button><div class="cover-prompt"><p aria-live="polite"><span id="entry-status">Touch the pearl to step inside</span><span id="entry-pending" hidden>Stepping into a garden of promises</span></p><p class="cover-whisper">A beautiful beginning is waiting.</p><button id="skip-entry" class="quiet-button">Enter without animation</button></div></div>
+<main class="portrait-shell" id="invitation-app">
+<section class="hero scene-section" id="home" aria-labelledby="couple-title"><div class="hero-stage scene-stage"><div class="camera-scene"><div class="camera-world" id="camera-world"><div class="depth environment-plane"><img class="garden-art" src="assets/courtyard/jasmine-garden.webp" width="1024" height="1536" alt="A luminous jasmine courtyard with a pearl pavilion and reflecting water" fetchpriority="high"></div><div class="depth lantern-plane"><img class="hanging lantern-a" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt=""><img class="hanging lantern-b" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt=""></div><div class="depth couple-plane"><img class="terrace-art" src="assets/courtyard/terrace.webp" width="1774" height="900" alt=""><img class="couple-art" src="assets/courtyard/couple-cutout.webp" width="1024" height="1536" alt="Illustrated bride in rose and groom in ivory, holding hands"></div><div class="depth foliage-plane"><img class="branch hero-branch-left" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt=""><img class="branch hero-branch-right" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt=""></div><div class="depth threshold-plane" id="threshold"><div class="jamb-cover jamb-left"></div><div class="jamb-cover jamb-right"></div><div class="door-pair" data-samaa-moonlit-art="opening-doors"><div class="door-leaf left-leaf"></div><div class="door-leaf right-leaf"></div><div class="threshold-light"></div></div><img class="portal-frame" src="assets/courtyard/portal-frame.webp" width="1086" height="1448" alt="Pearl-inlaid ivory frame surrounding the rosewood screens"></div></div></div>
+<div class="sun-dust" aria-hidden="true"></div><div class="bird-layer" data-samaa-moonlit-art="hero-doves" aria-hidden="true"><i class="dove dove-one"></i><i class="dove dove-two"></i></div><div class="hero-copy"><p class="arabic hero-ink" style="--beat:4.6" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p class="eyebrow hero-ink" style="--beat:4.8">Together with our families</p><h1 class="couple-title" id="couple-title"><span class="hero-ink" style="--beat:5.0" data-samaa-bind="couple.bride">Zoya</span><em class="hero-ink" style="--beat:5.2" data-samaa-name-join>&amp;</em><span class="hero-ink" style="--beat:5.4" data-samaa-bind="couple.groom">Ayaan</span></h1><p class="hero-date hero-ink" style="--beat:5.7"><span data-samaa-bind="date.formatted">11 February 2028</span><span class="date-join" aria-hidden="true"> · </span><span data-samaa-bind="venue.city">Udaipur</span></p><p class="hero-whisper hero-ink" style="--beat:5.9">A garden of promises. A lifetime of love.</p></div><a class="scroll-cue hero-ink" style="--beat:6.1" href="#invitation"><span>Our invitation awaits</span><i aria-hidden="true"></i></a></div></section>
+<section id="invitation" class="unfolding-section formal-scene" aria-labelledby="invitation-title"><div class="scene-stage illustrated-stage"><img class="section-scenery formal-scenery" src="assets/courtyard/nikah-garden.webp" width="1024" height="1536" alt="A jasmine pavilion in warm pearl light" loading="lazy"><div class="scene-mist"></div><img class="branch side-branch side-left" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt="" loading="lazy"><img class="hanging scene-lantern" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy"><div class="paper-object formal-paper" data-samaa-moonlit-art="invitation-folds"><img class="paper-art" src="assets/courtyard/invitation-paper.webp" width="1024" height="1536" alt="Embossed ivory invitation paper" loading="lazy"><div class="letter-copy"><p class="arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p class="eyebrow" data-samaa-bind="invite.blessing">With love, from our families</p><h2 id="invitation-title" class="formal-intro" data-samaa-bind="invite.text"><span data-samaa-head>You are warmly invited</span><br data-samaa-break><span data-samaa-tail>to celebrate our Nikah</span></h2><div class="formal-names"><span data-samaa-bind="couple.bride">Zoya</span> <span data-samaa-bind="invite.brideSurname">Rahman</span><p class="formal-family" data-samaa-bind="invite.brideFamily" hidden></p><em data-samaa-name-join>&amp;</em><span data-samaa-bind="couple.groom">Ayaan</span> <span data-samaa-bind="invite.groomSurname">Mirza</span><p class="formal-family" data-samaa-bind="invite.groomFamily" hidden></p></div><p class="formal-date"><time data-samaa-bind="date.formal">Friday, 11 February 2028</time><br><span><span data-samaa-bind="date.time">Four in the afternoon</span><span class="date-join" aria-hidden="true"> · </span><span data-samaa-bind="venue.city">Udaipur</span></span></p><p class="handwritten">Your presence, our greatest joy.</p></div><div class="paper-fold fold-left" aria-hidden="true"></div><div class="paper-fold fold-right" aria-hidden="true"></div><div class="paper-seal" aria-hidden="true">✦</div></div><div class="petals" data-samaa-moonlit-art="invitation-petals" aria-hidden="true"></div><p class="scene-whisper">A promise, surrounded by your duas.</p><p class="unfold-cue" data-samaa-moonlit-layer="invitation-unfold">Scroll gently to unfold</p></div></section>
+
+<section id="celebrations" class="celebration-prelude"><img class="hanging ambient-lantern" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy"><p class="eyebrow">The days we will remember</p><h2><span data-samaa-moonlit-layer="celebrations-title">Three celebrations.</span><br><em>One beautiful beginning.</em></h2><p>Come for the colour.<br>Stay for the promise and the joy.</p><nav class="celebration-links" aria-label="Our celebrations"><a href="#mehndi" data-samaa-event-link="mehndi">Mehndi</a><span>✦</span><a href="#nikah" data-samaa-event-link="nikah">Nikah</a><span>✦</span><a href="#walima" data-samaa-event-link="walima">Walima</a></nav><img class="branch prelude-flowers" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt="" loading="lazy"></section>
+
+<section class="unfolding-section event-scene mehndi-scene" id="mehndi" data-ea-event-key="mehndi" aria-labelledby="mehndi-title"><div class="scene-stage illustrated-stage"><img class="hanging ambient-lantern" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy"><img class="section-scenery" data-ea-event-field="photo" src="assets/courtyard/mehndi-garden.webp" width="1024" height="1536" alt="A saffron and pistachio Mehndi garden with henna, jasmine and marigolds" loading="lazy"><div class="scene-mist"></div><p class="scene-kicker eyebrow">An evening in bloom</p><img class="branch side-branch side-right" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt="" loading="lazy"><div class="paper-object event-paper roller-object"><div class="rolling-window"><img class="paper-art" src="assets/courtyard/invitation-paper.webp" width="1024" height="1536" alt="A floral Mehndi invitation unrolling between golden supports" loading="lazy"><div class="event-copy"><p class="eyebrow" data-ea-event-field="subtitle">Henna, laughter & a little mischief</p><h2 id="mehndi-title" data-ea-event-field="name">Mehndi</h2><span class="tiny-ornament" aria-hidden="true">✦</span><p class="event-date" data-ea-event-field="date">10 February 2028</p><p data-ea-event-field="time">Thursday · 6:30 PM</p><p data-ea-event-field="venue">The Wisteria Garden<br>Udaipur, Rajasthan</p><p class="dress-code" data-ea-event-field="dress">Pistachio, saffron & festive colour</p><div class="samaa-event-actions"><button type="button" class="calendar-link" data-calendar="mehndi" data-ea-event-field="calendarLabel">Save this evening</button><a class="samaa-directions calendar-link" data-ea-event-field="map" target="_blank" rel="noopener noreferrer" hidden><span data-ea-event-field="mapLabel">Directions</span></a></div></div></div><img class="roller rod-left" src="assets/courtyard/roller.svg" width="42" height="600" alt="" aria-hidden="true"><img class="roller rod-right" src="assets/courtyard/roller.svg" width="42" height="600" alt="" aria-hidden="true"></div><div class="petals" data-samaa-moonlit-art="event-mehndi-petals" aria-hidden="true"></div><p class="scene-whisper" data-ea-event-field="description">Let the henna darken. Let the memories linger.</p><p class="unfold-cue" data-samaa-moonlit-layer="event-mehndi-unfold">Scroll gently to unfold</p></div></section>
+
+<section class="unfolding-section event-scene nikah-scene" id="nikah" data-ea-event-key="nikah" aria-labelledby="nikah-title"><div class="scene-stage illustrated-stage"><img class="hanging ambient-lantern" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy"><img class="section-scenery" data-ea-event-field="photo" src="assets/courtyard/nikah-garden.webp" width="1024" height="1536" alt="A pearl-white Nikah pavilion surrounded by jasmine and roses" loading="lazy"><div class="scene-mist"></div><p class="scene-kicker eyebrow">The promise at the heart of it all</p><img class="branch side-branch side-left" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt="" loading="lazy"><div class="paper-object event-paper folded-object" data-samaa-moonlit-art="event-nikah-folds"><img class="paper-art" src="assets/courtyard/invitation-paper.webp" width="1024" height="1536" alt="Pearl invitation paper" loading="lazy"><div class="event-copy"><p class="eyebrow" data-ea-event-field="subtitle">Our beautiful beginning</p><h2 id="nikah-title" data-ea-event-field="name">Nikah</h2><span class="tiny-ornament" aria-hidden="true">✦</span><p class="event-date" data-ea-event-field="date">11 February 2028</p><p data-ea-event-field="time">Friday · 4:00 PM</p><p data-ea-event-field="venue">The Moon Pavilion<br>Udaipur, Rajasthan</p><p class="dress-code" data-ea-event-field="dress">Ivory, rose & graceful tradition</p><div class="samaa-event-actions"><button type="button" class="calendar-link" data-calendar="nikah" data-ea-event-field="calendarLabel">Save our Nikah date</button><a class="samaa-directions calendar-link" data-ea-event-field="map" target="_blank" rel="noopener noreferrer" hidden><span data-ea-event-field="mapLabel">Directions</span></a></div></div><div class="paper-fold fold-left" aria-hidden="true"></div><div class="paper-fold fold-right" aria-hidden="true"></div><div class="paper-seal" aria-hidden="true">✦</div></div><div class="petals" data-samaa-moonlit-art="event-nikah-petals" aria-hidden="true"></div><p class="scene-whisper" data-ea-event-field="description">With faith. With love. With you.</p><p class="unfold-cue" data-samaa-moonlit-layer="event-nikah-unfold">Scroll gently to unfold</p></div></section>
+
+<section class="unfolding-section event-scene walima-scene" id="walima" data-ea-event-key="walima" aria-labelledby="walima-title"><div class="scene-stage illustrated-stage"><img class="section-scenery" data-ea-event-field="photo" src="assets/courtyard/walima-garden.webp" width="1024" height="1536" alt="A rose and emerald garden reception glowing with lanterns and candles" loading="lazy"><div class="scene-mist"></div><p class="scene-kicker eyebrow">Love, gathered around the table</p><img class="hanging scene-lantern" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy"><div class="paper-object event-paper evening-object"><div class="evening-window"><img class="paper-art" src="assets/courtyard/invitation-paper.webp" width="1024" height="1536" alt="A decorated evening invitation" loading="lazy"><div class="event-copy"><p class="eyebrow" data-ea-event-field="subtitle">An evening to hold close</p><h2 id="walima-title" data-ea-event-field="name">Walima</h2><span class="tiny-ornament" aria-hidden="true">✦</span><p class="event-date" data-ea-event-field="date">12 February 2028</p><p data-ea-event-field="time">Saturday · 7:00 PM</p><p data-ea-event-field="venue">The Lake Terrace<br>Udaipur, Rajasthan</p><p class="dress-code" data-ea-event-field="dress">Evening elegance, under the stars</p><div class="samaa-event-actions"><button type="button" class="calendar-link" data-calendar="walima" data-ea-event-field="calendarLabel">Save this celebration</button><a class="samaa-directions calendar-link" data-ea-event-field="map" target="_blank" rel="noopener noreferrer" hidden><span data-ea-event-field="mapLabel">Directions</span></a></div></div></div><img class="evening-roller roll-top" src="assets/courtyard/roller.svg" width="42" height="600" alt="" aria-hidden="true"><img class="evening-roller roll-bottom" src="assets/courtyard/roller.svg" width="42" height="600" alt="" aria-hidden="true"></div><div class="petals" data-samaa-moonlit-art="event-walima-petals" aria-hidden="true"></div><p class="scene-whisper" data-ea-event-field="description">Candlelight, conversation, and hearts that feel at home.</p><p class="unfold-cue" data-samaa-moonlit-layer="event-walima-unfold">Scroll gently to unfold</p></div></section>
+
+<section class="date-scene" id="our-date" aria-labelledby="date-title"><img class="hanging ambient-lantern" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy"><img class="date-backdrop" src="assets/courtyard/jasmine-garden.webp" width="1024" height="1536" alt="" loading="lazy"><div class="date-veil"></div><div class="water-light" aria-hidden="true"></div><img class="branch date-branch" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt="" loading="lazy"><div class="date-heading"><p class="eyebrow">A little golden secret</p><h2 id="date-title"><span data-samaa-moonlit-layer="date-title">Our date,</span><br><em>written in the stars.</em></h2><p>Brush the gold and let<br>the celebration begin.</p></div><div class="date-jewel"><div class="date-face"><div class="date-words" id="date-words"><p class="eyebrow" data-samaa-bind="date.weekday">Friday</p><p class="day-number" data-samaa-bind="date.day">11</p><p class="month-name" data-samaa-bind="date.month">February</p><p class="year-number" data-samaa-bind="date.year">2028</p></div><canvas id="scratch" data-samaa-moonlit-art="date-foil" aria-label="Brush the gold to reveal the Nikah date"></canvas><div class="foil-hint" aria-hidden="true"><p><span data-samaa-moonlit-layer="foil-title">A date to</span><br><em>treasure</em></p><span>Touch or brush<br>the gold</span></div></div><img class="date-frame-art" src="assets/courtyard/date-medallion.webp" width="1254" height="1254" alt="A pearl and brass celestial frame with jasmine and rose blossoms" loading="lazy"></div><button class="date-alternative quiet-button" id="reveal-date">Reveal our date</button><p id="date-status" class="date-status" role="status">A beautiful beginning awaits.</p><div class="countdown" aria-label="Time until our Nikah"><div><strong id="days">—</strong><span>Days</span></div><div><strong id="hours">—</strong><span>Hours</span></div><div><strong id="minutes">—</strong><span>Minutes</span></div><div><strong id="seconds">—</strong><span>Seconds</span></div></div><button class="outline-button pale-button" data-calendar="all">Keep all three dates</button><div class="petals" data-samaa-moonlit-art="date-petals" aria-hidden="true"></div></section>
+
+<section class="memories-scene unfolding-section" id="memories" aria-labelledby="memories-title"><div class="scene-stage memories-stage"><img class="hanging ambient-lantern" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy"><p class="eyebrow">Little glimpses of our world</p><h2 id="memories-title"><span data-samaa-moonlit-layer="album-title">From jasmine</span><br><em>to candlelight.</em></h2><p class="section-caption">Three settings. A thousand memories to come.</p><div class="accordion-album" aria-label="Illustrated celebration album"><button class="album-leaf album-left" data-samaa-gallery-index="0" aria-label="Enlarge the Mehndi garden"><img data-samaa-gallery-image src="assets/courtyard/mehndi-garden.webp" width="1024" height="1536" alt="Mehndi garden illustration" loading="lazy"><span>The colour</span></button><button class="album-leaf album-middle" data-samaa-gallery-index="1" aria-label="Enlarge the Nikah pavilion"><img data-samaa-gallery-image src="assets/courtyard/nikah-garden.webp" width="1024" height="1536" alt="Nikah pavilion illustration" loading="lazy"><span>The promise</span></button><button class="album-leaf album-right" data-samaa-gallery-index="2" aria-label="Enlarge the Walima evening"><img data-samaa-gallery-image src="assets/courtyard/walima-garden.webp" width="1024" height="1536" alt="Walima garden illustration" loading="lazy"><span>The celebration</span></button></div><p class="album-instruction">Touch a page to step into the scene.</p><img class="branch memories-branch" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt="" loading="lazy"></div></section>
+
+<section class="venue-scene" id="venue" aria-labelledby="venue-title"><img class="hanging ambient-lantern" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy"><img class="venue-backdrop" src="assets/courtyard/nikah-garden.webp" width="1024" height="1536" alt="An imagined jasmine garden pavilion" loading="lazy"><div class="venue-heading"><p class="eyebrow">Where our paths will meet</p><h2 id="venue-title"><span data-samaa-moonlit-layer="venue-title">A garden</span><br><em>of togetherness.</em></h2><p class="venue-name" data-samaa-bind="venue.name">The Moon Pavilion</p><p class="samaa-venue-address" data-samaa-bind="venue.address" hidden></p><p data-samaa-bind="venue.city">Udaipur, Rajasthan</p><a class="outline-button" data-samaa-map href="https://www.google.com/maps/search/?api=1&query=Udaipur%2C%20Rajasthan" target="_blank" rel="noopener noreferrer">Open in Maps</a><p class="samaa-venue-note" data-samaa-bind="venue.note" hidden></p><div class="ea-guest-guide ea-guest-guide--embedded" id="guest-details" data-guide-theme="samaa-moonlit" aria-labelledby="guest-guide-title">
+    <div class="ea-guest-guide-visual" aria-hidden="true">
+      <figure class="ea-guest-guide-scene"><img src="assets/courtyard/jasmine-garden.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></figure>
+      <img class="ea-guest-guide-accent" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+    </div>
+    <h3 id="guest-guide-title">Guest guide</h3>
+    <div class="ea-guest-guide-cards">
+      <article class="ea-guest-card" data-ea-guest-card><h4 data-samaa-moonlit-layer="details-attire-title">Dress code</h4><p data-ea-guest-content data-samaa-bind="details.attire" hidden></p></article>
+      <article class="ea-guest-card" data-ea-guest-card><h4 data-samaa-moonlit-layer="details-arrival-title">Arrival</h4><p data-ea-guest-content data-samaa-bind="details.arrival">Arrive a little early, bring your warmest wishes and settle into the celebration.</p></article>
+      <article class="ea-guest-card" data-ea-guest-card><h4 data-samaa-moonlit-layer="details-venue-title">Venue</h4><p data-ea-guest-content data-ea-guest-venue hidden></p></article>
+    </div>
+  </div></div><img class="branch venue-branch" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt="" loading="lazy"></section>
+
+<section class="rsvp-scene" id="rsvp" aria-labelledby="rsvp-title"><img class="hanging ambient-lantern" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy"><div class="rsvp-heading"><p class="eyebrow">There is a place for you here</p><h2 id="rsvp-title" data-samaa-bind="rsvp.heading"><span data-samaa-head>Our joy is fuller</span><br data-samaa-break><em data-samaa-tail>with you.</em></h2><p data-samaa-bind="rsvp.subtext">Leave us a wish, a dua,<br>and a little word about joining us.</p><p class="samaa-rsvp-deadline" data-samaa-bind="rsvp.formattedDeadline" hidden></p></div><form id="rsvp-form"><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" placeholder="As your hosts know you" maxlength="100" required><div class="form-row"><div><label for="attendance">Will you join us?</label><select id="attendance" name="attendance"><option value="yes">With joy, yes</option><option value="no">Sending love from afar</option></select></div><div><label for="guest-count">Guests</label><input id="guest-count" name="guests" type="number" min="1" max="20" value="1" required></div></div><fieldset id="rsvp-choices"><legend>Our evenings</legend><label><input type="checkbox" name="event" value="mehndi" checked><span>Mehndi</span></label><label><input type="checkbox" name="event" value="nikah" checked><span>Nikah</span></label><label><input type="checkbox" name="event" value="walima" checked><span>Walima</span></label></fieldset><label for="wishes"><span data-samaa-moonlit-layer="rsvp-wish-label">A wish or a dua</span> <span>(optional)</span></label><textarea id="wishes" name="wishes" rows="3" placeholder="A few words from the heart…" maxlength="700"></textarea><button class="filled-button" type="submit">Send my reply</button><p class="form-status" id="rsvp-status" role="status"></p><p class="sample-note" data-samaa-reply-note>Your reply goes privately to the couple.</p></form><img class="branch rsvp-branch" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt="" loading="lazy"></section>
+
+<footer id="closing"><img class="hanging ambient-lantern" src="assets/courtyard/pearl-lantern.webp" width="1024" height="1536" alt="" loading="lazy"><img class="branch footer-flowers" src="assets/courtyard/jasmine-branch.webp" width="1024" height="1536" alt="" loading="lazy"><p class="eyebrow">Until we meet in the garden</p><p class="footer-names"><span data-samaa-bind="couple.bride">Zoya</span> <em data-samaa-name-join>&amp;</em> <span data-samaa-bind="couple.groom">Ayaan</span></p><p class="handwritten" data-samaa-bind="closing.line">With love, and a lifetime of duas.</p><div class="footer-actions"><button class="quiet-button" id="replay">Replay our beginning</button><button class="quiet-button" id="motion-toggle" aria-pressed="false">Use gentle motion</button></div><p class="template-credit" data-samaa-demo-only>Samaa Moonlit</p></footer>
+</main><div class="corner-controls" id="corner-controls" hidden><button class="corner-button music-button" id="music-toggle" data-demo-music aria-pressed="false" aria-label="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Zm13 0 5 6m0-6-5 6"/></svg><span>Music</span></button><button class="corner-button contents-button" id="contents-toggle" aria-label="Open invitation contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Contents</span></button></div><audio id="music" src="assets/moonlight.wav" preload="none" loop></audio><div id="toast" class="toast" role="status"></div>
+<dialog id="contents" class="contents-dialog" aria-labelledby="contents-title"><button class="dialog-close" data-close="contents" aria-label="Close contents">×</button><p class="eyebrow">Follow our celebration</p><h2 id="contents-title">The invitation</h2><nav aria-label="Invitation contents"><a href="#home">A garden of promises</a><a href="#invitation">With our families</a><a href="#celebrations">Our celebrations</a><a href="#mehndi">Mehndi in bloom</a><a href="#nikah">Our Nikah</a><a href="#walima">An evening of Walima</a><a href="#our-date">Our little golden secret</a><a href="#memories">The illustrated album</a><a href="#venue">Where we will meet</a><a href="#rsvp">Your place in our joy</a><a href="#closing">Until we meet</a></nav><p class="handwritten">Every chapter is lovelier with you.</p></dialog>
+<dialog id="gallery" class="gallery-dialog" aria-labelledby="gallery-caption"><button class="dialog-close" data-close="gallery" aria-label="Close illustrated album">×</button><img id="gallery-image" alt=""><p class="gallery-caption" id="gallery-caption">An evening in bloom</p><div class="gallery-controls"><button class="quiet-button" id="gallery-previous">Previous memory</button><span class="gallery-counter" id="gallery-counter">1 of 3</span><button class="quiet-button" id="gallery-next">Next memory</button></div></dialog>
+<noscript><style>html.samaa-moonlit-loading body{visibility:visible}#cover-ui,#invitation-app,.skip-link,.samaa-boot-label{display:none!important}</style><p class="samaa-noscript">Enable JavaScript to open this invitation.</p></noscript>
+
+</body>
+</html>

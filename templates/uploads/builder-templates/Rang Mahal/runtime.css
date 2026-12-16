@@ -1,0 +1,4 @@
+/* Layer inspection can reveal the outside of an already opened letter. */
+[data-rm-focus] { display: block !important; opacity: 1 !important; visibility: visible !important; transform: none !important; z-index: 30 !important; }
+[data-ea-section-hidden], [hidden] { display: none !important; }
+.invitation-world img[data-ea-custom-image] { max-width: 100%; }

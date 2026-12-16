@@ -1,0 +1,36 @@
+:root {
+  --serif: 'Cormorant Garamond', Gurmukhi, Georgia, serif;
+  --script: 'Great Vibes', 'Cormorant Garamond', Gurmukhi, cursive;
+  --sans: Manrope, Gurmukhi, Arial, sans-serif;
+}
+.sa-invocation { font-family: 'Sarson Gurmukhi', Gurmukhi, 'Nirmala UI', serif; }
+.sa-lines { white-space: pre-line; }
+.sa-letter, .sa-date-intro, .sa-calendar-hem, .sg-signature, .sg-title, .sg-address-mat, .sg-address-note, .sg-note, .sg-note > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sa-kin:has([data-household][hidden]) [data-household] { grid-column: 1 / -1; border: 0; }
+.sa-kin.sa-long h3 { font-size: max(1.4rem, calc(clamp(29px,6.8vw,43px) * var(--sa-name-scale))); }
+.sg-signature h2.sa-long { font-size: max(2rem, calc(clamp(44px,9vw,88px) * var(--sa-name-scale))); }
+#sa-names h1.sa-long {
+  --name-floor: clamp(1rem, calc(4.5rem * var(--sa-name-scale)), 1.35rem);
+  font-size: max(var(--name-floor), calc(clamp(41px,min(15vw,9.8svh),102px) * var(--sa-name-scale)));
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* Keep long opening copy clear of the navigation on short screens. */
+#sa-names [data-blessing], .sa-date [data-city] {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.sa-date :is(time,[data-separator]) { flex: none; }
+.sa-date [data-city] { min-width: 0; }
+.sg-samples i:nth-child(1) { background-color: var(--swatch,#edad91); }
+.sg-samples i:nth-child(2) { background-color: var(--swatch,#2e6760); }
+.sg-samples i:nth-child(3) { background-color: var(--swatch,#b8792c); }
+.sg-kerchief b { background-color: var(--swatch,#e1cba6); }
+.sg-address[hidden] + .sg-address { margin-top: 20px; padding-top: 0; border: 0; }

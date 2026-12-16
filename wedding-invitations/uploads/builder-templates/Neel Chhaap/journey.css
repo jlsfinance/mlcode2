@@ -1,0 +1,56 @@
+/* Adjacent chapters share the same colour at the join. The alpha mask picks
+   up individual threads along the dyed edge without covering a reading area. */
+#invitation {
+  background: linear-gradient(#f1e7d4, #ece2ca 18%, #e7dbbf 80%, #f4e8cf);
+}
+#our-day {
+  background: linear-gradient(#f4e8cf, transparent 100px),
+    radial-gradient(ellipse at 47% 43%, #fff4db, #f4e8cf 70%, #eddfc4);
+  --next-fabric: #1b304e;
+}
+#celebrations { background: #1b304e; --next-fabric: #eee5d2; }
+#celebrations::before { mask-image: linear-gradient(transparent, black 76px); }
+#moments { --next-fabric: #f7f0e2; }
+#moments::before { content: none; }
+#guest-guide { --next-fabric: #1b304e; }
+#reply {
+  --next-fabric: #eee4d0;
+  background: linear-gradient(#1b304e, transparent 90px),
+    radial-gradient(ellipse at 10% 38%, #2d5066, transparent 58%), #192f49;
+}
+:is(#our-day, #celebrations, #moments, #guest-guide, #reply)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  z-index: -1;
+  height: clamp(46px, 6.6vw, 81px);
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--next-fabric) 95%);
+}
+@supports (mask-image: url("assets/dye-edge.png")) {
+  :is(#our-day, #celebrations, #moments, #guest-guide, #reply)::after {
+    background: var(--next-fabric);
+    mask: url("assets/dye-edge.png") var(--edge-start, 50%) bottom / clamp(460px, 75vw, 800px) 100% repeat-x;
+  }
+}
+#celebrations { --edge-start: 19%; }
+#guest-guide { --edge-start: 85%; }
+[data-chapter-heading] > h2 {
+  opacity: var(--heading-ink, 1);
+  translate: 0 var(--heading-shift, 0);
+}
+.press-heading h1 span, .neel-dedication h2 span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42em;
+  margin-top: .52em;
+}
+.press-heading h1 em, .neel-dedication h2 em { margin-left: 0; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-chapter-heading] > h2 { opacity: 1; translate: none; }
+}

@@ -1,0 +1,161 @@
+#reply{
+  --reply-rule:#bd864870;
+  --reply-label:400 clamp(20px,5.8cqw,28px)/1.2 Caslon,Tiro,Georgia,serif;
+  --reply-small:500 clamp(13px,3.4cqw,17px)/1.45 system-ui,sans-serif;
+  position:relative;padding:11cqw 5cqw 13cqw;
+  background:linear-gradient(var(--incoming,#d9edf9),#f7f6e8 54%,#fff7e8);
+  color:var(--navy);text-align:center;overflow-wrap:anywhere;
+}
+.reply-heading{position:relative;margin-bottom:7cqw;text-wrap:balance}
+.reply-heading > *{white-space:pre-line}
+#reply-title{margin:0;font:400 clamp(32px,10.5cqw,68px)/1.18 Caslon,Tiro,Georgia,serif;letter-spacing:-.02em}
+#reply-title em{color:var(--berry);font:400 1.13em/1.12 Pinyon,Tiro,cursive;letter-spacing:0}
+@media(prefers-reduced-motion:no-preference){
+  #reply-title,#reply-title em{transition:opacity 1.2s,filter 1.3s}
+  #reply-title em{transition-delay:.27s}
+  html:not([data-aa-inline]) #reply-title:not(.written),
+  html:not([data-aa-inline]) #reply-title:not(.written) em{opacity:0;filter:blur(5px)}
+}
+#reply [data-reply-subtext]{font:italic clamp(19px,5.3cqw,26px)/1.3 Garamond,Tiro,Georgia,serif;margin:2.5cqw 1cqw 0}
+#reply [data-deadline]{font:500 clamp(13px,3.45cqw,17px)/1.4 Cinzel,Tiro,serif;letter-spacing:.035em;margin-top:3cqw;color:var(--brass)}
+
+/* The air-mail stripes sit on the cut edge, outside the gilded scallops. */
+.reply-folio{
+  --reply-open:var(--p,1);
+  position:relative;isolation:isolate;padding:1.75cqw;
+  background:repeating-linear-gradient(130deg,#e68178 0 2.5cqw,#fff7e5 2.5cqw 5cqw,#74aac9 5cqw 7.5cqw,#fff7e5 7.5cqw 10cqw);
+  box-shadow:0 1px #cba679,0 3px #fff6dc,0 4px #ccac80,0 1cqw 1.6cqw #8b622e28,0 4cqw 9cqw #78431528;
+}
+.reply-folio:focus-within{--reply-open:1}
+.reply-page{
+  /* The two free margins also clear the floating music and guide controls. */
+  position:relative;padding:4cqw max(7cqw,56px - 6.75cqw) 7cqw;
+  background:
+    repeating-linear-gradient(3deg,#bd8d5608 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(94deg,#af793907 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at 47% 37%,#fffef8 12%,#fff9e9 79%,#f9e8cc);
+  box-shadow:0 0 0 1px #af74478a;
+}
+.reply-page::before,.reply-page::after{
+  content:"";position:absolute;inset:1.2cqw;pointer-events:none;
+  --lace:transparent calc(50% - .7px),#c99a5c 50%,transparent calc(50% + .65px);
+  background:radial-gradient(ellipse 50% 95% at top,var(--lace)) top / 4cqw 2.6cqw repeat-x,
+             radial-gradient(ellipse 50% 95% at bottom,var(--lace)) bottom / 4cqw 2.6cqw repeat-x;
+  border-inline:1px solid #b07a393b;
+}
+.reply-page::after{inset:2.95cqw;border:1px solid #c59251aa;background:none}
+
+/* A folded dove brings a note. The palace stamp lands and takes its ink.
+   The fields stay in registration throughout the reveal and its reversal. */
+.reply-frontispiece{position:relative;margin:0 -4cqw 4cqw}
+.reply-mail{display:block;width:100%;overflow:visible;pointer-events:none}
+.reply-bird{
+  --flight:clamp(0,var(--reply-open)*1.6,1);
+  transform-origin:116px 42px;
+  transform:translate(calc(-76px + 76px*var(--flight)),calc(31px - 31px*var(--flight))) rotate(calc(24deg*var(--flight) - 24deg));
+  opacity:clamp(0,var(--reply-open)*8,1);
+}
+.reply-wings{transform-origin:138px 43px;filter:drop-shadow(1px 3px 1.4px #64452236)}
+.reply-folio[data-inview] .reply-wings{animation:reply-glide 3.9s ease-in-out alternate infinite}
+@keyframes reply-glide{to{transform:translateY(5px) rotate(4deg)}}
+.reply-trail{clip-path:inset(-40% clamp(0%,100% - var(--reply-open)*160%,100%) -40% -10%)}
+.reply-stamp{
+  --press:clamp(0,var(--reply-open)*2.8 - 1.02,1);
+  transform-origin:252px 44px;opacity:var(--press);
+  transform:translateY(calc(-23px + 23px*var(--press))) rotate(calc(19deg - 19deg*var(--press))) scale(calc(1.25 - .25*var(--press)));
+  filter:drop-shadow(1px 2px 1.3px #6445226e);
+}
+.reply-postmark{
+  --ink:clamp(0,var(--reply-open)*6 - 4.2,1);
+  transform-origin:217px 51px;transform:rotate(-12deg) scale(calc(1.45 - .45*var(--ink)));
+  opacity:calc(.89*var(--ink));mix-blend-mode:multiply;
+}
+#reply [data-reply-greeting]{
+  color:var(--berry);text-wrap:balance;margin:2cqw 2cqw 0;
+  font:400 clamp(27px,8.1cqw,46px)/1.23 Pinyon,Tiro,cursive;
+  clip-path:inset(-15% clamp(-5%,165% - var(--reply-open)*175%,100%) -15% -5%);
+}
+
+#reply-form{text-align:left}
+#reply-form fieldset{padding:0;margin:0;border:0;min-width:0}
+#reply-form legend,#reply-form label[for]{font:var(--reply-label);display:block;padding:0;max-width:100%;-webkit-text-stroke:.2px}
+#reply-form small{font:italic clamp(16px,4.55cqw,22px)/1.22 Garamond,Tiro,Georgia,serif;color:var(--brass);-webkit-text-stroke:0}
+#reply-form :is(input,textarea){
+  min-width:0;margin:0;border:0;border-radius:0;background:transparent;color:var(--navy);
+  accent-color:var(--berry);font:400 clamp(17px,4.65cqw,22px)/1.65 Georgia,Tiro,serif;
+  padding:0;-webkit-user-select:text;user-select:text;
+}
+#reply-name,#reply-message{display:block;width:100%;appearance:none}
+#reply-form #reply-name{height:42px;box-shadow:0 1px var(--reply-rule);margin-bottom:4.5cqw}
+#reply-form #reply-message{
+  resize:vertical;margin-top:1cqw;
+  background:repeating-linear-gradient(transparent 0 calc(1.65em - 1px),var(--reply-rule) calc(1.65em - 1px) 1.65em);
+}
+.reply-choices,.reply-total,.reply-count{display:flex;align-items:center;justify-content:space-between}
+.reply-choices,.reply-total{gap:2cqw}
+#reply-form :is(.reply-choices,.reply-events) label{
+  display:flex;align-items:center;gap:1.7cqw;min-height:44px;cursor:pointer;
+  font:400 clamp(15px,4.15cqw,21px)/1.28 Georgia,Tiro,serif;
+}
+#reply-form :is(input[type="radio"],input[type="checkbox"]){width:17px;height:17px;flex:none;cursor:pointer}
+@media(forced-colors:none){
+  #reply-form :is(input[type="radio"],input[type="checkbox"]){
+    appearance:none;border:1px solid #95612b;background:#fffef5;box-shadow:inset 0 1px 3px #77421420;
+    display:grid;place-content:center;
+  }
+  #reply-form input[type="radio"]{border-radius:50%}
+  #reply-form input[type="radio"]:checked::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--berry)}
+  #reply-form input[type="checkbox"]:checked::after{content:"";width:6px;height:12px;border:solid var(--berry);border-width:0 2px 2px 0;transform:translate(1px,-3px) rotate(37deg)}
+}
+.reply-total small{display:block}
+.reply-count button{width:clamp(36px,10.5cqw,48px);height:44px;color:var(--berry);font:400 24px/1 Georgia,serif}
+.reply-count button[disabled]{opacity:.35;cursor:default}
+#reply-form #reply-count{width:2em;height:36px;text-align:center;box-shadow:0 1px var(--reply-rule);appearance:textfield}
+#reply-count::-webkit-inner-spin-button,#reply-count::-webkit-outer-spin-button{-webkit-appearance:none}
+.reply-attend{margin:1.6cqw 0 4cqw}
+#reply-form .reply-events{margin-top:4cqw}
+.reply-tickets{display:flex;flex-wrap:wrap;gap:1.8cqw;margin-top:2.6cqw}
+#reply-form .reply-tickets label{
+  flex:1 1 max-content;min-width:calc(50% - .9cqw);max-width:100%;
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:.8cqw 1.5cqw;
+  padding:2.1cqw 1.7cqw;border:1px dashed #b98b59;color:var(--navy);background:#fffdf580;
+  transition:background-color .25s,border-color .25s;
+}
+#reply-form .reply-tickets label:has(:checked){
+  background:#ffebe1;border-color:#b45c56;color:#842740;
+}
+.reply-tickets time{
+  grid-column:2;font:500 clamp(12px,3.3cqw,16px)/1.28 Cinzel,Tiro,serif;color:var(--brass);
+}
+#reply-form label[for="reply-message"]{margin-top:3.5cqw}
+#reply-form button[type="submit"]{
+  min-height:50px;padding:.7em .6em;margin:4.8cqw auto 0;width:100%;
+  background:linear-gradient(115deg,#922445,#b5355a 52%,#9f284a);
+  color:#fff8e9;letter-spacing:.05em;font:500 clamp(15px,4cqw,21px)/1.3 Cinzel,Tiro,serif;
+  box-shadow:inset 0 0 0 3px #972b48,inset 0 0 0 4px #f5ca90,0 2px 3px #43200640;
+}
+#reply-form button[type="submit"]::before{
+  content:"";display:inline-block;width:1em;height:.67em;vertical-align:-.02em;margin-right:.62em;border:1px solid #ffe5bc;
+  background:linear-gradient(39deg,transparent 48%,#ffe5bc 50% 57%,transparent 59%) top left / 51% 66% no-repeat,
+             linear-gradient(-39deg,transparent 48%,#ffe5bc 50% 57%,transparent 59%) top right / 51% 66% no-repeat;
+}
+#reply-form button[type="submit"]:active{filter:brightness(.9)}
+#reply-form[aria-busy] button[type="submit"]{cursor:wait;opacity:.8}
+.reply-folio :is(input,textarea,button):focus-visible{outline:2px solid #146483;outline-offset:2px}
+.reply-text{white-space:pre-wrap;user-select:text;-webkit-user-select:text;padding:3cqw 0;font:400 clamp(16px,4.3cqw,21px)/1.5 Georgia,Tiro,serif;border-block:1px solid var(--reply-rule)}
+#reply .reply-instructions{font:var(--reply-small);text-align:center;margin:3cqw auto 0;text-wrap:balance}
+#reply-edit{min-height:44px;text-decoration:underline;text-underline-offset:4px;font:var(--reply-small);color:var(--berry)}
+@container (max-width:350px){
+  .reply-choices{gap:1cqw}
+  #reply-form :is(.reply-choices,.reply-tickets) label{gap:1.15cqw;font-size:14px}
+}
+@container (max-width:319px){
+  .reply-choices{display:block}
+  .reply-total{flex-wrap:wrap}
+  #reply-form .reply-tickets label{min-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .reply-folio{--reply-open:1}
+  .reply-folio[data-inview] .reply-wings{animation:none}
+  #reply-form .reply-tickets label{transition:none}
+}

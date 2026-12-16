@@ -1,0 +1,47 @@
+:is(#opening, #beginning, #invitation, #our-day) [hidden] { display: none !important; }
+.nc-lines { white-space: pre-line; }
+.nc-family-ink, .nc-date-result, .nc-guest-grid, .nc-colophon { overflow-wrap: anywhere; }
+.nc-spouses > div, .nc-fabric-note, .nc-register, .nc-places { min-width: 0; }
+.nc-spouses > div:has(+ [hidden]), .nc-spouses > [hidden] + div { grid-column: 1 / -1; }
+.nc-spouses.nc-long strong {
+  block-size: auto;
+  min-block-size: 1.32em;
+  font-size: max(1.2rem, calc(clamp(2rem, 6.9vw, 3.55rem) * var(--name-scale)));
+}
+.nc-spouses.nc-long strong i { max-width: 100%; line-height: 1.12; }
+.nc-colophon h2.nc-long { font-size: max(2rem, calc(clamp(3.4rem, 8vw, 7rem) * var(--name-scale))); }
+
+/* Keep the fixed cover legible and leave the printing block unobstructed. */
+.press-dateline, .neel-dateline, #neel-names { max-width: 100%; }
+:is(.press-dateline, .neel-dateline) :is(time, i) { flex: none; }
+:is(.press-dateline, .neel-dateline) [data-city] {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:is(#press-title, #neel-names).nc-long :is([data-bride], [data-groom]) {
+  display: inline-block;
+  vertical-align: bottom;
+  padding: .26em .07em;
+  margin-block: -.26em;
+  max-width: 90%; white-space: normal; overflow-wrap: anywhere;
+}
+#press-title.nc-long { font-size: max(1.2rem, calc(clamp(2.9rem, min(13.8vw, 8.6svh), 5.45rem) * var(--name-scale))); }
+#neel-names.nc-long { font-size: max(1.5rem, calc(clamp(4.8rem, min(10vw, 14svh), 11rem) * var(--name-scale))); }
+@media (max-aspect-ratio: 1/1) {
+  #neel-names.nc-long { font-size: max(1.5rem, calc(clamp(3.4rem, min(16vw, 8.1svh), 7.25rem) * var(--name-scale))); }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #press-title.nc-long { font-size: max(1.15rem, calc(clamp(2rem, 10svh, 3.1rem) * var(--name-scale))); }
+  #neel-names.nc-long { font-size: max(1.35rem, calc(clamp(2.7rem, 12svh, 4.2rem) * var(--name-scale))); }
+}
+
+.nc-route [data-location-address], .nc-places [data-venue-note] {
+  display: block;
+  margin-top: .45rem;
+  font: 400 .93rem/1.55 var(--sans, sans-serif);
+  color: #475362;
+}
+.nc-map-link { max-width: 100%; }
+.nc-map-link:has(~ .nc-map-link:not([hidden])) { margin-right: 1rem; }

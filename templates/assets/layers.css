@@ -1,0 +1,66 @@
+/* Keep the embroidery on the surface that moves. The editor can swap
+   each image independently while the original stitch and shade stay put. */
+.sa-letter::after, .sa-date-composition::before { content: none; }
+.sa-letter-corner {
+  position: absolute; right: 9px; top: 9px;
+  width: clamp(29px,7vw,42px); height: clamp(36px,9vw,55px);
+  object-fit: contain; transform: rotate(165deg); opacity: .69; pointer-events: none;
+}
+.sa-date-flower {
+  position: absolute; z-index: -1; left: 0; bottom: 0;
+  width: clamp(80px,18vw,245px); height: 42%; opacity: .20;
+  object-fit: contain; object-position: left bottom; pointer-events: none;
+}
+
+/* The two folds show opposite halves of one continuous cloth. */
+.sa-motion .sa-rumal-wing, .sa-rumal-wing {
+  overflow: hidden; background-image: none; isolation: isolate;
+}
+.sa-rumal-wing img {
+  position: absolute; top: 0; width: 200%; max-width: none; height: 100%; z-index: -2;
+  object-fit: fill; pointer-events: none;
+}
+.sa-rumal-wing img[data-ea-custom-image] { object-fit: cover; }
+.sa-rumal-left img { left: 0; }
+.sa-rumal-right img { right: 0; }
+.sa-rumal-wing::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(var(--sa-edge-dir),#0b28254a,transparent 35%,#ffca7242 87%,#392e229e);
+}
+html[data-sa-inline] .sa-rumal:not([data-inspecting-cover]) .sa-rumal-wing { display: none; }
+html[data-sa-inline] .sa-rumal[data-inspecting-cover] .sa-rumal-wing {
+  display: block; position: absolute; inset-block: 0; width: 50.15%;
+  color: #f7cf78; opacity: 1; transform: none;
+}
+html[data-sa-inline] .sa-rumal-left { left: 0; --sa-edge-dir: 90deg; }
+html[data-sa-inline] .sa-rumal-right { right: 0; --sa-edge-dir: 270deg; }
+html[data-sa-inline] .sa-rumal-wing::before { inset: 5px; border-inline: 0; }
+
+.sg-address-mat, .sg-reply-hem div, .sg-farewell {
+  isolation: isolate; background-image: none;
+}
+.sg-address-cloth, .sg-reply-pattern, .sg-farewell-cloth {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -2; object-fit: cover; pointer-events: none;
+}
+.sg-address-cloth { object-position: 50% 54%; }
+.sg-reply-pattern { object-position: center 86%; }
+.sg-farewell-cloth { object-position: center top; }
+.sg-reply-hem div { position: relative; }
+.sg-address-mat::before, .sg-reply-hem div::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+}
+.sg-address-mat::before { background: linear-gradient(125deg,#b9914e2b,#36231b50); }
+.sg-reply-hem div::before { background: linear-gradient(180deg,#250b162e,transparent 23%,#d4ad4c1a 78%,#26111744); }
+.sg-farewell::before { pointer-events: none; }
+
+/* Opening selection also has intro=1, unlike inline chapter inspection.
+   The canvases remain visible. The transparent source images beneath them
+   supply the correct hit areas for the builder's image picker. */
+html[data-sa-builder] #sa-stage[data-state="wrapped"][data-ready] .sa-wrapping,
+html[data-sa-builder] #sa-pull[data-silk] img {
+  visibility: visible; opacity: 0;
+}
+html[data-sa-builder] #sa-stage[data-state="wrapped"] #sa-portrait {
+  pointer-events: none !important;
+}

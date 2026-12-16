@@ -1,0 +1,45 @@
+@font-face{font-family:Gurmukhi;src:url('assets/gurmukhi.woff2') format('woff2');font-display:swap}
+:root{--ink:#162d50;--paper:#f8f1df;--rose:#963e47;--brass:#a27f45;--serif:'Cormorant Garamond',Georgia,serif;--script:'Great Vibes',cursive;--sans:Manrope,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+img{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{cursor:pointer;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid #aa624c;outline-offset:4px}
+main:focus,section[tabindex="-1"]:focus,footer[tabindex="-1"]:focus{outline:none}
+body:has(#nc-guide[open],#print-lightbox[open]){overflow:hidden}
+.nc-skip{position:fixed;z-index:10;top:-6rem;left:12px;padding:10px 16px;background:var(--paper)}
+.nc-skip:focus{top:8px}
+.nc-tools{position:fixed;inset:auto max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));z-index:20;display:flex;align-items:end;justify-content:space-between;pointer-events:none}
+html:not([data-entry=arrived]) .nc-tools{visibility:hidden}
+.nc-tools button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-width:45px;min-height:45px;padding:0 14px;border-radius:30px;border:1px solid #233c535e;background:#fcf5e5ef;color:#233953;box-shadow:0 2px 10px #14263d24;font:.8rem/1 var(--sans);pointer-events:auto}
+.nc-tools svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#nc-guide{width:min(90vw,390px);max-height:85svh;padding:35px 25px 23px;border:1px solid #91764c;border-radius:2px;background:#faf2df;color:var(--ink);box-shadow:0 12px 65px #101a2b5e}
+#nc-guide::backdrop{background:#0d213ab8}
+#nc-guide h2{font:500 2.65rem/1.1 var(--serif);margin-bottom:19px}
+#nc-guide nav{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;border-block:1px solid #baab8a;margin:15px 0}
+#nc-guide nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font:500 1.16rem/1.1 var(--serif)}
+#nc-guide nav a:focus-visible,#nc-guide nav a:hover{text-decoration:underline}
+#nc-guide label{display:flex;align-items:center;gap:.6em;min-height:44px;font-size:.87rem}
+#nc-guide input{accent-color:var(--ink);width:17px;height:17px}
+#nc-guide .close-guide{position:absolute;right:8px;top:6px;width:44px;height:44px;background:transparent;border:0;font:1.8rem var(--serif)}
+#nc-guide .replay-print{min-height:44px;border:0;border-bottom:1px solid #a48257;background:transparent;padding:6px 0;font:italic 1.18rem var(--serif)}
+@media(max-width:600px){.nc-tools button{width:45px;padding:0}.nc-tools button span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body.gentle *,body.gentle *::before,body.gentle *::after,body.paused-by-user *,body.paused-by-user *::before,body.paused-by-user *::after{animation-duration:0s!important;transition-duration:0s!important;transition-delay:0s!important}
+body.motion-paused *,body.motion-paused *::before,body.motion-paused *::after{animation-play-state:paused!important}
+.nc-almanac-swallow{position:absolute;top:clamp(10px,2.5vw,38px);right:clamp(6px,4.8vw,78px);width:clamp(57px,10vw,144px);height:auto;opacity:.6;pointer-events:none;transform-origin:70% 50%;animation:swallow-glide 7.4s ease-in-out infinite alternate paused}
+@keyframes swallow-glide{from{transform:translate(2px,-2px) rotate(-3deg)}to{transform:translate(-10px,5px) rotate(2deg)}}
+.nc-almanac:has([data-visible]) .nc-almanac-swallow{animation-play-state:running}
+.nc-petals{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;visibility:hidden}
+html[data-entry=arrived] .nc-petals{visibility:visible}
+.nc-petals i{position:absolute;top:-22px;left:var(--x);width:6px;height:11px;background:#ae786c;border-radius:80% 12% 82% 10%;opacity:.43;animation:nc-petal 20s var(--delay) linear infinite paused}
+.nc-petals i:nth-child(1){--x:3%;--delay:-2s}.nc-petals i:nth-child(2){--x:94%;--delay:-8s}.nc-petals i:nth-child(3){--x:6%;--delay:-16s}.nc-petals i:nth-child(4){--x:97%;--delay:-13s}.nc-petals i:nth-child(5){--x:2%;--delay:-11s}.nc-petals i:nth-child(6){--x:92%;--delay:-4s}
+.nc-petals i:nth-child(even){width:4px;height:8px;background:#cba773}
+html[data-entry=arrived] body:not(.motion-paused):not(.gentle) .nc-petals i{animation-play-state:running}
+@keyframes nc-petal{0%{transform:translate(0,0) rotate(-30deg)}35%{transform:translate(11px,36svh) rotate(65deg)}68%{transform:translate(-6px,70svh) rotate(146deg)}100%{transform:translate(7px,calc(100svh + 30px)) rotate(219deg)}}
+body.gentle .nc-petals{display:none}
+@media(prefers-reduced-motion:reduce){.nc-petals{display:none}.nc-almanac-swallow{animation:none}}

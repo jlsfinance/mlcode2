@@ -1,0 +1,170 @@
+html.noor-garden-loading body { visibility: hidden; }
+[hidden] { display: none !important; }
+.cover:not([hidden], .is-opening) ~ #main { display: none; }
+
+.noor-load-error {
+  width: min(680px, calc(100% - 48px));
+  margin: 12vh auto 0;
+  text-align: center;
+}
+
+[data-bride], [data-groom], [data-monogram], [data-noor-bind], [data-noor-head], [data-noor-tail],
+[data-ea-event-field], .album-shell .gallery-item span, .venue-copy > p, #galleryCaption {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.event-body > *, .hero-copy h1 > span, .invitation-paper h2 > span { max-inline-size: 100%; }
+.cover .cover-heading .cover-names, .hero-copy h1, .invitation-paper h2 { flex-wrap: wrap; }
+.hero-copy h1 > span { white-space: pre-line; text-wrap: balance; }
+.cover.noor-compact-copy .cover-heading .cover-names {
+  gap: 4px 10px;
+  font-size: clamp(15px, min(4.7vw, 5.3svh), 34px);
+  line-height: 1.12;
+}
+.cover.noor-compact-copy .cover-caption > p { overflow-wrap: anywhere; }
+.cover.noor-compact-copy .cover-caption > p:last-child {
+  margin-top: 4px;
+  font-size: clamp(13px, 2.5svh, 20px);
+  line-height: 1.2;
+}
+
+/* Keep the stage for the cinematic entry. Read oversized wording in normal page flow. */
+#journey.noor-hero-only, #journey.noor-natural-flow { height: auto; }
+#journey.noor-hero-only .journey-stage { --p: 0; }
+#journey.noor-natural-flow .journey-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 100svh;
+  height: auto;
+  padding: clamp(30px, 10svh, 100px) 18px 45px;
+}
+#journey.noor-natural-flow .palace-backdrop,
+#journey.noor-natural-flow .scene-shade { inset: 0 0 auto; height: 100svh; }
+#journey.noor-natural-flow .hero-copy {
+  position: relative;
+  inset: auto;
+  width: min(100%, 850px);
+  padding: 8px 12px;
+  transform: none;
+  opacity: var(--intro, 1);
+}
+#journey.noor-natural-flow .hero-copy h1 { font-size: clamp(30px, 7vw, 72px); gap: 5px 12px; }
+#journey.noor-natural-flow .invitation-wrap {
+  position: relative;
+  inset: auto;
+  width: min(460px, 100%);
+  margin-top: clamp(24px, 23svh, 225px);
+  transform: none;
+  opacity: var(--intro, 1);
+  pointer-events: auto;
+  order: 2;
+}
+#journey.noor-natural-flow .paper-flaps { display: none; }
+#journey.noor-natural-flow .scroll-cue {
+  position: relative;
+  inset: auto;
+  transform: none;
+  opacity: var(--intro, 1);
+  order: 1;
+  margin-top: 16px;
+}
+#journey.noor-natural-flow .invitation-paper { overflow: visible; }
+#journey.noor-natural-flow .invitation-paper > * { opacity: 1; }
+#journey.noor-natural-flow .invitation-paper h2 { font-size: clamp(29px, 6.5vw, 59px); }
+#journey.noor-natural-flow .journey-note { position: relative; inset: auto; margin: 18px 0 0; opacity: 1; order: 3; }
+
+.event-card .event-description:not([hidden]) {
+  display: block;
+  margin: 0 auto 8px;
+  font-size: clamp(12px, 2vw, 15px);
+  line-height: 1.5;
+}
+.event-body .noor-event-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 12px; }
+.event-body .noor-event-actions > * { max-width: 100%; overflow-wrap: anywhere; }
+
+/* In the stacked scenes each scroll can grow with its own wording. */
+.js body.events-static .event-grid .event-card.reveal {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: max(680px, 100svh);
+  height: auto;
+  padding: clamp(205px, 38svh, 420px) 18px 96px;
+}
+.js body.events-static.noor-long-events .event-grid .event-card.reveal:nth-child(n) {
+  display: flex !important;
+  height: auto !important;
+}
+.js body.events-static .event-card .ceremony-scroll {
+  position: relative;
+  inset: auto;
+  flex: 0 1 420px;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  height: auto;
+  transform: translateY(calc((1 - var(--unroll, 0)) * -10px));
+}
+.js body.events-static .event-card .scroll-paper { position: relative; inset: auto; }
+.js body.events-static .event-card .event-body {
+  position: relative;
+  inset: auto;
+  min-height: 265px;
+}
+.js body.events-static.noor-long-events .event-card .event-image {
+  inset: 0 0 auto;
+  height: min(94svh, 940px);
+  mask-image: linear-gradient(#000 76%, transparent 100%);
+}
+
+#venue.noor-details-only {
+  display: block;
+  padding-block: clamp(50px, 8vw, 110px);
+}
+#venue.noor-details-only .venue-art,
+#venue.noor-details-only .venue-copy > :not(#guest-details) { display: none; }
+#venue.noor-details-only .venue-copy { max-width: 680px; margin: 0 auto; }
+/* Gentle motion sets a duration on every property. Keep decorative fades,
+   but apply a saved crop immediately, before revealing the artwork. */
+.gentle-motion img { transition-property: opacity, transform, filter !important; }
+#families.noor-family-only .blessing-inner > :not(.family-pair) { display: none; }
+/* Keep the crest at its own width. Fitting one family must not change the
+   other family's line length. On narrow screens give larger type a full row. */
+.family-pair > [data-noor-family] { min-width: 0; flex: 1 1 0; overflow-wrap: anywhere; }
+.family-pair > .family-crest { flex: none; }
+.family-crest [data-monogram] { white-space: nowrap; }
+@media (max-width: 480px) {
+  .family-pair:has([data-noor-family] b[data-ea-custom-style]) { flex-direction: column; }
+  .family-pair:has([data-noor-family] b[data-ea-custom-style]) > [data-noor-family] {
+    width: 100%;
+    flex: none;
+  }
+}
+#guest-details [data-ea-guest-note] > p { white-space: pre-line; }
+#date { overflow-anchor: none; }
+.countdown-section.date-is-revealed .date-details { max-height: none; overflow: visible; }
+.date-reveal.is-scratched .date-reveal-button > * { opacity: 0; pointer-events: none; }
+.gentle-motion .date-reveal canvas, .gentle-motion .date-reveal button { transition: none !important; }
+@media (max-width: 350px) {
+  .countdown-section .date-weekday { font-size: 8px; margin-bottom: 5px; }
+  .date-reveal .date-day { font-size: clamp(38px, 17vw, 57px); }
+  .date-reveal .date-month { font-size: clamp(14px, 5.5vw, 18px); margin-top: 5px; }
+  .date-reveal .date-year { font-size: clamp(13px, 4.8vw, 16px); }
+  .date-reveal-button { gap: 8px; padding: 18px; }
+  .date-reveal-button span { font-size: clamp(21px, 7vw, 27px); }
+}
+.portrait-tail { background: linear-gradient(transparent, var(--noor-next-background, transparent)); }
+.rsvp-section > .portrait-tail { background: linear-gradient(transparent, var(--noor-next-background, #07352c)); }
+
+#rsvp-choices { margin: 12px 0 0; min-width: 0; }
+#rsvp-choices-list { display: grid; gap: 8px; }
+#rsvp-choices-list label { display: flex; align-items: flex-start; gap: 8px; margin: 0; min-width: 0; }
+#rsvp-choices-list input { width: 17px; height: 17px; min-height: 0; flex: none; margin-top: 2px; padding: 0; accent-color: #37624e; }
+#rsvp-choices-list span { min-width: 0; overflow-wrap: anywhere; }
+#galleryDialog, #menuDialog { scrollbar-width: none; }
+#galleryDialog::-webkit-scrollbar, #menuDialog::-webkit-scrollbar { display: none; }

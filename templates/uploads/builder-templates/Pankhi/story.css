@@ -1,0 +1,53 @@
+/* The first hem passes over the garden while the portrait is still in view. */
+.prf-date { --pf-date-exit:#ac755f; }
+#date::after { content:""; position:absolute; left:0; right:0; bottom:0; height:clamp(33px,5svh,70px); pointer-events:none; background:linear-gradient(transparent,#75514c 60%,#512e39); }
+.pf-approach { --pf-pin:clamp(94px,34svh,290px); position:relative; }
+html[data-pose="portrait"] .pf-approach::after { content:"";height:var(--pf-pin);display:block; }
+html[data-pose="portrait"] .pk-stage { position:sticky;top:0; }
+#pf-story { position:relative; z-index:2; }
+html[data-pose="portrait"] #pf-story { margin-top:calc(-1 * clamp(94px,34svh,290px)); }
+html[data-pose]:not([data-pose="portrait"]) #pf-story { display:none; }
+.pf-selvage { position:relative; height:42px; overflow:hidden; pointer-events:none; background:transparent; margin-bottom:-1px; }
+.pf-selvage svg { position:absolute; inset:0; width:100%;height:100%; filter:drop-shadow(0 -2px 2px #52372030); }
+html:not([data-pose]) .pf-selvage {background:#684a33;}
+.pf-enter { position:absolute; pointer-events:auto; bottom:max(5px,env(safe-area-inset-bottom)); left:50%; display:flex; align-items:center; justify-content:center; gap:.6em; min-height:44px; padding:0 .45em; color:#fff5de; text-decoration:none; font:italic 500 1.15rem/1.25 var(--serif); text-shadow:0 1px 6px #341d13,0 1px 3px #2b190f; transform:translateX(-50%); white-space:nowrap; }
+.pf-enter i { width:7px;height:7px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin-top:-4px; }
+.pf-enter:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
+html[data-pose]:not([data-pose="portrait"]) .pf-enter,
+html[data-pf-past] .pf-enter,html[data-pf-past] #pk-replay {visibility:hidden; }
+.pf-tools { position:fixed;z-index:9;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;pointer-events:none; }
+.pf-tools[hidden],.pf-tools > [hidden],html:not([data-pf-past]) #pf-menu { display:none; }
+html:not([data-pf-past]) .pf-tools {right:auto;}
+.pf-tool {width:44px;height:44px;border:1px solid #ad915b8c;border-radius:50%;background:#fbf2def5;color:#613c42;box-shadow:0 2px 7px #3627221f,inset 0 0 0 3px #f9f0db;display:grid;place-items:center;padding:11px;pointer-events:auto;}
+.pf-tool svg {width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.pf-tool[aria-pressed="true"] {background:#653d47;color:#fff2d6;box-shadow:inset 0 0 0 2px #784e57;}
+body:has(.pf-guide[open]) {overflow:hidden;}
+.pf-guide { background:#f4e6cc;color:#482c32;width:min(355px,calc(100% - 36px));max-height:calc(100dvh - 24px);padding:34px 27px 21px;border:1px solid #a37b53;box-shadow:inset 0 0 0 5px #eee0c2,inset 0 0 0 6px #be9f74,0 20px 65px #21121c47; }
+.pf-guide::backdrop {background:rgba(36,20,23,.62);}
+.pf-guide h2 {font:500 clamp(34px,8vw,46px)/1 var(--serif);margin:3px 24px 22px 0;}
+.pf-guide nav {display:grid;grid-template-columns:1fr 1fr;column-gap:18px;}
+.pf-guide nav a {display:flex;align-items:center;min-height:44px;border-bottom:1px dashed #b99c79;color:#57353b;text-decoration:none;font:500 17px/1.2 var(--serif);}
+.pf-guide a:focus-visible,.pf-guide button:focus-visible {outline:2px solid currentColor;outline-offset:0;}
+.pf-close {position:absolute;right:5px;top:5px;width:44px;height:44px;font:300 26px/1 var(--serif);}
+#pf-restart {font:italic 500 17px/1.2 var(--serif);color:#6a3743;min-height:44px;margin-top:13px;text-decoration:underline;text-underline-offset:4px;}
+.pf-sr {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;margin:-1px;}
+.pf-breeze {position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;visibility:hidden;}
+html[data-pf-past] .pf-breeze {visibility:visible;}
+.pf-breeze i {position:absolute;top:var(--top);left:var(--edge);width:clamp(8px,2vw,15px);aspect-ratio:1;background:url("assets/rose-petal.webp") center/contain no-repeat;animation:pf-fall var(--time) linear var(--offset) infinite both;animation-play-state:paused;}
+.pf-breeze i:nth-child(1){--top:4%;--edge:2%;--time:11s;--offset:-3.1s;}
+.pf-breeze i:nth-child(2){--top:26%;--edge:95%;--time:16s;--offset:-7.6s;}
+.pf-breeze i:nth-child(3){--top:54%;--edge:.5%;--time:13s;--offset:-8s;}
+html[data-pf-past]:not([data-story-paused]) .pf-breeze i {animation-play-state:running;}
+@keyframes pf-fall {0%{transform:translate3d(0,-10px,0) rotate(19deg);opacity:0;}15%{opacity:.5;}48%{transform:translate3d(9px,10svh,0) rotate(114deg) rotateY(37deg);}76%{opacity:.46;}100%{transform:translate3d(-4px,27svh,0) rotate(245deg) rotateY(64deg);opacity:0;}}
+html[data-story-paused] #pf-story *,html[data-story-paused] #pf-story *::before,html[data-story-paused] #pf-story *::after,
+html[data-pf-garden-sleeps] .pk-daylight *,html[data-pf-garden-sleeps] .pk-daylight::before,html[data-pf-garden-sleeps] .pk-daylight::after,html[data-pf-garden-sleeps] .pk-petals i {animation-play-state:paused!important;}
+#pf-story :is(a,button,input,select,textarea):focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+#pf-story section[id] {scroll-margin-top:0;}
+@media(max-width:360px){.pf-enter{font-size:1rem;}.pf-tool{width:42px;height:42px;}}
+@media(prefers-reduced-motion:reduce) {
+  html[data-pose="portrait"] .pk-stage {position:relative;}
+  html[data-pose="portrait"] .pf-approach::after {height:0;}
+  html[data-pose="portrait"] #pf-story {margin-top:0;}
+  .pf-selvage {background:#755441;}
+  .pf-breeze {display:none;}
+}

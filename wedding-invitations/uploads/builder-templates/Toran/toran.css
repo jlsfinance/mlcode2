@@ -1,0 +1,213 @@
+@font-face{font-family:Caslon;src:url(assets/caslon-display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Vibes;src:url(assets/great-vibes-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cinzel;src:url(assets/cinzel-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Tiro;src:url(assets/tiro-invocation.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cormorant;src:url(assets/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-style:italic;font-weight:500;font-display:swap}
+
+* { margin:0; box-sizing:border-box }
+[hidden] { display:none!important }
+body {
+  color:#642417; background:radial-gradient(ellipse at 50% 38%,#fff7e6,#efd6b7 78%,#dcb596);
+  font-family:Caslon,serif;
+}
+button { appearance:none; padding:0; color:inherit; border:0; background:none; cursor:pointer; touch-action:manipulation }
+button:focus-visible { outline:2px solid #872239; outline-offset:-3px }
+#toran {
+  position:relative; isolation:isolate; container-type:size; overflow:hidden;
+  width:min(100%,49vh); height:100vh; width:min(100%,49dvh); height:100dvh; margin:auto;
+  background:#f7e1bd;
+  box-shadow:0 0 70px #68331342; text-align:center; -webkit-tap-highlight-color:transparent;
+}
+@media (max-width:540px) and (orientation:portrait) { #toran { width:min(100%,57dvh) } }
+@media (max-height:490px) and (orientation:landscape) { #toran { width:59dvh } }
+#toran img { display:block; pointer-events:none; -webkit-user-drag:none; user-select:none }
+#courtyard, #cover, #view, #air, #garlands, #stationery, #inscription, .sunlight {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+#status, noscript {
+  position:absolute; top:47%; width:100%; padding:0 8%; font:italic 500 7cqw Cormorant,serif;
+}
+#toran[data-scene=loading] section { visibility:hidden }
+#toran[data-scene=loading] #status { font-family:Georgia,serif; font-style:italic; }
+#status { animation:breathe 1.7s ease-in-out infinite alternate }
+@keyframes breathe { to { opacity:.5 } }
+
+/* Lettering stays independent of the scroll and the camera. */
+.devanagari { font:400 5.1cqw/1.3 Tiro,serif; color:#86291b }
+.names { font:400 min(21.7cqw,9.7cqh)/1 Caslon,serif; letter-spacing:-.045em; color:#173f34; white-space:nowrap }
+.names [data-field=groom], .amp {
+  display:inline-block; font:400 1em/1 Vibes,cursive; color:#941435; letter-spacing:0;
+}
+.names .amp { color:#853a18; font-size:.42em; vertical-align:middle }
+.when {
+  position:absolute; width:100%; white-space:nowrap;
+  font:500 min(3.65cqw,1.85cqh)/1.45 Cinzel,serif; letter-spacing:.019em; color:#54251b;
+}
+.when [data-field=city]::before {
+  content:""; display:inline-block; width:.35em; height:.35em; transform:rotate(45deg);
+  margin:0 .83em .18em; background:#9a491e;
+}
+/* The sealed card stays behind the unrolling silk. Keep the cover itself
+   untransformed so the portrait can pass between the card and the rollers. */
+#stationery { object-fit:fill }
+#shade { position:absolute; inset:0; background:#43160b; opacity:0 }
+#foil { position:absolute; inset:0; overflow:hidden }
+#foil::before, #foil::after {
+  content:""; position:absolute; inset:-5% auto auto -46%; width:44%; height:30%;
+  background:linear-gradient(106deg,transparent 20%,#ffffdd4a 48%,#ffeea629 59%,transparent 68%);
+  animation:foil-light 7.9s ease-in-out -1s infinite;
+}
+#foil::after { top:72%; animation-delay:-4.2s; height:31% }
+@keyframes foil-light {
+  0%,4% { transform:translateX(0) }
+  65%,100% { transform:translateX(340%) }
+}
+#air { z-index:4 }
+#inscription { text-shadow:0 1px 0 #fffbeb }
+#inscription .ganesh { position:absolute; top:12.6%; left:50%; transform:translateX(-50%); margin:0 }
+#inscription .devanagari {
+  position:absolute; top:19.4%; width:100%; display:flex; align-items:center; justify-content:center; gap:3cqw;
+  font-size:min(5.5cqw,2.6cqh); color:#81131c;
+}
+#inscription .devanagari::before, #inscription .devanagari::after {
+  content:""; width:10cqw; height:1px; background:linear-gradient(90deg,transparent,#b36d21);
+  box-shadow:1px 1px 0 #fffcb757;
+}
+#inscription .devanagari::after { transform:scaleX(-1) }
+#pair {
+  position:absolute; top:25.5%; width:100%; font-size:min(16.35cqw,8.5cqh);
+  color:#611e18; text-shadow:0 1px 1px #fffbef;
+}
+#pair .amp { color:#a46115; vertical-align:.18em; margin:0 .12em }
+#pair [data-field=groom] { color:#9d0f29; font-size:1.08em }
+#inscription .when { top:37.4%; color:#63250d }
+#toran { --seam:50.5% }
+.roller {
+  position:absolute; top:var(--seam); left:3%; width:94%; aspect-ratio:900/114;
+  z-index:2; pointer-events:none;
+}
+#upperRoll { transform:translateY(-86%); z-index:3 }
+#lowerRoll { transform:translateY(-14%) }
+.roller img { position:relative; width:100% }
+.roller::before {
+  content:""; position:absolute; inset:21% 4% 12%; border-radius:28%;
+  box-shadow:0 1.5cqw 2.5cqw .5cqw #4a1f08a1,0 2.6cqw 4cqw #6e360854;
+}
+.roller::after {
+  content:""; position:absolute; inset:14% 12.6%; border-radius:1cqw;
+  background:linear-gradient(transparent,#fff1b582 27%,transparent 55%,#4c220a3d 90%,transparent);
+  transform-origin:center;
+}
+#toran[data-scene=opening] .roller::after { animation:turn 1.2s ease-in-out infinite alternate }
+@keyframes turn { to { transform:scaleY(.83) translateY(5%); opacity:.24 } }
+#clasp {
+  position:absolute; z-index:3; top:var(--seam); transform:translateY(-8.8cqh);
+  left:4%; width:92%; height:29cqh; cursor:grab; pointer-events:auto;
+  user-select:none; -webkit-user-select:none; touch-action:none; -webkit-touch-callout:none;
+}
+#clasp:active { cursor:grabbing }
+#clasp:disabled { pointer-events:none }
+#ribbon, #jewel { position:absolute; left:50%; top:8.8cqh; pointer-events:none }
+#ribbon {
+  width:11cqw; height:18cqw; margin:-9cqw -5.5cqw; border-radius:7% 7% 10% 10%; transform-origin:50% 0;
+  background:
+    repeating-linear-gradient(89deg,#56001224 0 1px,#ffe4af20 1.2px 1.6px,transparent 1.8px 2.5px),
+    linear-gradient(#470210ba,#ffbc7655 9%,#d0163600 23%,#33000ea3 50%,#fba77a42 66%,#6e001500 83%,#3d0013bc),
+    linear-gradient(90deg,#70010d,#c12028 8%,#8d0618 19%,#e53d40 35%,#b60517 56%,#990217 75%,#dc3642 90%,#720111);
+  box-shadow:0 .4cqw 1.1cqw #320810b0,inset 0 0 0 .26cqw #f0c875;
+}
+#ribbon::before {
+  content:""; position:absolute; inset:0 8%; border-inline:.63cqw double #ffda8f;
+}
+#jewel { width:18cqw; margin:-8.75cqw -9cqw; transform-origin:center }
+#kundan { width:100%; position:relative; filter:drop-shadow(0 .8cqw .7cqw #5b1806aa) }
+#pendant {
+  position:absolute; top:87%; left:40.5%; width:19%; transform-origin:50% 2.6%;
+  filter:drop-shadow(.25cqw .45cqw .28cqw #621706ad);
+  animation:swing 3.4s ease-in-out -.8s infinite;
+}
+@keyframes swing {
+  0%,100% { transform:rotate(-13deg) }
+  50% { transform:rotate(13deg) }
+}
+#jewel::after, #jewel::before {
+  content:""; position:absolute; z-index:1; top:18%; right:19%; width:29%; aspect-ratio:1;
+  background:#ffffef; clip-path:polygon(50% 0,56% 42%,100% 50%,56% 57%,50% 100%,44% 57%,0 50%,44% 42%);
+  opacity:0; animation:catch-light 4.8s ease-in-out infinite;
+}
+#jewel::before { top:57%; right:57%; width:22%; animation-delay:-2.15s }
+@keyframes catch-light {
+  0%,28%,100% { transform:scale(.22) rotate(-14deg); opacity:0 }
+  13% { transform:scale(1) rotate(10deg); opacity:1 }
+}
+#cue {
+  position:absolute; top:25.2cqh; left:0; width:100%; display:flex; align-items:center; justify-content:center;
+  gap:2.4cqw; text-shadow:0 1px 1px #fff5d8; font:italic 500 min(6.25cqw,2.95cqh)/1.2 Cormorant,serif;
+  color:#641820; -webkit-text-stroke:.017em;
+}
+#cue::before, #cue::after {
+  content:""; width:1.5cqw; height:1.5cqw; transform:rotate(45deg);
+  border-bottom:1px solid #83361f; border-right:1px solid #83361f; animation:beckon 1.85s ease-in-out infinite;
+}
+@keyframes beckon { 50% { transform:translateY(.55cqh) rotate(45deg) } }
+.action {
+  position:absolute; left:50%; transform:translateX(-50%); bottom:max(0px,env(safe-area-inset-bottom));
+  font:500 clamp(11px,3.05cqw,14px)/1.2 system-ui,sans-serif; white-space:nowrap;
+  color:#fffcef; text-shadow:0 1px 3px #421708,0 0 5px #411500;
+  text-decoration:underline; text-underline-offset:3px; height:max(44px,7cqh); padding:0 4cqw; z-index:5;
+}
+.action:focus-visible { outline-color:ivory }
+#replay { left:auto; right:2%; transform:none }
+#courtyard::after {
+  content:""; position:absolute; inset:88% 0 0; background:linear-gradient(transparent,#300e0087); pointer-events:none;
+}
+
+
+/* Leave clear sky above the temple, even on a short phone. */
+#courtyard { background:#ffe9d8; overflow:hidden; z-index:1 }
+#toran:is([data-scene=sealed],[data-scene=returning]) #courtyard { visibility:hidden }
+#toran[data-scene=opening] #courtyard::before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  border-inline:.85cqw double #a36a2f; box-shadow:inset 0 0 0 1.2cqw #fff2ce,inset 0 0 0 1.5cqw #b9894d;
+  opacity:var(--edge,1);
+}
+#skip::before {
+  content:""; position:absolute; inset:-45% -20% -10%; z-index:-1;
+  background:radial-gradient(ellipse at 50% 62%,#340900bf 4%,transparent 69%);
+}
+#view { transform-origin:50% 68% }
+#toran[data-scene=opening] #view { will-change:transform }
+#portrait {
+  position:absolute; width:100%; height:100%; object-fit:cover; object-position:50% 85%;
+}
+.sunlight {
+  background:radial-gradient(ellipse 68% 45% at 88% 45%,#fff1ba88,transparent 80%);
+  animation:light 7s ease-in-out infinite alternate;
+}
+@keyframes light { from { opacity:.15 } to { opacity:.8 } }
+.spray {
+  position:absolute; top:-1.1%; left:0; width:min(28cqw,14cqh); transform-origin:8% 0;
+  animation:sway 5s ease-in-out infinite alternate;
+}
+.spray + .spray { left:auto; right:0; width:min(26cqw,13cqh); transform-origin:50% 0; scale:-1 1; animation-duration:4.2s; animation-delay:-3s }
+@keyframes sway { from { transform:rotate(-3.3deg) } to { transform:rotate(.55deg) } }
+#blessing { position:absolute; top:max(5.4%,env(safe-area-inset-top)); width:100% }
+.ganesh { width:min(11.4cqw,5.65cqh); height:min(11.4cqw,5.65cqh); object-fit:contain; margin:0 auto 1.3cqh; filter:brightness(0) saturate(100%) invert(28%) sepia(65%) saturate(951%) hue-rotate(335deg) }
+#blessing .devanagari { font-size:min(4.35cqw,2.1cqh) }
+#names { position:absolute; top:18.7%; width:100%; font-size:min(15cqw,7.25cqh); text-shadow:0 1px 1px #fff1de }
+#names .amp { margin:0 .13em; vertical-align:.2em }
+#names [data-field=groom] { margin-left:.04em }
+#wedding { top:28.6% }
+#toran[data-scene=sealed] #courtyard *, #toran[data-scene=loading] *, #toran.is-paused * { animation-play-state:paused }
+@media (prefers-reduced-motion:reduce) {
+  #toran * { animation:none!important }
+}
+@container (min-aspect-ratio: 52/100) {
+  #cue { top:25.75cqh }
+  #blessing { top:4.5% }
+  #names { top:16.4% }
+  #wedding { top:26% }
+}
+@media (max-height:490px) {
+  .action { height:32px; font-size:10px }
+}

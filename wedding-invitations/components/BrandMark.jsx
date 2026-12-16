@@ -1,0 +1,3 @@
+function EverafterBrand() {
+    return null;
+}

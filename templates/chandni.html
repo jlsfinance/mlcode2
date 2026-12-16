@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101f34">
+  <title>Chandni · EverAfter</title>
+  <meta name="description" content="An EverAfter wedding invitation.">
+  
+  
+  <link rel="preload" href="assets/sapphire-silk.webp" as="image" fetchpriority="high" crossorigin="anonymous">
+  <link rel="preload" href="assets/moonlit-garden.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/moon-portrait-back.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/blue-glass-lantern.webp" as="image">
+  <link rel="preload" as="image" href="assets/jasmine-petal-v2.webp" fetchpriority="low">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+  
+
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body data-template="moon" class="waiting">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<style>
+    html.chandni-loading body { visibility: hidden; }
+    .chandni-boot-status { display: none; }
+    html.chandni-loading .chandni-boot-status,
+    html[data-invitation-ready="error"] .chandni-boot-status {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      visibility: visible;
+      margin: 0;
+      padding: 24px;
+      text-align: center;
+      background: #101f34;
+      color: #f4eee3;
+      font: 18px Georgia, serif;
+    }
+  </style>
+<script>
+    const chandniRoot = document.documentElement;
+    chandniRoot.classList.add("chandni-loading");
+    // Wait for deferred scripts before deciding whether the invitation can open.
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!chandniRoot.classList.contains("chandni-loading") || window.ChandniScenes) return;
+      const message = document.querySelector(".chandni-boot-status");
+      message.textContent = "This invitation could not open. Check the link with the couple.";
+      message.setAttribute("role", "alert");
+      document.body.replaceChildren(message);
+      chandniRoot.dataset.invitationReady = "error";
+      chandniRoot.classList.remove("chandni-loading");
+      window.EA_PUBLIC_RENDER_FAILED?.();
+    }, { once: true });
+  </script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="integration.css">
+<script src="../../../lib/music-config.js" defer></script>
+<script src="../../../lib/template-music.js" defer></script>
+<script src="../shared/music-controller.js" defer></script>
+<script src="editor/definition.js" defer></script>
+<script src="../../../config/wedding-keepsake-defaults.js" defer></script>
+<script src="../../../lib/template-options.js" defer></script>
+<script src="../../../lib/wedding-keepsake-model.js" defer></script>
+<script src="../shared/guest-guide.js" defer></script>
+<script src="chandni-runtime.js" defer></script>
+<script src="cloth.js" defer></script>
+<script src="app.js" defer></script>
+<script src="assets/guest-style.js" defer></script>
+<link rel="stylesheet" href="../shared/guest-guide.css">
+<link rel="stylesheet" href="../shared/wedding-chapter-joins.css">
+<script defer src="../shared/wedding-chapter-joins.js" data-ea-chapter-joins="#invitation > :is(section, footer)"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="chandni"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Chandni/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="chandni"></script>
+  <p class="chandni-boot-status" role="status">Setting the moonlit scene…</p>
+  <a class="skip-link" href="#family">Skip the opening</a>
+  <main class="invitation" id="invitation">
+    <section class="hero" id="welcome" aria-label="Maryam and Hamza's wedding invitation">
+      <div class="hero-world" aria-hidden="true"><img src="assets/moonlit-garden.webp" alt="" width="1024" height="1792" fetchpriority="high" data-ea-required-art><div class="water-shimmer"></div></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-reading" aria-hidden="true">
+        <p class="invocation hero-ink" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="eyebrow hero-eyebrow hero-ink">A NIGHT IN BLOOM</p>
+        <div class="hero-portrait hero-ink"><span class="portrait-aura" aria-hidden="true"></span><img src="assets/moon-portrait-back.webp" alt="Maryam and Hamza shown entirely from behind in a pearl frame" width="1254" height="1254" data-ea-required-art></div>
+        <div class="hero-copy">
+          <h1 class="hero-names hero-ink"><span data-chandni-bind="couple.bride">Maryam</span><i>&amp;</i><span data-chandni-bind="couple.groom">Hamza</span></h1>
+          <p class="hero-line hero-ink">Two hearts. One beautiful forever.</p>
+          <div class="hero-date hero-ink"><p data-chandni-bind="date.short">14 February 2027</p><span data-chandni-bind="venue.city">Hyderabad, India</span></div>
+        </div>
+        <a class="explore hero-ink" href="#family"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Swipe up to wander</span></a>
+      </div>
+      <img class="hero-flower flower-left" src="assets/moonflowers.webp" alt="" aria-hidden="true"><img class="hero-flower flower-right" src="assets/moonflowers.webp" alt="" aria-hidden="true">
+      <div class="opening" role="dialog" aria-modal="true" aria-label="Light the lantern to open our wedding invitation">
+        <div class="opening-perspective"><div class="opening-rig">
+          <div class="curtain-fallback" aria-hidden="true"><div class="curtain-half left"></div><div class="curtain-half right"></div></div>
+          <img id="curtain-texture" src="assets/sapphire-silk.webp" alt="" crossorigin="anonymous" hidden data-ea-required-art="opening">
+          <canvas class="silk-mesh" id="silk-mesh" aria-hidden="true"></canvas>
+          <img class="silk-valance" src="assets/sapphire-valance.webp" alt="" aria-hidden="true" data-ea-required-art>
+          <div class="lantern-light" aria-hidden="true"></div>
+          <button class="pull-lantern" id="pull-lantern" type="button" aria-label="Pull the lantern down or activate to open the invitation" aria-describedby="opening-instruction"><span class="lantern-chain" aria-hidden="true"></span><img src="assets/blue-glass-lantern.webp" alt="" width="1254" height="1254" data-ea-required-art><span class="pull-target" aria-hidden="true"></span></button>
+        </div></div>
+        <div class="cover-copy">
+          <p class="cover-eyebrow eyebrow">WITH LOVE, FROM OUR FAMILIES</p>
+          <img class="cover-portrait" src="assets/moon-portrait-back.webp" alt="" aria-hidden="true" data-ea-required-art>
+          <div class="cover-identity">
+            <p class="cover-names"><span data-chandni-layer="opening-bride" data-chandni-bind="couple.bride">Maryam</span><span><i data-chandni-layer="opening-separator">&amp;</i> <span data-chandni-layer="opening-groom" data-chandni-bind="couple.groom">Hamza</span></span></p>
+            <p class="cover-date" data-chandni-bind="date.short">14 February 2027</p>
+          </div>
+        </div>
+        <div class="opening-coach" aria-hidden="true"><img src="assets/gesture-hand.svg" alt=""></div>
+        <div class="opening-instruction" id="opening-instruction"><p>Pull the lantern down</p><span>or tap it to begin</span></div>
+        <button class="gentle-entry" id="skip-opening" type="button">Enter gently</button><p class="loading-status" id="loading-status" role="status">Setting the moonlit scene…</p>
+      </div>
+    </section>
+
+    <section class="family-section" id="family" aria-labelledby="family-heading">
+      <div class="family-stage"><div class="paper-moon" aria-hidden="true"></div><img class="family-flower" src="assets/moonflowers.webp" alt="" aria-hidden="true" loading="lazy">
+        <p class="eyebrow chapter-label">A KEEPSAKE FROM OUR FAMILIES</p>
+        <div class="keepsake" data-object="book"><div class="book-pages"></div><div class="book-paper"><img src="assets/pearl-stationery.webp" alt="" aria-hidden="true" loading="lazy"><div class="family-copy"><p class="invocation" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p data-reveal><span data-chandni-layer="family-blessing" data-chandni-bind="invite.blessing">With the blessings of Allah
+and the love of our families,</span></p><h2 id="family-heading"><span data-chandni-layer="family-bride-name" data-chandni-bind="couple.bride">Maryam</span> <i>&amp;</i> <span data-chandni-layer="family-groom-name" data-chandni-bind="couple.groom">Hamza</span></h2><p class="parents" data-reveal><span data-chandni-family="bride"><span data-chandni-layer="family-bride-label">Daughter of</span> <strong data-chandni-layer="family-bride-family" data-chandni-bind="invite.brideFamily">Sana &amp; Faisal Qureshi</strong></span><br><span data-chandni-family="groom"><span data-chandni-layer="family-groom-label">Son of</span> <strong data-chandni-layer="family-groom-family" data-chandni-bind="invite.groomFamily">Amina &amp; Tariq Siddiqui</strong></span></p><p data-reveal><span data-chandni-layer="family-message" data-chandni-bind="invite.text">invite you to celebrate
+a lifetime of love and togetherness.</span></p><span class="jasmine-rule" aria-hidden="true">✧</span><p class="family-day" data-reveal data-chandni-bind="date.long">Sunday, 14 February 2027</p><p class="family-place" data-reveal><span data-chandni-layer="family-venue-name" data-chandni-bind="venue.name">Chandni Bagh</span><br><span data-chandni-layer="family-venue-city" data-chandni-bind="venue.city">Hyderabad</span></p></div></div><div class="book-cover"><div class="cover-front"><img src="assets/heirloom-book.webp" alt="A midnight blue silk keepsake book with silver jasmine details" loading="lazy"><div class="book-cover-words"><p>Our forever</p><span><b data-chandni-bind="couple.bride">Maryam</b><i>&amp;</i><b data-chandni-bind="couple.groom">Hamza</b></span></div></div><div class="cover-back"></div><span class="book-edge"></span></div><div class="book-spine"></div></div>
+        <p class="family-caption" data-reveal>A new chapter, held close.</p>
+      </div>
+    </section>
+
+    <section class="promise-section" id="promise" aria-labelledby="promise-heading"><div class="promise-world"><img src="assets/nikah-night.webp" alt="An illustrated Nikah with the fictional bride and groom seated facing one another across a delicate jasmine screen" loading="lazy" width="1024" height="1792"></div><div class="promise-shade"></div><div class="promise-words"><p class="eyebrow" data-reveal>ONE PROMISE, A LIFETIME OF LOVE</p><h2 id="promise-heading" class="script-heading" data-reveal data-chandni-bind="story.heading">Qubool hai.</h2><p class="translation" data-reveal>I accept.</p><p class="promise-line" data-reveal><span data-chandni-layer="promise-note" data-chandni-bind="story.text">With you, in faith.</span><br><em data-chandni-layer="promise-ending" data-chandni-bind="story.ending">With you, for life.</em></p></div><div class="vow-voices"><p class="voice" data-voice="0"><span data-chandni-bind="couple.bride">Maryam</span><span data-chandni-layer="promise-bride-vow">“Qubool hai.”</span></p><p class="voice" data-voice="1"><span data-chandni-bind="couple.groom">Hamza</span><span data-chandni-layer="promise-groom-vow">“Qubool hai.”</span></p></div></section>
+
+    <section class="date-section" id="date" aria-labelledby="date-heading"><p class="eyebrow" data-reveal>A LITTLE MOONLIGHT, A LITTLE MAGIC</p><h2 id="date-heading" class="script-heading" data-reveal>Keep our day close</h2><p class="date-instruction" id="date-instruction"><span data-chandni-layer="date-instruction">Slide the moon aside
+to discover our wedding date.</span><span data-chandni-layer="date-discovered" hidden></span><span data-chandni-layer="date-discovered-note" hidden>A beautiful beginning awaits.</span></p><div class="moon-case"><div class="date-paper"><p class="eyebrow">SAVE THE DATE</p><p class="month" data-chandni-bind="date.month">February</p><p class="day" data-chandni-bind="date.day">14</p><p class="year" data-chandni-bind="date.year">2027</p><p class="weekday" data-chandni-bind="date.place">SUNDAY · HYDERABAD</p></div><button class="moon-lid" id="moon-lid" type="button" aria-label="Slide the moon aside or activate to reveal the wedding date" aria-describedby="date-instruction"><img src="assets/moon-date-lid.webp" alt="" width="1254" height="1254" loading="lazy"></button><div class="moon-slide-cue" aria-hidden="true"><span></span><img src="assets/gesture-hand.svg" alt=""></div></div><button class="text-button" id="reveal-date" type="button">Or tap to reveal</button><div class="date-wish" aria-live="polite"><p>Let our forever begin.</p><span>A night of love, light and celebration.</span></div><button class="text-button" id="celebrate-again" type="button" hidden>A little more magic</button><div class="countdown" aria-label="Countdown to our Nikah"><p><strong id="days">—</strong><span>days</span></p><i>·</i><p><strong id="hours">—</strong><span>hours</span></p><i>·</i><p><strong id="minutes">—</strong><span>minutes</span></p></div><button class="outline-button" data-calendar="wedding" type="button">Save to your calendar</button><img class="date-flower" src="assets/moonflowers.webp" alt="" aria-hidden="true" loading="lazy"></section>
+
+    <section class="celebrations" id="celebrations" aria-labelledby="celebrations-heading"><div class="celebration-title"><p class="eyebrow" data-reveal>THREE MOMENTS TO CHERISH</p><h2 id="celebrations-heading" class="script-heading" data-reveal>Come, celebrate with us</h2><p data-reveal>Colour, a promise, and an evening of light.</p></div><div class="event-tabs" role="tablist" aria-label="Wedding celebrations"><button role="tab" aria-selected="true" aria-controls="event-mehndi" id="tab-mehndi" tabindex="0" data-event="0">Mehndi</button><button role="tab" aria-selected="false" aria-controls="event-nikah" id="tab-nikah" tabindex="-1" data-event="1">Nikah</button><button role="tab" aria-selected="false" aria-controls="event-walima" id="tab-walima" tabindex="-1" data-event="2">Walima</button></div><div class="swipe-instruction"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><p>Swipe to explore each celebration</p></div><div class="celebration-window" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Swipe through the three wedding celebrations"><div class="celebration-track">
+      <article class="event-panel current" id="event-mehndi" data-chandni-ceremony="mehndi" role="tabpanel" aria-labelledby="tab-mehndi"><div class="event-image"><img data-ea-event-field="photo" src="assets/mehndi-night.webp" alt="An illustrated blue-hour Mehndi garden with henna, jasmine and joyful colours" loading="lazy" width="1024" height="1536"><div class="scene-glints" aria-hidden="true"></div><span class="event-image-caption" data-ea-event-field="description">A little colour, a lot of love.</span></div><div class="event-details"><p class="eyebrow event-season" data-ea-event-field="eventLabel">THE GARDEN OF COLOUR</p><h3 data-ea-event-name="0">Mehndi</h3><div class="event-when"><p><strong data-ea-event-field="date">13</strong><span><span data-ea-event-field="eventMonth">FEBRUARY</span><br><span data-ea-event-field="eventWeekday">SATURDAY</span></span></p><p><span data-ea-event-field="time">3:00</span> <i data-ea-event-field="eventTimePeriod">in the afternoon</i></p></div><p class="event-place" data-ea-event-field="venue">The Henna Verandah · Hyderabad</p><p class="event-dress" data-ea-event-field="dress">Saffron, rose & a little sparkle</p><button class="text-button" data-calendar="mehndi" data-ea-event-field="calendarLabel" type="button">Add Mehndi to calendar</button><a class="text-button chandni-event-map" data-ea-event-field="mapLabel" target="_blank" rel="noopener noreferrer" hidden>Directions</a></div></article>
+      <article class="event-panel" id="event-nikah" data-chandni-ceremony="nikah" role="tabpanel" aria-labelledby="tab-nikah"><div class="event-image"><img data-ea-event-field="photo" src="assets/nikah-night.webp" alt="An illustrated moonlit Nikah with the couple facing one another across a jasmine lattice" loading="lazy" width="1024" height="1792"><div class="scene-glints" aria-hidden="true"></div><span class="event-image-caption" data-ea-event-field="description">In faith, in love, forever.</span></div><div class="event-details"><p class="eyebrow event-season" data-ea-event-field="eventLabel">THE PROMISE WE WILL KEEP</p><h3 data-ea-event-name="0">Nikah</h3><div class="event-when"><p><strong data-ea-event-field="date">14</strong><span><span data-ea-event-field="eventMonth">FEBRUARY</span><br><span data-ea-event-field="eventWeekday">SUNDAY</span></span></p><p><span data-ea-event-field="time">4:30</span> <i data-ea-event-field="eventTimePeriod">in the afternoon</i></p></div><p class="event-place" data-ea-event-field="venue">Chandni Bagh · Hyderabad</p><p class="event-dress" data-ea-event-field="dress">Pearl, blue & traditional elegance</p><button class="text-button" data-calendar="nikah" data-ea-event-field="calendarLabel" type="button">Add Nikah to calendar</button><a class="text-button chandni-event-map" data-ea-event-field="mapLabel" target="_blank" rel="noopener noreferrer" hidden>Directions</a></div></article>
+      <article class="event-panel" id="event-walima" data-chandni-ceremony="walima" role="tabpanel" aria-labelledby="tab-walima"><div class="event-image"><img data-ea-event-field="photo" src="assets/walima-night.webp" alt="An illustrated starlit Walima with sapphire drapes, roses and warm chandeliers" loading="lazy" width="1024" height="1536"><div class="scene-glints" aria-hidden="true"></div><span class="event-image-caption" data-ea-event-field="description">An evening to remember.</span></div><div class="event-details"><p class="eyebrow event-season" data-ea-event-field="eventLabel">A THOUSAND LITTLE LIGHTS</p><h3 data-ea-event-name="0">Walima</h3><div class="event-when"><p><strong data-ea-event-field="date">14</strong><span><span data-ea-event-field="eventMonth">FEBRUARY</span><br><span data-ea-event-field="eventWeekday">SUNDAY</span></span></p><p><span data-ea-event-field="time">7:30</span> <i data-ea-event-field="eventTimePeriod">in the evening</i></p></div><p class="event-place" data-ea-event-field="venue">The Moonlight Pavilion · Hyderabad</p><p class="event-dress" data-ea-event-field="dress">Midnight hues & evening finery</p><button class="text-button" data-calendar="walima" data-ea-event-field="calendarLabel" type="button">Add Walima to calendar</button><a class="text-button chandni-event-map" data-ea-event-field="mapLabel" target="_blank" rel="noopener noreferrer" hidden>Directions</a></div></article>
+    </div></div><div class="event-navigation"><button class="round-arrow" id="event-previous" aria-label="Previous celebration" type="button">Previous</button><span id="event-position" aria-live="polite">1 of 3</span><button class="round-arrow" id="event-next" aria-label="Next celebration" type="button">Next</button></div></section>
+
+    <section class="memories" id="moments" aria-labelledby="moments-heading"><p class="eyebrow" data-reveal>THE LITTLE THINGS, FOREVER</p><h2 id="moments-heading" class="script-heading" data-reveal>A few moonlit moments</h2><p data-reveal>Imagine the memories we will make.</p><div class="memory-strip" aria-label="Illustrated wedding photographs"><button class="memory-photo" data-photo="mehndi-night" data-chandni-photo="0" type="button" aria-label="Enlarge the Mehndi illustration"><img src="assets/mehndi-night.webp" alt="An illustrated moment of henna and laughter" loading="lazy"><span>A little colour</span></button><button class="memory-photo" data-photo="nikah-night" data-chandni-photo="1" type="button" aria-label="Enlarge the Nikah illustration"><img src="assets/nikah-night.webp" alt="An illustrated promise beneath the jasmine" loading="lazy"><span>A promise, forever</span></button><button class="memory-photo" data-photo="walima-night" data-chandni-photo="2" type="button" aria-label="Enlarge the Walima illustration"><img src="assets/walima-night.webp" alt="An illustrated evening under the stars" loading="lazy"><span>A night of light</span></button></div><p class="memory-hint">Swipe the photographs · Tap to look closer</p></section>
+
+    <section class="venue" id="venue" aria-labelledby="venue-heading"><div class="venue-photo"><img src="assets/moonlit-garden.webp" alt="An illustrative moonlit garden venue" loading="lazy"><div class="venue-title"><p class="eyebrow" data-reveal>WE WILL MEET YOU HERE</p><h2 id="venue-heading" class="script-heading" data-reveal>Under the same sky</h2></div></div><div class="venue-card"><p class="venue-name" data-chandni-bind="venue.name">Chandni Bagh</p><p data-chandni-bind="venue.city">Hyderabad, India</p><p data-chandni-layer="venue-address" data-chandni-bind="venue.address">Hyderabad, Telangana</p><span class="jasmine-rule" aria-hidden="true">✧</span><p class="venue-note"><span data-chandni-layer="venue-note" data-chandni-bind="venue.note">Illustrative venue.</span></p><a class="outline-button" id="venue-map" target="_blank" rel="noopener noreferrer" hidden>Get directions</a></div></section>
+
+    <section class="ea-guest-guide wedding-attire attire-section" id="attire" data-style-theme="moon" aria-labelledby="style-heading">
+  <header class="style-intro" data-style-reveal>
+    <div class="ea-guest-guide-visual">
+      <figure class="style-wardrobe ea-guest-guide-scene">
+        <img src="assets/moonlit-garden.webp" alt="" width="992" height="1586" loading="lazy" decoding="async">
+      </figure>
+      <img class="style-bough ea-guest-guide-accent" src="assets/moonflowers.webp" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" decoding="async">
+      <img class="style-bough far ea-guest-guide-accent ea-guest-guide-accent--far" src="assets/blue-glass-lantern.webp" alt="" aria-hidden="true" width="1254" height="1254" loading="lazy" decoding="async">
+    </div>
+    <p class="style-kicker"></p>
+    <h2 id="style-heading"><span data-chandni-layer="attire-title-first">Guest</span> <em data-chandni-layer="attire-title-second">guide</em></h2>
+    <p><span data-chandni-layer="attire-intro"></span></p>
+  </header>
+  <div class="ea-guest-guide-cards">
+    <article class="ea-guest-card" data-ea-guest-card>
+      <h3 data-chandni-layer="guest-guide-dress">Dress code</h3>
+      <p class="chandni-attire-guidance" data-ea-guest-content data-chandni-bind="details.attire"></p>
+    </article>
+    <article class="ea-guest-card" data-ea-guest-card>
+      <h3 data-chandni-layer="guest-guide-venue">Venue</h3>
+      <p data-ea-guest-content data-ea-guest-venue hidden></p>
+    </article>
+    <div class="guest-notes"><article class="ea-guest-card" data-ea-guest-note data-chandni-detail="arrival"><h3>Before the ceremony</h3><p data-chandni-bind="details.arrival"></p></article><article class="ea-guest-card" data-ea-guest-note data-chandni-detail="stay"><h3>Staying nearby</h3><p data-chandni-bind="details.stay"></p></article><article class="ea-guest-card" data-ea-guest-note data-chandni-detail="gifts"><h3>Gifts and blessings</h3><p data-chandni-bind="details.gifts"></p></article></div>
+  </div>
+  <footer><p class="style-ending" data-style-reveal><span data-chandni-layer="attire-ending"></span></p></footer>
+</section>
+
+<section class="reply" id="reply" aria-labelledby="reply-heading"><img class="reply-flower" src="assets/moonflowers.webp" alt="" aria-hidden="true" loading="lazy"><p class="eyebrow" data-reveal>YOUR PRESENCE IS OUR JOY</p><h2 id="reply-heading" class="script-heading" data-reveal data-chandni-bind="rsvp.heading">Will you be there?</h2><p data-reveal data-chandni-bind="rsvp.subtext">There is a place for you in our celebration.</p><p class="chandni-rsvp-deadline" data-chandni-layer="rsvp-deadline" data-chandni-bind="rsvp.formattedDeadline" hidden></p><form id="reply-form"><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"><fieldset><legend>Your reply</legend><label><input type="radio" name="attendance" value="yes" checked><span>Joyfully accept</span></label><label><input type="radio" name="attendance" value="no"><span>With you in spirit</span></label></fieldset><label for="guest-count">Number of guests, including you</label><select id="guest-count" name="guests"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select><label for="guest-note">A little note or a dua</label><textarea id="guest-note" name="note" rows="3" maxlength="800" placeholder="Something from the heart…"></textarea><fieldset id="reply-events" hidden><legend>Which celebrations will you join? (Optional)</legend><div id="reply-event-choices"></div></fieldset><button class="filled-button" type="submit">Send my reply</button><p class="reply-status" id="reply-status" role="status"></p><p class="preview-note">Your reply goes privately to the couple.</p></form></section>
+
+    <footer id="with-love"><span class="footer-moon" aria-hidden="true">☾</span><p data-reveal>With hearts full of gratitude,</p><p class="footer-names"><span data-chandni-layer="closing-bride" data-chandni-bind="couple.bride">Maryam</span> <i data-chandni-layer="closing-separator">&amp;</i> <span data-chandni-layer="closing-groom" data-chandni-bind="couple.groom">Hamza</span></p><p data-reveal><span data-chandni-layer="closing-message" data-chandni-bind="closing.line">Until we meet
+under the moonlight.</span></p><span class="footer-date" data-chandni-bind="date.farewell">14 FEBRUARY 2027 · HYDERABAD</span><button class="text-button replay" type="button">Relive the opening</button><p class="sample-note" hidden>Sample invitation. Names, dates and artwork are illustrative.</p></footer>
+  </main>
+
+  <div class="guest-controls" aria-label="Invitation controls"><button id="sound" data-sound class="guest-control" type="button" aria-pressed="false" aria-label="Turn on soft ambience"><span aria-hidden="true">♫</span><span class="sound-label">Sound</span></button><button id="contents-open" class="guest-control" type="button" aria-haspopup="dialog"><span class="menu-icon" aria-hidden="true"></span><span>Contents</span></button></div>
+  <dialog id="contents"><button class="dialog-close" aria-label="Close contents" type="button">×</button><p class="eyebrow">YOUR MOONLIT INVITATION</p><p class="contents-names" data-chandni-bind="names">Maryam &amp; Hamza</p><nav aria-label="Jump to a chapter"><a href="#welcome">The beginning</a><a href="#family">From our families</a><a href="#promise">Our promise</a><a href="#date">Our wedding date</a><a href="#celebrations">The celebrations</a><a href="#moments">Moonlit moments</a><a href="#venue">Venue & guest notes</a><a href="#attire">Guest guide</a><a href="#reply">Your reply</a></nav><div class="contents-options"><button class="text-button replay" type="button">Replay opening</button><label><input id="gentle-motion" type="checkbox">Gentle motion</label></div></dialog>
+  <dialog id="photo-dialog"><button class="dialog-close" type="button" aria-label="Close photograph">×</button><img id="large-photo" alt=""><p id="photo-caption"></p></dialog>
+  <canvas id="celebration" class="celebration-canvas" aria-hidden="true" hidden></canvas><p class="sr-only" id="announcement" role="status"></p>
+  <noscript><style>html.chandni-loading body{visibility:visible!important}.opening,.guest-controls,.book-cover,.moon-lid,.moon-slide-cue,.opening-coach{display:none!important}.waiting{overflow:auto}.hero-reading{visibility:visible}.hero-ink,.family-copy,[data-reveal],.reveal-ink{opacity:1!important;transform:none!important}.family-section{height:auto}.family-stage{position:relative}.event-panel{display:block;width:100%;margin-bottom:30px}.celebration-track{display:block;transform:none}.celebration-window{overflow:visible}.event-panel[inert]{visibility:visible}.event-tabs,.event-navigation,.swipe-instruction,#reveal-date{display:none}</style><p class="noscript-note">All sample wedding details are available below. JavaScript adds the interactive opening.</p></noscript>
+</body></html>

@@ -1,0 +1,43 @@
+/* Keep the print proportions and original inks when a celebration uses a custom photo. */
+#celebrations img.program-engraving {
+  aspect-ratio: 320 / 145;
+  object-fit: cover;
+}
+.program-description, .program-dress {
+  margin-top: 12px;
+  font: .875rem/1.55 var(--sans);
+  color: var(--sub-ink);
+  white-space: pre-line;
+}
+.program-dress { font: italic 1.2rem/1.25 var(--serif); }
+.event-map {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  margin: 13px auto 0;
+  color: var(--pigment);
+  font: .875rem/1.4 var(--sans);
+  text-decoration-color: var(--line);
+  text-underline-offset: 5px;
+}
+#celebrations .event-map:not([hidden]) + .calendar-link { margin-top: 0; }
+.program-writing, .program-when > time, #guide nav [data-event-id],
+#save-date, #moments figcaption, #photo-caption {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.program-writing > :is(a, h3), #save-date { max-width: 100%; }
+#photo-dialog > nav { flex-wrap: wrap; }
+#photo-dialog [hidden], #moments [hidden], #guide nav [hidden],
+.program-writing [hidden], #save-date[hidden] { display: none !important; }
+
+/* Continue the original alternating print placement beyond the first pair. */
+@media (max-width: 720px) {
+  #moments .memory-leaf:nth-child(odd) { width: 96%; }
+  #moments .memory-leaf:nth-child(even) { width: 77%; align-self: flex-end; }
+}
+/* Reserve each mount while the browser fetches lazy artwork. The uploaded
+   photograph's natural ratio takes over as soon as the dimensions are known. */
+#moments .memory-leaf:nth-child(odd) .memory-photo > img { aspect-ratio: auto 3 / 2; }
+#moments .memory-leaf:nth-child(even) .memory-photo > img { aspect-ratio: auto 2 / 3; }

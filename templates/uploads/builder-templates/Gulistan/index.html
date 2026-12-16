@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en"><head>
+
+<meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2d3b25"><title>Inayah & Rayyan · Gulistan</title>
+<meta name="description" content="A garden of promises. An original interactive Muslim wedding invitation in olive, ivory and terracotta.">
+<link rel="preload" href="assets/folio-poster.webp" as="image" fetchpriority="high">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head><body class="opening-locked">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<style>
+  html.gulistan-loading body { visibility: hidden; }
+  .gulistan-boot-status { display: none; }
+  html.gulistan-loading .gulistan-boot-status,
+  html[data-invitation-ready="error"] .gulistan-boot-status {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    visibility: visible;
+    margin: 0;
+    padding: 24px;
+    text-align: center;
+    background: #2d3b25;
+    color: #fff8ee;
+    font: 18px Georgia, serif;
+  }
+</style>
+<script>
+  const gulistanRoot = document.documentElement;
+  gulistanRoot.classList.add("gulistan-loading");
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!gulistanRoot.classList.contains("gulistan-loading") || window.GulistanScenes) return;
+    const message = document.querySelector(".gulistan-boot-status");
+    message.textContent = "This invitation could not open. Check the link with the couple.";
+    message.setAttribute("role", "alert");
+    document.body.classList.remove("opening-locked");
+    document.body.replaceChildren(message);
+    gulistanRoot.dataset.invitationReady = "error";
+    gulistanRoot.classList.remove("gulistan-loading");
+    window.EA_PUBLIC_RENDER_FAILED?.();
+  }, { once: true });
+</script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="moments.css">
+<link rel="stylesheet" href="refinements.css">
+<link rel="stylesheet" href="integration.css">
+<script src="../../../lib/music-config.js" defer></script>
+<script src="../../../lib/template-music.js" defer></script>
+<script src="../shared/music-controller.js" defer></script>
+<script src="editor/definition.js" defer></script>
+<script src="../../../config/wedding-keepsake-defaults.js" defer></script>
+<script src="../../../lib/template-options.js" defer></script>
+<script src="../../../lib/wedding-keepsake-model.js" defer></script>
+<script src="../shared/guest-guide.js" defer></script>
+<script src="gulistan-runtime.js" defer></script>
+<script src="app.js" defer></script>
+<script src="garden.js" defer></script>
+<script src="moments.js" defer></script>
+<script src="refinements.js" defer></script>
+<link rel="stylesheet" href="../shared/guest-guide.css">
+<link rel="stylesheet" href="../shared/wedding-chapter-joins.css">
+<script defer src="../shared/wedding-chapter-joins.js" data-ea-chapter-joins="#journey > .chapter"></script>
+<link rel="stylesheet" href="../shared/couple-layout.css">
+<script defer src="../shared/couple-layout.js"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="gulistan"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Gulistan/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="gulistan"></script>
+<p class="gulistan-boot-status" role="status">Preparing Gulistan…</p>
+<a class="skip-link" href="#invitation">Read the invitation</a>
+<div class="experience"><main id="journey">
+<section class="hero chapter scene dark" id="beginning" aria-label="The wedding of Inayah and Rayyan">
+  <img class="hero-art" src="assets/garden-couple-back.webp" alt="A bride and groom seen entirely from behind, holding hands in an olive and jasmine garden" width="941" height="1672" fetchpriority="high" draggable="false" data-ea-required-art>
+  <div class="hero-heading-layer">
+  <p class="hero-arabic arrival" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <p class="hero-kicker eyebrow arrival">A GARDEN OF PROMISES</p>
+  <h1 class="hero-names" id="hero-heading" data-name-frame="23" data-name-inset tabindex="-1"><span class="arrival" data-gulistan-layer="cover-bride" data-bride data-gulistan-bind="couple.bride">Inayah</span><span class="arrival"><i data-gulistan-layer="cover-separator" data-name-join data-join>&amp;</i> <span data-gulistan-layer="cover-groom" data-groom data-gulistan-bind="couple.groom">Rayyan</span></span></h1>
+  </div>
+  <div class="hero-date arrival"><strong data-gulistan-layer="cover-date-day" data-gulistan-bind="date.day">17</strong><p><span class="cover-month" data-gulistan-layer="cover-date-month" data-gulistan-bind="date.monthAndYear">APRIL 2027</span><span data-gulistan-layer="cover-date-place" data-gulistan-bind="date.place">Saturday · Hyderabad</span></p></div>
+  <a class="discover arrival" id="discover" href="#invitation"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Swipe up to wander</span></a>
+</section>
+
+<section class="invitation chapter scene light" id="invitation" aria-labelledby="invitation-title">
+  <div class="garden-wall" aria-hidden="true"><div><img src="assets/garden-wall.webp" alt="" loading="lazy"></div></div>
+  <article class="letter paper" data-material="letter">
+    <img data-gulistan-art="letter-paper" src="assets/garden-letter.webp" alt="" hidden><p class="eyebrow ink" data-gulistan-bind="invite.blessing">WITH ALLAH’S BLESSINGS</p>
+    <h2 class="ink" id="invitation-title"><span data-gulistan-layer="letter-heading-first">An invitation,</span><br><em>with love.</em></h2>
+    <p class="invite-line ink" data-gulistan-bind="invite.text">To celebrate the Nikah of</p>
+    <div class="families ink"><div><h3><span data-gulistan-layer="letter-bride" data-gulistan-bind="couple.bride">Inayah</span><small data-gulistan-layer="letter-bride-surname" data-gulistan-bind="invite.brideSurname">Rahman</small></h3><p class="family-role" data-gulistan-family="bride">DAUGHTER OF</p><p class="family-names" data-gulistan-bind="invite.brideFamily">Farzana &amp;<br>Adil Rahman</p></div><div><h3><span data-gulistan-layer="letter-groom" data-gulistan-bind="couple.groom">Rayyan</span><small data-gulistan-layer="letter-groom-surname" data-gulistan-bind="invite.groomSurname">Mirza</small></h3><p class="family-role" data-gulistan-family="groom">SON OF</p><p class="family-names" data-gulistan-bind="invite.groomFamily">Salma &amp;<br>Nadeem Mirza</p></div></div>
+    <p class="dua ink">Come with your love.<br>Leave us with your duas.</p>
+  </article>
+</section>
+
+<section class="promise chapter scene light" id="promise" aria-labelledby="promise-title">
+  <header class="section-heading" data-reveal-group><p class="eyebrow" data-reveal>TWO HEARTS. ONE BEAUTIFUL PROMISE.</p><h2 id="promise-title" data-reveal data-gulistan-bind="story.heading"><span data-gulistan-split="head">For all our</span><br><em data-gulistan-split="tail">tomorrows.</em></h2></header>
+  <figure class="promise-photo reveal" data-reveal><img src="assets/garden-nikah.webp" alt="Inayah and Rayyan sit facing each other across a jasmine-decorated ivory jaali" width="1536" height="1024" loading="lazy" draggable="false"></figure>
+  <div class="promise-words" data-reveal-group><p data-reveal><span data-gulistan-bind="couple.bride">INAYAH</span><b data-gulistan-layer="promise-bride-vow">“Qubool hai.”</b></p><i aria-hidden="true" data-name-join>&amp;</i><p data-reveal><span data-gulistan-bind="couple.groom">RAYYAN</span><b data-gulistan-layer="promise-groom-vow">“Qubool hai.”</b></p></div>
+  <p class="promise-note" data-reveal data-gulistan-bind="story.text">A moment held in faith.<br>A lifetime held in love.</p>
+  <p class="promise-note" data-gulistan-layer="promise-ending" data-gulistan-bind="story.ending" data-reveal hidden></p>
+</section>
+
+<section class="date chapter scene dark" id="our-date" aria-labelledby="date-title">
+  <header class="section-heading" data-reveal-group><p class="eyebrow" data-reveal>A LITTLE MIST. A BEAUTIFUL SECRET.</p><h2 id="date-title" data-reveal><span data-gulistan-layer="date-heading-first">Forever</span><br><em>starts here.</em></h2></header>
+  <p class="date-instruction" id="date-instruction">Rub the frosted paper to find our date,<br>or use Reveal below.</p>
+  <div class="date-keepsake" id="date-keepsake"><div class="date-writing" id="date-writing" aria-hidden="true"><img data-gulistan-art="date-paper" src="assets/garden-letter.webp" alt="" hidden><span data-gulistan-bind="date.month">April</span><strong data-gulistan-bind="date.day">17</strong><p><span data-gulistan-layer="date-year" data-gulistan-bind="date.year">2027</span><small data-gulistan-bind="date.upperPlace">SATURDAY · HYDERABAD</small></p></div><img data-gulistan-art="date-frost" src="assets/mist-vellum.webp" alt="" hidden><canvas id="date-frost" aria-label="Rub this frosted paper to reveal the wedding date" aria-describedby="date-instruction"></canvas><div class="rub-hint" id="rub-hint" aria-hidden="true"><img src="assets/gesture-hand.svg" alt=""><span>Rub here</span></div></div>
+  <button class="text-button reveal-date" id="reveal-date" type="button">Reveal our date</button>
+  <div class="date-after" id="date-after" hidden><p>Let the beautiful days begin.</p><div class="countdown" aria-label="Countdown to the Nikah"><p><strong id="days">—</strong><span>days</span></p><i>·</i><p><strong id="hours">—</strong><span>hours</span></p><i>·</i><p><strong id="minutes">—</strong><span>minutes</span></p></div><button class="outline-button" type="button" data-calendar="wedding">Save our date</button></div>
+</section>
+
+<section class="celebrations chapter scene light" id="celebrations" aria-labelledby="celebrations-title">
+  <img data-gulistan-art="celebrations-wall" src="assets/garden-wall.webp" alt="" hidden>
+  <header class="section-heading" data-reveal-group>
+    <p class="eyebrow" data-reveal data-gulistan-bind="date.celebrations">APRIL 2027 · HYDERABAD</p>
+    <h2 id="celebrations-title" data-reveal><span data-gulistan-layer="celebrations-heading-first">Let the celebrations</span><br><em>bloom.</em></h2>
+    <p class="celebrations-intro" data-reveal>Henna, promises &amp; garden lights.<br>With the people we love.</p>
+    <p class="celebrations-gesture" data-reveal><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Scroll slowly. A celebration unfolds.</span></p>
+  </header>
+  <div class="celebration-path">
+    <article class="ceremony-stop ceremony-mehndi" id="mehndi" aria-labelledby="mehndi-title">
+      <div class="event-scroll" data-material="scroll" data-ceremony="mehndi">
+        <img class="ceremony-bough" src="assets/olive-bough.webp" alt="" aria-hidden="true" width="640" height="640" loading="lazy" draggable="false">
+        <div class="scroll-sheet">
+          <img class="scroll-paper" src="assets/garden-letter.webp" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" draggable="false">
+          <div class="scroll-content" id="mehndi-details">
+            <div class="scroll-motif" data-scroll-ink><img data-ea-event-field="photo" src="assets/motif-mehndi.webp" alt="A painted henna hand with jasmine and an antique brass bowl" width="512" height="512" loading="eager" fetchpriority="low" draggable="false"></div>
+            <h3 id="mehndi-title" tabindex="-1" data-scroll-ink data-ea-event-field="name" data-ea-event-name>Mehndi</h3>
+            <span class="scroll-rule" data-scroll-ink aria-hidden="true"></span>
+            <p class="scroll-when" data-scroll-ink><time data-ea-event-field="date" datetime="2027-04-16T17:00:00+05:30">Friday, 16 April 2027</time><span data-ea-event-field="time">5:00 PM</span></p>
+            <p class="scroll-place" data-ea-event-field="venue" data-scroll-ink>The Jasmine Courtyard</p>
+            <p class="scroll-note" data-ea-event-field="description" data-scroll-ink>Henna, laughter & love.</p>
+            <p class="scroll-dress" data-scroll-ink data-ea-event-field="dress" hidden></p>
+            <div class="scroll-actions" data-scroll-ink><button type="button" class="scroll-calendar" data-calendar="mehndi" data-ea-event-field="calendarLabel">Save Mehndi</button><a class="scroll-map" data-ea-event-field="mapLabel" target="_blank" rel="noopener noreferrer" hidden>Directions</a></div>
+          </div>
+        </div>
+        <span class="scroll-roller scroll-roller-top" aria-hidden="true"><img src="assets/brass-scroll-rod-v2.webp" alt="" width="720" height="2160" loading="lazy" draggable="false"></span>
+        <span class="scroll-roller scroll-roller-bottom" aria-hidden="true"><img src="assets/brass-scroll-rod-v2.webp" alt="" width="720" height="2160" loading="lazy" draggable="false"></span>
+        <button class="scroll-open" type="button" aria-label="Unroll Mehndi invitation" aria-expanded="false" aria-controls="mehndi-details"><span class="scroll-closed-name" data-ea-event-field="doorLabel">Mehndi</span><span class="scroll-open-cue"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Tap to unroll · or keep scrolling</span></span></button>
+      </div>
+    </article>
+    <article class="ceremony-stop ceremony-nikah" id="nikah" aria-labelledby="nikah-title">
+      <div class="event-scroll" data-material="scroll" data-ceremony="nikah">
+        <img class="ceremony-bough" src="assets/olive-bough.webp" alt="" aria-hidden="true" width="640" height="640" loading="lazy" draggable="false">
+        <div class="scroll-sheet">
+          <img class="scroll-paper" src="assets/garden-letter.webp" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" draggable="false">
+          <div class="scroll-content" id="nikah-details">
+            <div class="scroll-motif" data-scroll-ink><img data-ea-event-field="photo" src="assets/motif-nikah.webp" alt="A miniature of Inayah and Rayyan seated facing each other across an ivory jaali" width="512" height="512" loading="eager" fetchpriority="low" draggable="false"></div>
+            <h3 id="nikah-title" tabindex="-1" data-scroll-ink data-ea-event-field="name" data-ea-event-name>Nikah</h3>
+            <span class="scroll-rule" data-scroll-ink aria-hidden="true"></span>
+            <p class="scroll-when" data-scroll-ink><time data-ea-event-field="date" datetime="2027-04-17T16:30:00+05:30">Saturday, 17 April 2027</time><span data-ea-event-field="time">4:30 PM</span></p>
+            <p class="scroll-place" data-ea-event-field="venue" data-scroll-ink>The Olive Pavilion</p>
+            <p class="scroll-note" data-ea-event-field="description" data-scroll-ink>A promise, held in faith.</p>
+            <p class="scroll-dress" data-scroll-ink data-ea-event-field="dress" hidden></p>
+            <div class="scroll-actions" data-scroll-ink><button type="button" class="scroll-calendar" data-calendar="nikah" data-ea-event-field="calendarLabel">Save Nikah</button><a class="scroll-map" data-ea-event-field="mapLabel" target="_blank" rel="noopener noreferrer" hidden>Directions</a></div>
+          </div>
+        </div>
+        <span class="scroll-roller scroll-roller-top" aria-hidden="true"><img src="assets/brass-scroll-rod-v2.webp" alt="" width="720" height="2160" loading="lazy" draggable="false"></span>
+        <span class="scroll-roller scroll-roller-bottom" aria-hidden="true"><img src="assets/brass-scroll-rod-v2.webp" alt="" width="720" height="2160" loading="lazy" draggable="false"></span>
+        <button class="scroll-open" type="button" aria-label="Unroll Nikah invitation" aria-expanded="false" aria-controls="nikah-details"><span class="scroll-closed-name" data-ea-event-field="doorLabel">Nikah</span><span class="scroll-open-cue"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Tap to unroll · or keep scrolling</span></span></button>
+      </div>
+    </article>
+    <article class="ceremony-stop ceremony-walima" id="walima" aria-labelledby="walima-title">
+      <div class="event-scroll" data-material="scroll" data-ceremony="walima">
+        <img class="ceremony-bough" src="assets/olive-bough.webp" alt="" aria-hidden="true" width="640" height="640" loading="lazy" draggable="false">
+        <div class="scroll-sheet">
+          <img class="scroll-paper" src="assets/garden-letter.webp" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" draggable="false">
+          <div class="scroll-content" id="walima-details">
+            <div class="scroll-motif" data-scroll-ink><img data-ea-event-field="photo" src="assets/motif-walima.webp" alt="A painted brass lantern, ivory place setting, dates and jasmine" width="512" height="512" loading="eager" fetchpriority="low" draggable="false"></div>
+            <h3 id="walima-title" tabindex="-1" data-scroll-ink data-ea-event-field="name" data-ea-event-name>Walima</h3>
+            <span class="scroll-rule" data-scroll-ink aria-hidden="true"></span>
+            <p class="scroll-when" data-scroll-ink><time data-ea-event-field="date" datetime="2027-04-18T19:00:00+05:30">Sunday, 18 April 2027</time><span data-ea-event-field="time">7:00 PM</span></p>
+            <p class="scroll-place" data-ea-event-field="venue" data-scroll-ink>Gulistan Orangery</p>
+            <p class="scroll-note" data-ea-event-field="description" data-scroll-ink>Dinner beneath the lights.</p>
+            <p class="scroll-dress" data-scroll-ink data-ea-event-field="dress" hidden></p>
+            <div class="scroll-actions" data-scroll-ink><button type="button" class="scroll-calendar" data-calendar="walima" data-ea-event-field="calendarLabel">Save Walima</button><a class="scroll-map" data-ea-event-field="mapLabel" target="_blank" rel="noopener noreferrer" hidden>Directions</a></div>
+          </div>
+        </div>
+        <span class="scroll-roller scroll-roller-top" aria-hidden="true"><img src="assets/brass-scroll-rod-v2.webp" alt="" width="720" height="2160" loading="lazy" draggable="false"></span>
+        <span class="scroll-roller scroll-roller-bottom" aria-hidden="true"><img src="assets/brass-scroll-rod-v2.webp" alt="" width="720" height="2160" loading="lazy" draggable="false"></span>
+        <button class="scroll-open" type="button" aria-label="Unroll Walima invitation" aria-expanded="false" aria-controls="walima-details"><span class="scroll-closed-name" data-ea-event-field="doorLabel">Walima</span><span class="scroll-open-cue"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Tap to unroll · or keep scrolling</span></span></button>
+      </div>
+    </article>
+  </div>
+  <p class="celebrations-signoff" data-reveal>With you, every moment blooms.</p>
+</section>
+
+<section class="memories chapter scene light" id="memories" aria-labelledby="memories-title">
+  <div class="garden-wall" aria-hidden="true"><div><img src="assets/garden-wall.webp" alt="" loading="lazy"></div></div>
+  <header class="section-heading" data-reveal-group><p class="eyebrow" data-reveal>LITTLE MOMENTS. BIG MEMORIES.</p><h2 id="memories-title" data-reveal><span data-gulistan-layer="gallery-heading-first">Postcards</span><br><em>from our hearts.</em></h2></header>
+  <div class="gallery-stage reveal" id="gallery-stage" data-reveal><div class="back-postcard back-one" aria-hidden="true"><img src="assets/garden-mehndi.webp" alt="" loading="lazy"></div><div class="back-postcard back-two" aria-hidden="true"><img src="assets/garden-nikah.webp" alt="" loading="lazy"></div><article class="postcard" id="postcard"><button id="gallery-photo" type="button" aria-describedby="gallery-gesture gallery-keyboard" aria-label="Enlarge the couple's garden portrait"><img data-gulistan-photo="0" id="gallery-image" src="assets/garden-couple.webp" alt="The couple in the garden" draggable="false"><img data-gulistan-photo="1" hidden src="assets/garden-mehndi.webp" alt="A Mehndi afternoon" draggable="false"><img data-gulistan-photo="2" hidden src="assets/garden-nikah.webp" alt="A garden Nikah" draggable="false"></button><p data-gulistan-caption="0" id="gallery-caption">Our favourite place is together.</p><p data-gulistan-caption="1" hidden>A little henna. A lot of happiness.</p><p data-gulistan-caption="2" hidden>A promise, for all our tomorrows.</p></article></div>
+  <div class="postcard-choices" role="group" aria-label="Choose a photograph"><button type="button" data-gallery-choice="0" aria-label="Photograph 1" aria-pressed="true"><span aria-hidden="true"></span></button><button type="button" data-gallery-choice="1" aria-label="Photograph 2" aria-pressed="false"><span aria-hidden="true"></span></button><button type="button" data-gallery-choice="2" aria-label="Photograph 3" aria-pressed="false"><span aria-hidden="true"></span></button></div>
+  <p class="gallery-gesture" id="gallery-gesture"><img src="assets/gesture-hand.svg" alt="" aria-hidden="true"><span>Swipe postcards · tap to enlarge</span></p>
+  <p class="sr-only" id="gallery-keyboard">Use Left and Right to change photographs, or Enter to enlarge.</p>
+</section>
+
+<section class="venue chapter scene dark" id="venue" aria-labelledby="venue-title">
+  <div class="venue-image"><img src="assets/garden-evening.webp" alt="An illustrative garden orangery with lanterns, jasmine and a reflecting rill" width="941" height="1672" loading="lazy" draggable="false"><header class="venue-title" data-reveal-group><p class="eyebrow" data-reveal>WHERE THE GARDEN GLOWS</p><h2 id="venue-title" data-reveal data-gulistan-bind="venue.name"><span data-gulistan-split="head">The Olive</span><br><em data-gulistan-split="tail">Pavilion</em></h2><p data-gulistan-layer="venue-city" data-gulistan-bind="venue.city" data-reveal hidden></p><p data-gulistan-layer="venue-address" data-gulistan-bind="venue.address" data-reveal>Hyderabad, Telangana</p></header></div>
+  <div class="arrival-note" data-reveal-group><img data-gulistan-art="arrival-art" src="assets/garden-evening.webp" alt="" hidden><h3 data-reveal><span data-gulistan-layer="arrival-heading-first">Come a little early.</span><br><em>Stay a little longer.</em></h3><a class="outline-button" id="venue-map" data-reveal href="https://www.google.com/maps/search/?api=1&query=Hyderabad%2C%20Telangana%2C%20India" target="_blank" rel="noopener noreferrer">Get directions</a><p class="sample-venue" data-gulistan-layer="venue-note" data-gulistan-bind="venue.note" data-reveal>Sample venue · the final address will be added here.</p></div>
+
+</section>
+
+<section class="ea-guest-guide attire chapter scene light" id="attire" data-guide-theme="gulistan" data-guide-layout="grid" aria-labelledby="attire-title">
+  <header class="section-heading" data-reveal-group>
+    <div class="ea-guest-guide-visual">
+      <div class="wardrobe ea-guest-guide-scene">
+        <img src="assets/garden-evening.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      </div>
+      <img class="ea-guest-guide-accent" src="assets/olive-bough.webp" alt="" aria-hidden="true" width="800" height="800" loading="lazy" decoding="async">
+      <img class="ea-guest-guide-accent ea-guest-guide-accent--far" src="assets/lantern-rest.webp" alt="" aria-hidden="true" width="144" height="320" loading="lazy" decoding="async">
+    </div>
+    <p class="eyebrow" data-reveal></p>
+    <h2 id="attire-title" data-reveal><span data-gulistan-layer="attire-heading-first">Guest</span> <em>guide</em></h2>
+    <span class="ea-guest-ornament-caption"></span>
+    <p data-reveal></p>
+  </header>
+  <div class="ea-guest-guide-cards">
+    <article class="ea-guest-card" data-ea-guest-card>
+      <h3 data-gulistan-layer="guest-guide-dress">Dress code</h3>
+      <p class="attire-note" data-gulistan-layer="attire-guidance" data-ea-guest-content data-gulistan-bind="details.attire">Your comfort comes first.<br>Your presence is the prettiest part.</p>
+    </article>
+    <article class="ea-guest-card" data-ea-guest-card>
+      <h3 data-gulistan-layer="guest-guide-venue">Venue</h3>
+      <p data-ea-guest-content data-ea-guest-venue hidden></p>
+    </article>
+    <article class="ea-guest-card" data-ea-guest-card>
+      <h3 data-gulistan-layer="guest-guide-arrival">Arrival</h3>
+      <p data-ea-guest-content data-gulistan-layer="venue-arrival-note" data-gulistan-bind="details.arrival">A warm welcome awaits at <strong>4:10 PM.</strong><br>Our Nikah begins at <strong>4:30 PM.</strong></p>
+    </article>
+    <div class="guest-notes"><article class="ea-guest-card" data-ea-guest-note data-gulistan-detail="family" hidden><h3>With our families</h3><p data-gulistan-bind="details.family"></p></article><article class="ea-guest-card" data-ea-guest-note data-gulistan-detail="stay" hidden><h3>Where to stay</h3><p data-gulistan-bind="details.stay"></p></article><article class="ea-guest-card" data-ea-guest-note data-gulistan-detail="gifts" hidden><h3>Gifts and wishes</h3><p data-gulistan-bind="details.gifts"></p></article></div>
+  </div>
+</section>
+
+<section class="reply chapter scene light" id="reply" aria-labelledby="reply-title">
+ <img data-gulistan-art="reply-paper" src="assets/mist-vellum.webp" alt="" hidden>
+  <header class="section-heading" data-reveal-group><p class="eyebrow" data-reveal>THERE IS A PLACE FOR YOU</p><h2 id="reply-title" data-reveal data-gulistan-bind="rsvp.heading"><span data-gulistan-split="head">Come for the love.</span><br><em data-gulistan-split="tail">Stay for the stories.</em></h2><p data-gulistan-bind="rsvp.subtext" data-reveal>We would love to see you in our garden.</p></header>
+  <p class="reply-deadline" data-gulistan-layer="rsvp-deadline" data-gulistan-bind="rsvp.formattedDeadline" data-reveal hidden></p>
+  <form class="reply-form" id="reply-form"><div class="reply-field"><label for="guest-name">Your name</label><input id="guest-name" name="name" required autocomplete="name" maxlength="100" placeholder="Your full name"></div><fieldset><legend>Will you join us?</legend><label><input type="radio" name="attendance" value="yes" checked><span>With joy, yes</span></label><label><input type="radio" name="attendance" value="no"><span>With duas from afar</span></label></fieldset><div class="reply-field"><label for="guest-count">Number of guests, including you</label><select id="guest-count" name="guests"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></div><div class="reply-field"><label for="guest-note">A little note or a dua</label><textarea id="guest-note" name="note" rows="3" maxlength="800" placeholder="Something from your heart…"></textarea></div><fieldset id="reply-events" hidden><legend>Which celebrations will you join? (Optional)</legend><div id="reply-event-choices"></div></fieldset><button type="submit" class="reply-save" data-gulistan-layer="rsvp-submit">Send my reply</button><p id="reply-status" role="status"></p><p class="preview-notice">Preview only. Your reply stays on this device and is not sent to the families.</p></form>
+</section>
+
+<footer class="farewell chapter scene dark" id="with-love"><div data-reveal-group><p class="eyebrow" data-reveal>WITH LOVE, ALWAYS</p><p class="signature" data-reveal><span data-gulistan-layer="closing-bride" data-gulistan-bind="couple.bride">Inayah</span> <i data-gulistan-layer="closing-separator" data-name-join>&amp;</i> <span data-gulistan-layer="closing-groom" data-gulistan-bind="couple.groom">Rayyan</span></p><p class="farewell-copy" data-gulistan-bind="closing.line" data-reveal>May our happiest days<br>be the ones we share with you.</p><p class="farewell-date" data-gulistan-bind="date.farewell" data-reveal>17 · 04 · 2027</p><button class="replay text-button" type="button" data-reveal>Unfold the beginning again</button></div><p class="sample-notice">An original sample invitation. People, families,<br>dates and venues are fictional.</p></footer>
+</main></div>
+
+<div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Unfold the garden invitation"><img data-gulistan-art="opening-poster" src="assets/folio-poster.webp" alt="" hidden><div class="opening-cinema" id="opening-cinema"><video id="opening-film" muted playsinline preload="auto" poster="assets/folio-poster.webp" aria-hidden="true" data-ea-required-art><source src="assets/garden-unfold.mp4" type="video/mp4"></video><button class="leaf-pull" id="leaf-pull" type="button" aria-label="Slide the brass leaf left or activate to unfold the invitation" aria-describedby="opening-instruction"><span class="pull-hand" aria-hidden="true"><img src="assets/gesture-hand.svg" alt=""></span></button></div><div class="opening-brand"><div class="opening-portrait" aria-hidden="true"><img src="assets/garden-couple-back.webp" alt=""></div><p class="eyebrow">THE WEDDING OF</p><p class="opening-names"><span data-gulistan-layer="opening-bride" data-gulistan-bind="couple.bride">Inayah</span> <i data-gulistan-layer="opening-separator" data-name-join>&amp;</i> <span data-gulistan-layer="opening-groom" data-gulistan-bind="couple.groom">Rayyan</span></p></div><div class="opening-instruction" id="opening-instruction"><p>A garden, waiting to unfold.</p><span>Slide the brass leaf left, or tap to enter</span></div><button class="skip-opening" id="skip-opening" type="button">Skip opening</button><p class="loading-note" id="loading-note" role="status"></p></div>
+
+<div class="guest-controls"><button id="guide-open" type="button" aria-label="Invitation guide" aria-haspopup="dialog"><span aria-hidden="true">☰</span></button></div>
+<dialog id="guide"><button class="dialog-close" type="button" aria-label="Close invitation guide">×</button><p class="eyebrow">A GARDEN OF PROMISES</p><p class="guide-names"><span data-gulistan-layer="contents-bride" data-gulistan-bind="couple.bride">Inayah</span> <i data-gulistan-layer="contents-separator" data-name-join>&amp;</i> <span data-gulistan-layer="contents-groom" data-gulistan-bind="couple.groom">Rayyan</span></p><nav aria-label="Invitation chapters"><a href="#beginning">The beginning</a><a href="#invitation">An invitation</a><a href="#promise">Our promise</a><a href="#our-date">Our date</a><a href="#celebrations">The celebrations</a><a href="#memories">Our postcards</a><a href="#venue">Venue &amp; guest notes</a><a href="#attire">Guest guide</a><a href="#reply">Your reply</a></nav><div class="guide-options"><button id="sound" data-sound type="button" aria-pressed="false">Sound off</button><button class="replay" type="button">Replay opening</button><label><input id="gentle-motion" type="checkbox"><span>Gentle motion</span></label></div></dialog>
+<dialog id="photo-dialog"><button class="dialog-close" type="button" aria-label="Close photograph">×</button><img id="large-photo" src="assets/garden-couple.webp" alt=""><p id="photo-caption"></p></dialog>
+<audio id="ambience" src="assets/garden-tones.mp3" loop preload="none"></audio><canvas id="celebration" hidden aria-hidden="true"></canvas><p class="sr-only" id="announcement" role="status"></p>
+<div class="ambient-artwork" hidden><img data-gulistan-art="garden-bough" src="assets/olive-bough.webp" alt="" hidden><img data-gulistan-art="garden-tree" src="assets/champa-tree.webp" alt="" hidden><img data-gulistan-art="garden-firefly" src="assets/garden-firefly.webp" alt="" hidden><img data-gulistan-art="garden-petals" src="assets/jasmine-petal-v2.webp" alt="" hidden><img data-gulistan-art="garden-birds" src="assets/dove-flight-v2.webp" alt="" hidden><img data-gulistan-art="garden-butterfly" src="assets/garden-butterfly-v2.webp" alt="" hidden><img data-gulistan-art="garden-lantern" src="assets/lantern-rest.webp" alt="" hidden></div>
+<noscript><style>body.opening-locked{position:static;overflow:auto}.opening,.guest-controls,#date-frost,.rub-hint{display:none}.date-writing{opacity:1}.chapter[inert]{pointer-events:auto}</style><p class="noscript-note">JavaScript is required to load a saved Everafter invitation.</p></noscript>
+</body></html>

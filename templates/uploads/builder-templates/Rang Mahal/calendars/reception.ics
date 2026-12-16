@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EverAfter//Phulkari Haveli Sample//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:phulkari-reception-20270220@everafter.example
+DTSTAMP:20261130T000000Z
+DTSTART:20270220T140000Z
+DTEND:20270220T170000Z
+SUMMARY:Meher and Arjan - Reception
+LOCATION:Haveli Courtyard\, Patiala - illustrative venue
+DESCRIPTION:Sample invitation. Final timings and addresses must be confirm
+ ed by the families.
+END:VEVENT
+END:VCALENDAR

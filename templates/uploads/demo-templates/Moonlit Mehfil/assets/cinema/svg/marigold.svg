@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <radialGradient id="mg-petal" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffd07a"></stop>
+      <stop offset="55%" stop-color="#ff8c00"></stop>
+      <stop offset="100%" stop-color="#b94c00"></stop>
+    </radialGradient>
+    <radialGradient id="mg-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffa500"></stop>
+      <stop offset="60%" stop-color="#b94c00"></stop>
+      <stop offset="100%" stop-color="#5a2308"></stop>
+    </radialGradient>
+  </defs>
+  <g transform="translate(32 32)">
+    
+    <g fill="url(#mg-petal)" opacity="0.92">
+      <ellipse cx="0" cy="-22" rx="6" ry="11"></ellipse>
+      <ellipse cx="0" cy="-22" rx="6" ry="11" transform="rotate(40)"></ellipse>
+      <ellipse cx="0" cy="-22" rx="6" ry="11" transform="rotate(80)"></ellipse>
+      <ellipse cx="0" cy="-22" rx="6" ry="11" transform="rotate(120)"></ellipse>
+      <ellipse cx="0" cy="-22" rx="6" ry="11" transform="rotate(160)"></ellipse>
+      <ellipse cx="0" cy="-22" rx="6" ry="11" transform="rotate(200)"></ellipse>
+      <ellipse cx="0" cy="-22" rx="6" ry="11" transform="rotate(240)"></ellipse>
+      <ellipse cx="0" cy="-22" rx="6" ry="11" transform="rotate(280)"></ellipse>
+      <ellipse cx="0" cy="-22" rx="6" ry="11" transform="rotate(320)"></ellipse>
+    </g>
+    
+    <g fill="url(#mg-petal)" opacity="0.98">
+      <ellipse cx="0" cy="-14" rx="5" ry="9" transform="rotate(20)"></ellipse>
+      <ellipse cx="0" cy="-14" rx="5" ry="9" transform="rotate(60)"></ellipse>
+      <ellipse cx="0" cy="-14" rx="5" ry="9" transform="rotate(100)"></ellipse>
+      <ellipse cx="0" cy="-14" rx="5" ry="9" transform="rotate(140)"></ellipse>
+      <ellipse cx="0" cy="-14" rx="5" ry="9" transform="rotate(180)"></ellipse>
+      <ellipse cx="0" cy="-14" rx="5" ry="9" transform="rotate(220)"></ellipse>
+      <ellipse cx="0" cy="-14" rx="5" ry="9" transform="rotate(260)"></ellipse>
+      <ellipse cx="0" cy="-14" rx="5" ry="9" transform="rotate(300)"></ellipse>
+      <ellipse cx="0" cy="-14" rx="5" ry="9" transform="rotate(340)"></ellipse>
+    </g>
+    
+    <g fill="url(#mg-core)">
+      <ellipse cx="0" cy="-8" rx="3.5" ry="6.5" transform="rotate(0)"></ellipse>
+      <ellipse cx="0" cy="-8" rx="3.5" ry="6.5" transform="rotate(45)"></ellipse>
+      <ellipse cx="0" cy="-8" rx="3.5" ry="6.5" transform="rotate(90)"></ellipse>
+      <ellipse cx="0" cy="-8" rx="3.5" ry="6.5" transform="rotate(135)"></ellipse>
+      <ellipse cx="0" cy="-8" rx="3.5" ry="6.5" transform="rotate(180)"></ellipse>
+      <ellipse cx="0" cy="-8" rx="3.5" ry="6.5" transform="rotate(225)"></ellipse>
+      <ellipse cx="0" cy="-8" rx="3.5" ry="6.5" transform="rotate(270)"></ellipse>
+      <ellipse cx="0" cy="-8" rx="3.5" ry="6.5" transform="rotate(315)"></ellipse>
+    </g>
+    
+    <circle r="6" fill="url(#mg-core)"></circle>
+    <circle r="2.5" fill="#5a2308"></circle>
+  </g>
+</svg>

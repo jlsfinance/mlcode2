@@ -1,0 +1,182 @@
+@font-face {
+  font-family: "EverafterBrand";
+  src: url("./everafter-wordmark.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Branding stays outside layout and never owns a pointer, touch or focus. */
+html[data-ea-preview-compact],
+html:has(#ea-preview-watermark[data-ea-watermark-compact]) { scrollbar-width: none; }
+html[data-ea-preview-compact]::-webkit-scrollbar,
+html:has(#ea-preview-watermark[data-ea-watermark-compact])::-webkit-scrollbar { display: none; }
+:is(#ea-preview-watermark, [data-ea-watermark-dialog]).ea-preview-watermark,
+:is(#ea-preview-watermark, [data-ea-watermark-dialog]).ea-preview-watermark * {
+  box-sizing: border-box;
+  pointer-events: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: none !important;
+  transition: none !important;
+}
+:is(#ea-preview-watermark, [data-ea-watermark-dialog]).ea-preview-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483002;
+  display: block !important;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 400 12px/1.2 Arial, sans-serif;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  isolation: isolate;
+  contain: layout paint style;
+  /* White difference-blending stays visible on both ivory and dark artwork. */
+  mix-blend-mode: difference;
+}
+
+/* Keep branding on the artwork when a template has a centred, narrow canvas.
+   Native-dialog mirrors retain their own bounds, independent of this stage. */
+#ea-preview-watermark[data-ea-watermark-template="ivory-reverie"] { max-width: 760px; margin-inline: auto; }
+#ea-preview-watermark[data-ea-watermark-template="lilac-vows"],
+#ea-preview-watermark[data-ea-watermark-template="woven-garden"] { max-width: 660px; margin-inline: auto; }
+#ea-preview-watermark[data-ea-watermark-template="the-light-i-left-on"] { max-width: 560px; margin-inline: auto; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #ea-preview-watermark[data-ea-watermark-template="the-light-i-left-on"] { max-width: none; }
+}
+
+/* Three spaced diagonal names, rather than a tiled wallpaper or footer credit. */
+:is(#ea-preview-watermark, [data-ea-watermark-dialog]) .ea-preview-watermark__identity {
+  position: absolute;
+  inset: 0;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+:is(#ea-preview-watermark, [data-ea-watermark-dialog]) .ea-preview-watermark__name {
+  position: absolute;
+  top: 22%;
+  left: 30%;
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: italic 400 26px/1.2 "EverafterBrand", Georgia, serif;
+  letter-spacing: .16em;
+  text-transform: none;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-22deg);
+}
+:is(#ea-preview-watermark, [data-ea-watermark-dialog]) .ea-preview-watermark__name:nth-child(2) { top: 51%; left: 70%; }
+:is(#ea-preview-watermark, [data-ea-watermark-dialog]) .ea-preview-watermark__name:nth-child(3) { top: 79%; left: 38%; }
+:is(#ea-preview-watermark, [data-ea-watermark-dialog]) .ea-preview-watermark__signature {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+  opacity: .28;
+  text-align: center;
+  transform: none;
+  text-shadow: none;
+}
+
+/* A single transparent figure travels gently. The carrier fills the safe area,
+   making percentage movement relative to the preview rather than the image. */
+#ea-preview-watermark .ea-preview-watermark__flight-area {
+  position: absolute;
+  inset: 64px;
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+}
+#ea-preview-watermark .ea-preview-watermark__floater {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-origin: 0 0;
+  opacity: .32;
+  transform: translate(12%, 18%) rotate(-4deg);
+}
+#ea-preview-watermark .ea-preview-watermark__mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 90px;
+  height: 90px;
+  min-width: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  aspect-ratio: 1;
+  background: none;
+  box-shadow: none;
+  transform: translate(-50%, -50%);
+  filter: brightness(0) invert(1);
+}
+#ea-preview-watermark[data-ea-watermark-dialog-open="true"] .ea-preview-watermark__flight-area { display: none; }
+#ea-preview-watermark[data-ea-watermark-motion="running"] .ea-preview-watermark__floater--one {
+  animation: ea-messenger-crossing-one 28s ease-in-out infinite !important;
+  will-change: transform;
+}
+@keyframes ea-messenger-crossing-one {
+  0%, 100% { transform: translate(12%, 18%) rotate(-4deg); }
+  14% { transform: translate(36%, 12%) rotate(3deg); }
+  29% { transform: translate(58%, 25%) rotate(-3deg); }
+  43% { transform: translate(50%, 46%) rotate(5deg); }
+  57% { transform: translate(28%, 58%) rotate(-3deg); }
+  72% { transform: translate(12%, 44%) rotate(4deg); }
+  86% { transform: translate(26%, 30%) rotate(-2deg); }
+}
+
+@media (max-width: 600px) {
+  #ea-preview-watermark .ea-preview-watermark__mark { width: 82px; height: 82px; }
+  :is(#ea-preview-watermark, [data-ea-watermark-dialog]) .ea-preview-watermark__name { font-size: 23px; }
+}
+:is(#ea-preview-watermark, [data-ea-watermark-dialog]):is([data-ea-watermark-compact], [data-ea-watermark-dialog]) .ea-preview-watermark__signature { opacity: .28; }
+:is(#ea-preview-watermark, [data-ea-watermark-dialog]):is([data-ea-watermark-compact], [data-ea-watermark-dialog]) .ea-preview-watermark__name { top: 45%; left: 50%; font-size: 22px; }
+
+/* One still diagonal name follows a native dialog without covering its controls. */
+:is(#ea-preview-watermark, [data-ea-watermark-dialog])[data-ea-watermark-dialog] { position: absolute; inset: 0; }
+
+@media (max-width: 260px), (max-height: 300px) {
+  #ea-preview-watermark[data-ea-watermark-motion] .ea-preview-watermark__flight-area { display: none; }
+  #ea-preview-watermark[data-ea-watermark-motion] .ea-preview-watermark__floater { animation: none !important; will-change: auto; }
+  :is(#ea-preview-watermark, [data-ea-watermark-dialog]) .ea-preview-watermark__name { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  #ea-preview-watermark[data-ea-watermark-motion] .ea-preview-watermark__floater { animation: none !important; will-change: auto; }
+}
+@media print {
+  :is(#ea-preview-watermark, [data-ea-watermark-dialog]).ea-preview-watermark { position: fixed; mix-blend-mode: normal; color: #59262f; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  :is(#ea-preview-watermark, [data-ea-watermark-dialog]) .ea-preview-watermark__signature { color: inherit; }
+}

@@ -1,0 +1,415 @@
+/* Patjhad's main invitation: an autumn estate, a family letter and a living album.
+   Everything is scoped to the page so the approved opening remains independent. */
+#invitation-page {
+  --chapter-forest: #273b2e;
+  --chapter-ink: #443b2d;
+  --chapter-paper: #eadeca;
+  --chapter-ivory: #faf0db;
+  --chapter-gold: #b28a48;
+  --chapter-copper: #8e543c;
+  --chapter-ease: cubic-bezier(.22,.68,.2,1);
+}
+#invitation-page :is(h2,h3) { text-wrap: balance; }
+#invitation-page :is(.chapter-note,.letter-footnote,.album-help) { letter-spacing: 0; }
+#invitation-page :is(button,a):focus-visible { outline: 2px solid #c99b55; outline-offset: 5px; }
+#invitation-page .hero::after {
+  background: linear-gradient(180deg,rgb(22 31 22/.22),transparent 51%,rgb(39 46 31/.08) 75%,#2c3024 100%);
+}
+#invitation-page .hero-scroll { padding: .7rem; }
+
+/* The paper has a spine, soft deckled edges and an actual photographic clasp. */
+#invitation-page .family-section { padding: 1rem 0 4.9rem; background: #2c3024; }
+#invitation-page .stationery-world { opacity: .86; }
+#invitation-page .stationery-world img { object-position: 48% center; }
+#invitation-page .stationery-world::after {
+  background: linear-gradient(#2c3024 0%,rgb(31 36 25/.38) 18%,rgb(29 34 24/.23) 70%,#273b2e 100%);
+}
+#invitation-page .family-section .section-intro { padding: 3.6rem 1.6rem 3rem; }
+#invitation-page .family-section .section-intro h2 { font-size: clamp(2.8rem,9.4vw,4.8rem); }
+#invitation-page .family-section .chapter-note { color: #d5c3a4; font-size: .82rem; }
+#invitation-page .family-letter {
+  width: calc(100% - 42px); max-width: 550px; perspective: 1900px;
+  filter: drop-shadow(0 23px 21px rgb(5 13 8/.34));
+}
+#invitation-page .family-letter::before {
+  inset: 4px -3px -5px 3px; transform: rotate(.8deg);
+  box-shadow: 1px 2px 0 #ab9570,3px 4px 0 rgb(218 197 157/.65);
+}
+#invitation-page .letter-content {
+  color: var(--chapter-ink); padding: 3.6rem clamp(1.4rem,5.4vw,3.7rem) 3.8rem;
+  background-color: #eee0c6; box-shadow: inset 9px 0 16px -15px #514129,inset 0 0 35px rgb(147 117 64/.06);
+}
+#invitation-page .letter-content::before {
+  content: ''; position: absolute; inset: 22px; border: 1px solid rgb(139 110 59/.16);
+  pointer-events: none;
+}
+#invitation-page .letter-content .letter-salutation { color: #795437; font-size: 1.07rem; margin-bottom: 1.3rem; }
+#invitation-page .letter-content>p:not(.letter-salutation) { font-size: .9rem; line-height: 1.9; }
+#invitation-page .letter-content .letter-blessing { color: #806646; font-size: .84rem; margin: 1.6rem auto 1.45rem; }
+#invitation-page .letter-person h3 { color: #76503a; font-size: clamp(2.7rem,10.4vw,3.8rem); line-height: 1.12; }
+#invitation-page .parent-line { color: #66513a; font-size: .81rem; max-width: 26rem; line-height: 1.85; }
+#invitation-page .letter-and { font-size: 1.85rem; color: #a27f47; margin: .35rem 0; }
+#invitation-page .letter-content .letter-invite { margin: 1.75rem 0 1.2rem; }
+#invitation-page .letter-content .letter-date { color: #775334; font-size: 1rem; }
+#invitation-page .letter-content .letter-location { font-size: .83rem; }
+#invitation-page .letter-cover { transform-origin: 0 50%; transition: transform 2s var(--chapter-ease); }
+#invitation-page .letter-cover>.cover-face {
+  padding: 2.5rem 1.6rem; box-shadow: inset 11px 0 20px -18px #625136,inset 0 0 35px rgb(132 98 39/.05);
+}
+#invitation-page .letter-cover .cover-words {
+  font-size: clamp(2.6rem,9vw,4rem); color: #72513b; letter-spacing: -.035em; line-height: 1.13;
+}
+#invitation-page .letter-cover .cover-front .letter-clasp {
+  width: 83%; max-width: 315px; margin: 1.3rem 0 .8rem; transform: rotate(-4deg);
+  filter: drop-shadow(1px 6px 4px rgb(78 54 27/.15)); pointer-events: none;
+}
+#invitation-page .letter-cover .cover-front small { color: #856847; font-size: .8rem; }
+#invitation-page .family-letter.is-open .letter-cover { transform: rotateY(-168deg); transition: transform 2s var(--chapter-ease); }
+#invitation-page .letter-footnote { color: #d9c4a2; margin-top: 2.2rem; font-size: .81rem; }
+
+/* Each celebration is a scene, not a card. Its copy sits in the scene's shade. */
+#invitation-page .celebrations>.section-intro { padding: 3.4rem 1.6rem 2.5rem; }
+#invitation-page .celebrations>.section-intro h2 { font-size: clamp(2.8rem,9.2vw,4.9rem); }
+#invitation-page .celebrations>.section-intro p { color: #d2c2a3; font-size: .9rem; line-height: 1.9; }
+#invitation-page .chapter-leaf { width: 48px; margin-bottom: 1.25rem; filter: saturate(.6) brightness(.92); }
+#invitation-page .event-chapters {
+  display: flex; gap: 1.5rem; align-items: stretch; width: 100%; max-width: 1100px; margin: 0 auto;
+  padding: .2rem 1.8rem 1.5rem; overflow-x: auto; scrollbar-width: none;
+  scroll-padding-inline: 1.8rem; overscroll-behavior-x: contain;
+}
+#invitation-page .event-chapters::-webkit-scrollbar { display: none; }
+#invitation-page .event-chapter-button {
+  position: relative; flex: 0 0 auto; max-width: 15rem; min-height: 48px; padding: .7rem 0;
+  border: 0; background: none; color: #beae8d; font-size: .77rem; line-height: 1.7;
+  text-align: left; transition: color .4s ease;
+}
+#invitation-page .event-chapter-button::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
+  background: #c19a57; transform: scaleX(0); transform-origin: left; transition: transform .6s var(--chapter-ease);
+}
+#invitation-page .event-chapter-button[aria-current='true'] { color: #f2e5c8; }
+#invitation-page .event-chapter-button[aria-current='true']::after { transform: scaleX(1); }
+#invitation-page .ceremony { --scene-ground: #273b2e; scroll-margin-top: 0; }
+#invitation-page .ceremony[data-scene='music'] { --scene-ground: #25332b; }
+#invitation-page .ceremony[data-scene='vows'] { --scene-ground: #333d2c; }
+#invitation-page .ceremony[data-scene='evening'] { --scene-ground: #222f28; }
+#invitation-page .ceremony-art { height: clamp(420px,74svh,740px); }
+#invitation-page .ceremony-art :is(img,.scene-film) { object-position: center 43%; filter: saturate(.88); }
+#invitation-page .ceremony-art img { animation: none; }
+#invitation-page .ceremony-art>img {
+  animation: garden-drift 20s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+#invitation-page .ceremony.is-chapter-active .ceremony-art>img { animation-play-state: running; }
+#invitation-page .ceremony .ceremony-art:has(.scene-film.is-ready)>img { animation-play-state: paused; }
+#invitation-page .ceremony-art::after {
+  background: linear-gradient(var(--scene-ground),transparent 8%,transparent 64%,var(--scene-ground));
+}
+#invitation-page .ceremony-copy {
+  max-width: 640px; margin: -3.4rem auto 0!important; padding: 0 1.9rem 4.8rem;
+  text-align: center; background: none; filter: none;
+}
+#invitation-page .ceremony-date { color: #d4b982; font-size: .8rem; line-height: 1.8; margin-bottom: .95rem; }
+#invitation-page .ceremony h3 {
+  color: #f7ecd6; font-size: clamp(2.6rem,9vw,4.6rem); line-height: 1.09; letter-spacing: -.035em;
+}
+#invitation-page .ceremony-venue { color: #dac5a1; font-size: 1.06rem; margin-top: 1.1rem; }
+#invitation-page .ceremony-description { color: #e2d8c3; font-size: .93rem; line-height: 1.95; margin: 1.2rem auto 1.4rem; max-width: 31rem; }
+#invitation-page .ceremony-attire { color: #c9b794; font-size: .83rem; }
+#invitation-page .ceremony-attire .label { display: block; color: #e4cea3; margin-bottom: .15rem; font-size: .77rem; }
+#invitation-page .ceremony-map { color: #ddc38e; font-size: .78rem; min-height: 46px; padding: .75rem .2rem; }
+#invitation-page .chapter-atmosphere { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+#invitation-page .chapter-atmosphere :is(.chapter-leaf-sweep,.chapter-bough) {
+  position: absolute; height: auto; max-width: none; object-fit: contain; object-position: center;
+  filter: saturate(.72) drop-shadow(1px 4px 3px rgb(27 24 12/.13)); pointer-events: none;
+}
+#invitation-page .chapter-leaf-sweep { width: clamp(45px,13vw,78px); top: 18%; left: 20%; opacity: 0; }
+#invitation-page .is-chapter-ready .chapter-leaf-sweep { animation: patjhad-scene-leaf 10s var(--chapter-ease) both; animation-play-state: paused; }
+#invitation-page .chapter-bough { width: 46%; top: -15%; opacity: .65; transform-origin: 50% 0; }
+#invitation-page .chapter-bough--left { left: -20%; transform: rotate(-32deg); }
+#invitation-page .chapter-bough--right { right: -20%; transform: scaleX(-1) rotate(-23deg); }
+#invitation-page .is-chapter-ready .chapter-bough--left { animation: patjhad-vow-bough-left 13s ease-in-out infinite; animation-play-state: paused; }
+#invitation-page .is-chapter-ready .chapter-bough--right { animation: patjhad-vow-bough-right 15s ease-in-out infinite; animation-play-state: paused; }
+#invitation-page :is(.chapter-lantern-glow,.chapter-candle-glow) {
+  position: absolute; width: 30%; height: 23%; left: 2%; top: 41%; opacity: .08;
+  background: radial-gradient(ellipse,rgb(239 182 70/.27),rgb(233 172 54/.06) 40%,transparent 70%);
+  mix-blend-mode: screen; pointer-events: none;
+}
+#invitation-page .chapter-candle-glow { width: 65%; height: 35%; left: 18%; top: 35%; }
+#invitation-page .is-chapter-ready :is(.chapter-lantern-glow,.chapter-candle-glow) { animation: patjhad-candle-breathe 6.3s ease-in-out infinite; animation-play-state: paused; }
+#invitation-page .is-chapter-active .chapter-atmosphere :is(.chapter-leaf-sweep,.chapter-bough,.chapter-lantern-glow,.chapter-candle-glow) { animation-play-state: running; }
+
+/* Personal photographs remain whole; the autumn materials surround the print. */
+#invitation-page .story-section {
+  padding: 6rem 24px 5rem; background: #eadeca url('assets/letter.webp') center/cover; color: var(--chapter-ink);
+}
+#invitation-page .story-section::before {
+  background: radial-gradient(ellipse at 12% 8%,rgb(255 250 230/.66),transparent 58%),linear-gradient(165deg,transparent 45%,rgb(114 84 39/.07) 82%,transparent);
+}
+#invitation-page .portrait-keepsake {
+  width: min(88%,440px); transform: perspective(1400px) rotateX(var(--portrait-tilt-x,0deg)) rotateY(var(--portrait-tilt-y,0deg));
+  transition: transform .9s var(--chapter-ease); transform-origin: center; isolation: isolate;
+}
+#invitation-page .portrait-thread { top: -4.4rem; height: 5.9rem; opacity: .5; }
+#invitation-page .story-portrait {
+  position: relative; z-index: 2;
+  padding: 11px 11px 18px; background: #fbf2df; transform: rotate(-2.4deg);
+  box-shadow: 1px 2px 0 #d6c6a7; filter: drop-shadow(3px 16px 15px rgb(74 53 29/.2));
+}
+#invitation-page .story-portrait img {
+  aspect-ratio: 4/5; width: 100%; height: auto; object-fit: contain; object-position: center;
+  background: #eee4d1;
+}
+#invitation-page .story-portrait::after { display: none; }
+#invitation-page .story-portrait figcaption { font-size: .74rem; color: #7b6547; padding-top: .9rem; }
+#invitation-page .keepsake-bough {
+  position: absolute; width: 62%; max-width: 290px; height: auto; right: -22%; top: -15%; z-index: 0;
+  transform: rotate(8deg); transform-origin: 85% 12%; pointer-events: none;
+  filter: drop-shadow(3px 7px 4px rgb(76 54 23/.12));
+  animation: patjhad-bough-breathe 12s ease-in-out infinite; animation-play-state: paused;
+}
+#invitation-page .story-section.is-in-view .keepsake-bough { animation-play-state: running; }
+#invitation-page .story-copy { padding: 3.5rem .1rem 0; max-width: 570px; }
+#invitation-page .story-copy>.chapter-note { color: #8e704b; font-size: .79rem; }
+#invitation-page .story-copy h2 { color: #614d37; font-size: clamp(2.8rem,9.4vw,4.8rem); line-height: 1.08; margin-bottom: 1.5rem; }
+#invitation-page .story-copy>p[data-bind] { color: #66563f; font-size: .96rem; line-height: 2; }
+#invitation-page .story-tags { gap: .7rem 1.2rem; font-size: .76rem; margin-top: 1.7rem; color: #927044; }
+#invitation-page .story-signoff { margin-top: 2.1rem; font-size: .81rem; color: #8a6a47; }
+#invitation-page .story-signoff>span { color: #7d563c; font-size: 1.9rem; margin-top: .5rem; }
+
+/* A cloth-bound album with generous mounts for portrait and landscape photos. */
+#invitation-page .album-section { padding-bottom: 4.8rem; background-position: center 70%; }
+#invitation-page .album-section::before { background: linear-gradient(rgb(26 37 26/.74),rgb(29 38 27/.6)); }
+#invitation-page .album-section .section-intro { padding: 4.8rem 1.6rem 2.9rem; }
+#invitation-page .album-section h2 { font-size: clamp(2.8rem,9.4vw,4.8rem); }
+#invitation-page .keepsake-album {
+  width: calc(100% - 32px); max-width: 740px; padding: 14px 0 17px;
+  background: #727258; border-radius: 2px 6px 7px 2px;
+  box-shadow: 0 22px 28px rgb(3 11 5/.28),2px 3px 0 #303d29,inset 0 0 0 1px rgb(248 225 170/.19);
+}
+#invitation-page .keepsake-album::before { inset: 10px 8px 12px 21px; }
+#invitation-page #gallery-list {
+  --memory-width: 100%; --memory-inset: 32px; --memory-gap: 70px;
+  padding: 22px var(--memory-inset) 10px; align-items: stretch;
+}
+#invitation-page .memory { display: flex; flex-direction: column; justify-content: flex-start; }
+#invitation-page .memory img {
+  aspect-ratio: 4/5; height: auto; object-fit: contain; object-position: center;
+  border: 7px solid #fbf2de; background: #eee3ce; box-shadow: 0 3px 8px rgb(70 46 25/.14);
+}
+#invitation-page .memory::before,#invitation-page .memory::after { width: 23px; height: 23px; border-color: #b8a77f; }
+#invitation-page .memory::after { display: none; }
+#invitation-page .memory-caption { display: block; min-height: 44px; font-size: .78rem; color: #7c6241; line-height: 1.7; margin: .9rem .25rem .15rem; }
+#invitation-page .memory.is-current img { border-color: #fff7e5; }
+#invitation-page .keepsake-album.is-page-settling .memory.is-current img { animation: patjhad-print-settle .8s var(--chapter-ease) both; }
+#invitation-page .gallery-controls { margin: 0 26px 5px; gap: 1.3rem; }
+#invitation-page .gallery-controls button { min-width: 48px; min-height: 46px; font-size: 1.5rem; border-radius: 50%; }
+#invitation-page .gallery-controls button:enabled:hover { background: rgb(143 112 56/.07); }
+#invitation-page .album-help { font-size: .77rem; color: #d0bd9b; margin: 2rem 1.5rem 0; }
+#invitation-page .album-pressed-leaf { width: 76px; right: -14px; bottom: -24px; }
+
+/* Arrival details read like a host's notes, with expandable practical answers. */
+#invitation-page .travel-section { background: #e8dcc4; }
+#invitation-page .travel-stilllife { height: clamp(330px,64svh,620px); }
+#invitation-page .travel-stilllife img { object-position: center 48%; filter: saturate(.85); }
+#invitation-page .travel-stilllife::after { inset: 68% 0 0; background: linear-gradient(transparent,#e8dcc4); }
+#invitation-page .travel-content { padding: 0 25px 4.9rem; margin-top: -1.1rem; }
+#invitation-page .travel-content header { max-width: 650px; }
+#invitation-page .travel-content h2 { color: #66513b; font-size: clamp(2.8rem,9vw,4.8rem); line-height: 1.09; }
+#invitation-page .travel-content header>p[data-bind='travel.intro'] { color: #6c5d47; font-size: .94rem; line-height: 1.95; }
+#invitation-page .travel-address { color: #806746; font-size: .87rem; }
+#invitation-page .travel-content .text-link { color: #875b3e; min-height: 48px; padding: .85rem .2rem; font-size: .84rem; }
+#invitation-page #guest-guide { margin: 2.7rem auto 0; gap: 0; max-width: 830px; }
+#invitation-page .guest-note {
+  grid-template-columns: 72px minmax(0,1fr); align-items: start; gap: 0 1rem; max-width: none;
+  padding: 1.1rem 0 1.25rem; border-bottom: 1px solid rgb(120 93 50/.2);
+}
+#invitation-page .guest-note:last-child { border-bottom: 0; padding-bottom: 0; }
+#invitation-page .guest-illustration { width: 72px; grid-row: 1/3; align-self: start; filter: saturate(.65); }
+#invitation-page .guest-illustration:not(.guest-illustration--leaf) { background-image: url('assets/guest-vignettes-small-v18.webp'); }
+#invitation-page .guest-note-copy { display: contents; }
+#invitation-page .guest-note-copy h3 { grid-column: 2; margin: 0; font-size: 1.7rem; line-height: 1.2; }
+#invitation-page .guest-note-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: .9rem;
+  width: 100%; min-height: 64px; padding: .4rem 0; border: 0; background: none;
+  color: #79593d; text-align: left; font: inherit; line-height: inherit;
+}
+#invitation-page .guest-note-toggle::after {
+  content: '+'; flex: 0 0 20px; width: 20px; color: #987943; font-family: var(--font-body); font-size: 1.25rem;
+  font-weight: 400; text-align: center; transition: transform .35s var(--chapter-ease);
+}
+#invitation-page .guest-note-toggle[aria-expanded='true']::after { transform: rotate(45deg); }
+#invitation-page .guest-note-panel { grid-column: 2; padding: 0 .2rem .6rem 0; }
+#invitation-page .guest-note-panel[hidden] { display: none!important; }
+#invitation-page .guest-note-copy p,#invitation-page .guest-note-panel p {
+  color: #706048; margin: 0; font-size: .88rem; line-height: 1.95; max-width: none;
+}
+
+/* A quiet interlude between the practical details and an evening place setting. */
+#invitation-page .countdown-section {
+  padding: 3.7rem 1.5rem 4rem; background: #293b2c; isolation: isolate;
+}
+#invitation-page .countdown-art {
+  position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
+}
+#invitation-page .countdown-art :is(img,.scene-film) {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 58%;
+  filter: saturate(.76);
+}
+#invitation-page .countdown-section::before {
+  background: linear-gradient(rgb(28 43 31/.91),rgb(32 48 34/.82));
+  z-index: -1;
+}
+#invitation-page .countdown-leaf { width: 56px; margin-bottom: 1.45rem; opacity: .8; }
+#invitation-page .countdown-section h2 { font-size: clamp(2.5rem,8.5vw,4.1rem); line-height: 1.12; }
+#invitation-page .countdown-values { gap: .6rem; margin: 2.2rem auto 1.7rem; max-width: 540px; }
+#invitation-page .countdown-values span { font-size: clamp(2.45rem,10.3vw,4.8rem); color: #ead5ad; }
+#invitation-page .countdown-values small { font-size: .7rem; color: #c8b895; margin-top: .65rem; }
+#invitation-page .countdown-section>p { color: #ded0b2; font-size: .91rem; }
+#invitation-page .calendar-actions { margin-top: 1rem; font-size: .76rem; }
+#invitation-page .calendar-actions a { color: #d2ba8b; min-height: 46px; }
+#invitation-page .rsvp-section { min-height: 820px; min-height: max(760px,94svh); align-items: flex-end; background: #233329; }
+#invitation-page .rsvp-art { filter: saturate(.84) brightness(.88); }
+#invitation-page .rsvp-art :is(.rsvp-garden,.scene-film) { object-position: center 30%; }
+#invitation-page .rsvp-section::after {
+  background: linear-gradient(#293b2c 0%,rgb(26 40 29/.03) 13%,rgb(28 43 31/.05) 35%,rgb(29 44 32/.84) 64%,#202f24 100%);
+}
+#invitation-page .rsvp-copy { position: relative; width: 100%; max-width: 650px; padding: 20rem 1.9rem 4.5rem; }
+#invitation-page .rsvp-copy>.chapter-note { color: #dac4a0; font-size: .78rem; max-width: 22rem; margin-bottom: 1.2rem; }
+#invitation-page .rsvp-copy h2 { color: #fff0d5; font-size: clamp(3.2rem,10.6vw,5.4rem); line-height: 1.04; }
+#invitation-page .rsvp-copy>p[data-bind] { color: #e2d6bf; font-size: .94rem; line-height: 1.95; margin: 1.5rem auto 1.8rem; max-width: 28rem; }
+#invitation-page .rsvp-copy .button {
+  background: #e1c79b; border: 1px solid #eddab8; color: #34412e;
+  min-height: 54px; padding: .95rem 2rem; font-size: .87rem;
+  box-shadow: 0 0 0 4px rgb(235 211 165/.05),0 8px 20px rgb(8 23 14/.17);
+  transition: background .3s ease,transform .3s var(--chapter-ease);
+}
+#invitation-page .rsvp-copy .button:hover { background: #ecd6ae; transform: translateY(-2px); }
+#invitation-page .rsvp-copy .button:active { transform: translateY(0); }
+#invitation-page .rsvp-copy #rsvp-note { color: #d1c09e; font-size: .78rem; }
+#invitation-page .closing-section { background: #202f24; padding: 1.8rem 1.5rem 6.8rem; }
+#invitation-page .closing-section>img { width: 44px; margin-bottom: 1.4rem; opacity: .8; }
+#invitation-page .closing-section>p[data-bind] { font-size: .8rem; color: #cdbd9d; }
+#invitation-page .closing-names { color: #e4d2ae; font-size: clamp(2.5rem,8.8vw,3.8rem); margin-block: 1.05rem; }
+#invitation-page .closing-hashtag { color: #bca981; font-size: .76rem; }
+#invitation-page .closing-section>button { font-size: .77rem; color: #d6bd8b; min-height: 48px; margin-top: 1.5rem; }
+
+@keyframes patjhad-bough-breathe {
+  0%,100% { transform: rotate(8deg) translate3d(0,0,0); }
+  50% { transform: rotate(9.7deg) translate3d(1px,3px,0); }
+}
+@keyframes patjhad-print-settle {
+  from { opacity: .83; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes patjhad-scene-leaf {
+  0% { opacity: 0; transform: translate3d(-25px,-35px,0) rotate(-25deg); }
+  15% { opacity: .55; }
+  45% { opacity: .62; transform: translate3d(42px,105px,0) rotate(28deg); }
+  80% { opacity: .35; }
+  100% { opacity: 0; transform: translate3d(10px,260px,0) rotate(76deg); }
+}
+@keyframes patjhad-vow-bough-left {
+  0%,100% { transform: rotate(-32deg); }
+  50% { transform: rotate(-30deg); }
+}
+@keyframes patjhad-vow-bough-right {
+  0%,100% { transform: scaleX(-1) rotate(-23deg); }
+  50% { transform: scaleX(-1) rotate(-25deg); }
+}
+@keyframes patjhad-candle-breathe {
+  0%,100% { opacity: .13; }
+  48% { opacity: .42; }
+  63% { opacity: .29; }
+}
+.is-backgrounded #invitation-page .keepsake-bough,
+.is-backgrounded #invitation-page .ceremony.is-chapter-active .ceremony-art>img,
+.is-backgrounded #invitation-page .keepsake-album.is-page-settling .memory.is-current img,
+.is-backgrounded #invitation-page .is-chapter-active .chapter-atmosphere :is(.chapter-leaf-sweep,.chapter-bough,.chapter-lantern-glow,.chapter-candle-glow) { animation-play-state: paused; }
+
+@media (min-width: 760px) {
+  #invitation-page .family-section { padding-bottom: 6rem; }
+  #invitation-page .family-section .section-intro { padding-top: 4.7rem; padding-bottom: 3.5rem; }
+  #invitation-page .family-letter { width: min(50vw,550px); }
+  #invitation-page .letter-content { padding: 4.3rem 3.6rem; }
+  #invitation-page .letter-content>p:not(.letter-salutation) { font-size: .97rem; }
+  #invitation-page .parent-line { font-size: .87rem; }
+  #invitation-page .event-chapters { justify-content: center; gap: 2.1rem; padding-bottom: 2.1rem; }
+  #invitation-page .event-chapter-button { font-size: .83rem; }
+  #invitation-page .ceremony { min-height: 740px; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); padding: 0 5vw 0 0; }
+  #invitation-page .ceremony-art { height: clamp(740px,86svh,900px); }
+  #invitation-page .ceremony-art::after { background: linear-gradient(90deg,transparent 62%,var(--scene-ground)),linear-gradient(var(--scene-ground),transparent 7%,transparent 87%,var(--scene-ground)); }
+  #invitation-page .ceremony-copy { text-align: left; padding: 3rem 1rem 3rem 2.7rem; margin: 0!important; max-width: 550px; }
+  #invitation-page .ceremony h3 { font-size: clamp(3rem,4.3vw,5rem); }
+  #invitation-page .ceremony-description { font-size: 1rem; margin-inline: 0; }
+  #invitation-page .ceremony-venue { font-size: 1.15rem; }
+  #invitation-page .ceremony-attire { margin-inline: 0; font-size: .9rem; }
+  #invitation-page .ceremony:nth-child(even) { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); padding: 0 0 0 5vw; }
+  #invitation-page .ceremony:nth-child(even) .ceremony-copy { padding: 3rem 2.7rem 3rem 1rem; margin-left: auto!important; }
+  #invitation-page .ceremony:nth-child(even) .ceremony-art::after { background: linear-gradient(270deg,transparent 62%,var(--scene-ground)),linear-gradient(var(--scene-ground),transparent 7%,transparent 87%,var(--scene-ground)); }
+  #invitation-page .story-section { padding: 7.2rem 7vw 6.6rem; gap: 8vw; }
+  #invitation-page .portrait-keepsake { width: 95%; max-width: 470px; }
+  #invitation-page .story-copy { padding: 0; max-width: 570px; }
+  #invitation-page .story-copy h2 { font-size: clamp(3rem,4.4vw,4.8rem); }
+  #invitation-page .story-copy>p[data-bind] { font-size: 1.01rem; }
+  #invitation-page .keepsake-bough { width: 60%; right: -23%; top: -14%; }
+  #invitation-page .album-section .section-intro { padding-top: 5.4rem; padding-bottom: 3.2rem; }
+  #invitation-page .keepsake-album { width: min(82%,740px); padding: 20px 0 23px; }
+  #invitation-page .keepsake-album::before { inset: 14px 12px 15px 29px; }
+  #invitation-page #gallery-list { --memory-inset: 55px; --memory-gap: 110px; padding-top: 28px; }
+  #invitation-page .memory img { aspect-ratio: 5/4; border-width: 10px; }
+  #invitation-page .memory-caption { font-size: .88rem; margin-top: 1.2rem; }
+  #invitation-page .album-pressed-leaf { width: 106px; right: -21px; }
+  #invitation-page .travel-stilllife { height: 580px; }
+  #invitation-page .travel-content { padding: 0 6vw 5.6rem; }
+  #invitation-page .travel-content header>p[data-bind='travel.intro'] { font-size: 1rem; }
+  #invitation-page #guest-guide { grid-template-columns: 1fr 1fr; align-items: start; gap: .8rem 3.5rem; margin-top: 3.4rem; max-width: 1050px; }
+  #invitation-page .guest-note { grid-template-columns: 76px minmax(0,1fr); padding-block: 1.2rem 1.6rem; }
+  #invitation-page .guest-note:last-child { border-bottom: 1px solid rgb(120 93 50/.2); padding-bottom: 1.6rem; }
+  #invitation-page .guest-illustration { width: 76px; }
+  #invitation-page .guest-note-copy h3 { font-size: 1.8rem; }
+  #invitation-page .guest-note-panel { grid-column: 1/-1; padding: .8rem 0 0; }
+  #invitation-page .guest-note-panel p { font-size: .94rem; }
+  #invitation-page .countdown-section { padding: 4.2rem 1.5rem 4.7rem; }
+  #invitation-page .rsvp-section { min-height: 860px; }
+  #invitation-page .rsvp-art :is(.rsvp-garden,.scene-film) { object-position: center 48%; }
+  #invitation-page .rsvp-copy { padding: 23rem 2rem 5rem; }
+}
+@media (min-width: 1300px) {
+  #invitation-page .ceremony { padding-right: max(7vw,calc((100vw - 1440px)/2)); }
+  #invitation-page .ceremony:nth-child(even) { padding-left: max(7vw,calc((100vw - 1440px)/2)); }
+  #invitation-page .story-section { padding-inline: max(8vw,calc((100vw - 1260px)/2)); }
+}
+@media (max-width: 359px) {
+  #invitation-page .family-letter { width: calc(100% - 28px); }
+  #invitation-page .letter-content { padding: 3.2rem 1.3rem 3.4rem; }
+  #invitation-page .letter-content::before { inset: 14px; }
+  #invitation-page .letter-content>p:not(.letter-salutation) { font-size: .83rem; }
+  #invitation-page .parent-line { font-size: .77rem; }
+  #invitation-page .letter-cover .cover-words { font-size: 2.55rem; }
+  #invitation-page .ceremony-art { height: 440px; }
+  #invitation-page .ceremony-copy { padding-inline: 1.45rem; }
+  #invitation-page .ceremony h3 { font-size: 2.6rem; }
+  #invitation-page .ceremony-description { font-size: .89rem; }
+  #invitation-page .story-section { padding-inline: 20px; }
+  #invitation-page .story-copy>p[data-bind] { font-size: .91rem; }
+  #invitation-page .travel-content { padding-inline: 21px; }
+  #invitation-page .guest-note { grid-template-columns: 63px minmax(0,1fr); gap: 0 .8rem; }
+  #invitation-page .guest-illustration { width: 63px; }
+  #invitation-page .guest-note-copy h3 { font-size: 1.55rem; }
+  #invitation-page .guest-note-panel { grid-column: 1/-1; padding-top: .7rem; }
+  #invitation-page .rsvp-copy { padding-inline: 1.45rem; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #invitation-page .ceremony-art { height: 650px; }
+  #invitation-page .family-letter { width: min(72vw,550px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #invitation-page .ceremony-art>img { animation: none!important; transform: none; }
+  #invitation-page :is(.keepsake-bough,.keepsake-album.is-page-settling .memory.is-current img) { animation: none!important; }
+  #invitation-page .chapter-atmosphere :is(.chapter-leaf-sweep,.chapter-bough,.chapter-lantern-glow,.chapter-candle-glow) { animation: none!important; }
+  #invitation-page :is(.portrait-keepsake,.rsvp-copy .button),
+  #invitation-page .event-chapter-button::after,
+  #invitation-page .guest-note-toggle::after { transition: none; }
+  #invitation-page .portrait-keepsake { transform: none; }
+}

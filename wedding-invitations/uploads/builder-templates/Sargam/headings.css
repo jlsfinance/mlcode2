@@ -1,0 +1,88 @@
+/* The main chapter titles share one clear hierarchy and a small ruby flourish. */
+#invitation-page .section-heading h2,
+#invitation-page #countdown-title {
+  font-family: 'Cormorant Garamond',Georgia,serif;
+  font-size: clamp(38px,5vw,58px);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  color: #77243c;
+  text-wrap: balance;
+  text-shadow: none;
+  max-width: 650px;
+  margin-inline: auto;
+}
+#invitation-page .section-heading h2 i { font-style: inherit; }
+#invitation-page .section-heading > .eyebrow {
+  color: #927044;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: .16em;
+  margin-bottom: 14px;
+}
+.heading-ornament {
+  display: block;
+  position: relative;
+  width: 174px;
+  height: 18px;
+  margin: 19px auto 0;
+  transform-origin: center;
+  background: linear-gradient(90deg,transparent,#b8955b 28%,#b8955b 40%,transparent 40%,transparent 60%,#b8955b 60%,#b8955b 72%,transparent) center/100% 1px no-repeat;
+}
+.heading-ornament::before {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: 5px;
+  left: calc(50% - 4px);
+  border: 1px solid #b99455;
+  background: #77243c;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 3px #bb99511c;
+}
+.heading-ornament::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  left: calc(50% - 15px);
+  top: 8px;
+  border-radius: 50%;
+  background: #b8955b;
+  box-shadow: 28px 0 #b8955b;
+}
+#events .celebrations-heading { padding-block: 56px 28px; }
+#gallery .section-heading { padding-top: 12px; }
+#story .story-copy { margin-top: 24px; }
+#story .story-letter { text-align: center; }
+#story .story-copy > p { font-size: clamp(19px,2vw,23px); line-height: 1.55; }
+#countdown .heading-ornament { margin-top: 15px; }
+#wishes .heading-ornament { filter: brightness(1.7); }
+#invitation-page .event-chapter-title {
+  font-family: 'Pinyon Script','Cormorant Garamond',Georgia,serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(40px,10vw,52px);
+  line-height: 1.16;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+}
+.event-chapter-title::after {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin: 9px auto 0;
+  background: linear-gradient(90deg,transparent,#b8955b,transparent);
+}
+@media (max-width:360px) {
+  #invitation-page .section-heading h2 { font-size: 35px; }
+  #invitation-page .event-chapter-title { font-size: 38px; }
+}
+
+#invitation .folio-monogram span[data-bind] {
+  max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-wrap: balance;
+}

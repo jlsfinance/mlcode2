@@ -1,0 +1,20 @@
+/* Keep the RSVP layout intact when a deadline or a custom programme is supplied. */
+#reply .section-heading > [data-rsvp-subtext] { color: #e8d8bb; font-size: 1.5rem; line-height: 1.42; margin-top: 27px; }
+#reply .section-heading > [data-reply-deadline] { margin-top: 16px; font: 1rem/1.5 Manrope, sans-serif; }
+#reply .reply-letterhead > p { text-transform: uppercase; }
+#reply .reply-occasions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#reply .reply-occasions label > span,
+#reply .reply-letterhead > p,
+#reply .section-heading { min-width: 0; overflow-wrap: anywhere; }
+#reply [hidden], #sound[hidden] { display: none !important; }
+#reply form[aria-busy] { cursor: progress; }
+#reply .reply-save:disabled { cursor: default; opacity: .75; }
+#guide-open { margin-left: auto; }
+/* Uploaded tracks use the shared player's button, opposite the guide. */
+body [data-ea-music-control] { right: auto !important; left: max(14px, 50% - 325px) !important; }
+@media (max-width: 760px) {
+  #reply .section-heading > [data-rsvp-subtext] { font-size: 1.4rem; margin-top: 24px; }
+}
+@media (max-width: 359px) {
+  #reply .reply-occasions { grid-template-columns: 1fr; }
+}

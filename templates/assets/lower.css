@@ -1,0 +1,231 @@
+/* The photographs sit on the ivory flyleaf; the lower chapters change stocks and inks. */
+#moments, #guest-guide, #places, #reply {
+  --folio-green: #193d32;
+  --folio-rule: #af8a4b;
+  --folio-paper: #f7f0df;
+  padding-inline: clamp(22px, 6vw, 104px);
+  padding-bottom: clamp(65px, 9vw, 136px);
+}
+:is(#moments,#guest-guide,#places,#reply) .section-heading {
+  max-width: 1020px;
+  padding: clamp(64px, 8vw, 120px) 0 clamp(35px, 5vw, 75px);
+  text-align: left;
+}
+:is(#moments,#guest-guide,#places,#reply) .section-heading h2 {
+  font-size: clamp(3.1rem, 6.5vw, 6.1rem);
+  line-height: .98;
+  color: var(--folio-green);
+}
+:is(#moments,#guest-guide,#places,#reply) .section-heading h2 em { color: #8a503f; }
+:is(#moments,#guest-guide,#places,#reply) .section-heading::before {
+  content: "";
+  display: block;
+  width: 43px;
+  height: 3px;
+  margin: 0 0 20px;
+  border-block: 1px solid var(--folio-rule);
+}
+:is(#moments,#guest-guide,#places,#reply).section::before {
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#b098656e 15% 85%,transparent);
+}
+#moments { background: #f8f2e5; color: var(--folio-green); }
+#moments .prints {
+  max-width: 1020px;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
+  align-items: center;
+  gap: clamp(24px, 7vw, 105px);
+}
+#moments .memory-leaf:nth-child(2) { margin-top: 0; }
+#moments .memory-photo {
+  background: #fffbef;
+  padding: 7px;
+  border-color: #a88b5c66;
+  box-shadow: 0 7px 13px #4a392919;
+}
+#moments .photo-mount {
+  background: linear-gradient(125deg,#9e7843,#dbbd7a 42%,#aa8552);
+  width: 22px;
+  height: 22px;
+}
+#moments .photo-zoom {
+  top: auto;
+  bottom: 16px;
+  right: 16px;
+  background: #fff9eccc;
+  color: #264c3a;
+  border-color: #a99365;
+}
+#moments .memory-leaf figcaption {
+  text-align: left;
+  margin-top: 13px;
+  padding: 0 1px;
+  color: #4d4a39;
+  font: italic clamp(1.15rem,2vw,1.5rem)/1.25 var(--serif);
+}
+#guest-guide { background: #d9dfc9; color: #234337; }
+#guest-guide :is(.guest-notes, .section-heading) { max-width: 1000px; }
+#guest-guide .guest-notes {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+  gap: clamp(38px,9vw,130px);
+  align-items: start;
+}
+#guest-guide .colour-note {
+  text-align: left;
+  border-block: 1px solid #78846485;
+  padding: 22px 0 27px;
+}
+#guest-guide .colour-note h3, #guest-guide .bookmark h3 {
+  margin: 0 0 8px;
+  color: #254233;
+  font: 500 clamp(1.65rem,3vw,2.3rem)/1.05 var(--serif);
+}
+#guest-guide .colour-note>p, #guest-guide .bookmark p {
+  max-width: 33ch;
+  margin: 0;
+  color: #404f40;
+  font: 1rem/1.5 var(--sans);
+}
+#guest-guide .tone-buttons, #guest-guide .palette { justify-content: flex-start; }
+#guest-guide .tone-buttons { margin: 17px 0 0; gap: 24px; }
+#guest-guide .tone-buttons button { color: #465343; padding: 8px 2px; }
+#guest-guide .tone-buttons button[aria-pressed=true] { border-color: #875b39; color: #203e30; }
+#guest-guide .palette { gap: clamp(17px,3vw,37px); margin: 19px 0 0; }
+#guest-guide .palette>div { color: #364735; font-size: .8125rem; }
+#guest-guide .palette i {
+  width: clamp(49px,8vw,75px);
+  height: clamp(58px,9vw,82px);
+  border: 1px solid #6a573133;
+  box-shadow: inset 0 0 0 2px #ffffff26, 1px 3px 5px #40513b23;
+}
+#guest-guide .bookmarks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  border-top: 1px solid #78846485;
+}
+#guest-guide .bookmark>div {
+  text-align: left;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0 16px;
+  min-height: 0;
+  padding: 24px 0;
+  border-bottom: 1px solid #78846485;
+  background: transparent;
+  clip-path: none;
+}
+#guest-guide .bookmark>div::before { display: none; }
+#guest-guide .bookmark .event-emblem {
+  grid-row: span 2;
+  width: 36px;
+  height: 40px;
+  color: #765732;
+  margin: 0;
+  stroke-width: 1.5;
+}
+#places { background: #fcf6e9; }
+#places .venue-panorama {
+  display: grid;
+  grid-template-columns: minmax(0,1.65fr) minmax(0,1fr);
+  gap: clamp(27px,5vw,76px);
+  align-items: center;
+  max-width: 1020px;
+}
+#places .venue-picture {
+  padding: 6px;
+  border-color: #9f814d8a;
+  background: #fffdf3;
+}
+#places .pressed-arch { inset: 3px; border-color: #ac8b4b9c; box-shadow: none; }
+#places .pressed-arch::before,#places .pressed-arch::after { display: none; }
+#places .venue-addresses {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  max-width: none;
+  text-align: left;
+}
+#places .venue-addresses article { padding: 21px 0; border-top: 1px solid #aa8d5a88; }
+#places .venue-addresses article:last-child { border-bottom: 1px solid #aa8d5a88; }
+#places .venue-addresses .kicker { color: #77523c; }
+#places .venue-addresses h3 {
+  margin: 6px 0;
+  font: 500 clamp(1.7rem,3.25vw,2.55rem)/1.05 var(--serif);
+  color: var(--folio-green);
+}
+#places .venue-addresses p:not(.kicker):not(.venue-time) { font: 1rem/1.45 var(--serif); color: #5e604d; }
+#places .venue-time { color: #704f39; margin: 11px 0 0; }
+#places .places-footer { max-width: 1020px; text-align: left; margin: 28px auto 0; }
+#places .places-footer>p { max-width: none; margin: 4px 0 0; color: #645e4e; }
+#places .places-footer a { color: #1c4033; border-color: #856b4c; }
+#reply { background: #1b3c30; }
+#reply .section-heading { max-width: 560px; }
+#reply .section-heading h2 { color: #ffefd5; }
+#reply .section-heading h2 em { color: #edbc91; }
+#reply .reply-stage { max-width: 560px; }
+#reply .reply-stage::before { inset: 5px -5px -6px 5px; transform: none; background: #b9a576; }
+#reply-form {
+  background: #fff7e8;
+  border: 0;
+  padding: clamp(23px,4.5vw,58px);
+  box-shadow: inset 0 0 0 5px #fff7e8,inset 0 0 0 6px #b9a06b91;
+  color: #274236;
+}
+#reply-form .reply-field label,#reply-form legend { color: #344b3c; }
+#reply-form .reply-field label>span, #reply-form .sample-note { color: #615f4d; }
+#reply-form .reply-submit { background: #214835; color: #fff7df; border-color: #34583d; }
+#reply-form .bloom-mark { color: #977541; margin: 0; width: 40px; height: 40px; }
+#with-love { color: #f8edd9; background: #102a1f; }
+#with-love .farewell-scene {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(44px,7vw,85px) 20px 0;
+}
+#with-love .farewell-scene::after { display: none; }
+#with-love .farewell-copy {
+  width: min(100%, 490px);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  padding: 0 4%;
+}
+#with-love .farewell-copy::after {
+  content: "";
+  display: block;
+  margin: 23px auto 0;
+  width: min(100%, 270px);
+  aspect-ratio: 1.56;
+  background: url("assets/folio-cover.webp") center 95.5%/104% auto;
+  mask-image: linear-gradient(0deg,transparent,#000 12% 86%,transparent),linear-gradient(90deg,transparent,#000 11% 89%,transparent);
+  mask-composite: intersect;
+}
+#with-love .farewell-copy>.kicker { color: #f1d5a7; margin-top: 0; }
+#with-love .farewell-copy .farewell-names { margin: 13px 0 3px; color: #fff0d4; font: 400 clamp(2.1rem,4.5vw,3.1rem)/1.08 var(--serif); }
+#with-love .farewell-names i, #with-love .farewell-names em { color: #eac098; }
+#with-love .farewell-date { color: #f2dec3; margin-top: 12px; font-size: .8125rem; }
+#with-love .farewell-actions { padding: 35px 20px 75px; gap: 7px; }
+#with-love .farewell-actions a, #with-love .farewell-actions .plain-button { color: #ead5ad; border-color: #bfa37066; }
+#with-love .farewell-actions p { color: #bfc3a9; }
+@media(max-width:720px) {
+  #moments .prints { display: flex; flex-direction: column; align-items: flex-start; gap: 34px; max-width: 465px; }
+  #moments .memory-leaf:first-child { width: 96%; }
+  #moments .memory-leaf:nth-child(2) { width: 77%; align-self: flex-end; }
+  #guest-guide .guest-notes, #places .venue-panorama { grid-template-columns: 1fr; gap: 31px; }
+  #guest-guide .guest-notes, #places .venue-panorama, #places .places-footer { max-width: 465px; }
+  #guest-guide .bookmarks { border-top: 0; }
+  #guest-guide .bookmark:first-child>div { padding-top: 0; }
+  #guest-guide .bookmark>div { gap: 0 14px; }
+  #with-love .farewell-scene { padding-inline: 8%; }
+}
+@media(max-width:359px) {
+  #moments,#guest-guide,#places,#reply { padding-inline: 18px; }
+  #reply-form { padding: 21px 17px; }
+  #with-love .farewell-copy .farewell-names { font-size: 1.85rem; }
+}

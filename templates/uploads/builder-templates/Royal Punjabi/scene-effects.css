@@ -1,0 +1,23 @@
+/* Birds share the courtyard's image plane and remain above its highest roof. */
+#home .hero-flight-layer{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:inset(0 0 calc(100% - var(--sky-ceiling,16.5%)) 0)}
+#home .hero-flight-layer[hidden]{display:none}
+#home .hero-bird{left:calc(50% - 55vw);font:20px/1 Georgia,serif}
+#home.entered .hero-bird{animation:sky-bird var(--duration) var(--delay) linear infinite}
+#home.motion-paused .hero-bird{animation-play-state:paused}
+@keyframes sky-bird{0%{translate:0 0}25%{translate:27.5vw calc(-1*var(--bird-lift))}50%{translate:55vw calc(var(--bird-lift)*3/7)}75%{translate:82.5vw calc(-5*var(--bird-lift)/7)}100%{translate:110vw 0}}
+
+/* Light is behind the wording and fixed spine, inside the paper's rounded clip. */
+#royal-card .book::before,#royal-card .book::after{content:none;animation:none}
+.book-paper-light{position:absolute;inset:0;overflow:hidden;border-radius:6px;pointer-events:none;z-index:0}
+#royal-card .book{isolation:isolate;transform-style:flat}
+#royal-card .paper-prayer,#royal-card .invitation-paper{z-index:1}
+#royal-card .paper-prayer{top:10.5%}
+#royal-card .invitation-paper{top:34.5%}
+#royal-card .book:not(.open) :is(.paper-prayer,.invitation-paper){visibility:hidden}
+#royal-card .book-cover{z-index:2;background-color:#420d19;transform-style:flat}
+#royal-card .cover-roll{z-index:3}
+#royal-card .book-spine{z-index:4}
+.paper-light-sweep{position:absolute;inset-block:0;left:0;width:33.333333%;background:linear-gradient(to right,transparent,oklch(1 .04 90/.55),transparent);transform:translateX(-120%) skewX(-12deg);pointer-events:none}
+.book-seal-light{position:absolute;left:19.14%;top:51.95%;width:33.76%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,oklch(.95 .12 85/.85),oklch(.85 .15 80/.35) 45%,transparent 70%);opacity:0;pointer-events:none;z-index:12}
+.paper-light-sweep[hidden],.book-seal-light[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#home .hero-flight-layer,.book-paper-light,.book-seal-light{display:none!important}}

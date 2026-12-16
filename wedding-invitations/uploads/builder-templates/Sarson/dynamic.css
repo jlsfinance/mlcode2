@@ -1,0 +1,37 @@
+.sa-programme-heading, .sa-rasam-reading, .sa-keepsake-head, .sa-keepsake figcaption {
+  overflow-wrap: anywhere;
+}
+.sa-programme-note, .sa-rasam-reading [data-ea-event-field], .sa-keepsake figcaption {
+  white-space: pre-line;
+}
+.sa-rasam-reading > *, .sa-event-actions > *, .sa-keepsake figcaption > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.sa-rasam time [data-ea-event-field] { padding: 0; color: inherit; }
+.sa-rasam-emblem[data-photo] { object-fit: cover; border-radius: 3px; filter: none; }
+.sa-rasam-reading > div[data-ea-event-field] {
+  margin-top: .6em;
+  font: 500 .87rem/1.5 var(--sans);
+}
+.sa-rasam-reading > div[data-ea-event-field="description"] {
+  font: 500 1.16rem/1.28 var(--serif);
+}
+.sa-motion .sa-rasam-reading > div { opacity: var(--ink,1); }
+.sa-event-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.2rem; }
+.sa-event-actions a { justify-content: center; }
+
+/* The three original keepsakes share one pinned desktop row. Larger albums
+   need each subsequent row and its captions to scroll fully into view. */
+@media (min-width: 760px) {
+  .sa-keepsake-track:nth-child(3n + 5) { margin-top: clamp(22px,4vw,48px); }
+  .sa-motion .sa-keepsakes:is([data-multiple-rows],:has([data-too-tall])) .sa-keepsake-leaves {
+    position: static;
+  }
+  .sa-motion .sa-keepsakes:is([data-multiple-rows],:has([data-too-tall]))::after { content: none; }
+  .sa-keepsake-leaves:has(> :only-child) { grid-template-columns: minmax(0, 475px); justify-content: center; }
+  .sa-keepsake-leaves:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 435px));
+    justify-content: center;
+  }
+}

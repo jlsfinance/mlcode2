@@ -1,0 +1,8 @@
+#rsvp .pkguest-options label, #rsvp .pkguest-salutation, #reply-form { min-width: 0; overflow-wrap: anywhere; }
+#rsvp [data-reply-deadline], #rsvp [data-reply-subtext] { font: 500 .87rem/1.5 var(--sans); text-align: center; }
+#rsvp [data-reply-subtext] { white-space: pre-line; }
+#reply-form[aria-busy] { cursor: progress; }
+#rsvp .pkguest-submit:disabled { cursor: default; opacity: .75; }
+#pf-menu { margin-left: auto; }
+body [data-ea-music-control] { right: auto !important; left: 15px !important; }
+html:not([data-entry=arrived]) [data-ea-music-control] { visibility: hidden; }

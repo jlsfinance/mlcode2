@@ -1,0 +1,22 @@
+/* The real portrait holds beneath the first hand of paper during the scroll. */
+.ac-approach { --ac-overlap:clamp(144px,36svh,315px); position:relative; }
+html:is([data-aarsi-state="portrait"],:not([data-aarsi-state])) .ac-approach::after { content:""; display:block; height:var(--ac-overlap); pointer-events:none; }
+html:is([data-aarsi-state="portrait"],:not([data-aarsi-state])) .ac-approach .aa-stage { position:sticky; top:0; }
+.ac-approach + #ac-story { position:relative; z-index:1; margin-top:calc(0px - clamp(144px,36svh,315px)); background:transparent; }
+#ac-story > #family {
+  --ac-lip-height:98px;
+  mask-image:url("assets/paper-entry.svg"),linear-gradient(#000,#000);
+  mask-repeat:no-repeat;
+  mask-size:100% var(--ac-lip-height),100% calc(100% - var(--ac-lip-height) + 1px);
+  mask-position:center top,center bottom;
+}
+#ac-story > #family .af-family-inner {
+  padding-top:max(clamp(75px,12vw,142px),104px);
+}
+.ac-approach #aa-portrait .ac-enter,.ac-approach #aa-replay { opacity:var(--ac-control-ink,1); }
+.ac-approach #aa-portrait .ac-enter:focus-visible,.ac-approach #aa-replay:focus-visible { opacity:1; }
+.ac-approach #aa-portrait .aa-portrait-copy { opacity:var(--ac-name-ink,1); }
+@media (prefers-reduced-motion:reduce) {
+  .ac-approach { --ac-overlap:120px; }
+  .ac-approach + #ac-story { margin-top:-120px; }
+}

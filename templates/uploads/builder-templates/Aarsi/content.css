@@ -1,0 +1,54 @@
+.aa-lines { white-space: pre-line; }
+.af-stationery, .ag-intro, .ag-post-copy, .ag-sample figcaption, .ac-farewell-inner, .ap-venue-note {
+  min-width: 0; overflow-wrap: anywhere;
+}
+.af-household, .af-parents > *, .aa-date > [data-city], .ag-postmark > [data-city] { min-width: 0; }
+.af-invitation-line em { white-space: normal; }
+.af-households:has(.af-household[hidden]) .af-household { grid-column: 1 / -1; }
+.af-households:has(.af-household[hidden])::after { display: none; }
+.af-households.aa-long h3 { font-size: max(1.4rem, calc(clamp(35px,9.7vw,58px) * var(--aa-name-scale))); }
+.ac-farewell .aa-long { font-size: max(2rem, calc(clamp(47px,11vw,85px) * var(--aa-name-scale))); }
+/* A longer city or an enlarged date needs a wider stamp on the postcard. */
+.ag-postmark {
+  width: max-content;
+  min-width: clamp(59px,8vw,89px);
+  max-width: min(82%, 9rem);
+  padding-inline: .46em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.ag-postmark > [data-city] { display: block; max-width: 100%; line-height: 1.2; }
+.ag-post-copy [data-location-name] { font-weight: 600; }
+.ag-post-copy [data-location-address] { margin-top: .45em; font: 500 1rem/1.5 var(--sans); }
+.ag-post-copy .ag-link { max-width: 100%; }
+
+/* The lid and portrait have a fixed frame. Long wording can wrap freely on paper. */
+.aa-date :is(time, [data-separator]) { flex: none; }
+.aa-date > [data-city] {
+  white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+}
+.aa-names.aa-long :is([data-bride], [data-groom]) { min-width: 0; white-space: normal; overflow-wrap: anywhere; margin-block: -.3em; padding-block: .3em; }
+.aa-names.aa-long .aa-second { min-width: 0; }
+.aa-cover-copy .aa-names.aa-long { font-size: max(1.6rem, calc(clamp(59px,min(17vw,10.8vh),112px) * var(--aa-name-scale))); }
+#aa-portrait .aa-portrait-copy .aa-names.aa-long { font-size: max(1.5rem, calc(clamp(42px,min(13.4vw,7.4dvh),81px) * var(--aa-name-scale))); }
+.aa-portrait-copy .aa-blessing {
+  overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+@media (min-aspect-ratio: 6/5) {
+  .aa-cover-copy .aa-names.aa-long { font-size: max(1.6rem, calc(clamp(65px,min(8.9vw,13vh),145px) * var(--aa-name-scale))); }
+  #aa-portrait .aa-portrait-copy .aa-names.aa-long { font-size: max(1.5rem, calc(clamp(44px,min(6.4vw,10.3dvh),103px) * var(--aa-name-scale))); }
+}
+@media (max-height: 560px) and (max-aspect-ratio: 6/5) {
+  .aa-cover-copy .aa-names.aa-long { font-size: max(1.5rem, calc(clamp(44px,10vh,58px) * var(--aa-name-scale))); }
+}
+@media (max-height: 460px) and (min-aspect-ratio: 6/5) {
+  #aa-portrait .aa-portrait-copy .aa-names.aa-long { font-size: max(1.3rem, calc(clamp(31px,8.9dvh,43px) * var(--aa-name-scale))); }
+}
+/* The letter moves beside the heading at tablet widths, narrowing each column. */
+@media (min-width: 760px) and (max-width: 950px) {
+  .af-households:not(.aa-long) h3 {
+    min-height: calc(58px * 1.12);
+    font-size: clamp(42px, calc(8vw - 18px), 58px);
+  }
+}

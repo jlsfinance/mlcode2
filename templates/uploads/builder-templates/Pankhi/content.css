@@ -1,0 +1,60 @@
+.pk-lines { white-space: pre-line; }
+.prf-letter, .pkguest-swatch figcaption, .pkguest-wrap, .pkguest-signoff, .pkguest-place-tag {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.prf-parents > div { min-width: 0; }
+.prf-parents:has([data-household][hidden]) [data-household] { grid-column: 1 / -1; }
+.prf-parents.pk-long h3 { font-size: max(1.4rem, calc(clamp(34px,9vw,54px) * var(--pk-name-scale))); }
+.prf-parents:has([data-household].pk-wrap) h3 { height: auto; }
+.prf-parents:has([data-household].pk-wrap) h3 small { position: static; margin-top: .5em; }
+.prf-count small, .pkguest-link [data-map-label] { font-size: inherit; }
+.prf-count { flex-wrap: wrap; }
+.pkguest-place-tag :is([data-location-address],[data-location-state],[data-venue-note]) {
+  margin: .6em auto;
+  font: 500 .9rem/1.5 var(--sans);
+}
+.pkguest-signoff h2.pk-long { font-size: max(2rem, calc(clamp(3.15rem,10.5vw,6.8rem) * var(--pk-name-scale))); }
+
+/* Keep the folds and highlights of the original fabrics under a custom dye. */
+.pkguest-shade[data-dyed] {
+  background: var(--pkguest-weave), linear-gradient(110deg,#0003,#fff4 33%,transparent 65%,#fff3), var(--pkguest-color);
+}
+.pkguest-print[data-dyed] { background-color: var(--pkguest-color); background-blend-mode: luminosity; }
+
+.pk-date :is(time, [data-separator]) { flex: none; }
+.pk-date [data-city] {
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Great Vibes flourishes extend beyond the text box. Let the ink show and
+   wrap a name only when the name itself is wider than the available space. */
+.pk-long:is(.pk-cover-names,.pk-names) > span {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pk-names.pk-long > span { display: inline-block; vertical-align: middle; }
+.pk-cover-names.pk-long { font-size: max(1.6rem, calc(clamp(67px,min(20vw,10.5svh),115px) * var(--pk-name-scale))); }
+.pk-names.pk-long { font-size: max(1.5rem, calc(clamp(56px,min(15.7vw,9.4svh),102px) * var(--pk-name-scale))); }
+.pk-blessing {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+@media (min-aspect-ratio: 6/5) {
+  .pk-cover-names.pk-long { font-size: max(1.5rem, calc(clamp(66px,min(8.2vw,12.8svh),123px) * var(--pk-name-scale))); }
+  .pk-names.pk-long { font-size: max(1.5rem, calc(clamp(57px,min(7.7vw,14.5svh),120px) * var(--pk-name-scale))); }
+}
+@media (min-aspect-ratio: 6/5) and (max-width: 820px) {
+  .pk-date.pk-two-lines { flex-direction: column; gap: 0; font-size: .84rem; }
+  .pk-date.pk-two-lines [data-separator] { display: none; }
+}
+@media (max-height: 470px) and (min-aspect-ratio: 6/5) {
+  .pk-cover-names.pk-long { font-size: max(1.4rem, calc(clamp(40px,11.9svh,54px) * var(--pk-name-scale))); }
+}

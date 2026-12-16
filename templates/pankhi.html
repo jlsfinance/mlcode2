@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e7cfaa">
+  <meta name="description" content="Unfold a Punjabi wedding invitation in embroidered silk.">
+  <title>Pankhi · EverAfter</title>
+  
+  
+  
+  
+  
+  
+  
+  
+  <link data-full-rel="preload" as="image" data-full-href="assets/bagh-silk.webp" media="(max-aspect-ratio:1.1999)">
+  <link data-full-rel="preload" as="image" data-full-href="assets/bagh-silk-wide.webp" media="(min-aspect-ratio:6/5)">
+  <link data-full-rel="preload" as="image" data-full-href="assets/linen-light.webp" fetchpriority="low">
+  <link data-full-rel="preload" as="image" data-full-href="assets/rose-petal.webp" fetchpriority="low">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<script>
+    (() => {
+      const root = document.documentElement;
+      const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+      const card = query.has('cardPreview');
+      root.toggleAttribute('data-pk-card', card);
+      root.dataset.pose = card ? 'portrait' : 'cover';
+    })();
+    if (location.hash && 'scrollRestoration' in history) history.scrollRestoration='manual';
+    document.addEventListener('click',function queue(event) {
+      if(document.documentElement.hasAttribute('data-ready')){document.removeEventListener('click',queue);return;}
+      const target=event.target.closest('#pk-open,#pk-skip');if(target)document.documentElement.dataset.pending=target.id;
+    });
+  </script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pankhi.css?v=silk-breeze">
+<link rel="stylesheet" href="ambient.css?v=1">
+<link rel="stylesheet" href="family.css?v=loom-1">
+<link rel="stylesheet" href="programme.css?v=loom-1">
+<link rel="stylesheet" href="guest.css?v=loom-1">
+<link rel="stylesheet" href="story.css?v=loom-1">
+<link rel="stylesheet" href="content.css">
+<link rel="stylesheet" href="dynamic.css">
+<link rel="stylesheet" href="guest-actions.css">
+<style>
+    html:not([data-invitation-ready]) body { visibility: hidden; }
+    [data-ea-section-hidden], [hidden] { display: none !important; }
+    .pankhi-failed { margin: 18vh auto; padding: 2rem; max-width: 34rem; color: #213c47; background: #fff4df; }
+    html[data-pk-card] :is(#pf-story,#pk-cover,#pk-skip,#pk-replay,.pf-enter,.pf-tools,.pk-daylight,.pk-petals,.pf-breeze) { display: none !important; }
+    html:is([data-pk-card],[data-no-chapters]) .pf-approach::after { display: none; }
+    html[data-pk-builder] .pk-stage * { scroll-margin-top: 100dvh; }
+    html[data-pk-builder] :is(.pk-lightfall,.pk-daylight) { pointer-events: none; }
+    @media (max-width:380px) { .pk-garden .pf-enter { left:43%; } }
+    body.gentle *, body.gentle *::before, body.gentle *::after { animation-play-state: paused !important; transition-duration: 0s !important; }
+  </style>
+<script>
+    window.failPankhi = function () {
+      const root = document.documentElement;
+      if (root.hasAttribute('data-invitation-ready')) return;
+      root.dataset.invitationReady = 'error';
+      root.removeAttribute('data-entry');
+      root.removeAttribute('data-pose');
+      const alert = document.createElement('p');
+      alert.setAttribute('role', 'alert');
+      alert.className = 'pankhi-failed';
+      alert.textContent = 'This invitation could not open. Please refresh or check the link with the couple.';
+      document.body.replaceChildren(alert);
+      window.EA_PUBLIC_RENDER_FAILED?.();
+    };
+  </script>
+<script defer src="../shared/card-preview.js"></script>
+<script defer src="../../../lib/music-config.js"></script>
+<script defer src="../../../lib/template-music.js"></script>
+<script defer src="../shared/music-controller.js"></script>
+<script defer src="../shared/demo-music.js"></script>
+<script defer src="editor/definition.js"></script>
+<script defer src="../../../config/wedding-keepsake-defaults.js"></script>
+<script defer src="../../../lib/template-options.js"></script>
+<script defer src="../../../lib/wedding-keepsake-model.js"></script>
+<script type="module" src="app.js" onerror="window.failPankhi()"></script>
+<link rel="stylesheet" href="../shared/couple-layout.css">
+<script defer src="../shared/couple-layout.js"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="pankhi"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Pankhi/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="pankhi"></script>
+<main aria-label="Wedding invitation">
+<div class="pf-approach" id="beginning"><div class="pk-stage">
+  <div class="pk-world" aria-hidden="true">
+    <picture class="pk-photo"><source media="(min-aspect-ratio:6/5)" srcset="assets/bagh-wide.webp"><img src="assets/bagh.webp" alt="" width="1024" height="1536" data-ea-required-art></picture>
+    <div class="pk-lightfall"></div>
+    <picture class="pk-textile"><source media="(min-aspect-ratio:6/5)" data-full-srcset="assets/bagh-silk-wide.webp"><img data-full-src="assets/bagh-silk.webp" alt="" width="1024" height="1536" fetchpriority="high" data-ea-required-art="opening"></picture>
+    <canvas class="pk-material"></canvas>
+    <div class="pk-daylight" aria-hidden="true"><i></i></div>
+    <div class="pk-petals"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <section class="pk-garden" id="pk-portrait" aria-labelledby="pk-garden-names" tabindex="-1">
+    <header class="pk-inscription">
+      <p class="pk-blessing">With our families’ blessings</p>
+      <h1 class="pk-names" id="pk-garden-names" data-name-frame="21"><span data-bride>Reet</span> <span class="pk-second"><small data-join>&amp;</small> <em data-groom>Angad</em></span></h1>
+      <p class="pk-date"><time datetime="2028-04-16">16 April 2028</time><i data-separator aria-hidden="true"></i><bdi data-city>Patiala</bdi></p>
+    </header>
+    <a class="pf-enter" href="#family"><span data-enter-label>The invitation</span> <i aria-hidden="true"></i></a>
+    <button id="pk-replay" class="pk-quiet" type="button">Replay opening</button>
+  </section>
+  <section class="pk-cover" id="pk-cover" aria-labelledby="pk-cover-names">
+    <header class="pk-lettering">
+      <p class="pk-occasion">The wedding of</p>
+      <h2 class="pk-cover-names" id="pk-cover-names" data-name-frame="19"><span data-bride>Reet</span> <span class="pk-script"><small data-join>&amp;</small> <em data-groom>Angad</em></span></h2>
+      <p class="pk-date"><time datetime="2028-04-16">16 April 2028</time><i data-separator aria-hidden="true"></i><bdi data-city>Patiala</bdi></p>
+      <i class="pk-cue-seat" aria-hidden="true"></i>
+    </header>
+  </section>
+  <canvas class="pk-thread" aria-hidden="true"></canvas>
+  <svg class="pk-hit" aria-hidden="true" focusable="false"><path></path></svg>
+  <button id="pk-open" class="pk-open" type="button" aria-label="Drag the gold loop, or tap to open the invitation">
+    <span class="pk-prompt" aria-hidden="true">Drag the gold loop</span>
+    <svg class="pk-hand" viewBox="0 0 28 34" aria-hidden="true" focusable="false">
+      <path d="M8 18.1 3.8 6.3c-.6-1.7.2-3 1.4-3.4 1.1-.4 2.3.3 2.8 1.6l3.4 8.1-.9-3.4c-.4-1.4.2-2.6 1.4-3 1.3-.4 2.3.4 2.8 1.7l1.5 4.1-.6-2.3c-.3-1.4.3-2.4 1.6-2.7 1.2-.3 2.2.5 2.6 1.7l1 3.1c-.1-1.2.5-2.1 1.5-2.3 1.3-.3 2.3.6 2.7 2l1.1 4.2c1.2 4.8-.1 8.5-2.6 11.5l.4 2.1-9.3 2.7-1-2c-2.3-.9-4-2.3-5.8-4.2l-5.3-5.8c-1-1.2-.9-2.3 0-3.1.8-.7 2-.6 3 .1L8 19Z"/>
+    </svg>
+  </button>
+  <button id="pk-skip" class="pk-quiet" type="button">Skip opening</button>
+</div></div>
+<div id="pf-story">
+<div class="pf-selvage" aria-hidden="true">
+  <svg viewBox="0 0 600 46" preserveAspectRatio="none">
+    <defs><pattern id="pf-weft" width="4" height="3" patternUnits="userSpaceOnUse"><path d="M0 1h4M1 0v3" stroke="#a47b4c" stroke-width=".45" opacity=".37"/></pattern></defs>
+    <path d="M0 22Q82 37 167 22T328 13T475 19T600 8V48H0Z" fill="#efe0c9"/>
+    <path d="M0 22Q82 37 167 22T328 13T475 19T600 8V48H0Z" fill="url(#pf-weft)"/>
+    <path d="M0 26Q82 41 167 26T328 17T475 23T600 12" stroke="#a57e4a" stroke-width="1.4" stroke-dasharray="3 2" fill="none"/>
+    <path d="M0 29Q82 44 167 29T328 20T475 26T600 15" stroke="#fff5df" stroke-width="1.3" fill="none"/>
+  </svg>
+</div>
+
+<section class="prf-family" id="family" aria-labelledby="prf-family-title">
+  <div class="prf-width">
+    <header class="prf-heading">
+      <span class="prf-ornament" aria-hidden="true"><i></i></span>
+      <h2 id="prf-family-title"><span data-lead>From our</span> <em>families.</em></h2>
+    </header>
+    <div class="prf-rumal" data-reveal="rumal">
+      <div class="prf-hem" aria-hidden="true"></div>
+      <div class="prf-letter">
+        <p class="prf-salute">Dear family and friends,</p>
+        <p class="prf-invite"><span data-intro>With love, we invite you to the</span> <bdi data-ceremony>Anand Karaj</bdi> <span data-ending>of</span></p>
+        <div class="prf-parents">
+          <div data-household="bride">
+            <h3><bdi data-bride>Reet</bdi> <small data-bride-surname>Kaur</small></h3>
+            <p data-bride-kinship>Daughter of</p>
+            <span><bdi data-bride-family>Gurleen Kaur</bdi><br><bdi data-parent-join>&amp;</bdi> <bdi data-bride-parent2>Paramjit Singh</bdi></span>
+          </div>
+          <span class="prf-amp" data-join aria-hidden="true">&amp;</span>
+          <div data-household="groom">
+            <h3><em data-groom>Angad</em> <small data-groom-surname>Singh</small></h3>
+            <p data-groom-kinship>Son of</p>
+            <span><bdi data-groom-family>Simrat Kaur</bdi><br><bdi data-parent-join>&amp;</bdi> <bdi data-groom-parent2>Daljit Singh</bdi></span>
+          </div>
+        </div>
+        <p class="prf-note">Come to Patiala, sit beside us,<br>and bless their new beginning.</p>
+        <div class="prf-signature">Both our families</div>
+      </div>
+      <span class="prf-rumal-anchor" data-reveal-anchor aria-hidden="true"></span>
+      <div class="prf-palla prf-palla-left" aria-hidden="true"><i></i></div>
+      <div class="prf-palla prf-palla-right" aria-hidden="true"><i></i></div>
+      <div class="prf-rumal-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+<section class="prf-date" id="date" aria-labelledby="prf-date-title">
+  <div class="prf-width">
+    <header class="prf-heading">
+      <span class="prf-ornament" aria-hidden="true"><i></i></span>
+      <h2 id="prf-date-title"><span data-lead>Save the</span> <em>date.</em></h2>
+    </header>
+    <div class="prf-calendar" data-reveal="calendar">
+      <div class="prf-hoop">
+        <i class="prf-hardware" aria-hidden="true"></i>
+        <div class="prf-hoop-inner">
+          <div class="prf-month" aria-hidden="true"><span>April</span> <i>2028</i></div>
+          <div class="prf-grid-wrap" data-reveal-anchor>
+            <table aria-label="April 2028, wedding on Sunday the sixteenth">
+              <thead><tr><th scope="col"><abbr title="Sunday">Su</abbr></th><th scope="col"><abbr title="Monday">Mo</abbr></th><th scope="col"><abbr title="Tuesday">Tu</abbr></th><th scope="col"><abbr title="Wednesday">We</abbr></th><th scope="col"><abbr title="Thursday">Th</abbr></th><th scope="col"><abbr title="Friday">Fr</abbr></th><th scope="col"><abbr title="Saturday">Sa</abbr></th></tr></thead>
+              <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td data-day="1">1</td></tr>
+            <tr><td data-day="2">2</td><td data-day="3">3</td><td data-day="4">4</td><td data-day="5">5</td><td data-day="6">6</td><td data-day="7">7</td><td data-day="8">8</td></tr>
+            <tr><td data-day="9">9</td><td data-day="10">10</td><td data-day="11">11</td><td data-day="12">12</td><td data-day="13">13</td><td data-day="14">14</td><td data-day="15">15</td></tr>
+            <tr><td data-day="16" class="prf-wedding-day"><span aria-label="16 April, wedding day">16</span></td><td data-day="17">17</td><td data-day="18">18</td><td data-day="19">19</td><td data-day="20">20</td><td data-day="21">21</td><td data-day="22">22</td></tr>
+            <tr><td data-day="23">23</td><td data-day="24">24</td><td data-day="25">25</td><td data-day="26">26</td><td data-day="27">27</td><td data-day="28">28</td><td data-day="29">29</td></tr>
+            <tr><td data-day="30">30</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <i class="prf-thread-heart" aria-hidden="true">
+              <svg viewBox="0 0 50 47" focusable="false">
+                <path class="prf-heart-base" d="M25 42C18 36 3 26 3 15 3 2 18 0 25 12 31 0 46 2 47 14 48 25 34 35 25 42Z"/>
+                <path class="prf-heart-stitches" d="M25 42C18 36 3 26 3 15 3 2 18 0 25 12 31 0 46 2 47 14 48 25 34 35 25 42Z"/>
+              </svg>
+            </i>
+          </div>
+          <i class="prf-hoop-flower" aria-hidden="true"></i>
+        </div>
+      </div>
+      <p class="prf-dateline"><time datetime="2028-04-16T10:00:00+05:30">Sunday, 16 April 2028</time></p>
+      <div class="prf-count" aria-label="Countdown to the Anand Karaj" hidden>
+        <span><b data-count="days"></b> <small>days</small></span><span><b data-count="hours"></b> <small>hours</small></span><span><b data-count="minutes"></b> <small>min</small></span>
+      </div>
+      <a class="prf-calendar-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="16" rx="1.5"/><path d="M7.5 3v4m9-4v4M4 10h16m-8 2v6m-3-3h6"/></svg><span data-calendar-label>Add to calendar</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="pg-runner" id="celebrations" aria-labelledby="pg-celebrations-title">
+  <div class="pg-layout">
+    <header class="pg-chapter">
+      <span class="pg-sampler" aria-hidden="true"><i></i></span>
+      <h2 id="pg-celebrations-title"><span data-lead>The</span> <em>celebrations.</em></h2>
+      <p>15 &amp; 16 April <span aria-hidden="true">·</span> Patiala</p>
+      <p class="pg-programme-note" hidden></p>
+    </header>
+    <ol class="pg-events" aria-label="Wedding celebrations">
+      <li class="pg-event pg-mehndi fold-gate" data-reveal="event" aria-labelledby="pg-title-mehndi">
+        <div class="pg-folio" data-pg-cloth data-reveal-anchor>
+          <div class="pg-inlay">
+            <img class="pg-embroidery" data-full-src="programme-assets/mehndi-threads.webp" alt="" width="440" height="212" loading="lazy">
+            <div class="pg-reading">
+              <h3 id="pg-title-mehndi">Mehndi</h3>
+              <time datetime="2028-04-15T15:00:00+05:30">15 April <span aria-hidden="true">·</span> 3:00 pm</time>
+              <p>The Family Courtyard</p>
+              <a class="pg-save" aria-label="Save Mehndi to your calendar">Save the date</a>
+            </div>
+          </div>
+          <div class="pg-lid pg-lead" aria-hidden="true"></div>
+          <div class="pg-lid pg-trail" aria-hidden="true"></div>
+        </div>
+      </li>
+      <li class="pg-event pg-jaggo fold-sash" data-reveal="event" aria-labelledby="pg-title-jaggo">
+        <div class="pg-folio" data-pg-cloth data-reveal-anchor>
+          <div class="pg-inlay">
+            <img class="pg-embroidery" data-full-src="programme-assets/jaggo-threads.webp" alt="" width="440" height="212" loading="lazy">
+            <div class="pg-reading">
+              <h3 id="pg-title-jaggo">Jaggo</h3>
+              <time datetime="2028-04-15T19:00:00+05:30">15 April <span aria-hidden="true">·</span> 7:00 pm</time>
+              <p>The Garden Terrace</p>
+              <a class="pg-save" aria-label="Save Jaggo to your calendar">Save the date</a>
+            </div>
+          </div>
+          <div class="pg-lid pg-lead" aria-hidden="true"></div>
+          <div class="pg-lid pg-trail" aria-hidden="true"></div>
+        </div>
+      </li>
+      <li class="pg-event pg-anand fold-corner" data-reveal="event" aria-labelledby="pg-title-anand">
+        <div class="pg-folio" data-pg-cloth data-reveal-anchor>
+          <div class="pg-inlay">
+            <img class="pg-embroidery" data-full-src="programme-assets/anand-threads.webp" alt="" width="440" height="212" loading="lazy">
+            <div class="pg-reading">
+              <h3 id="pg-title-anand">Anand Karaj</h3>
+              <time datetime="2028-04-16T10:00:00+05:30">16 April <span aria-hidden="true">·</span> 10:00 am</time>
+              <p>Gurdwara Dukh Nivaran Sahib</p>
+              <a class="pg-save" aria-label="Save Anand Karaj to your calendar">Save the date</a>
+            </div>
+          </div>
+          <div class="pg-lid pg-lead" aria-hidden="true"></div>
+          <div class="pg-lid pg-trail" aria-hidden="true"></div>
+        </div>
+      </li>
+      <li class="pg-event pg-orchard fold-hem" data-reveal="event" aria-labelledby="pg-title-orchard">
+        <div class="pg-folio" data-pg-cloth data-reveal-anchor>
+          <div class="pg-inlay">
+            <img class="pg-embroidery" data-full-src="programme-assets/orchard-threads.webp" alt="" width="440" height="212" loading="lazy">
+            <div class="pg-reading">
+              <h3 id="pg-title-orchard">Reception</h3>
+              <time datetime="2028-04-16T19:00:00+05:30">16 April <span aria-hidden="true">·</span> 7:00 pm</time>
+              <p>The Orchard Pavilion</p>
+              <a class="pg-save" aria-label="Save Reception to your calendar">Save the date</a>
+            </div>
+          </div>
+          <div class="pg-lid pg-lead" aria-hidden="true"></div>
+          <div class="pg-lid pg-trail" aria-hidden="true"></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="pg-album" id="moments" aria-labelledby="pg-album-title">
+  <header class="pg-album-heading">
+    <span class="pg-sampler" aria-hidden="true"><i></i></span>
+    <h2 id="pg-album-title"><span data-lead>Little</span> <em>keepsakes.</em></h2>
+  </header>
+  <div class="pg-album-pages">
+    <figure class="pg-print pg-trousseau" data-reveal="print">
+      <div class="pg-pocket" data-reveal-anchor>
+        <div class="pg-photo"><img data-full-src="assets/album-zari.webp" width="1024" height="768" alt="Pearls and gold embroidery on the ivory wedding sherwani beside a peach dupatta" loading="lazy"></div>
+        <div class="pg-veil" aria-hidden="true"></div>
+      </div>
+      <figcaption>His wedding sherwani</figcaption>
+    </figure>
+    <figure class="pg-print pg-jasmine" data-reveal="print">
+      <div class="pg-pocket" data-reveal-anchor>
+        <div class="pg-photo"><img data-full-src="assets/hands.webp" width="1024" height="768" alt="A sprig of pink roses and jasmine between two hands in the garden" loading="lazy"></div>
+        <div class="pg-veil" aria-hidden="true"></div>
+      </div>
+      <figcaption>Flowers for her mehndi</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="details" class="pkguest-chapter pkguest-details" aria-labelledby="pkguest-dress-title">
+  <div class="pkguest-wrap">
+    <header class="pkguest-heading"><h2 id="pkguest-dress-title"><span data-lead>What to</span> <em>wear</em></h2></header>
+    <div class="pkguest-swatches" data-reveal="swatches">
+      <div class="pkguest-swatches-anchor" data-reveal-anchor aria-hidden="true"></div>
+      <figure class="pkguest-swatch pkguest-day">
+        <div class="pkguest-samples" aria-hidden="true"><i class="pkguest-fabric pkguest-shade"></i><i class="pkguest-fabric pkguest-print"></i><i class="pkguest-pin"></i></div>
+        <figcaption><strong>By day</strong><span>Rose &amp; marigold</span></figcaption>
+      </figure>
+      <figure class="pkguest-swatch pkguest-night">
+        <div class="pkguest-samples" aria-hidden="true"><i class="pkguest-fabric pkguest-shade"></i><i class="pkguest-fabric pkguest-print"></i><i class="pkguest-pin"></i></div>
+        <figcaption><strong>After dusk</strong><span>Mulberry &amp; gold</span></figcaption>
+      </figure>
+    </div>
+    <p class="pkguest-tip">For the Anand Karaj, bring a scarf to cover your head and leave your shoes at the entrance.</p>
+  </div>
+</section>
+
+<section id="venue" class="pkguest-chapter pkguest-venue" aria-labelledby="pkguest-place-title">
+  <div class="pkguest-wrap">
+    <header class="pkguest-heading"><h2 id="pkguest-place-title"><span data-lead>Meet us in</span> <em data-city>Patiala</em></h2></header>
+    <div class="pkguest-tag-hanger" data-reveal="place-tag">
+      <div class="pkguest-tag-anchor" data-reveal-anchor aria-hidden="true"></div>
+      <div class="pkguest-tag-cord" aria-hidden="true"></div>
+      <div class="pkguest-place-tag">
+        <span class="pkguest-eyelet" aria-hidden="true"></span>
+        <p class="pkguest-small" data-ceremony>Anand Karaj</p>
+        <h3 data-location-name>Gurdwara Dukh<br>Nivaran Sahib</h3>
+        <p data-location-address hidden></p>
+        <p data-location-state hidden></p>
+        <p class="pkguest-tag-when"><time datetime="2028-04-16T10:00:00+05:30"><bdi data-venue-date>Sunday, 16 April 2028</bdi><br><bdi data-venue-time>10:00 am</bdi></time></p>
+        <p data-venue-note hidden></p>
+        <a class="pkguest-link" data-map="venue" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gurudwara+Dukhniwaran+Sahib%2C+Patiala%2C+Punjab%2C+India" target="_blank" rel="noopener noreferrer"><span data-map-label>Get directions</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rsvp" class="pkguest-chapter pkguest-rsvp" aria-labelledby="pkguest-rsvp-title">
+  <div class="pkguest-wrap">
+    <header class="pkguest-heading"><h2 id="pkguest-rsvp-title">Your <em>reply</em></h2></header>
+    <p data-reply-subtext hidden></p>
+    <p data-reply-deadline hidden></p>
+    <div class="pkguest-book">
+      <div class="pkguest-register" data-reveal="reply-ribbon">
+        <div class="pkguest-ribbon-anchor" data-reveal-anchor aria-hidden="true"></div>
+        <p class="pkguest-salutation"><span data-salute>Dear</span> <bdi data-bride>Reet</bdi> <span data-join>&amp;</span> <bdi data-groom>Angad</bdi><span data-comma>,</span></p>
+        <div class="pkguest-ribbon pkguest-ribbon-left" aria-hidden="true"><i></i></div>
+        <div class="pkguest-ribbon pkguest-ribbon-right" aria-hidden="true"><i></i></div>
+      </div>
+      <p data-pkguest-unavailable class="pkguest-nojs">Please give your reply to the families directly.</p>
+      <form id="reply-form" hidden>
+        <div class="pkguest-field"><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" maxlength="100" required></div>
+        <fieldset class="pkguest-field"><legend>Will you join us?</legend>
+          <div class="pkguest-options"><label><input type="radio" name="attending" value="yes" required checked><bdi>I'll be there</bdi></label><label><input type="radio" name="attending" value="no"><bdi>Sending love</bdi></label></div>
+        </fieldset>
+        <div data-joining>
+          <div class="pkguest-field"><label for="guest-count">Guests, including you</label>
+            <select id="guest-count" name="party"><option value="1">Just me</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select>
+          </div>
+          <fieldset class="pkguest-field"><legend>Celebrations you'll attend</legend>
+            <div class="pkguest-options pkguest-events"><label><input type="checkbox" name="occasion" value="mehndi">Mehndi</label><label><input type="checkbox" name="occasion" value="jaggo">Jaggo</label><label><input type="checkbox" name="occasion" value="anand" checked>Anand Karaj</label><label><input type="checkbox" name="occasion" value="reception">Reception</label></div>
+          </fieldset>
+        </div>
+        <div class="pkguest-field"><label for="guest-wish"><bdi data-wish-label>A wish for us</bdi> <span>(optional)</span></label><textarea id="guest-wish" name="wish" rows="2" maxlength="600"></textarea></div>
+        <p class="pkguest-device-note" id="pkguest-local-note">This sample saves your reply on this device. Download a copy to send to the family.</p>
+        <button class="pkguest-submit" type="submit" aria-describedby="pkguest-local-note"><span id="reply-submit-label">Save my reply</span></button>
+        <p id="reply-status" class="pkguest-status" role="status" aria-live="polite"></p>
+        <div class="pkguest-reply-actions" data-reply-saved hidden>
+          <button type="button" data-reply-edit class="pkguest-link">Edit reply</button>
+          <button type="button" data-pkguest-download class="pkguest-link">Download reply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="farewell" class="pkguest-chapter pkguest-farewell" aria-labelledby="pkguest-farewell-title" data-reveal="last-stitch">
+  <div class="pkguest-goodbye">
+    <picture class="pkguest-silk"><source media="(min-aspect-ratio:6/5)" data-full-srcset="assets/bagh-silk-wide.webp"><img data-full-src="assets/bagh-silk.webp" alt="" loading="lazy"></picture>
+    <div class="pkguest-farewell-light" aria-hidden="true"></div>
+    <div class="pkguest-signoff" data-reveal-anchor>
+      <p>With all our love,</p>
+      <h2 id="pkguest-farewell-title"><bdi data-bride>Reet</bdi> <span data-join>&amp;</span> <em data-groom>Angad</em></h2>
+      <p class="pkguest-sign-date"><time datetime="2028-04-16">16 April 2028</time> <bdi data-separator>·</bdi> <bdi data-signoff>Patiala</bdi></p>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+<div class="pf-breeze" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="pf-tools" hidden>
+  <button class="pf-tool" id="pf-sound" type="button" aria-label="Play instrumental music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l10-2v11M9 8l10-2"/><ellipse cx="6.7" cy="17.6" rx="2.5" ry="1.8"/><ellipse cx="16.6" cy="15.5" rx="2.5" ry="1.8"/></svg></button>
+  <button class="pf-tool" id="pf-menu" type="button" aria-label="Open invitation guide" aria-haspopup="dialog" aria-controls="pf-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+</div>
+<audio id="pf-audio" data-full-src="assets/haveli-strings.mp3" loop preload="none"></audio>
+<dialog class="pf-guide" id="pf-guide" aria-labelledby="pf-guide-title">
+  <button class="pf-close" type="button" aria-label="Close invitation guide">×</button>
+  <h2 id="pf-guide-title">The invitation</h2>
+  <nav aria-label="Chapters"><a href="#family">Our families</a><a href="#date">Save the date</a><a href="#celebrations">Celebrations</a><a href="#moments">Little moments</a><a href="#details">Guest details</a><a href="#venue">The ceremony</a><a href="#rsvp">Your reply</a><a href="#farewell">With love</a></nav>
+  <button type="button" id="pf-restart">Replay the opening</button>
+</dialog>
+<p id="pf-notice" role="status" class="pf-sr"></p>
+
+</body>
+</html>

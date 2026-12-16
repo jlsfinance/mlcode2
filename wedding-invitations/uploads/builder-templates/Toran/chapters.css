@@ -1,0 +1,324 @@
+/* Let the full-height portrait meet the first enabled chapter at the same seam. */
+html:not(.reading) { overflow:hidden }
+body { background-attachment:fixed }
+#invitation {
+  --wide:min(100%,49dvh); --deep:#531f18; --rose:#941832; --gold:#995111; --paper:#fff3de;
+  --book:clamp(17px,5.1cqw,27px);
+  position:relative; margin:auto; width:var(--wide); text-align:center; background:var(--paper);
+  box-shadow:0 0 70px #68331342;
+}
+@media(max-width:540px) and (orientation:portrait){#invitation{--wide:min(100%,57dvh)}}
+@media(max-height:490px) and (orientation:landscape){#invitation{--wide:59dvh}}
+#toran { width:100%; box-shadow:none }
+#toran .names { font-family:Caslon,Tiro,serif }
+#toran .names,#toran .when,#toran .devanagari { width:max-content; left:50%; translate:-50% 0; white-space:nowrap }
+#blessing .devanagari {position:relative}
+#toran.two-lines .names [data-field=bride] { display:block }
+#toran.two-lines #pair { top:23.2%; font-size:min(11.5cqw,5.85cqh); line-height:1.03 }
+#toran.two-lines #names { top:16.85%; font-size:min(10.2cqw,4.95cqh); line-height:1.03 }
+@container (min-aspect-ratio:52/100) {
+  #toran.two-lines #names { top:15%; font-size:4.52cqh }
+}
+#toran .devanagari { font-family:Tiro,serif }
+#toran .names [data-field=groom]{font-family:Vibes,Tiro,cursive}
+.when time[hidden]+[data-field=city]::before { content:none }
+#toran:not([data-scene=open]) #continue,[data-short] #chapters { display:none }
+/* Resolve the page heights before the final frame of the opening. This
+   clipped, inert book has no scroll range and starts no chapter clocks. */
+html:not(.reading) #chapters { height:0; overflow:clip }
+#toran:is([data-scene=loading],[data-scene=sealed],[data-scene=returning]) + #chapters
+  :is(.emblem,#celebrations,.shutters i,#reply,.samples b) {background-image:none}
+#toran[data-scene=open] #courtyard::after{
+  inset:86% 0 0; background:linear-gradient(transparent,#44140e66 35%,var(--paper) 100%);
+  opacity:calc(.18 + var(--cross,0)*.82)
+}
+#continue {
+  position:absolute; left:50%; transform:translateX(-50%); bottom:max(1cqh,env(safe-area-inset-bottom));
+  z-index:5; display:flex; align-items:center; justify-content:center; min-height:44px;
+  font:italic 500 min(5.15cqw,2.67cqh)/1.25 Cormorant,serif;
+  color:#fff9e8; text-decoration:none; gap:.55em; text-shadow:0 1px 4px #2d0700,0 0 5px #2d0700;
+  width:46%; overflow-wrap:anywhere
+}
+#continue i { width:.38em; height:.38em; border:solid currentColor; border-width:0 1px 1px 0; rotate:45deg; animation:nod 2s ease-in-out infinite }
+@keyframes nod { 50% { translate:0 .25em } }
+[data-past] :is(#continue,#replay){visibility:hidden}
+#replay { max-width:26%; padding:0; bottom:max(1cqh,env(safe-area-inset-bottom)); height:44px; white-space:normal; overflow-wrap:anywhere; right:2% }
+#chapters { container-type:inline-size; overflow:clip; color:var(--deep) }
+.chapter {
+  position:relative; isolation:isolate; padding:15cqw 6cqw 10cqw;
+  font:400 var(--book)/1.42 Caslon,Tiro,serif; overflow-wrap:anywhere; outline:none;
+  background:linear-gradient(var(--incoming),var(--wash) 28cqw,var(--out) calc(100% - 8cqw));
+}
+.chapter>h2,.reply-heading h2 {
+  position:relative; margin:0 auto 8.5cqw; font:400 10.5cqw/1.16 Caslon,Tiro,serif; letter-spacing:-.035em;
+  opacity:0; transform:translateY(2.5cqw); transition:opacity .75s,transform 1s
+}
+.chapter h2.written,[data-tr-inline] .chapter h2 { opacity:1; transform:none }
+.chapter h2 em,.chapter h2 [data-lead]{display:inline-block}
+.chapter h2 em { font:400 1.12em/.98 Vibes,Tiro,cursive; color:var(--rose); letter-spacing:.01em; padding:0 .06em }
+.chapter h2 em { transform:translateX(.28em); transition:transform 1.07s .09s }
+.chapter h2.written em,[data-tr-inline] .chapter h2 em {transform:none}
+.chapter a {
+  color:inherit; display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  text-underline-offset:4px; text-decoration-thickness:1px;
+  font:500 clamp(12px,3.5cqw,17px)/1.45 system-ui,sans-serif;
+}
+.chapter :is(p,h3,address,.multi-line) { white-space:pre-line }
+.chapter h3 { font-weight:400 }
+.chapter img {display:block;max-width:100%}
+.chapter [data-reveal] {--p:0;--appear:clamp(0,(var(--p) - .15)*2.05,1)}
+/* Roses turn on the end of a real stem. The separate loose petals keep
+   travelling after the chapter has finished its entrance. */
+.atmosphere { pointer-events:none; position:absolute; inset:0; overflow:hidden; z-index:-1 }
+.chapter:not([data-inview]) .atmosphere { display:none }
+.atmosphere>* { position:absolute; top:var(--y); left:var(--x); animation-delay:var(--phase) }
+.blossom {
+  left:-3.9cqw; width:17cqw; aspect-ratio:184/588; background:url(assets/spray.webp) center/contain no-repeat;
+  transform-origin:14% 98%; opacity:.75; translate:0 calc(-22% + var(--shift,0px));
+  animation:rose-wind 5.5s var(--phase) ease-in-out alternate infinite;
+}
+.east-bloom { left:auto; right:-4.6cqw; scale:-1 1; transform-origin:50% 98%; animation-duration:6.5s }
+@keyframes rose-wind { from {transform:rotate(-6deg)} to {transform:rotate(3deg)} }
+.mote,.flake,.paper-rain i {
+  height:var(--size); width:calc(var(--size)*.72);
+  background:linear-gradient(120deg,#850a21,#e5304d 53%,#ffdda1);
+  border-radius:85% 19% 65% 31%;
+}
+.mote { background:linear-gradient(125deg,#ad571e,#f7bc32 50%,#ffe3a4) }
+.mote,.flake { animation:flurry var(--period) var(--phase) linear infinite }
+@keyframes flurry {
+  0% { transform:translate(-1cqw,-23cqw) rotate(10deg);opacity:0 }
+  20% { opacity:.68 }
+  42% { transform:translate(3cqw,1cqw) rotate(190deg) rotateX(72deg) }
+  68% { transform:translate(-2cqw,14cqw) rotate(340deg); opacity:.65 }
+  100% { transform:translate(.6cqw,36cqw) rotate(530deg) rotateX(110deg);opacity:0 }
+}
+#chapters[data-rest] *,#chapters [data-reveal]:not([data-inview]) *,[data-tr-inline] #chapters * {animation-play-state:paused!important}
+#family { --wash:#ffeed0; --out:#f6dfbd; padding-top:11cqw }
+.letter {
+  position:relative; margin:auto 1cqw;
+  background:#fff6e2; box-shadow:0 1cqw 6cqw #6e341833,0 0 0 1px #bd853c; border-radius:.5cqw;
+}
+.stationery {
+  padding:8cqw 4cqw 7cqw; border:1.35cqw solid transparent; outline:1px solid #cda467; outline-offset:-2.2cqw;
+  background:radial-gradient(ellipse at 50% 40%,#fffdf3 20%,#fff1d0 94%);
+}
+.auspice,.final-mark,.reply-frontispiece i {
+  display:block; width:12cqw; aspect-ratio:1; margin:0 auto 3.5cqw;
+  background:url(assets/kundan.webp) center/contain no-repeat; filter:drop-shadow(0 .6cqw .5cqw #65230055);
+}
+.dear,.with-love { color:var(--rose); font:italic 500 1.05em/1.38 Cormorant,Tiro,serif }
+.personal {margin:2.5cqw auto 5.5cqw;max-width:94%}
+.two-families { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:start; gap:1cqw; margin:0 auto 6cqw }
+.two-families h3 { font-size:1.34em;line-height:1.15 }
+.two-families h3 bdi{display:inline-block;line-height:1.32}
+.two-families h3 span { display:block; margin:1.4cqw auto 0; font:500 .53em/1.28 Cinzel,Tiro,serif; letter-spacing:.1em }
+.two-families h3 [data-groom],.signature { font:400 1.2em/1.1 Vibes,Tiro,cursive;color:var(--rose) }
+.two-families i {color:var(--gold);font:italic 500 1.2em Cormorant,serif}
+.two-families div>span {display:block; color:#8e491a; font:500 .59em/1.5 Cinzel,Tiro,serif; margin:4cqw 0 1.35cqw}
+.two-families p {font-size:.89em;line-height:1.26}
+.two-families.long,.two-families:has(i[hidden]){grid-template-columns:1fr;gap:3cqw}
+.signature {font-size:1.56em;margin:1.2cqw auto}
+.shutters,.paper-rain {position:absolute; inset:0; pointer-events:none}
+.shutters { perspective:400cqw; --hinge:clamp(0,(var(--p) - .16)*1.43,1);
+  opacity:clamp(0,(1 - var(--p))*9,1); }
+.shutters i {
+  position:absolute; inset:0 50% 0 0; transform-origin:left;
+  background:linear-gradient(90deg,#36001099,transparent 9%,#e6963a33 48%,transparent 89%,#30000d73),
+    url(assets/brocade.svg) center/14cqw,#9b122e;
+  border:.8cqw double #ebb967; box-shadow:.8cqw 1.5cqw 3cqw #3d120840;
+  transform:rotateY(calc(-99deg*var(--hinge))); backface-visibility:hidden;
+}
+.shutters i+i {inset:0 0 0 50%;transform-origin:right;transform:rotateY(calc(99deg*var(--hinge)))}
+.shutters b {
+  position:absolute; top:46%; left:50%; width:22cqw; aspect-ratio:1; translate:-50% -50%;
+  background:url(assets/kundan.webp) center/contain no-repeat; filter:drop-shadow(0 1cqw 1.15cqw #31070588);
+  transform:scale(calc(1 + var(--p)*1.5)) rotate(calc(-120deg*var(--p))); opacity:clamp(0,(.31 - var(--p))*7,1)
+}
+.paper-rain i {
+  position:absolute; top:46%; left:50%; --fly:clamp(0,(var(--p) - var(--lag))*1.26,1);
+  opacity:min(clamp(0,var(--fly)*10,1),clamp(0,(1 - var(--fly))*4,1));
+  transform:translate(calc(var(--x)*var(--fly)),calc(var(--fly)*(var(--height)*var(--fly) - var(--lift-off)))) rotate(calc(var(--spin)*var(--fly))) rotateX(calc(590deg*var(--fly)));
+}
+
+/* A gilded embroidery hoop stitched around the month. The marker lives
+   inside the chosen cell so a font or orientation change stays registered. */
+#date {--wash:#f6dfbd; --out:#701127; padding:10cqw 3cqw 24cqw;
+  background:linear-gradient(var(--incoming),var(--wash) 26%,#f3cca0 69%,#bc5550 86%,var(--out))}
+.moon-folio {
+  position:relative; width:94cqw; min-height:94cqw; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; margin:14cqw auto 4cqw; padding:10cqw 10.5cqw;
+  border-radius:50%; border:.9cqw solid #cc8732;
+  box-shadow:0 0 0 2px #97521c,inset 0 0 0 .45cqw #ffeb97,inset 0 .8cqw 3.4cqw #76330044,0 3cqw 5cqw #6f220b42;
+  background:repeating-linear-gradient(0deg,#ab581b0a 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#ac691415 0 1px,#fff8e6 1px 3px),#fff8eb;
+}
+.thread {position:absolute;inset:2.4cqw; border:1px dashed #c87e30; border-radius:50%; transform:rotate(calc((var(--phase) - 1)*55deg))}
+.moon-seal {
+  position:absolute; top:0; left:50%; translate:-50% -50%;
+  font:500 3.6cqw/1 Cinzel,serif; color:#fff1bf; background:linear-gradient(135deg,#bb233f,#7c0a22); border:.75cqw double #f4ca6a;
+  box-shadow:0 .7cqw .9cqw #722a1359; padding:2.4cqw 3.6cqw; border-radius:50%; transform:rotate(calc((var(--phase) - 1)*-16deg))
+}
+.moon-month {display:flex; align-items:baseline; gap:2.8cqw; color:var(--rose);margin-bottom:2.6cqw}
+.moon-month h3 {font:italic 500 9cqw/1 Cormorant,serif}
+.moon-month span {font-size:4.5cqw}
+.moon-grid {width:100%}
+.moon-grid table { width:100%; border-spacing:0; table-layout:fixed }
+.moon-grid th {color:var(--gold); font:500 3cqw Cinzel,serif; padding-bottom:1.2cqw}
+.moon-grid td { padding:0;position:relative;font:400 4.4cqw/1 Caslon,serif; height:8cqw}
+.moon-mark {position:absolute;inset:0; pointer-events:none; display:grid;place-items:center; color:#b51130}
+.moon-mark svg {width:92%; position:absolute; overflow:visible; fill:#f16f721c}
+.moon-land .moon-mark svg {animation:heart 1.88s ease-in-out infinite}
+@keyframes heart { 16% {transform:scale(1.14)} 31% {transform:scale(.98)} 44% {transform:scale(1.085)} 65% {transform:scale(1)} }
+.moon-chosen {margin:2cqw 0 0; font:italic 500 4.5cqw/1.25 Cormorant,serif; color:#8a0924; opacity:var(--finish)}
+.moon-save {margin-top:1.3cqw; color:#fffbed!important; text-shadow:0 1px 3px #551008}
+/* Pennants travel down a suspended gold rail. The folded faces and the
+   tassel meet at the same moving edge. Lettering never stretches. */
+#celebrations {
+  --rose:#ffdc9f;--out:#7f1328; color:#fff4d6; padding:6cqw 7.2cqw 15cqw;
+  background:linear-gradient(var(--incoming),transparent 30cqw,transparent calc(100% - 24cqw),var(--out)),
+    linear-gradient(90deg,#40000b56,transparent 46%,#40000b56),url(assets/brocade.svg) center/23cqw,#9a132c;
+}
+#celebrations h2 {margin-bottom:14cqw;text-shadow:0 1px 4px #4a0008,0 0 10px #520414}
+.occasion {
+  position:relative; width:94%; margin:auto; --cloth:#fff6de; --ink:#8f102d; --edge:#c88938;
+  --fold-top:49cqw; --hem:calc(var(--fold-top) + (100% - var(--fold-top))*var(--unfurled));
+  --tip:polygon(0 0,100% 0,100% calc(100% - 10cqw),50% 100%,0 calc(100% - 10cqw));
+  filter:drop-shadow(0 2cqw 2.3cqw #34000685);
+}
+.occasion+.occasion{margin-top:21cqw}
+.occasion[data-event=mehendi]{--cloth:#f3f4d6;--ink:#245541}
+.occasion[data-event=sangeet]{--cloth:#ffe4db;--ink:#84164a}
+.occasion[data-event=haldi]{--cloth:#ffefbd;--ink:#953411}
+.occasion::before{
+  content:"";z-index:2;position:absolute;left:-10%;width:120%;aspect-ratio:900/77;top:-4.5cqw;
+  background:url(assets/farmaan.webp) center/100% 100%;pointer-events:none;
+}
+.silk {position:relative; clip-path:inset(0 0 calc(100% - var(--hem)) 0)}
+.occasion-copy {
+  position:relative; color:var(--deep); clip-path:var(--tip); min-height:86cqw; padding:11cqw 7.5cqw 16.5cqw;
+  background:linear-gradient(90deg,#b5742433,transparent 8%,#ffffec6b 46%,transparent 92%,#b5742433),
+    repeating-linear-gradient(88deg,#aa6a1b0a 0 1px,transparent 1px 3px),var(--cloth);
+}
+.occasion-copy::before {content:"";pointer-events:none;position:absolute;inset:0 2.3cqw 0;border-inline:3px double var(--edge);clip-path:var(--tip)}
+.occasion-copy::after {
+  position:absolute; content:""; inset:auto 0 0; height:11cqw;
+  background:linear-gradient(90deg,#ad6414,#ffe388,#a85812); clip-path:polygon(0 0,50% 88%,100% 0,100% 100%,0 100%);
+}
+.pleats {position:absolute;inset:var(--fold-top) 0 0;pointer-events:none;clip-path:var(--tip)}
+.pleats i{
+  position:absolute;inset:0 0 auto;height:16.71%; transform-origin:top;
+  background:linear-gradient(#aa6d25, var(--cloth) 95%);
+}
+.pleats i:nth-child(even){background:linear-gradient(#fff7cf 0,var(--cloth) 22%,#b87428)}
+.occasion h3 {color:var(--ink);font:400 11cqw/1.19 Vibes,Tiro,cursive;margin:1.8cqw 0 2.4cqw}
+.emblem {width:21cqw;aspect-ratio:1;margin:auto;background:url(assets/emblems.webp) 0 0/200% 200% no-repeat; transform:scale(calc(.92 + .08*var(--appear)))}
+[data-event=sangeet] .emblem {background-position:100% 0}
+[data-event=haldi] .emblem {background-position:0 100%}
+[data-event=pheras] .emblem {background-position:100% 100%}
+.occasion-where time {font:500 3.4cqw/1.65 Cinzel,Tiro,serif; color:var(--ink)}
+.occasion-where i {display:inline-block;width:.3em;height:.3em;rotate:45deg;vertical-align:.2em;margin:0 .66em;background:var(--edge)}
+.occasion-where p {margin:1.8cqw 0 0;line-height:1.3}
+.occasion-where p+p {font-size:.9em}
+.occasion a {color:var(--ink);margin:.7cqw 2cqw 0}
+.tassel {position:absolute;top:calc(var(--hem) - .8cqw); left:48.4%; width:3.2%;height:13.5cqw;
+  background:url(assets/drop.webp) center top/contain no-repeat; transform-origin:top;
+  animation:pendulum 3.7s ease-in-out alternate infinite; pointer-events:none}
+@keyframes pendulum{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+
+/* The album prints arrive under a pleated translucent vellum fan. */
+#keepsakes {--out:#f8dfc1; --wash:#fff3d8; padding-top:28cqw}
+.print { position:relative; margin:0 auto; width:89%; padding:2cqw; transform:rotate(calc(-4deg*(1 - var(--p))));
+  background:#fff7df;box-shadow:0 1.5cqw 3cqw #5b291c37,inset 0 0 0 1px #ce903e; }
+.print.right { transform:rotate(calc(4deg*(1 - var(--p)))) }
+.print+.print {margin-top:10cqw}
+.mount {position:relative; aspect-ratio:4/5; overflow:hidden; background:#ebd7b5; isolation:isolate}
+.mount img {height:100%;width:100%;object-fit:cover}
+.album-veil,.album-glint {
+  --turn:clamp(0,(var(--p) - .04)*1.16,1); position:absolute; inset:-35% -90% 0 -90%;
+  background:repeating-conic-gradient(from 270deg at 50% 100%,#c99555b8 0deg,#fff5d4e6 4deg,#e9cfa1df 8deg);
+  transform-origin:50% 100%;transform:rotate(calc(-110deg*var(--turn))); clip-path:inset(0 50% 0 0);
+  pointer-events:none;
+}
+.album-glint {transform:rotate(calc(110deg*var(--turn)));clip-path:inset(0 0 0 50%)}
+.mount::after {
+  content:""; position:absolute;bottom:-2%;width:16%;aspect-ratio:1;left:42%;
+  background:url(assets/kundan.webp) center/contain no-repeat; transform:translateY(calc(125%*var(--p)*var(--p))) rotate(calc(var(--p)*90deg));
+}
+.print figcaption {padding:3cqw 3cqw 1.6cqw; font:italic 500 1.1em/1.18 Cormorant,Tiro,serif;
+  opacity:clamp(0,(var(--p) - .51)*2.7,1); color:var(--rose) }
+/* A stack of Mysore silks with gold zari selvedges. */
+#details {--out:#f9e6cb;--wash:#ffedce}
+.samples {width:84%;margin:0 auto 8cqw; padding:1cqw 0;position:relative}
+.samples b {
+  --index:0; --arrived:clamp(0,(var(--p) - var(--index)*.103)*1.83,1);
+  position:relative; display:block; height:8.4cqw; width:87%; margin:-.3cqw auto 0;
+  background:linear-gradient(0deg,#3709167a,transparent 44%,#fff2b855 74%,#3207081f),url(assets/brocade.svg) center/10cqw,var(--swatch);
+  border-radius:20% 4% 5% 19% / 59% 12% 18% 57%;
+  box-shadow:0 1.1cqw 1.35cqw #431e1055; transform:translate(calc((1 - var(--arrived))*-28cqw),calc((var(--arrived) - 1)*7cqw)) rotate(-2deg);
+  opacity:var(--arrived);
+}
+.samples b::after,.samples b::before { content:""; position:absolute;inset:0 12% 0 auto;width:10%;
+  background:repeating-linear-gradient(90deg,#d58c25,#fbeaa7 30%,#cea14d 65%,#aa6422);
+  border-inline:2px double #ffde80; opacity:.85 }
+.samples b::before{right:26%;width:2%}
+.samples b:nth-child(even){scale:-1 1;margin-right:3%}
+.samples b:nth-child(1){--index:4;z-index:5}
+.samples b:nth-child(2){--index:3;z-index:4}
+.samples b:nth-child(3){--index:2;z-index:3;width:93%}
+.samples b:nth-child(4){--index:1;z-index:2}
+.samples b:last-child{width:97%}
+.wardrobe{padding-inline:6%;display:grid;gap:5.5cqw}
+.wardrobe>div {opacity:clamp(0,(var(--p) - .32)*2.55,1)}
+.wardrobe h3,.arrive h3 {font-size:1.37em;line-height:1.12;color:var(--rose); margin:0 0 2cqw}
+.wardrobe h3 {font:italic 500 1.5em/1.26 Cormorant,Tiro,serif}
+.wardrobe h3::after,.wardrobe h3::before { content:""; display:inline-block; width:10%; height:1px;vertical-align:middle; margin:0 .4em; background:#c68341 }
+#venue {--out:#f7cc9b; --wash:#fff2d6}
+.cityscape {position:relative; width:112%; margin:0 -6% 4cqw;overflow:hidden; isolation:isolate}
+.cityscape img{width:100%;aspect-ratio:760/396; object-fit:contain;object-position:center bottom;
+  transform:translateY(calc((1 - var(--appear))*58%));opacity:var(--appear)}
+.cityscape i {position:absolute;z-index:-1; inset:0 29% auto; aspect-ratio:1;
+  background:linear-gradient(#ffbc4c,#ffda8866);border-radius:100%;transform:translateY(calc(106%*(1 - var(--p))))}
+.arrive{opacity:clamp(0,(var(--p) - .39)*2.16,1);padding:1.5cqw 4cqw 0}
+.arrive address {font:italic 500 1em/1.3 Cormorant,Tiro,serif}
+.arrive p {margin:4cqw 0}
+.map-link { color:var(--rose)!important }
+#farewell {--out:#fff0cd; --wash:#ffe9bd; padding:29cqw 6cqw 57cqw;position:relative}
+#farewell::after{
+  content:""; position:absolute; inset:auto 0 0; height:52cqw; pointer-events:none;
+  background:linear-gradient(#fff0cd,transparent 22%),url(assets/shaadi.webp) center bottom/100% auto no-repeat;
+}
+.sign-off p {opacity:var(--appear);font:italic 500 1.28em/1.36 Cormorant,Tiro,serif}
+.final-mark {width:16cqw;transform:scale(calc(.52 + .48*var(--appear))) rotate(calc(48deg*(1 - var(--appear))))}
+.sign-off .autograph {font:400 11.8cqw/1.3 Caslon,Tiro,serif; margin:3cqw auto;opacity:clamp(0,(var(--p) - .32)*1.9,1)}
+.autograph [data-groom],#guide [data-groom]{font:400 1.1em/1.2 Vibes,Tiro,cursive;color:var(--rose)}
+.autograph i,#guide i {font:italic 500 .53em/1.2 Cormorant,serif;color:var(--gold);vertical-align:.23em}
+/* Guest controls keep the same position throughout the scroll. */
+.tools{position:fixed;display:flex;justify-content:space-between;align-items:center;bottom:max(12px,env(safe-area-inset-bottom));width:var(--wide);z-index:8;pointer-events:none;padding-inline:clamp(2px,14vw - 44px,12px);left:50%;translate:-50% 0}
+.tools button,#guide form button{background:#fffbeeef;border:1px solid #c79d5f8a;box-shadow:0 2px 9px #66301522;border-radius:50%;display:grid;place-items:center;width:44px;height:44px;pointer-events:auto;color:var(--deep)}
+#guide-button{margin-left:auto}
+.tools:not(.down) #guide-button{visibility:hidden}
+#sound[aria-pressed=true] svg{animation:music 2.7s infinite ease-in-out}
+@keyframes music{50%{transform:rotate(-9deg) scale(1.12)}}
+#audio-note{position:absolute;max-width:70%;bottom:50px;background:var(--paper);font:14px/1.5 system-ui}
+#guide{width:min(88vw,380px);max-height:89dvh;overflow:auto;text-align:center;padding:28px 17px 16px;margin:auto;color:var(--deep);background:linear-gradient(#ffe3b1,#fffbeb 48%,#ffeed7);border:1px solid #e6bc7a;outline:1px solid #d7ad6866;outline-offset:-7px}
+#guide::backdrop{background:#000a;backdrop-filter:blur(6px)}
+#guide form button{position:absolute;top:12px;right:12px;border:0;font:24px/1 Georgia,serif;background:transparent;box-shadow:none}
+#guide h2{font-size:34px;font-weight:400;line-height:1.18;overflow-wrap:anywhere;padding:6px 14px;margin:5px 0 14px}
+#guide nav a,#restart{display:block;color:inherit;text-decoration:none;padding:10px 0;min-height:44px}
+#guide a{border-top:1px solid #d8b06b40;font-size:21px;line-height:1.2}
+#restart{font:italic 20px Cormorant,serif;color:var(--deep);margin:auto}
+@media(prefers-reduced-motion:reduce){
+  #invitation *,#invitation *::before,#invitation *::after{animation:none!important;transition:none!important}
+  .chapter h2,.chapter h2 em {opacity:1;transform:none}
+}
+@media(max-height:620px){
+  #guide {padding-block:18px 8px;max-height:94dvh}
+  #guide h2{font-size:29px;padding:0 27px;margin-bottom:10px}
+  #guide nav a,#restart{padding:7px 0}
+}
+#celebrations:not(#date:not([hidden]) + #celebrations){padding-top:30cqw}
+.occasion-where { opacity:clamp(0,(var(--p) - .22)*2.5,1) }
+.silk { border-radius:0 0 .1cqw .1cqw }
+.cityscape i::before {content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at center,#fffbd9,transparent 62%); animation:noon 5s ease-in-out infinite alternate }
+@keyframes noon {from{opacity:.12;transform:scale(1)} to{opacity:.85;transform:scale(1.8)}}
+#invitation .chapter:not([data-inview]) *,[data-rest] .chapter * { animation-play-state:paused }

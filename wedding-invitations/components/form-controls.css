@@ -1,0 +1,43 @@
+/* Material already draws focus on the fieldset or underline. Keep generic
+   page focus rings off its inner input, including tabbable select triggers. */
+:is(.MuiOutlinedInput-root, .MuiFilledInput-root, .MuiInput-root).Mui-focused:focus-visible,
+:is(.MuiOutlinedInput-root, .MuiFilledInput-root, .MuiInput-root).Mui-focused :is(.MuiInputBase-input, .MuiSelect-select):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.saas-template-builder { --ea-field-focus: var(--builder-accent, #294e45); }
+.checkout-review { --ea-field-focus: var(--checkout-green, #294e45); }
+.account-auth-modal { --ea-field-focus: #765050; }
+
+/* Native text fields keep a visible ring at the field edge for both keyboard
+   and pointer focus. Radios, toggles and sliders keep their own affordances. */
+.account-auth-modal .signin-field input:focus,
+.account-pages :is(.dash-field, .signin-field) :is(input, select, textarea):focus,
+.customer-details .detail-link-field input:focus,
+.checkout-review .checkout-promo-input input:focus,
+.saas-template-builder .builder-field :is(input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])), textarea, select):focus,
+.saas-template-builder .ea-layer-wording :is(textarea, input[type="date"]):focus,
+.saas-template-builder .ea-layer-font > button:focus-visible {
+  border-color: var(--ea-field-focus, var(--accent, #765050));
+  outline: 2px solid var(--ea-field-focus, var(--accent, #765050));
+  outline-offset: -1px;
+  box-shadow: none;
+}
+
+.saas-template-builder .ea-layer-search:focus-within {
+  border-block-end-color: transparent;
+  border-radius: 5px;
+  outline: 2px solid var(--ea-field-focus);
+  outline-offset: -1px;
+}
+
+.saas-template-builder .ea-layer-search input:focus-visible {
+  outline: none;
+}
+
+@media (forced-colors: active) {
+  .MuiOutlinedInput-root.Mui-focused > .MuiOutlinedInput-notchedOutline {
+    border-color: Highlight;
+  }
+}

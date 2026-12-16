@@ -1,0 +1,42 @@
+/* Optional controls must remain hidden even when the original layout uses flex. */
+#celebrations [hidden], #memories [hidden], #photo-dialog [hidden],
+#our-day .date-actions[hidden], #guide nav a[hidden] { display: none !important; }
+.occasion-datetime time { white-space: normal; }
+.occasion-datetime bdi { white-space: nowrap; }
+.occasion-content > :not(.occasion-note), .occasion-day-label > *,
+.memory-slide figcaption > *, .memory-lightbox #photo-caption,
+#guide nav a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.occasion-note { overflow-wrap: anywhere; }
+.occasion-motif { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.occasion-map {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-top: auto; min-height: 44px; padding: 8px 4px;
+  color: #685236; font: .875rem/1.5 Manrope, sans-serif;
+  text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #ae89548a;
+}
+.occasion-map:hover { color: #8a5865; text-decoration-color: currentColor; }
+.occasion-map:focus-visible { outline: 2px solid #88662e; outline-offset: 4px; }
+.occasion-map:not([hidden]) + .occasion-calendar { margin-top: 0; }
+@media (min-width: 761px) {
+  #celebrations .occasion-scene:last-child:nth-child(odd) {
+    grid-column: 1 / -1; justify-self: center;
+    width: calc((100% - clamp(34px, 5vw, 78px)) / 2);
+  }
+}
+
+/* Only the current print and its two neighbours participate in the transition. */
+.gallery-enhanced .memory-slide:not(.is-active, .is-before, .is-after) { display: none; }
+.gallery-enhanced .memory-deck { height: auto; min-height: calc(var(--print-width) * 1.25 + 112px); }
+.gallery-enhanced .memory-slide.is-active { position: relative; }
+.memory-slide figcaption > :empty { display: none; }
+.memory-thumbnails.many-photos {
+  position: relative; overflow-x: auto; justify-content: flex-start;
+  padding: 4px; overscroll-behavior-x: contain; scrollbar-width: thin;
+}
+.memory-thumbnails.many-photos > button { flex: none; }
+.memory-thumbnails.many-photos > button:first-child { margin-left: auto; }
+.memory-thumbnails.many-photos > button:last-child { margin-right: auto; }
+.memory-lightbox nav, .memory-paging { flex-wrap: wrap; }
+@media (max-width: 359px) {
+  .memory-lightbox nav, .memory-paging { gap: 8px; }
+}

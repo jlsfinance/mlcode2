@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#542d32"><meta name="description" content="Rangrez — a Punjabi Sikh wedding invitation woven in phulkari, marigold and warm light."><title>Rangrez · EverAfter</title>
+  <link data-full-rel="preload" as="image" media="(orientation: portrait)" data-full-href="assets/ivory-curtain-portrait.webp">
+  <link data-full-rel="preload" as="image" media="(orientation: landscape)" data-full-href="assets/ivory-curtain-landscape.webp">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="ivory-invitation.css?v=1">
+<link rel="stylesheet" href="album.css?v=1">
+<link rel="stylesheet" href="places.css?v=1">
+<link rel="stylesheet" href="content.css">
+<link rel="stylesheet" href="dynamic.css">
+<link rel="stylesheet" href="guest-actions.css">
+<style>
+    /* Reserve the fold geometry, but load the paper after the curtain lifts. */
+    html:not([data-entry="arrived"]) :is(.date-fold-paper, .date-fold-cover, .event-paper) { background-image: none; }
+    html:not([data-invitation-ready]) body { visibility: hidden; }
+    [data-ea-section-hidden], [hidden] { display: none !important; }
+    .rangrez-failed { margin: 18vh auto; padding: 2rem; max-width: 34rem; color: #542d32; background: #fff5e1; }
+    .date-fold-window[data-inspecting-cover] .date-fold-cover, .event-closed-roll[data-inspecting-cover] {
+      display: grid !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  </style>
+<script>
+    if (!location.hash) document.documentElement.dataset.entry = 'closed';
+    window.failRangrez = function () {
+      const root = document.documentElement;
+      if (root.hasAttribute('data-invitation-ready')) return;
+      root.dataset.invitationReady = 'error';
+      root.removeAttribute('data-entry');
+      const alert = document.createElement('p');
+      alert.setAttribute('role', 'alert');
+      alert.className = 'rangrez-failed';
+      alert.textContent = 'This invitation could not open. Please refresh or check the link with the couple.';
+      document.body.replaceChildren(alert);
+      window.EA_PUBLIC_RENDER_FAILED?.();
+    };
+  </script>
+<script defer src="../shared/card-preview.js"></script>
+<script defer src="../../../lib/music-config.js"></script>
+<script defer src="../../../lib/template-music.js"></script>
+<script defer src="../shared/music-controller.js"></script>
+<script defer src="../shared/demo-music.js"></script>
+<script defer src="editor/definition.js"></script>
+<script defer src="../../../config/wedding-keepsake-defaults.js"></script>
+<script defer src="../../../lib/template-options.js"></script>
+<script defer src="../../../lib/wedding-keepsake-model.js"></script>
+<script type="module" src="app.js" onerror="window.failRangrez()"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="rangrez"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Rangrez/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-keepsakes.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="rangrez"></script>
+<svg class="svg-library" aria-hidden="true"><defs><symbol id="thread-mark" viewBox="0 0 80 80"><path d="m40 5 12 23 23 12-23 12-12 23-12-23L5 40l23-12Z"/><path d="m40 20 20 20-20 20-20-20Z"/><path d="M40 5v70M5 40h70"/></symbol></defs></svg>
+<a class="skip-link" href="#invitation">Skip to invitation</a>
+<dialog id="opening" aria-labelledby="opening-title" aria-describedby="opening-description">
+ <video id="canopy-film" muted playsinline preload="metadata" data-portrait="assets/ivory-curtain-portrait.mp4" data-landscape="assets/ivory-curtain-landscape.mp4" data-portrait-poster="assets/ivory-curtain-portrait.webp" data-landscape-poster="assets/ivory-curtain-landscape.webp" aria-hidden="true" data-ea-required-art></video>
+ <div class="opening-botanicals" aria-hidden="true"><div class="opening-flower"><img data-full-src="assets/ivory-flowers.webp" alt="" width="679" height="743"></div><div class="opening-flower opening-flower-right"><img data-full-src="assets/ivory-flowers.webp" alt="" width="679" height="743"></div></div><div class="opening-glow" aria-hidden="true"></div><div class="opening-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="opening-identity" data-opening-ink><svg class="thread-mark" aria-hidden="true"><use href="#thread-mark"/></svg><p class="kicker">THE WEDDING OF</p><h1 id="opening-title"><bdi data-bride>Noor</bdi> <i data-join>&amp;</i> <em data-groom>Fateh</em></h1><p class="opening-date"><time datetime="2027-04-18">18 APRIL 2027</time><span data-separator> · </span><span data-city>LUDHIANA</span></p></div>
+ <button type="button" id="lift-canopy" data-opening-ink><span class="stitched-ring" aria-hidden="true">✧</span><span>Open our invitation</span></button><p id="opening-description" data-opening-ink>A beautiful beginning awaits.</p><button type="button" id="skip-opening">Skip opening</button>
+</dialog>
+<main id="journey">
+ <section class="hero" id="beginning" aria-labelledby="hero-title"><div class="hero-scene" data-motion="horizon"><img class="hero-photo" src="assets/hero.webp" alt="A Sikh couple in a warm Punjabi courtyard beneath a marigold and phulkari canopy" width="1024" height="1536" fetchpriority="high" data-actor="backdrop" data-ea-required-art><div class="hero-shade" aria-hidden="true"></div><div class="hero-identity"><span class="invocation" lang="pa" data-actor="ink">ੴ</span><p class="kicker" data-actor="ink">WITH OUR FAMILIES’ BLESSINGS</p><h2 id="hero-title" class="hero-names" data-actor="ink"><bdi data-bride>Noor</bdi> <i data-join>&amp;</i><br><em data-groom>Fateh</em></h2><p class="hero-line" data-actor="ink">Two hearts. One beautiful thread.</p><p class="hero-date" data-actor="ink"><time datetime="2027-04-18">18 APRIL 2027</time><span data-separator> · </span><span data-city>LUDHIANA</span></p></div></div><a class="chapter-link wander" href="#invitation"><span></span><bdi data-label>Our story unfolds</bdi></a></section>
+ <section class="section cotton" id="invitation" aria-labelledby="invitation-heading"><div class="edge-threads" aria-hidden="true"></div><header class="section-heading"><p class="kicker">THE INVITATION</p><h2 id="invitation-heading"><bdi data-lead>A thread of love.</bdi><br><em>A lifetime together.</em></h2></header>
+  <div class="family-loom" data-motion="loom"><div class="cotton-sheet" data-actor="panel"><svg class="thread-mark" aria-hidden="true"><use href="#thread-mark"/></svg><p class="family-intro" data-actor="ink">Together with our families,<br>we invite you to our wedding.</p><div class="family-names" data-actor="ink"><p><bdi data-bride>Noor</bdi> <small>Kaur</small></p><i data-join>&amp;</i><p><em data-groom>Fateh</em> <small>Singh</small></p></div><span class="fine-rule" data-actor="rule"></span><div class="parents" data-actor="ink"><p><span>DAUGHTER OF</span><bdi data-family-bride>Harleen &amp;<br>Gurpreet Kaur</bdi></p><p><span>SON OF</span><bdi data-family-groom>Navjot &amp;<br>Harjit Singh</bdi></p></div><p class="family-note" data-actor="ink">Come with your blessings. Stay for the joy.</p></div></div>
+ </section>
+ <section class="section date-section ivory-date" id="our-day" aria-labelledby="day-heading"><div class="edge-threads" aria-hidden="true"></div><header class="section-heading"><p class="kicker">OUR WEDDING DAY</p><h2 id="day-heading"><bdi data-lead>Save the date.</bdi><br><em>Our forever begins.</em></h2></header>
+  <div class="date-fold-window" data-motion="datefold"><div class="date-fold-paper"><svg class="thread-mark" data-actor="ink" aria-hidden="true"><use href="#thread-mark"/></svg><p class="date-weekday" data-actor="ink">SUNDAY</p><strong class="date-day" data-actor="ink">18</strong><h3 class="date-month" data-actor="ink"><span data-month>April</span> <em>2027</em></h3><span class="fine-rule" data-actor="rule" aria-hidden="true"></span><p class="date-ceremony" data-actor="ink"><span data-ceremony>Anand Karaj</span><span data-separator> · </span><time datetime="10:00">10:00 AM</time><br><span data-location>Ludhiana, Punjab</span></p><button id="save-date" class="calendar-link" type="button" data-actor="ink">Keep our date</button></div><div class="date-fold-cover date-fold-left" data-actor="fold-left" aria-hidden="true"><span data-bride-initial>N</span></div><div class="date-fold-cover date-fold-right" data-actor="fold-right" aria-hidden="true"><span data-groom-initial>F</span></div></div>
+  <div class="countdown" role="group" aria-label="Time until the Anand Karaj"><div><strong data-countdown="days">—</strong><span>DAYS</span></div><i>·</i><div><strong data-countdown="hours">—</strong><span>HOURS</span></div><i>·</i><div><strong data-countdown="minutes">—</strong><span>MINUTES</span></div><i>·</i><div><strong data-countdown="seconds">—</strong><span>SECONDS</span></div></div>
+ </section>
+ <section class="section wine event-section" id="celebrations" aria-labelledby="celebrations-heading"><div class="edge-threads" aria-hidden="true"></div><header class="section-heading"><p class="kicker">OUR CELEBRATIONS</p><h2 id="celebrations-heading"><bdi data-lead>A little rang.</bdi><br><em>A lot of joy.</em></h2></header><div class="event-journey">
+  <article class="event-scroll event-mehndi" id="mehndi" data-event-scroll aria-labelledby="mehndi-title"><div class="event-scroll-viewport" data-event-viewport><div class="event-paper" data-event-paper><img class="event-emblem" data-scroll-src="assets/event-mehndi.webp" alt="" width="560" height="560" loading="lazy" decoding="async" data-event-ink aria-hidden="true"><h3 id="mehndi-title" data-event-ink>Mehndi</h3><span class="event-rule" data-event-ink aria-hidden="true"></span><p class="event-date" data-event-ink>17 APRIL 2027<br><span>3:00 PM</span></p><p class="event-venue" data-event-ink>The Family Courtyard<br><small>Ludhiana, Punjab</small></p><p class="event-note" data-event-ink>Henna and happy hearts.</p><button class="calendar-link" type="button" data-save-occasion="mehndi" data-event-ink>Keep this occasion</button></div><div class="event-roll event-roll-top" data-event-roll="top" aria-hidden="true"><span></span></div><div class="event-roll event-roll-bottom" data-event-roll="bottom" aria-hidden="true"><span></span></div><div class="event-closed-roll" data-event-cover aria-hidden="true"><span>✧</span></div></div></article>
+  <div class="event-interlude" aria-hidden="true"><span></span><svg><use href="#thread-mark"/></svg><span></span></div>
+  <article class="event-scroll event-jaggo" id="jaggo" data-event-scroll aria-labelledby="jaggo-title"><div class="event-scroll-viewport" data-event-viewport><div class="event-paper" data-event-paper><img class="event-emblem" data-scroll-src="assets/event-jaggo.webp" alt="" width="560" height="560" loading="lazy" decoding="async" data-event-ink aria-hidden="true"><h3 id="jaggo-title" data-event-ink>Jaggo</h3><span class="event-rule" data-event-ink aria-hidden="true"></span><p class="event-date" data-event-ink>17 APRIL 2027<br><span>7:00 PM</span></p><p class="event-venue" data-event-ink>The Family Courtyard<br><small>Ludhiana, Punjab</small></p><p class="event-note" data-event-ink>A night full of raunak.</p><button class="calendar-link" type="button" data-save-occasion="jaggo" data-event-ink>Keep this occasion</button></div><div class="event-roll event-roll-top" data-event-roll="top" aria-hidden="true"><span></span></div><div class="event-roll event-roll-bottom" data-event-roll="bottom" aria-hidden="true"><span></span></div><div class="event-closed-roll" data-event-cover aria-hidden="true"><span>✧</span></div></div></article>
+  <div class="event-interlude" aria-hidden="true"><span></span><svg><use href="#thread-mark"/></svg><span></span></div>
+  <article class="event-scroll event-anand" id="anand-karaj" data-event-scroll aria-labelledby="anand-karaj-title"><div class="event-scroll-viewport" data-event-viewport><div class="event-paper" data-event-paper><img class="event-emblem" data-scroll-src="assets/event-anand.webp" alt="" width="560" height="560" loading="lazy" decoding="async" data-event-ink aria-hidden="true"><h3 id="anand-karaj-title" data-event-ink>Anand Karaj</h3><span class="event-rule" data-event-ink aria-hidden="true"></span><p class="event-date" data-event-ink>18 APRIL 2027<br><span>10:00 AM</span></p><p class="event-venue" data-event-ink>Gurdwara Sahib<br><small>Ludhiana, Punjab</small></p><p class="event-note" data-event-ink>With faith. With love.</p><button class="calendar-link" type="button" data-save-occasion="anand" data-event-ink>Keep this occasion</button></div><div class="event-roll event-roll-top" data-event-roll="top" aria-hidden="true"><span></span></div><div class="event-roll event-roll-bottom" data-event-roll="bottom" aria-hidden="true"><span></span></div><div class="event-closed-roll" data-event-cover aria-hidden="true"><span>✧</span></div></div></article>
+  <div class="event-interlude" aria-hidden="true"><span></span><svg><use href="#thread-mark"/></svg><span></span></div>
+  <article class="event-scroll event-reception" id="reception" data-event-scroll aria-labelledby="reception-title"><div class="event-scroll-viewport" data-event-viewport><div class="event-paper" data-event-paper><img class="event-emblem" data-scroll-src="assets/event-reception.webp" alt="" width="560" height="560" loading="lazy" decoding="async" data-event-ink aria-hidden="true"><h3 id="reception-title" data-event-ink>Reception</h3><span class="event-rule" data-event-ink aria-hidden="true"></span><p class="event-date" data-event-ink>18 APRIL 2027<br><span>7:30 PM</span></p><p class="event-venue" data-event-ink>The Saffron Bagh<br><small>Ludhiana, Punjab</small></p><p class="event-note" data-event-ink>Dinner, dancing, togetherness.</p><button class="calendar-link" type="button" data-save-occasion="reception" data-event-ink>Keep this occasion</button></div><div class="event-roll event-roll-top" data-event-roll="top" aria-hidden="true"><span></span></div><div class="event-roll event-roll-bottom" data-event-roll="bottom" aria-hidden="true"><span></span></div><div class="event-closed-roll" data-event-cover aria-hidden="true"><span>✧</span></div></div></article>
+ </div></section>
+ <section class="section album-section" id="moments" aria-labelledby="moments-heading"><div class="edge-threads" aria-hidden="true"></div><header class="section-heading"><p class="kicker">THE ALBUM</p><h2 id="moments-heading"><bdi data-lead>Little moments.</bdi><br><em>Held close.</em></h2></header><div class="memory-album"><div class="memory-leaves">
+<figure class="memory-leaf memory-portrait"><div class="memory-window" data-motion="albumleaf"><button class="memory-photo" type="button" data-photo="assets/hero.webp" data-caption="Where our story begins." aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="View larger photograph: Where our story begins."><img data-full-src="assets/hero.webp" alt="A Sikh couple beneath a warm phulkari canopy" width="1024" height="1536" loading="lazy" decoding="async"><span class="memory-cover" data-actor="cover" aria-hidden="true"><svg class="thread-mark"><use href="#thread-mark"/></svg></span><span class="photo-view-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5M7.5 10h5M10 7.5v5"/></svg></span></button></div><figcaption data-motion="ink"><span data-actor="ink">Where our story begins.</span></figcaption></figure>
+<figure class="memory-leaf memory-landscape"><div class="memory-window" data-motion="albumleaf"><button class="memory-photo" type="button" data-photo="assets/mehndi.webp" data-caption="A little colour. A lot of love." aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="View larger photograph: A little colour. A lot of love."><img data-full-src="assets/mehndi.webp" alt="Henna, bangles and marigolds in a Punjabi courtyard" width="1536" height="1024" loading="lazy" decoding="async"><span class="memory-cover" data-actor="cover" aria-hidden="true"><svg class="thread-mark"><use href="#thread-mark"/></svg></span><span class="photo-view-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5M7.5 10h5M10 7.5v5"/></svg></span></button></div><figcaption data-motion="ink"><span data-actor="ink">A little colour. A lot of love.</span></figcaption></figure>
+<figure class="memory-leaf memory-landscape"><div class="memory-window" data-motion="albumleaf"><button class="memory-photo" type="button" data-photo="assets/reception.webp" data-caption="One more dance." aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="View larger photograph: One more dance."><img data-full-src="assets/reception.webp" alt="The couple celebrating beneath warm garden lights" width="1536" height="1024" loading="lazy" decoding="async"><span class="memory-cover" data-actor="cover" aria-hidden="true"><svg class="thread-mark"><use href="#thread-mark"/></svg></span><span class="photo-view-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5M7.5 10h5M10 7.5v5"/></svg></span></button></div><figcaption data-motion="ink"><span data-actor="ink">One more dance.</span></figcaption></figure>
+</div></div></section>
+ <section class="section cotton" id="guest-guide" aria-labelledby="guest-heading"><div class="edge-threads" aria-hidden="true"></div><header class="section-heading"><p class="kicker">FOR OUR PEOPLE</p><h2 id="guest-heading"><bdi data-lead>A few details.</bdi><br><em>All with love.</em></h2></header><div class="guest-notes" data-motion="stitch"><span class="stitched-line" data-actor="rule" aria-hidden="true"></span><div class="guest-colour" data-actor="ink"><h3>Dress in joy.</h3><p>Pastels by day. Jewel tones by evening.</p><div class="tone-buttons" aria-label="Suggested clothing colours"><button type="button" data-tone="day" aria-pressed="true">Day</button><button type="button" data-tone="night" aria-pressed="false">Evening</button></div><div class="palette" aria-live="polite"><div><i data-swatch style="--swatch:#d6a146"></i><span data-swatch-label>Saffron</span></div><div><i data-swatch style="--swatch:#c98273"></i><span data-swatch-label>Rose</span></div><div><i data-swatch style="--swatch:#eee0bd"></i><span data-swatch-label>Cream</span></div></div></div><div class="practical-notes"><article data-actor="ink"><svg class="thread-mark" aria-hidden="true"><use href="#thread-mark"/></svg><h3>With respect</h3><p>Please cover your head and remove your shoes at the Gurdwara.</p></article><article data-actor="ink"><svg class="thread-mark" aria-hidden="true"><use href="#thread-mark"/></svg><h3>Arrive at ease</h3><p><span data-arrival-intro>Join us by</span> <span data-arrival-time>9:40 AM.</span><br><span data-ceremony>Anand Karaj</span> <span data-begins>begins at</span> <span data-ceremony-time>10:00 AM.</span></p><p data-arrival-note hidden></p></article><article data-actor="ink" hidden><svg class="thread-mark" aria-hidden="true"><use href="#thread-mark"/></svg><h3>Gifts</h3><p></p></article></div></div></section>
+ <section class="section venues-section" id="places" aria-labelledby="places-heading">
+ <div class="edge-threads" aria-hidden="true"></div>
+ <svg class="svg-library" aria-hidden="true"><defs>
+  <pattern id="venue-jaali" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M-19 0 38 57M0-19 57 38M-19 38 38-19M0 57 57 0" fill="none" stroke="#715c3a" stroke-opacity=".22" stroke-width="10"/><path d="M-19 0 38 57M0-19 57 38M-19 38 38-19M0 57 57 0" fill="none" stroke="#eee1c4" stroke-width="8"/><path d="M-19 0 38 57M0-19 57 38M-19 38 38-19M0 57 57 0" fill="none" stroke="#bea473" stroke-width=".65"/><circle cx="19" cy="19" r="3" fill="#f6ebd4" stroke="#ad8c51" stroke-width=".7"/></pattern>
+  <symbol id="venue-crown" viewBox="0 0 600 88"><path d="M1 86C1 56 47 75 65 52C82 31 112 53 131 32C148 13 181 34 201 17C223 0 267 28 300 2C333 28 377 0 399 17C419 34 452 13 469 32C488 53 518 31 535 52C553 75 599 56 599 86Z" fill="#f7efdd" stroke="#bea36d" stroke-width="1.3"/><path d="M17 85C22 68 54 82 75 61C97 42 118 62 142 43C164 27 185 47 210 29C236 13 271 39 300 18C329 39 364 13 390 29C415 47 436 27 458 43C482 62 503 42 525 61C546 82 578 68 583 85" fill="none" stroke="#c3a979" stroke-width="1"/><path d="m300 36 9 15-9 15-9-15Z" fill="none" stroke="#b6975a" stroke-width="1"/><path d="M279 62q21 9 42 0M246 69q12-14 23 0M331 69q12-14 23 0" fill="none" stroke="#b6975a" stroke-width="1"/></symbol>
+  <symbol id="venue-screen" viewBox="0 0 200 280"><rect x="5" y="5" width="190" height="270" fill="url(#venue-jaali)" stroke="#eee1c4" stroke-width="10"/><rect x="6" y="6" width="188" height="268" fill="none" stroke="#b49761" stroke-width="1"/><path d="M18 261V100C18 75 48 83 52 62C56 43 83 52 100 29C117 52 144 43 148 62C152 83 182 75 182 100V261" fill="none" stroke="#eee1c4" stroke-width="9"/><path d="M18 261V100C18 75 48 83 52 62C56 43 83 52 100 29C117 52 144 43 148 62C152 83 182 75 182 100V261" fill="none" stroke="#b49761" stroke-width="1"/></symbol>
+ </defs></svg>
+ <header class="section-heading"><p class="kicker">THE PLACES</p><h2 id="places-heading"><bdi data-lead>Find us</bdi><br><em>in Ludhiana.</em></h2></header>
+ <div class="place-journey">
+ <article class="place place-anand" aria-labelledby="venue-anand">
+  <div class="venue-portal"><svg class="venue-crown" aria-hidden="true"><use href="#venue-crown"/></svg><div class="venue-frame"><div class="place-image" data-motion="jharokha"><img data-full-src="assets/anand.webp" alt="An illustrative warm marble gurdwara" width="1344" height="896" loading="lazy" decoding="async"><div class="jaali-screen jaali-left" data-actor="screen-left" aria-hidden="true"><svg class="jaali-art" preserveAspectRatio="none"><use href="#venue-screen"/></svg><i class="jaali-pull"></i></div><div class="jaali-screen jaali-right" data-actor="screen-right" aria-hidden="true"><svg class="jaali-art" preserveAspectRatio="none"><use href="#venue-screen"/></svg><i class="jaali-pull"></i></div></div></div><div class="venue-sill" aria-hidden="true"></div></div>
+  <div class="place-writing" data-motion="ink"><p class="kicker" data-actor="ink">ANAND KARAJ</p><h3 id="venue-anand" data-actor="ink">Gurdwara Sahib</h3><p class="venue-city" data-actor="ink">Ludhiana, Punjab</p><span class="venue-detail-rule" data-actor="rule" aria-hidden="true"></span><p class="venue-day" data-actor="ink">18 APRIL 2027</p><div class="venue-timing" data-actor="ink"><p><span>ARRIVE</span><time datetime="2027-04-18T09:40:00+05:30">9:40 AM</time></p><i aria-hidden="true"></i><p><span>CEREMONY</span><time datetime="2027-04-18T10:00:00+05:30">10:00 AM</time></p></div><p data-venue-note hidden></p></div></article>
+ <article class="place place-courtyard" aria-labelledby="venue-courtyard">
+  <div class="venue-portal"><svg class="venue-crown" aria-hidden="true"><use href="#venue-crown"/></svg><div class="venue-frame"><div class="place-image" data-motion="jharokha"><img data-full-src="assets/courtyard.webp" alt="An illustrative marigold courtyard prepared for a Punjabi reception" width="1536" height="1024" loading="lazy" decoding="async"><div class="jaali-screen jaali-left" data-actor="screen-left" aria-hidden="true"><svg class="jaali-art" preserveAspectRatio="none"><use href="#venue-screen"/></svg><i class="jaali-pull"></i></div><div class="jaali-screen jaali-right" data-actor="screen-right" aria-hidden="true"><svg class="jaali-art" preserveAspectRatio="none"><use href="#venue-screen"/></svg><i class="jaali-pull"></i></div></div></div><div class="venue-sill" aria-hidden="true"></div></div>
+  <div class="place-writing" data-motion="ink"><p class="kicker" data-actor="ink">RECEPTION</p><h3 id="venue-courtyard" data-actor="ink">The Saffron Bagh</h3><p class="venue-city" data-actor="ink">Ludhiana, Punjab</p><span class="venue-detail-rule" data-actor="rule" aria-hidden="true"></span><p class="venue-day" data-actor="ink">18 APRIL 2027</p><div class="venue-timing" data-actor="ink"><p><span>CELEBRATE</span><time datetime="2027-04-18T19:30:00+05:30">7:30 PM</time></p></div></div></article>
+ </div><div class="places-footer"><a data-map="day" href="https://www.google.com/maps/search/?api=1&amp;query=Ludhiana%2C%20Punjab%2C%20India" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Explore Ludhiana</span></a><a data-map="night" target="_blank" rel="noopener noreferrer" hidden><span></span></a><p data-demo-only hidden>Illustrative venues · final addresses will appear here.</p></div></section>
+ <section class="section rose" id="reply" aria-labelledby="reply-heading"><div class="edge-threads" aria-hidden="true"></div><header class="section-heading"><p class="kicker">YOUR REPLY</p><h2 id="reply-heading">A place for you.<br><em>A word from you.</em></h2><p data-reply-subtext hidden></p><p data-reply-deadline hidden></p></header><div class="reply-stage" data-motion="letter"><form id="reply-form" data-actor="panel"><svg class="thread-mark" aria-hidden="true"><use href="#thread-mark"/></svg><div class="reply-field"><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" required maxlength="100" placeholder="The name we know and love"></div><fieldset><legend>Will you be joining us?</legend><div class="attendance-choices"><label><input type="radio" name="attending" value="yes" checked><span>Joyfully, yes</span></label><label><input type="radio" name="attending" value="no"><span>Sending our love</span></label></div></fieldset><div data-joining><div class="reply-field"><label for="guest-count">Guests, including you</label><select id="guest-count" name="party"><option value="1">Just me</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option></select></div><fieldset class="reply-occasions"><legend>Celebrations</legend><label><input type="checkbox" name="occasion" value="mehndi"><span>Mehndi</span></label><label><input type="checkbox" name="occasion" value="jaggo"><span>Jaggo</span></label><label><input type="checkbox" name="occasion" value="anand" checked><span>Anand Karaj</span></label><label><input type="checkbox" name="occasion" value="reception" checked><span>Reception</span></label></fieldset></div><div class="reply-field"><label for="guest-wish"><bdi data-wish-label>A little wish</bdi> <span>(optional)</span></label><textarea id="guest-wish" name="wish" rows="3" maxlength="600" placeholder="A blessing, a memory, a little love…"></textarea></div><button class="reply-submit" type="submit"><span id="reply-submit-label">Save my reply</span><span aria-hidden="true">✧</span></button><p id="reply-status" role="status" aria-live="polite"></p><p class="sample-note">Sample reply · saved on this device only, not sent to the families.</p></form></div></section>
+ <footer class="farewell" id="with-love"><div class="farewell-scene" data-motion="horizon"><img class="farewell-photo" data-full-src="assets/courtyard.webp" alt="" width="1536" height="1024" loading="lazy" data-actor="backdrop"><div class="farewell-copy"><svg class="thread-mark" data-actor="ink" aria-hidden="true"><use href="#thread-mark"/></svg><p class="kicker" data-actor="ink">WITH LOVE, ALWAYS</p><p class="farewell-names" data-actor="ink"><bdi data-bride>Noor</bdi> <i data-join>&amp;</i> <em data-groom>Fateh</em></p><h2 data-actor="ink">See you<br><em>in the celebrations.</em></h2><p class="farewell-date" data-actor="ink"><time datetime="2027-04-18">18 APRIL 2027</time><span data-separator> · </span><span data-city>LUDHIANA</span></p></div></div><div class="farewell-actions"><button type="button" class="replay plain-button">Replay our invitation</button><a data-demo-only hidden href="/templates?occasion=shaadi&amp;community=punjabi">The Punjabi collection</a><p data-demo-only hidden>Rangrez · a Punjabi Sikh sample invitation.<br>Names, dates and venues are illustrative.</p></div></footer>
+</main>
+<canvas id="marigold-drift" aria-hidden="true"></canvas>
+<div class="guest-controls"><button id="sound" type="button" aria-pressed="false" aria-label="Turn on instrumental ambience">♪ <span>Sound</span></button><button id="guide-open" type="button" aria-haspopup="dialog" aria-label="Open invitation guide">☰ <span>Guide</span></button></div>
+<dialog id="guide" aria-labelledby="guide-title"><button type="button" class="dialog-close" aria-label="Close invitation guide">×</button><svg class="thread-mark" aria-hidden="true"><use href="#thread-mark"/></svg><p class="kicker">A LITTLE GUIDE</p><h2 id="guide-title"><bdi data-bride>Noor</bdi> <em><bdi data-join>&amp;</bdi> <bdi data-groom>Fateh</bdi></em></h2><nav aria-label="Invitation chapters"><a href="#beginning">The beginning</a><a href="#invitation">Our invitation</a><a href="#our-day">Our day</a><a href="#celebrations">The celebrations</a><a href="#mehndi">Mehndi</a><a href="#jaggo">Jaggo</a><a href="#anand-karaj">Anand Karaj</a><a href="#reception">Reception</a><a href="#moments">The album</a><a href="#guest-guide">For our guests</a><a href="#places">The places</a><a href="#reply">Your reply</a><a href="#with-love">With love</a></nav><label><input id="gentle-motion" type="checkbox"> Gentle motion</label><label><input id="pause-motion" type="checkbox"> Pause motion</label><button type="button" class="replay plain-button">Replay opening</button></dialog>
+<dialog id="photo-dialog" aria-labelledby="photo-caption"><button type="button" class="dialog-close" aria-label="Close photograph">×</button><img id="large-photo" alt=""><p id="photo-caption"></p><nav aria-label="Photograph controls"><button type="button" id="photo-prev">Previous</button><span id="photo-position" role="status" aria-live="polite" aria-atomic="true">1 / 3</span><button type="button" id="photo-next">Next</button></nav></dialog>
+<audio id="ambience" data-full-src="assets/haveli-strings.mp3" loop preload="none"></audio>
+<noscript><p class="noscript-note">Enable JavaScript to open this invitation.</p></noscript>
+</body></html>

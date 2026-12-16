@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en"><head>
+
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5efdf">
+  <meta name="description" content="Our photographs, the things I never said, and a heartfelt sorry. A little reminder of how much I love you.">
+  <title>The Us Archive — still so much love for you.</title>
+  
+  
+  
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+
+</head>
+<body class="archive-page">
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<script src="../../../lib/music-config.js"></script>
+<script src="../../../lib/template-music.js"></script>
+<script src="../shared/music-controller.js?v=customer-music-1"></script>
+<script src="../shared/demo-music.js"></script>
+<script src="viewport-stability.js?v=safari-text-1"></script>
+<script>(function(){var p=new URLSearchParams(window.EA_RENDER_QUERY||location.search);if(!p.has('cardPreview'))return;document.documentElement.classList.add('apology-card-preview');if(p.has('staticPreview')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(navigator.connection&&navigator.connection.saveData))document.documentElement.classList.add('apology-static-card');})();</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/card-preview.css">
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/story-copy.css">
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/photo-film.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/Pocketful%20of%20Sorry/ink-writing.css?v=slow-spark-3">
+<link rel="stylesheet" href="style.css?v=touch-stable-2">
+<link rel="stylesheet" href="touch-scenes.css?v=touch-stable-2">
+<link rel="stylesheet" href="romance.css?v=love-notes-1">
+<link rel="stylesheet" href="reunion.css?v=more-love-1">
+<link rel="stylesheet" href="interludes.css?v=touch-stable-2">
+<link rel="stylesheet" href="chapters.css?v=more-love-1">
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/opening.css?v=2">
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/archive-opening.css?v=pencil-hearts-1">
+<link rel="stylesheet" href="safari-motion.css?v=safari-text-1">
+<link rel="stylesheet" href="margin-notes.css?v=our-margins-1">
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/brand-credit.css">
+<script>(function(){var p=new URLSearchParams(window.EA_RENDER_QUERY||location.search);if(!p.has('cardPreview')&&((!p.has('builder')&&!p.has('skipIntro'))||p.get('intro')==='1')){document.documentElement.classList.add('ap-opening-pending');setTimeout(function(){document.documentElement.classList.remove('ap-opening-pending');},2500);}})();</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="the-us-archive"></script>
+<script src="/wedding-invitations/config/apology-archive-copy.js"></script>
+<script src="/wedding-invitations/uploads/builder-templates/The%20Us%20Archive/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-letters.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="the-us-archive"></script>
+  <a class="skip-link" href="#developing" data-story="skipToMemoriesLabel">Skip to the memories</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <main>
+    <section class="archive-hero" id="home" aria-labelledby="hero-title">
+      <video class="hero-film" data-ambient-video="" muted="" playsinline="" loop="" preload="metadata" poster="/wedding-invitations/uploads/apology-assets/archive/hero.webp" tabindex="-1" aria-hidden="true"><source data-full-src="/wedding-invitations/uploads/apology-assets/archive/film.mp4" type="video/mp4"></video>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-dedication"><span class="dedication-mark" aria-hidden="true">✳</span><p class="dedication-to" data-story="heroDedication">For <span data-copy="to">Aanya</span>.<br>My favourite person. Still.</p><p class="hero-from" data-story="heroSignature">with love, <span data-copy="from">Rohan</span></p></div>
+      <div class="hero-copy"><p class="scene-kicker" data-story="heroKicker">OUR MEMORIES. MY SORRY. SO MUCH LOVE.</p><h1 id="hero-title" data-copy="headline">I still look at us<br>with so much love.</h1><p class="hero-line" data-story="heroIntro">Thodi si yaadein. Ek dil se sorry.<br>Aur tumhare liye, bahut saara pyaar.</p><a class="hero-next" href="#developing"><span class="arrow-circle" aria-hidden="true">↓</span><span><span class="story-label" data-story="heroNextLabel">Yaad hai, hum?</span><small data-story="heroNextHint">I wrote something behind these pictures.</small></span></a></div>
+    </section>
+
+    <section class="developing-section" id="developing" data-heart-scene="" aria-labelledby="developing-title">
+      <div class="developing-sticky">
+        <div class="scene-heading"><p class="scene-kicker" data-story="memoryKicker">01 / YAAD HAI, HUM?</p><h2 id="developing-title"><span class="story-heading-lead" data-story="memoryTitle">You were my</span><br><em data-story="memoryTitleAccent">favourite part.</em></h2><p class="scene-intro" data-story="memoryIntro">Let our photograph find its colour.<br>Then turn it over. There’s something I never said.</p></div>
+        <div class="developing-art"><div class="tray-stage">
+          <img class="tray-art" data-full-src="/wedding-invitations/uploads/apology-assets/archive/developing-tray.webp" alt="An ivory developing tray, blue-grey water and a pair of photographic tongs" width="1280" height="960" loading="lazy">
+          <div class="tray-prints">
+            <figure class="develop-print is-current" data-memory-index="0" aria-label="Our first memory developing"><img data-photo="0" data-full-src="/wedding-invitations/uploads/apology-assets/archive/detail.webp" alt="A golden evening we kept" width="900" height="700" loading="lazy"><span class="developer-wash" aria-hidden="true"></span><span class="print-rim" aria-hidden="true"></span><figcaption class="static-memory-caption" data-caption="0">An ordinary moment. My favourite person.</figcaption></figure>
+            <figure class="develop-print" data-memory-index="1" aria-label="Our second memory developing"><img data-photo="1" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/memory-chai.webp" alt="An ordinary moment together" width="900" height="700" loading="lazy"><span class="developer-wash" aria-hidden="true"></span><span class="print-rim" aria-hidden="true"></span><figcaption class="static-memory-caption" data-caption="1">A little moment I never stopped keeping.</figcaption></figure>
+            <figure class="develop-print" data-memory-index="2" aria-label="Our third memory developing"><img data-photo="2" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/memory-evening.webp" alt="An evening under the lights" width="900" height="700" loading="lazy"><span class="developer-wash" aria-hidden="true"></span><span class="print-rim" aria-hidden="true"></span><figcaption class="static-memory-caption" data-caption="2">A day made better by you.</figcaption></figure>
+          </div><span class="tray-water-light" aria-hidden="true"></span><button class="develop-touch" type="button" aria-label="Develop this photograph" aria-describedby="development-status"></button>
+        </div></div>
+        <div class="developing-story"><p class="memory-counter"><span data-memory-number="">01</span><i aria-hidden="true"></i><span>03</span></p>
+          <p class="development-status" id="development-status" role="status" aria-live="polite">A memory, finding its colour…</p>
+          <div class="developing-captions"><p class="is-current" data-memory-caption="0" data-caption="0">An ordinary moment. My favourite person.</p><p data-memory-caption="1" data-caption="1">A little moment I never stopped keeping.</p><p data-memory-caption="2" data-caption="2">A day made better by you.</p></div>
+          <div class="memory-whispers"><p class="is-current" data-memory-whisper="0" data-story="memoryWhisper1">I remember being happier<br>because you were there.</p><p data-memory-whisper="1" data-story="memoryWhisper2">There are a hundred little things about you<br>that a photograph can’t keep.</p><p data-memory-whisper="2" data-story="memoryWhisper3">And out of everything I want to say,<br>this is the simplest: I love you.</p></div>
+          <div class="development-controls" aria-label="Choose a memory"><button type="button" data-memory-step="-1" aria-label="Previous memory">←</button><span class="scene-scroll-cue" data-story="memoryScrollCue">A little scroll. A little us.</span><button type="button" data-memory-step="1" aria-label="Next memory">→</button></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="scene-seam seam-to-words" aria-hidden="true"><span class="seam-thread"></span><span class="seam-heart">♡</span></div>
+    <section class="words-section" id="the-words" data-heart-scene="" data-ink-scene="" aria-labelledby="words-title">
+      <div class="words-inner"><div class="scene-heading"><p class="scene-kicker" data-story="letterKicker">02 / PEHLE, EK SACHCHA SORRY</p><h2 id="words-title"><span class="story-heading-lead" data-story="letterTitle">I miss us.</span><br><em data-story="letterTitleAccent">And I’m sorry I hurt you.</em></h2><p class="scene-intro" data-story="letterIntro">Yaadein apni jagah. Tumhara dukh apni jagah.<br>I want to understand what that moment felt like for you.</p></div>
+        <article class="apology-page"><span class="page-pin" aria-hidden="true"></span><p class="page-salutation" data-story="letterSalutation">Dear <span data-copy="to">Aanya</span>,</p><p class="apology-body" data-copy="message" data-ink="" data-ink-manual="">I hurt you, and I’m sorry. Tumhari feelings mere liye zaroori hain. I want to understand what this felt like for you, without rushing to defend myself.
+
+These photographs remind me how much you mean to me. They don’t erase what hurt, and they don’t take the place of doing better.
+
+Mujhe tumse pyaar hai. I want that love to feel like patience, kinder words, and care you can count on.</p><p class="page-signature" data-story="letterSignature">I love you. I want to do better.<br><span data-copy="from">Rohan</span></p><p class="page-postscript" data-ink="" data-ink-manual="" data-story="letterPostscript">P.S. Tumhari baat adhoori reh gayi thi. Main sunna chahta hoon.</p></article>
+        <img class="words-botanical" data-full-src="/wedding-invitations/uploads/apology-assets/archive/pressed-flowers.webp" alt="" aria-hidden="true" width="840" height="1008" loading="lazy"><p class="words-footer hand" data-story="letterFootnote">The important part was always you.</p>
+      </div>
+    </section>
+
+<section class="rewrite-chapter" id="say-it-better" data-heart-scene="" aria-labelledby="rewrite-title">
+  <div class="rewrite-heading"><p class="scene-kicker" data-story="rewriteKicker">03 / A LITTLE LESS PRIDE. A LITTLE MORE US.</p><h2 id="rewrite-title"><span class="story-heading-lead" data-story="rewriteTitle">Let me say it</span><br><em data-story="rewriteTitleAccent">a little better.</em></h2><p class="chapter-intro" data-story="rewriteIntro">The words I choose can bring us closer.<br>These are the ones I mean.</p></div>
+  <div class="rewrite-desk">
+    <span class="rewrite-tape" aria-hidden="true"></span>
+    <article class="rewrite-paper" aria-label="A thought, rewritten with love">
+      <p class="rewrite-address" data-story="rewriteAddress">For <span data-copy="to">Aanya</span>,</p>
+      <div class="rewrite-before"><span data-story="rewriteBefore">I wanted to be right.</span><svg class="rewrite-strike" viewBox="0 0 390 58" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M9 34C71 20 177 31 378 23M28 41C132 26 221 32 365 17"></path></svg></div>
+      <div class="rewrite-after" aria-label="I want to understand you."><span class="rewrite-written rewrite-written-one" data-story="rewriteAfterFirst">I want to</span><span class="rewrite-written rewrite-written-two" data-story="rewriteAfterSecond">understand you.</span><span class="rewrite-writing-nib" aria-hidden="true"><svg viewBox="0 0 28 100"><defs><linearGradient id="archive-pen-metal" x1="0" x2="1"><stop stop-color="#765f3c"></stop><stop offset=".3" stop-color="#f4dba0"></stop><stop offset=".65" stop-color="#b18b4c"></stop><stop offset="1" stop-color="#fbe7b3"></stop></linearGradient><linearGradient id="archive-pen-barrel"><stop stop-color="#182541"></stop><stop offset=".45" stop-color="#53658a"></stop><stop offset="1" stop-color="#1b315a"></stop></linearGradient></defs><path d="M14 100 5 80 14 57 23 80Z" fill="url(#archive-pen-metal)"></path><path d="M14 98V73" stroke="#665737" stroke-width="1"></path><circle cx="14" cy="76" r="1.4" fill="#463d2a"></circle><rect x="5" y="13" width="18" height="52" rx="5" fill="url(#archive-pen-barrel)"></rect><rect x="5" y="58" width="18" height="7" rx="1" fill="url(#archive-pen-metal)"></rect><path d="M6 17Q14-3 22 17" fill="url(#archive-pen-barrel)"></path><path d="M19 16V45" stroke="#dfbe7e" stroke-width="2"></path></svg><i></i></span></div>
+      <p class="rewrite-understanding" data-story="rewriteUnderstanding">Tumhari feelings. Pehle.</p>
+      <p class="rewrite-signature" data-story="rewriteSignature">With a softer heart,<br><span data-copy="from">Rohan</span></p>
+      <button class="rewrite-trigger" type="button" aria-expanded="false" aria-label="Rewrite this thought with love"><span aria-hidden="true">✎</span><span class="story-label" data-story="rewriteButton"> Let me try again.</span></button>
+      <p class="rewrite-status" role="status" aria-live="polite" data-story="rewriteInitialStatus">A little courage. A kinder sentence.</p>
+    </article>
+    <span class="rewrite-paper-under" aria-hidden="true"></span>
+  </div>
+  <p class="rewrite-footnote" data-story="rewriteFootnote">Pyaar mein, tumhari baat sunna bhi pyaar hai.</p>
+</section>
+
+    <div class="scene-seam seam-to-water" aria-hidden="true"><span class="seam-thread"></span><span class="seam-heart">♡</span></div>
+    <section class="boats-section" id="same-side" data-heart-scene="" aria-labelledby="boats-title">
+      <div class="boats-sticky"><div class="scene-heading"><p class="scene-kicker" data-story="boatsKicker">04 / PYAAR, MERE KAAMON MEIN BHI</p><h2 id="boats-title"><span class="story-heading-lead" data-story="boatsTitle">Tumse pyaar hai.</span><br><em data-story="boatsTitleAccent">Mehsoos bhi karaunga.</em></h2><p class="scene-intro" data-story="boatsIntro">Agli baar hum baat karein,<br>tumhe suna aur samjha hua mehsoos ho.</p></div>
+        <div class="boats-water" role="group" aria-label="Two little paper boats. Touch the water to send a gentle ripple."><img class="water-surface" data-full-src="/wedding-invitations/uploads/apology-assets/archive/water-surface.webp" alt="" width="1600" height="900" loading="lazy"><span class="water-light" aria-hidden="true"></span><button class="water-touch" type="button" aria-label="Send a gentle ripple to the paper boats"></button><p class="water-response" role="status" aria-live="polite" data-story="waterInitialResponse">Touch the water. A little closer, together.</p><div class="boat-wrap boat-one" aria-hidden="true"><span class="boat-shadow"></span><span class="boat-ripple"></span><img class="paper-boat" data-full-src="/wedding-invitations/uploads/apology-assets/archive/paper-boat.webp" alt="" width="840" height="560" loading="lazy"><span class="boat-name" data-copy="from">Rohan</span></div><div class="boat-wrap boat-two" aria-hidden="true"><span class="boat-shadow"></span><span class="boat-ripple"></span><img class="paper-boat" data-full-src="/wedding-invitations/uploads/apology-assets/archive/paper-boat.webp" alt="" width="840" height="560" loading="lazy"><span class="boat-name" data-copy="to">Aanya</span></div></div>
+        <div class="boats-story"><div class="boat-thought is-current" data-boat-beat="0"><span class="thought-number" data-story="promise1Kicker">01 / ROOM TO LISTEN</span><p class="thought-title hand" data-story="promise1Title">Your whole story.</p><p data-promise="0">I’ll hear you out before I reply. What you feel matters to me, even when we see things differently.</p></div><div class="boat-thought" data-boat-beat="1"><span class="thought-number" data-story="promise2Kicker">02 / GENTLER WORDS</span><p class="thought-title hand" data-story="promise2Title">A breath before a reply.</p><p data-promise="1">I’ll choose kinder words. If I need a pause, I’ll say so and come back ready to listen.</p></div><div class="boat-thought" data-boat-beat="2"><span class="thought-number" data-story="promise3Kicker">03 / SHOWING UP</span><p class="thought-title hand" data-story="promise3Title">Care you can count on.</p><p data-promise="2">I’ll show my love in the little things, consistently — in the way I speak to you, make time for you, and show up.</p></div><p class="scene-scroll-cue" data-story="boatsScrollCue">Let’s take this gently. ↓</p></div>
+      </div>
+      <div class="boat-summary sr-only" aria-hidden="true"><p data-promise="0">I’ll hear you out before I reply. What you feel matters to me, even when we see things differently.</p><p data-promise="1">I’ll choose kinder words. If I need a pause, I’ll say so and come back ready to listen.</p><p data-promise="2">I’ll show my love in the little things, consistently — in the way I speak to you, make time for you, and show up.</p></div>
+    </section>
+
+<section class="flower-chapter" id="little-things-i-love" data-heart-scene="" aria-labelledby="flower-title">
+  <div class="flower-heading"><p class="scene-kicker" data-story="flowerKicker">05 / THE LITTLE THINGS I LOVE</p><h2 id="flower-title"><span class="story-heading-lead" data-story="flowerTitle">There’s so much</span><br><em data-story="flowerTitleAccent">to love about you.</em></h2><p class="chapter-intro" data-story="flowerIntro">I tucked a few little reasons here.<br>Open the folded leaves.</p></div>
+  <div class="flower-keepsake">
+    <span class="flower-paper-shadow" aria-hidden="true"></span>
+    <img class="flower-botanical" data-full-src="/wedding-invitations/uploads/apology-assets/archive/pressed-flowers.webp" alt="" aria-hidden="true" width="840" height="1008" loading="lazy">
+    <svg class="flower-thread" viewBox="0 0 520 570" preserveAspectRatio="none" aria-hidden="true"><path d="M272 78C308 171 235 223 271 310S251 416 218 490"></path><path d="M252 176C199 132 127 147 139 184S190 171 252 176M271 301C324 260 414 274 395 301S327 284 271 301M255 391C195 363 119 378 138 405S205 383 255 391"></path></svg>
+    <div class="flower-leaf leaf-laugh">
+      <button class="flower-leaf-cover" type="button" aria-expanded="false" aria-controls="love-reason-laugh"><span class="leaf-number">01</span><span class="leaf-label" data-story="reason1Label">Your laugh</span><span class="leaf-open-cue" aria-hidden="true" data-story="flowerUnfoldLabel">unfold ↗</span></button>
+      <div class="flower-leaf-note" id="love-reason-laugh"><p data-story="reason1Title">Tumhari hansi.</p><span data-story="reason1Note">It still makes<br>my day softer.</span><i aria-hidden="true">♡</i></div>
+    </div>
+    <div class="flower-leaf leaf-care">
+      <button class="flower-leaf-cover" type="button" aria-expanded="false" aria-controls="love-reason-care"><span class="leaf-number">02</span><span class="leaf-label" data-story="reason2Label">Your little ways</span><span class="leaf-open-cue" aria-hidden="true" data-story="flowerUnfoldLabel">unfold ↗</span></button>
+      <div class="flower-leaf-note" id="love-reason-care"><p data-story="reason2Title">The way you care.</p><span data-story="reason2Note">Even in things<br>you think I don’t notice.</span><i aria-hidden="true">♡</i></div>
+    </div>
+    <div class="flower-leaf leaf-days">
+      <button class="flower-leaf-cover" type="button" aria-expanded="false" aria-controls="love-reason-days"><span class="leaf-number">03</span><span class="leaf-label" data-story="reason3Label">You, beside me</span><span class="leaf-open-cue" aria-hidden="true" data-story="flowerUnfoldLabel">unfold ↗</span></button>
+      <div class="flower-leaf-note" id="love-reason-days"><p data-story="reason3Title">A day with you.</p><span data-story="reason3Note">Nothing special planned.<br>Still my favourite kind.</span><i aria-hidden="true">♡</i></div>
+    </div>
+    <span class="flower-bow" aria-hidden="true"><i></i><i></i></span>
+    <p class="flower-dedication" data-story="flowerDedication">A few reasons, kept close.<br><span data-copy="to">Aanya</span> ♡</p>
+  </div>
+  <p class="flower-progress" aria-live="polite" data-story="flowerInitialProgress">Three little leaves. So much love.</p>
+  <div class="flower-last-reason"><p data-story="flowerLastIntro">Aur sabse zyada…</p><p data-story="flowerLastWord">tum.</p><span data-story="flowerLastNote">Just you. As you are.</span></div>
+</section>
+
+    <div class="scene-seam seam-to-quiet" aria-hidden="true"><span class="seam-thread"></span><span class="seam-heart">♡</span></div>
+    <section class="quiet-section" id="what-stays" data-heart-scene="" data-ink-scene="" aria-labelledby="quiet-title">
+<aside class="archive-side-chime" aria-label="A little heart, still swaying">
+  <div class="chime-instrument">
+    <span class="chime-hanger" aria-hidden="true"></span>
+    <img class="chime-crown" data-full-src="/wedding-invitations/uploads/apology-assets/archive/chime-crown.webp" alt="" width="1050" height="182" loading="lazy">
+    <span class="chime-tube-wrap tube-one" data-chime-tube="0" aria-hidden="true"><i class="chime-cord"></i><img class="chime-tube" data-full-src="/wedding-invitations/uploads/apology-assets/archive/chime-tube.webp" alt="" width="104" height="1000" loading="lazy"></span>
+    <span class="chime-tube-wrap tube-two" data-chime-tube="1" aria-hidden="true"><i class="chime-cord"></i><img class="chime-tube" data-full-src="/wedding-invitations/uploads/apology-assets/archive/chime-tube.webp" alt="" width="104" height="1000" loading="lazy"></span>
+    <span class="chime-tube-wrap tube-three" data-chime-tube="2" aria-hidden="true"><i class="chime-cord"></i><img class="chime-tube" data-full-src="/wedding-invitations/uploads/apology-assets/archive/chime-tube.webp" alt="" width="104" height="1000" loading="lazy"></span>
+    <button class="chime-catcher" type="button" aria-label="Give the little heart a gentle breeze"><i class="catcher-cord" aria-hidden="true"></i><span class="chime-striker" aria-hidden="true"></span><img class="chime-heart" data-full-src="/wedding-invitations/uploads/apology-assets/archive/chime-heart.webp" alt="" width="500" height="465" loading="lazy"></button>
+  </div>
+</aside>
+
+<div class="quiet-inner"><p class="scene-kicker" data-story="quietKicker">06 / TUMSE KEHNE KA MANN HAI</p><h2 id="quiet-title"><span class="story-heading-lead" data-story="quietTitle">I still want to</span><br><em data-story="quietTitleAccent">tell you everything.</em></h2><div class="unsent-note"><span class="unsent-note-pin" aria-hidden="true"></span><p class="unsent-to" data-story="quietAddress">To <span data-copy="to">Aanya</span>, with love</p><p class="quiet-line" data-ink="" data-ink-manual="" data-quiet-line="0" data-story="quietThought1">Aaj bhi koi chhoti si khushi milti hai,<br>toh sabse pehle tum yaad aate ho.</p><p class="quiet-line" data-ink="" data-ink-manual="" data-quiet-line="1" data-story="quietThought2">I miss telling you everything.<br>Aur tumhari har baat sunna bhi.</p><p class="quiet-line" data-ink="" data-ink-manual="" data-quiet-line="2" data-story="quietThought3">Bas… tumse baat karne ka mann hai.</p><span class="unsent-heart" aria-hidden="true">♡</span></div></div></section>
+
+    <section class="reunion-section" id="our-next-picture" data-heart-scene="" aria-labelledby="reunion-title">
+      <div class="reunion-shore" aria-hidden="true"><img data-full-src="/wedding-invitations/uploads/apology-assets/archive/waiting-shore.webp" alt="" width="1672" height="941" loading="lazy"></div>
+      <div class="reunion-evening" aria-hidden="true"></div>
+      <div class="reunion-heading"><p class="scene-kicker" data-story="keepsakeKicker">07 / ONE PICTURE STILL MISSING</p><h2 id="reunion-title"><span class="story-heading-lead" data-story="keepsakeTitle">Of all the pictures <br>we’ve kept,</span><br><em data-story="keepsakeTitleAccent">there’s one I still wish for.</em></h2><p class="reunion-intro" data-story="keepsakeIntro">I left a little space.<br>For another day with you.</p></div>
+      <div class="reunion-keepsake">
+        <div class="keepsake-strip" id="our-keepsake" aria-label="Our little folded photograph album">
+          <figure class="reunion-panel reunion-photo" data-reunion-panel="0"><span class="reunion-fold" aria-hidden="true"></span><img data-photo="0" data-full-src="/wedding-invitations/uploads/apology-assets/archive/detail.webp" alt="The first of our little memories" width="900" height="700" loading="lazy"><figcaption data-caption="0">An ordinary moment. My favourite person.</figcaption><span class="reunion-number" aria-hidden="true" data-story="keepsakeNumber1">01 / kept close</span></figure>
+          <figure class="reunion-panel reunion-photo" data-reunion-panel="1"><span class="reunion-fold" aria-hidden="true"></span><img data-photo="1" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/memory-chai.webp" alt="An ordinary moment with you" width="900" height="700" loading="lazy"><figcaption data-caption="1">A little moment I never stopped keeping.</figcaption><span class="reunion-number" aria-hidden="true" data-story="keepsakeNumber2">02 / still here</span></figure>
+          <figure class="reunion-panel reunion-photo" data-reunion-panel="2"><span class="reunion-fold" aria-hidden="true"></span><img data-photo="2" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/memory-evening.webp" alt="One more evening I remember" width="900" height="700" loading="lazy"><figcaption data-caption="2">A day made better by you.</figcaption><span class="reunion-number" aria-hidden="true" data-story="keepsakeNumber3">03 / always ours</span></figure>
+          <figure class="reunion-panel reunion-next" data-reunion-panel="3"><span class="reunion-fold" aria-hidden="true"></span><div class="next-picture"><span class="next-corner corner-one" aria-hidden="true"></span><span class="next-corner corner-two" aria-hidden="true"></span><span class="next-corner corner-three" aria-hidden="true"></span><span class="next-corner corner-four" aria-hidden="true"></span><svg class="next-picture-heart" viewBox="0 0 110 95" fill="none" aria-hidden="true"><path d="M55 80C39 67 13 47 14 29C15 9 44 6 55 28C66 6 96 9 96 29C96 47 74 65 55 80Z"></path><path d="M27 88C41 94 70 90 82 82"></path></svg><p data-story="nextPictureTitle">Our next one.</p><span data-story="nextPictureNote">Ek aur tasveer.<br>Tumhare saath.</span></div><figcaption data-story="nextPictureCaption">No date. Just a wish.</figcaption><span class="reunion-number" aria-hidden="true" data-story="keepsakeNumber4">04 / room for us</span></figure>
+          <button class="keepsake-pull" type="button" aria-expanded="false" aria-controls="our-keepsake"><span class="pull-paper" aria-hidden="true"></span><span class="pull-words"><span class="story-label" data-story="keepsakePullLabel">Unfold our little story </span><i aria-hidden="true">↘</i></span></button>
+        </div>
+        <p class="reunion-hint" aria-hidden="true" data-story="keepsakeInitialHint">Pull the little corner. I kept one space for us.</p>
+      </div>
+      <div class="reunion-wish" aria-live="polite"><p data-story="keepsakeWishFirst">I don’t just want<br>another photograph.</p><p class="reunion-wish-last"><span data-story="keepsakeWishSecond">I want more ordinary days<br></span><em data-story="keepsakeWishAccent">with you.</em></p><span data-story="keepsakeWishLast">Phir se. Thoda aur pyaar se.</span></div>
+    </section>
+<div class="archive-dusk-seam" aria-hidden="true"></div>
+<section class="fireflies-section" id="a-light-for-you" aria-labelledby="firefly-title">
+  <div class="night-backdrop" aria-hidden="true"><img data-full-src="/wedding-invitations/uploads/apology-assets/archive/night-garden.webp" alt="" width="1586" height="992" loading="lazy"></div>
+  <div class="night-shade" aria-hidden="true"></div>
+  <canvas class="firefly-canvas" aria-hidden="true"></canvas>
+  <div class="firefly-copy"><p class="scene-kicker" data-story="jarKicker">08 / A LITTLE LIGHT, WITH YOUR NAME ON IT</p><h2 id="firefly-title"><span class="story-heading-lead" data-story="jarTitle">Mere dil mein,</span><br><em data-story="jarTitleAccent">tum.</em></h2><p class="firefly-intro" data-story="jarIntro">Even on the difficult days,<br>there is so much love for you.</p></div>
+  <div class="firefly-heart-space" aria-hidden="true"><div class="firefly-heart-name"><span data-copy="to">Aanya</span><small data-story="jarHeartNote">Always a little more love for you.</small></div></div>
+  <div class="jar-stage"><span class="jar-glow" aria-hidden="true"></span><img class="jar-glass" data-full-src="/wedding-invitations/uploads/apology-assets/archive/firefly-jar.webp" alt="A little glass jar holding warm, wandering lights" width="675" height="1100" loading="lazy"><button class="jar-release" type="button" aria-expanded="false" aria-label="Lift the cork and see who is in my heart"><img class="jar-cork" data-full-src="/wedding-invitations/uploads/apology-assets/archive/jar-cork.webp" alt="" width="700" height="370" loading="lazy"><span class="sr-only" data-story="jarActionLabel">Lift the little cork</span></button><p class="jar-hint" data-story="jarInitialHint">Lift the little cork ↗</p></div>
+  <p class="firefly-message" role="status" aria-live="polite" data-story="jarInitialMessage">I kept something for you.</p>
+</section>
+
+<div class="archive-dawn-seam" aria-hidden="true"></div>
+    <section class="archive-closing" id="one-more-moment" aria-label="An invitation to talk again">
+      <div class="closing-note" data-ink-scene=""><p class="scene-kicker" data-story="closingKicker">09 / STILL YOU. STILL LOVE.</p><p class="closing-copy" data-copy="closing" data-ink="" data-ink-manual="">I still love you. Aur main humare liye behtar karna chahta hoon. I’d love to hear your voice, understand your side, and begin again with a conversation.</p><p class="closing-signature" data-story="closingSignature">Tumse, ab bhi utna hi pyaar.<br><span data-copy="from">Rohan</span></p><div class="final-choices" role="group" aria-label="What feels right for you?"><button type="button" data-choice="talk"><span aria-hidden="true">♡</span><span class="story-label" data-story="choiceTalkLabel"> Let’s talk, you and me</span></button><button type="button" data-choice="space"><span aria-hidden="true">○</span><span class="story-label" data-story="choiceSpaceLabel"> I need a little time</span></button></div><p class="choice-response" role="status" aria-live="polite" hidden=""></p><p class="last-handwriting hand" data-story="closingLastLine">Ek dil se sorry. Aur bahut saara pyaar.</p></div>
+    </section>
+  </main>
+  <footer class="archive-footer apology-brand-footer"><span class="everafter-credit ea-brand-credit"><span>Made with <a href="/wedding-invitations/" target="_blank" rel="noopener noreferrer"><strong>Everafter</strong></a></span> <span>by <a href="https://makebiodata.shop/" target="_blank" rel="noopener noreferrer">Makebiodata.shop</a></span></span><a href="#home" data-story="backToBeginningLabel">Back to the beginning ↑</a></footer>
+  <audio id="pocketful-music" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/background-music.mp3" loop="" preload="none"></audio>
+  <button class="pocketful-sound archive-sound" type="button" data-sound="off" aria-pressed="false" aria-label="Turn on background music"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m11 5-6 4H2v6h3l6 4Z"></path><path class="music-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path><path class="music-slash" d="m16 9 6 6m0-6-6 6"></path></svg><span>Sound off</span></button>
+  <script src="/wedding-invitations/uploads/builder-templates/shared/card-preview.js"></script>
+  <script src="editor/definition.js"></script>
+  <script src="../../../config/apology-defaults.js"></script>
+  
+  <script src="../../../lib/template-options.js"></script>
+<script src="../../../lib/apology-model.js"></script>
+  <script src="/wedding-invitations/uploads/apology-shared/photo-film.js"></script>
+  <script src="../../apology-shared/dynamic-content.js"></script>
+<script src="/wedding-invitations/uploads/apology-shared/experience.js"></script>
+  <script src="script.js?v=safari-text-1"></script>
+  <script src="/wedding-invitations/uploads/builder-templates/Pocketful%20of%20Sorry/ink-writing.js?v=safari-text-1"></script>
+  <script src="/wedding-invitations/uploads/apology-shared/opening.js?v=four-memories-2"></script>
+  <script src="/wedding-invitations/uploads/apology-shared/archive-camera-sequence.js?v=four-memories-2"></script>
+  <script src="/wedding-invitations/uploads/apology-shared/archive-opening.js?v=pencil-hearts-2"></script>
+  <script src="/wedding-invitations/uploads/builder-templates/Pocketful%20of%20Sorry/background-music.js"></script>
+  <script src="reunion.js?v=more-love-1"></script>
+  <script src="interludes.js?v=touch-stable-2"></script>
+  <script src="chapters.js?v=more-love-1"></script>
+  <script src="margin-notes.js?v=our-margins-1"></script>
+
+
+</body></html>

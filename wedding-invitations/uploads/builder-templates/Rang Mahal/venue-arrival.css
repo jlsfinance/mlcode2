@@ -1,0 +1,102 @@
+/* Morning marble becomes evening sandstone: two places, one continuous day. */
+#venue.venue-cinema {
+  --venue-paper: #fbf4e9; --venue-ink: #6d4b4e;
+  padding: 98px 28px 87px; color: var(--venue-ink); background: var(--venue-paper);
+}
+#venue > .ambient { display: none; }
+#venue::before { height: 44px; }
+#venue .section-heading { margin-bottom: 30px; }
+#venue .section-heading > .eyebrow { color: #8a694b; font-size: .8rem; }
+#venue .section-heading > p:last-child { font: italic 1.5rem/1.4 'Cormorant Garamond', serif; color: #93716a; }
+.venue-cinema-navigation { display: flex; justify-content: center; gap: 34px; max-width: 500px; margin: 0 auto 49px; }
+.venue-moment-link { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 63px; padding: 8px 18px 12px; border-bottom: 1px solid #b6996c8a; text-decoration: none; color: #7a514e; }
+.venue-moment-link > span { font: .75rem/1.6 Manrope, sans-serif; color: #98794f; letter-spacing: .08em; }
+.venue-moment-link > strong { font: italic 400 1.35rem/1.35 'Cormorant Garamond', serif; }
+.venue-moment-link:hover { border-bottom-color: #8b5b61; }
+.venue-cinema-journey { max-width: 1140px; margin: 0 auto; }
+.venue-place { position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); min-width: 0; align-items: center; scroll-margin-top: 35px; }
+.venue-cinema-photo { position: relative; display: block; width: 100%; min-width: 0; aspect-ratio: 1.45; margin: 0; overflow: clip; background: #ddd7bd; border: 1px solid #b79a678c; }
+.venue-cinema-aperture { position: absolute; inset: 0; clip-path: inset(0); overflow: hidden; }
+.venue-cinema-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center center; transform: scale(1); }
+.venue-photo-edge { position: absolute; z-index: 2; inset: 8px; border: 1px solid #fff3d7a3; pointer-events: none; }
+.venue-photo-edge::before, .venue-photo-edge::after { content: ''; position: absolute; top: 7px; bottom: 7px; width: 2px; border-block: 15px solid #ead3a3a6; }
+.venue-photo-edge::before { left: 7px; }
+.venue-photo-edge::after { right: 7px; }
+.venue-cinema-details { padding: 28px clamp(24px, 4vw, 53px); text-align: left; min-width: 0; }
+.venue-cinema-occasion { margin: 0 0 14px; font: .75rem/1.65 Manrope, sans-serif; letter-spacing: .075em; color: #9a7849; }
+.venue-cinema-details h3 { margin: 0; font: italic 400 clamp(2.6rem, 4vw, 3.5rem)/1.04 'Cormorant Garamond', serif; letter-spacing: -.025em; color: #785257; }
+.venue-cinema-location { margin-top: 22px; color: #8a6856; font: 1.2rem/1.5 'Cormorant Garamond', serif; }
+.venue-cinema-location > span { display: block; margin-top: 7px; color: #85684d; font: .875rem/1.7 Manrope, sans-serif; letter-spacing: .04em; }
+.venue-cinema-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px; margin: 25px 0 0; padding: 22px 0 0; border-top: 1px solid #bda37661; }
+.venue-cinema-times > div { min-width: 0; }
+.venue-cinema-times dt { font: .75rem/1.65 Manrope, sans-serif; color: #9b784d; letter-spacing: .035em; white-space: nowrap; }
+.venue-cinema-times dd { margin: 5px 0 0; color: #775053; font: 400 2.15rem/1.1 'Cormorant Garamond', serif; white-space: nowrap; }
+.venue-cinema-times dd small { font: .875rem/1 Manrope, sans-serif; letter-spacing: .02em; }
+.venue-cinema-note { max-width: 340px; margin-top: 24px; font: italic 1.3rem/1.4 'Cormorant Garamond', serif; color: #8b655f; }
+.venue-cinema-note > span { display: block; margin-top: 9px; font: .8125rem/1.7 Manrope, sans-serif; color: #927966; }
+.venue-cinema-interlude { display: flex; justify-content: center; align-items: center; gap: 25px; margin: 46px auto; color: #9a7c54; }
+.venue-cinema-interlude > p { font: italic 1.55rem/1.4 'Cormorant Garamond', serif; text-align: center; }
+.venue-cinema-interlude > span { width: 70px; height: 1px; background: #b69a6d61; }
+.venue-night { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); background: #204038; color: #f9ebd4; }
+.venue-night .venue-cinema-photo { order: 2; border-color: #ceb17d7d; background: #352d23; }
+.venue-night .venue-cinema-details { order: 1; }
+.venue-night .venue-cinema-details h3 { color: #faecd8; }
+.venue-night .venue-cinema-occasion { color: #ddc08d; }
+.venue-night .venue-cinema-location { color: #e9d8bb; }
+.venue-night .venue-cinema-location > span { color: #d9c49d; }
+.venue-night .venue-cinema-times { border-top-color: #cfb7805c; }
+.venue-night .venue-cinema-times dt { color: #dbc18f; }
+.venue-night .venue-cinema-times dd { color: #fff2dc; }
+.venue-night .venue-cinema-note { color: #ead6bd; }
+.venue-night .venue-cinema-note > span { color: #c9baa3; }
+.venue-evening-time { grid-template-columns: minmax(0, 1fr); }
+.venue-night .venue-cinema-photo::after { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 8% 80%, #ffbf6a59, transparent 32%), radial-gradient(ellipse at 91% 78%, #ffcd7a4d, transparent 29%); animation: venue-lantern-light 7s ease-in-out infinite alternate; }
+.venue-enhanced:not(.venue-settled) [data-venue-aperture] { clip-path: inset(0 49.9% 0 49.9%); }
+.venue-enhanced:not(.venue-settled) [data-venue-image] { transform: scale(1.1); }
+.venue-enhanced:not(.venue-settled) [data-venue-ink] { opacity: 0; }
+.venue-settled [data-venue-aperture] { clip-path: inset(0); }
+.venue-settled [data-venue-image] { transform: scale(1); }
+.venue-settled [data-venue-ink] { opacity: 1; transform: none; }
+.venue-inactive .venue-cinema-photo::after { animation-play-state: paused; }
+.venue-cinema-footer { text-align: center; max-width: 620px; margin: 64px auto 0; }
+.venue-cinema-footer > p:first-child { font: 1.9rem/1.25 'Cormorant Garamond', serif; color: #7e5960; }
+.venue-cinema-footer em { font-weight: 400; }
+.venue-city-link { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; margin-top: 28px; padding: 11px 24px; border: 1px solid #b3935d9c; color: #815b3e; text-decoration: none; font: .875rem/1.5 Manrope, sans-serif; background: #fffaf1; }
+.venue-city-link:hover { background: #f4e7d0; border-color: #997643; }
+.venue-address-note { font: .8125rem/1.7 Manrope, sans-serif; color: #947e6a; margin-top: 15px; }
+@keyframes venue-lantern-light { from { opacity: .28; } to { opacity: .85; } }
+@media (max-width: 760px) {
+  #venue.venue-cinema { padding: 80px 25px 75px; }
+  #venue .section-heading > .eyebrow { font-size: .75rem; letter-spacing: .065em; }
+  .venue-cinema-navigation { gap: 22px; margin-bottom: 38px; }
+  .venue-moment-link { padding-inline: 14px; }
+  .venue-cinema-journey { max-width: 520px; }
+  .venue-place, .venue-night { grid-template-columns: minmax(0, 1fr); }
+  .venue-cinema-photo { aspect-ratio: 1.34; }
+  .venue-cinema-details { padding: 30px 17px 8px; text-align: center; }
+  .venue-cinema-details h3 { font-size: clamp(2.7rem, 10.5vw, 3.4rem); }
+  .venue-cinema-occasion { font-size: .75rem; }
+  .venue-cinema-location { margin-top: 16px; }
+  .venue-cinema-times { max-width: 340px; margin: 22px auto 0; gap: 16px; }
+  .venue-cinema-times > div + div { border-left: 1px solid #bda37654; }
+  .venue-cinema-times dd { font-size: 2.4rem; }
+  .venue-cinema-note { margin: 21px auto 0; font-size: 1.35rem; }
+  .venue-cinema-note > span { font-size: .8125rem; }
+  .venue-night .venue-cinema-photo { order: 0; }
+  .venue-night .venue-cinema-details { padding: 32px 24px 35px; order: 0; }
+  .venue-cinema-interlude { margin: 42px auto; gap: 15px; }
+  .venue-cinema-interlude > span { width: 28px; }
+  .venue-cinema-interlude > p { font-size: 1.4rem; }
+  .venue-cinema-footer { margin-top: 48px; }
+}
+@media (max-width: 359px) {
+  #venue.venue-cinema { padding-inline: 22px; }
+  .venue-cinema-navigation { gap: 14px; }
+  .venue-moment-link { padding-inline: 10px; }
+  .venue-cinema-details { padding-inline: 10px; }
+  .venue-cinema-times { gap: 10px; }
+  .venue-cinema-times dt { font-size: .75rem; }
+  .venue-cinema-times dd { font-size: 2.15rem; }
+}
+.gentle .venue-cinema-photo::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .venue-cinema-photo::after { animation: none; } }

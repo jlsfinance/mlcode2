@@ -1,0 +1,48 @@
+/* Botanical assets sit behind the stationery. Their attached stems and pots
+   stay planted while the canopy bends; no reading surface floats on a loop. */
+.garden-world{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip;contain:paint}
+.garden-window{position:sticky;top:0;width:100%;height:100dvh;overflow:hidden}
+.garden-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0}
+.garden-world.live .garden-canvas{opacity:1}
+.garden-still{position:absolute;inset:0;opacity:1}
+.garden-world.live .garden-still{opacity:0}
+.garden-tree{position:absolute;width:57%;max-width:none;left:-35%;bottom:-25px;opacity:.9}
+.garden-tree.far{left:auto;right:-30%;width:46%;scale:-1 1;opacity:.64;filter:blur(.35px)}
+.garden-bough{position:absolute;top:-28px;left:-36px;width:160px;max-width:none;opacity:.84}
+.garden-bough.far{left:auto;right:-50px;top:-58px;width:160px;scale:-1 1;opacity:.56}
+.invitation>.arch-letter,.date-instruction,.date-after,#reveal-date,.farewell>[data-reveal-group],.farewell>.sample-notice,.farewell>.other-templates{position:relative;z-index:4}
+.date-keepsake{z-index:4}
+.hero>.garden-world,.vows>.garden-world,.date-scene>.garden-world,.celebrations>.garden-world,.memories>.garden-world,.reply>.garden-world,.farewell>.garden-world{mask-image:linear-gradient(90deg,#000 0%,#000 7%,#000b 11%,transparent 18%,transparent 82%,#000b 89%,#000 93%)}
+.celebrations>.garden-world,.venue>.garden-world{mask-image:linear-gradient(90deg,#000,#0009 4%,transparent 10%,transparent 90%,#0009 96%,#000)}
+.reply>.garden-world,.farewell>.garden-world{mask-image:linear-gradient(90deg,#000,transparent 6%,transparent 94%,#000)}
+.vows .garden-tree{display:none}
+.hero .garden-tree{bottom:-50px;width:61%;left:-36%}
+.hero .garden-tree.far{left:auto;right:-32%;width:49%}
+.dark-scene .garden-tree{filter:brightness(.58) saturate(.75);opacity:.65}
+.dark-scene .garden-bough{filter:brightness(.68) saturate(.7);opacity:.55}
+.opening>.garden-world{z-index:1;opacity:calc((1 - var(--opening-fade,0)) * .88);transition:opacity .35s ease}
+.opening .garden-bough{width:180px;left:-100px;top:19%;filter:brightness(.7) saturate(.6)}
+.opening .garden-bough.far{left:auto;right:-100px;top:31%}
+.opening-playing>.garden-world{opacity:0}
+.scene-wall img,.hero-art,.vows-art,.venue-view>img{translate:0 var(--garden-drift,0px)}
+.scene-wall img{scale:1.035}
+.hero-art,.vows-art,.venue-view>img{scale:1.025}
+.ambient-jasmine{display:none}
+.petal{width:13px;height:19px}
+.bird{width:29px;height:29px;top:13%;animation-name:garden-bird-flight;animation-duration:22s;animation-delay:-5s}
+.bird.garden-companion{top:16%;width:22px;height:22px;animation-delay:-4.6s;animation-duration:22s}
+.butterfly{--wing-size:32px;width:var(--wing-size);height:var(--wing-size);right:-2px;animation-name:garden-butterfly-drift;animation-duration:11s}
+.butterfly img{width:var(--wing-size);height:var(--wing-size)}
+.butterfly.garden-companion{--wing-size:24px;left:-2px;right:auto;top:65%;animation-delay:-7s;animation-duration:14s;scale:-1 1}
+.garden-firefly{position:absolute;width:24px;height:24px;left:2%;top:46%;filter:drop-shadow(0 0 6px #f5cc8680);opacity:.85;animation:firefly-wander 9s ease-in-out -2s infinite,firefly-glow 3.4s ease-in-out -.6s infinite;animation-play-state:paused}
+.garden-firefly:nth-of-type(2n){left:auto;right:3%;top:63%;width:20px;height:20px;animation-duration:12s,4.1s;animation-delay:-7s,-2s}
+.scene.in-view .garden-firefly{animation-play-state:running}
+.motion-paused .garden-firefly,.opening-locked .garden-firefly{animation-play-state:paused!important}
+.gentle .garden-firefly,.review-pose .garden-firefly{display:none}
+.gentle .scene-wall img,.gentle .hero-art,.gentle .vows-art,.gentle .venue-view>img{translate:none}
+@keyframes garden-bird-flight{0%{translate:0 14px;opacity:0}5%{opacity:.8}24%{translate:calc(var(--fly,740px) * .55) -12px;opacity:.8}43%{translate:var(--fly,740px) 3px;opacity:.7}47%,100%{translate:var(--fly,740px) 3px;opacity:0}}
+@keyframes garden-butterfly-drift{0%,100%{translate:0 0;rotate:-6deg}26%{translate:-28px -18px;rotate:8deg}55%{translate:-12px 28px;rotate:-3deg}79%{translate:-31px 8px;rotate:5deg}}
+@keyframes firefly-wander{0%,100%{translate:0 0;rotate:-12deg}30%{translate:12px -27px;rotate:7deg}65%{translate:3px 16px;rotate:-4deg}}
+@keyframes firefly-glow{0%,100%{opacity:.4;filter:drop-shadow(0 0 3px #f5cc8655)}45%{opacity:1;filter:drop-shadow(0 0 8px #f5cc86aa)}}
+@media(orientation:landscape) and (max-height:560px){.garden-bough{width:130px;left:-55px}.garden-bough.far{width:120px;right:-55px}.garden-tree{width:35%;left:-22%}.garden-tree.far{width:28%;right:-17%}.hero .garden-tree{width:31%;left:-22%}.hero .garden-tree.far{width:27%;right:-19%}.opening .garden-bough{width:130px;left:-80px;top:8%}.opening .garden-bough.far{right:-80px;top:20%}.hero-art,.vows-art{translate:none}}
+@media(prefers-reduced-motion:reduce){.garden-firefly{display:none}.scene-wall img,.hero-art,.vows-art,.venue-view>img{translate:none}}

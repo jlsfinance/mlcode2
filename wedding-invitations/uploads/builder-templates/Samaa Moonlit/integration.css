@@ -1,0 +1,329 @@
+[hidden] {
+  display: none !important;
+}
+
+.arrival-art-missing { visibility: hidden; }
+
+.samaa-load-error {
+  margin: 0 auto;
+  max-width: 34rem;
+  padding: 20vh 24px 3rem;
+  color: #29483b;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.samaa-load-error h1 {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.6rem, 7vw, 2.75rem);
+  line-height: 1.15;
+}
+
+[data-samaa-bind],
+[data-ea-event-field]:not(img),
+.celebration-links a,
+.contents-dialog a,
+.album-leaf span {
+  overflow-wrap: anywhere;
+}
+
+[data-samaa-bind],
+[data-ea-event-field="description"],
+[data-ea-event-field="venue"] {
+  white-space: pre-line;
+}
+
+.samaa-compact-cover .cover-brand {
+  top: max(1%, env(safe-area-inset-top, 0px));
+  padding: 5px 8px 12px;
+}
+
+.samaa-compact-cover .cover-eyebrow {
+  margin-bottom: 5px;
+}
+
+.samaa-compact-cover .cover-names {
+  font-size: clamp(1rem, min(6vw, 4.7svh), 2.6rem);
+  line-height: 1.08;
+}
+
+.samaa-compact-cover .cover-names > em {
+  margin-block: 1px;
+}
+
+.samaa-compact-cover .cover-date {
+  margin-top: .4rem;
+}
+
+.samaa-compact-cover .cover-prompt {
+  bottom: max(1%, env(safe-area-inset-bottom, 0px));
+  padding-block: 3px;
+}
+
+.samaa-compact-cover .cover-whisper {
+  margin-block: 4px;
+}
+
+.samaa-compact-cover .pearl-clasp {
+  top: var(--samaa-clasp-top, 53%);
+}
+
+@media (max-height: 500px) {
+  .samaa-compact-cover .cover-brand {
+    left: 3%;
+    right: 3%;
+    padding-block: 4px 6px;
+  }
+
+  .samaa-compact-cover .cover-names {
+    font-size: clamp(.95rem, min(5vw, 3.8svh), 1.85rem);
+  }
+
+  .samaa-compact-cover .cover-date {
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+
+  .samaa-compact-cover .cover-whisper {
+    margin-block: 3px;
+  }
+}
+
+.samaa-compact-hero .hero-copy {
+  top: 4%;
+  left: 7%;
+  right: 7%;
+}
+
+.samaa-compact-hero .couple-title {
+  font-size: clamp(1.9rem, min(10vw, 8svh), 4.1rem);
+  line-height: 1.05;
+  margin-block: .45rem;
+}
+
+.samaa-compact-hero .hero-copy .arabic {
+  font-size: clamp(1rem, 4.4vw, 1.4rem);
+}
+
+.samaa-compact-hero .hero-whisper {
+  margin-top: .35rem;
+}
+
+.samaa-compact-hero:not(.sealed) .hero-stage {
+  min-height: max(100svh, 580px);
+}
+
+.scene-stage {
+  --next: var(--samaa-next, #f7f0e3);
+}
+
+.hero-stage::after {
+  background: linear-gradient(transparent, var(--samaa-next, #f7f0e3));
+}
+
+.memories-stage {
+  height: auto;
+  min-height: max(100svh, 760px);
+  --samaa-entry-color: #e9dcc9;
+}
+
+.venue-scene {
+  --samaa-entry-color: #faf5e6;
+}
+
+:is(.celebration-prelude, .date-scene, .memories-stage, .rsvp-scene)::after,
+.venue-scene::before {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 -1px;
+  height: 70px;
+  background: linear-gradient(transparent, var(--samaa-next, transparent));
+  content: '';
+  pointer-events: none;
+}
+
+.samaa-natural-flow {
+  height: auto;
+  min-height: 0;
+  --open: 1 !important;
+  --paper-ink: 1 !important;
+}
+
+.samaa-natural-flow .illustrated-stage {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 3vw, 25px);
+  position: relative;
+  height: auto;
+  padding: clamp(50px, 14vw, 88px) 0;
+}
+
+.samaa-natural-flow .paper-object {
+  position: relative;
+  inset: auto;
+  translate: none;
+  width: min(88%, 455px);
+  max-width: none;
+  min-height: 480px;
+  aspect-ratio: auto;
+  transform: none;
+  transform-style: flat;
+}
+
+.samaa-natural-flow :is(.rolling-window, .evening-window) {
+  position: relative;
+  clip-path: none;
+  min-height: inherit;
+}
+
+.samaa-natural-flow :is(.letter-copy, .event-copy) {
+  position: relative;
+  inset: auto;
+  min-height: inherit;
+  padding: clamp(34px, 10cqw, 58px) 13%;
+  transform: none;
+  opacity: 1;
+}
+
+.samaa-natural-flow .paper-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.samaa-natural-flow :is(.paper-fold, .paper-seal, .roller, .evening-roller, .unfold-cue) {
+  visibility: hidden;
+}
+
+.samaa-natural-flow :is(.scene-kicker, .scene-whisper) {
+  position: relative;
+  inset: auto;
+  display: block;
+  max-width: min(78%, 46ch);
+  margin: 0;
+}
+
+.date-foil-ready .date-words {
+  visibility: visible;
+  opacity: 1;
+  animation: none;
+}
+
+@media (max-height: 680px) {
+  .scene-whisper {
+    display: block;
+    font-size: .9375rem;
+  }
+}
+
+.event-copy .samaa-directions {
+  min-height: 32px;
+  padding: .2rem .45rem;
+  color: inherit;
+  font-size: .85rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+#guest-details :is(p, [data-samaa-bind]) {
+  white-space: pre-line;
+}
+
+#guest-details.ea-guest-guide::before {
+  position: absolute;
+  z-index: -1;
+  inset: -12px -30px -40px;
+  background: linear-gradient(180deg, transparent, var(--guest-guide-surface) 34px,
+    var(--guest-guide-surface) calc(100% - 48px), transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.accordion-album[data-photo-count="1"] {
+  justify-content: center;
+}
+
+.accordion-album[data-photo-count="1"] .album-leaf {
+  width: min(65%, 230px);
+}
+
+.accordion-album[data-photo-count="2"] .album-leaf {
+  width: min(48%, 205px);
+}
+
+.album-leaf span {
+  white-space: normal;
+}
+
+.album-leaf img {
+  min-height: 0;
+}
+
+[data-samaa-art-framing] {
+  --samaa-split-pan: calc(var(--samaa-art-x, 50%) * .130435);
+}
+
+[data-samaa-art-framing] :is(.door-leaf, .paper-fold) {
+  background-position: var(--samaa-split-pan) var(--samaa-art-y, 50%);
+  background-size: 215% 113%;
+}
+
+[data-samaa-art-framing] :is(.right-leaf, .fold-right) {
+  background-position-x: calc(86.9565% + var(--samaa-split-pan));
+}
+
+[data-samaa-moonlit-art="opening-clasp"][data-samaa-art-framing],
+[data-samaa-art-framing].petals i {
+  background-position: var(--samaa-art-x, 50%) var(--samaa-art-y, 50%);
+  background-size: cover;
+}
+
+[data-samaa-art-framing] .dove {
+  --samaa-pose-x: calc(var(--samaa-art-x, 50%) * .130435);
+  --samaa-pose-y: calc(var(--samaa-art-y, 50%) * .130435);
+  background-size: 215% 215%;
+}
+
+[data-samaa-art-framing] .dove-one {
+  animation-name: samaa-wing-framing, bird-left;
+}
+
+[data-samaa-art-framing] .dove-two {
+  animation-name: samaa-wing-framing, bird-right;
+}
+
+@keyframes samaa-wing-framing {
+  0%, 100% { background-position: var(--samaa-pose-x) var(--samaa-pose-y); }
+  25% { background-position: calc(86.9565% + var(--samaa-pose-x)) var(--samaa-pose-y); }
+  50% { background-position: var(--samaa-pose-x) calc(86.9565% + var(--samaa-pose-y)); }
+  75% { background-position: calc(86.9565% + var(--samaa-pose-x)) calc(86.9565% + var(--samaa-pose-y)); }
+}
+
+[data-ea-music-control] {
+  left: max(17px, calc((100vw - 620px) / 2 + 17px)) !important;
+  right: auto !important;
+  bottom: max(17px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.sealed .cover-ui:not(.released) + #invitation-app .scroll-cue,
+body.sealed [data-ea-music-control] {
+  visibility: hidden;
+}
+
+html.samaa-preview-music-layer[data-ea-music-suppressed] #music-toggle[data-demo-music] {
+  display: grid !important;
+}
+
+html,
+body {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}

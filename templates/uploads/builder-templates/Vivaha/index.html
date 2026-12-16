@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+
+
+
+
+
+
+
+
+  
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>Vivaha &mdash; A Cinematic Wedding Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+
+
+
+
+<!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+<!-- Shared guest boundary: server DTO for published guests, isolated session draft for builders. -->
+<!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+
+
+
+
+
+
+
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+</head>
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="../../../lib/template-options.js"></script>
+<script src="editor/definition.js"></script>
+<script src="../../../lib/legacy-template-options.js"></script>
+<script src="../../../lib/music-config.js"></script>
+<script src="../../../lib/template-music.js"></script>
+<script src="../shared/music-controller.js?v=customer-music-1"></script>
+<script src="/wedding-invitations/uploads/builder-templates/shared/demo-music.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+  if (!params.has('cardPreview')) return;
+  var root = document.documentElement;
+  root.classList.add('card-preview');
+  root.setAttribute('data-card-template', 'vivaha');
+  if (params.has('staticPreview') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData)) root.classList.add('static-card-preview');
+})();
+</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/legacy-card-preview.css">
+<script src="/wedding-invitations/uploads/builder-templates/shared/card-preview.js"></script>
+<script src="/wedding-invitations/config/product.js?v=saas-1"></script>
+<script src="../shared/legacy-guest.js?v=saas-1"></script>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<script src="assets/vendor/tailwindcss.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#DEDBC8',
+        },
+        fontFamily: {
+          serif: ['"Instrument Serif"', 'serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  * {
+    font-family: 'Almarai', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  }
+  html, body {
+    background: #000;
+    color: #E1E0CC;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.88 0 0 0 0 0.78 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  }
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.85 0 0 0 0 0.78 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 320px 320px;
+  }
+  .nav-link { color: rgba(225, 224, 204, 0.8); transition: color .2s ease; }
+  .nav-link:hover { color: #E1E0CC; }
+  ::selection { background: #DEDBC8; color: #000; }
+
+  @keyframes petalFall {
+    0%   { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.45; }
+    100% { transform: translate3d(60px, 110vh, 0) rotate(360deg); opacity: 0; }
+  }
+
+  @keyframes petalFallV2 {
+    0%   { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    100% { transform: translate3d(var(--drift, 60px), 115vh, 0) rotate(540deg); opacity: 0; }
+  }
+
+  @keyframes vivahaPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  .vivaha-pulse { animation: vivahaPulse 2.6s ease-in-out infinite; }
+
+  @keyframes vivahaBreathe {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  .vivaha-breathe { animation: vivahaBreathe 3s ease-in-out infinite; }
+
+  .scratch-canvas { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="%23DEDBC8" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="%23DEDBC8"/></svg>') 24 24, crosshair; }
+
+  .tilt-card { transform-style: preserve-3d; will-change: transform; }
+
+  /* Responsive invitation guardrails: keep hero labels, names, and portraits
+     inside the screen on narrow phones, tall phones, tablets, and desktops. */
+  .vivaha-hero-screen,
+  .vivaha-hero-screen * {
+    box-sizing: border-box;
+  }
+
+  .vivaha-hero-screen {
+    height: 100svh !important;
+    min-height: 100svh;
+    --hero-pad-x: clamp(16px, 5vw, 36px);
+  }
+
+  /* Keep ivory lettering legible even over white outfits or a sunlit sky.
+     The video and the original demo retain their own lighting. */
+  .vivaha-photo-shade {
+    background: linear-gradient(to bottom, rgba(0,0,0,.26), rgba(0,0,0,.57) 30%, rgba(0,0,0,.57) 68%, transparent 100%);
+  }
+
+  .vivaha-hero-screen[data-custom-photo] :is(.vivaha-hero-marker, .vivaha-hero-eyebrow,
+      .vivaha-hero-names, .vivaha-hero-amp, .vivaha-hero-date, .vivaha-hero-meta, .vivaha-hero-hint) {
+    color: #fff9eb;
+    text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 2px 14px rgba(0,0,0,.35);
+  }
+
+  .vivaha-hero-topline {
+    left: var(--hero-pad-x) !important;
+    right: var(--hero-pad-x) !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(8px, 3vw, 20px);
+    pointer-events: none;
+  }
+
+  .vivaha-hero-marker {
+    min-width: 0;
+    line-height: 1.35;
+    letter-spacing: clamp(0.14em, 0.75vw, 0.3em) !important;
+    font-size: clamp(8px, 2.4vw, 12px) !important;
+    overflow-wrap: anywhere;
+  }
+
+  .vivaha-hero-loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .vivaha-hero-subtitle {
+    justify-self: end;
+    max-width: min(42vw, 360px);
+    text-align: right;
+  }
+
+  .vivaha-hero-center {
+    padding: clamp(86px, 15svh, 152px) var(--hero-pad-x) clamp(100px, 17svh, 160px) !important;
+  }
+
+  .vivaha-hero-lockup {
+    width: min(100%, 1120px);
+    margin: 0 auto;
+  }
+
+  .vivaha-hero-eyebrow {
+    margin-bottom: clamp(18px, 4svh, 42px) !important;
+    letter-spacing: clamp(0.2em, 1vw, 0.5em) !important;
+    font-size: clamp(8px, 2.3vw, 12px) !important;
+  }
+
+  .vivaha-hero-eyebrow .w-8 {
+    width: clamp(20px, 8vw, 48px) !important;
+  }
+
+  .vivaha-hero-name {
+    display: block;
+    max-width: 100%;
+    font-size: clamp(46px, min(18vw, 16svh), 220px) !important;
+    line-height: 0.82 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .vivaha-hero-names[data-full-names] .vivaha-hero-name {
+    font-size: clamp(24px, min(8.4vw, 6svh), 90px) !important;
+    line-height: 1.1 !important;
+    text-wrap: balance;
+  }
+
+  .vivaha-hero-amp {
+    margin-top: clamp(8px, 2svh, 24px) !important;
+    margin-bottom: clamp(8px, 2svh, 24px) !important;
+    letter-spacing: clamp(0.22em, 1vw, 0.5em) !important;
+    font-size: clamp(12px, 3vw, 24px) !important;
+  }
+
+  .vivaha-hero-date {
+    margin-top: clamp(20px, 4svh, 52px) !important;
+    font-size: clamp(12px, 3.6vw, 20px) !important;
+    letter-spacing: clamp(0.18em, 0.9vw, 0.4em) !important;
+    overflow-wrap: anywhere;
+  }
+
+  .vivaha-hero-meta {
+    max-width: min(100%, 760px);
+    margin-left: auto;
+    margin-right: auto;
+    font-size: clamp(8px, 2.4vw, 12px) !important;
+    letter-spacing: clamp(0.14em, 0.8vw, 0.36em) !important;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .vivaha-hero-hint {
+    left: var(--hero-pad-x) !important;
+    right: var(--hero-pad-x) !important;
+    bottom: max(18px, env(safe-area-inset-bottom)) !important;
+    transform: none !important;
+    text-align: center;
+    font-size: clamp(8px, 2.35vw, 10px) !important;
+    letter-spacing: clamp(0.2em, 0.9vw, 0.4em) !important;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 500px) {
+    body:has([data-ea-music-control]:not([hidden])) .vivaha-hero-hint {
+      padding-inline: 48px;
+      text-wrap: balance;
+    }
+  }
+
+  .vivaha-portrait-card {
+    height: min(88svh, 860px) !important;
+  }
+
+  .vivaha-portrait-label {
+    max-width: calc(100% - 112px);
+    line-height: 1.45;
+    letter-spacing: clamp(0.18em, 0.8vw, 0.4em) !important;
+    font-size: clamp(8px, 2.4vw, 10px) !important;
+    overflow-wrap: anywhere;
+  }
+
+  .vivaha-portrait-index {
+    font-size: clamp(8px, 2.2vw, 10px) !important;
+    letter-spacing: clamp(0.14em, 0.8vw, 0.4em) !important;
+  }
+
+  .vivaha-portrait-copy {
+    left: clamp(18px, 5vw, 56px) !important;
+    right: clamp(18px, 5vw, 56px) !important;
+    bottom: clamp(24px, 7svh, 56px) !important;
+  }
+
+  .vivaha-portrait-name {
+    max-width: 100%;
+    font-size: clamp(44px, min(13vw, 13svh), 180px) !important;
+    line-height: 0.84 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .vivaha-portrait-copy h2 > span:not(.vivaha-portrait-name) {
+    display: block;
+    font-size: clamp(11px, 3vw, 24px) !important;
+    letter-spacing: clamp(0.16em, 0.9vw, 0.5em) !important;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .vivaha-portrait-copy p {
+    max-width: min(100%, 620px) !important;
+    font-size: clamp(14px, 3.4vw, 24px) !important;
+  }
+
+  [data-screen-label="07 Closing"] h2 span {
+    overflow-wrap: anywhere;
+  }
+
+  [data-screen-label="07 Closing"] h2 span:first-child,
+  [data-screen-label="07 Closing"] h2 span:last-child {
+    font-size: clamp(50px, min(18vw, 14svh), 170px) !important;
+    line-height: 0.88 !important;
+  }
+
+  [data-screen-label="07 Closing"] .grid.grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  @media (max-width: 420px) {
+    .vivaha-hero-topline {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .vivaha-hero-subtitle {
+      justify-self: start;
+      max-width: 100%;
+      text-align: left;
+      opacity: 0.64;
+    }
+
+    [data-screen-label="07 Closing"] .grid.grid-cols-3 {
+      grid-template-columns: 1fr !important;
+      gap: 18px !important;
+    }
+  }
+
+  @media (max-height: 680px) {
+    .vivaha-hero-topline {
+      top: 14px !important;
+    }
+
+    .vivaha-hero-center {
+      padding-top: 70px !important;
+      padding-bottom: 84px !important;
+    }
+
+    .vivaha-hero-eyebrow {
+      margin-bottom: 16px !important;
+    }
+
+    .vivaha-hero-name {
+      font-size: clamp(42px, min(16vw, 13svh), 96px) !important;
+    }
+
+    .vivaha-hero-date {
+      margin-top: 18px !important;
+    }
+
+    .vivaha-hero-hint {
+      bottom: 14px !important;
+    }
+
+    .vivaha-hero-hint .w-px {
+      height: 24px !important;
+    }
+
+    .vivaha-portrait-card {
+      width: 94% !important;
+      height: 90svh !important;
+    }
+
+    .vivaha-portrait-copy {
+      bottom: 20px !important;
+    }
+
+    .vivaha-portrait-name {
+      font-size: clamp(40px, min(12vw, 12svh), 96px) !important;
+    }
+  }
+
+  /* hide scrollbar nicely */
+  body::-webkit-scrollbar { width: 8px; }
+  body::-webkit-scrollbar-thumb { background: #222; }
+
+  /* Scoped polish for the Chapter One laptop scene only. */
+  #story-start .vivaha-laptop-sticky {
+    background:
+      radial-gradient(circle at 50% 33%, rgba(222, 219, 200, 0.075), transparent 28%),
+      radial-gradient(ellipse at 50% 70%, rgba(222, 219, 200, 0.045), transparent 42%),
+      #000;
+  }
+
+  #story-start .vivaha-laptop-vignette {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.64) 0%, rgba(0,0,0,0.1) 34%, rgba(0,0,0,0.32) 68%, rgba(0,0,0,0.82) 100%),
+      radial-gradient(circle at 50% 45%, transparent 0%, rgba(0,0,0,0.74) 78%) !important;
+  }
+
+  #story-start .vivaha-laptop-caption {
+    top: clamp(68px, 12svh, 118px) !important;
+    max-width: min(520px, calc(100vw - 36px));
+    margin: 0 auto;
+    padding: 0 !important;
+  }
+
+  #story-start .vivaha-laptop-chapter {
+    margin-bottom: clamp(8px, 1.4svh, 12px) !important;
+    font-size: clamp(8px, 2.2vw, 11px) !important;
+    letter-spacing: clamp(0.24em, 0.9vw, 0.36em) !important;
+    color: rgba(222, 219, 200, 0.56) !important;
+  }
+
+  #story-start .vivaha-laptop-title {
+    max-width: min(440px, calc(100vw - 42px));
+    margin: 0 auto;
+    font-size: clamp(28px, min(9.6vw, 6.2svh), 52px) !important;
+    line-height: 0.98 !important;
+    letter-spacing: 0 !important;
+    text-wrap: balance;
+    text-shadow: 0 16px 36px rgba(0,0,0,0.72);
+  }
+
+  #story-start .vivaha-laptop-intro {
+    max-width: min(360px, calc(100vw - 48px)) !important;
+    margin-top: clamp(10px, 1.8svh, 16px) !important;
+    font-size: clamp(12px, min(3.7vw, 2.4svh), 15px) !important;
+    line-height: 1.48 !important;
+    color: rgba(222, 219, 200, 0.68) !important;
+    text-shadow: 0 10px 28px rgba(0,0,0,0.85);
+  }
+
+  #story-start .vivaha-laptop-stage {
+    filter: drop-shadow(0 24px 46px rgba(0,0,0,0.72));
+  }
+
+  #story-start .vivaha-laptop-lid {
+    width: min(76vw, 340px, 54svh) !important;
+    border-radius: 16px 16px 8px 8px !important;
+    box-shadow:
+      0 26px 70px rgba(0,0,0,0.78),
+      0 0 0 1px rgba(222,219,200,0.12),
+      inset 0 1px 0 rgba(255,255,255,0.08) !important;
+  }
+
+  #story-start .vivaha-laptop-base {
+    width: min(79vw, 354px, 56svh) !important;
+    height: clamp(9px, 1.8svh, 13px) !important;
+    border-radius: 0 0 18px 18px !important;
+  }
+
+  #story-start .vivaha-laptop-label {
+    bottom: clamp(54px, 8svh, 92px) !important;
+    padding: 0 18px !important;
+  }
+
+  #story-start .vivaha-laptop-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 4px 10px;
+    max-width: min(330px, calc(100vw - 36px));
+    margin: 0 auto;
+    font-size: clamp(14px, min(4.4vw, 2.8svh), 22px) !important;
+    line-height: 1.28 !important;
+    color: rgba(222, 219, 200, 0.74) !important;
+  }
+
+  #story-start .vivaha-laptop-meta .mx-3 {
+    margin-left: 0.2rem !important;
+    margin-right: 0.2rem !important;
+  }
+
+  #story-start .vivaha-laptop-scroll {
+    margin-top: clamp(10px, 1.8svh, 14px) !important;
+    font-size: clamp(8px, 2.2vw, 10px) !important;
+    letter-spacing: clamp(0.18em, 0.8vw, 0.28em) !important;
+    color: rgba(156, 163, 175, 0.62) !important;
+  }
+
+  @media (max-width: 340px), (max-height: 700px) {
+    #story-start .vivaha-laptop-caption {
+      top: clamp(62px, 12svh, 86px) !important;
+    }
+
+    #story-start .vivaha-laptop-title {
+      max-width: min(265px, calc(100vw - 34px));
+      font-size: clamp(25px, min(9vw, 5.7svh), 34px) !important;
+      line-height: 0.98 !important;
+    }
+
+    #story-start .vivaha-laptop-intro {
+      max-width: min(260px, calc(100vw - 38px)) !important;
+      font-size: clamp(11px, min(3.7vw, 2.2svh), 13px) !important;
+      line-height: 1.42 !important;
+    }
+
+    #story-start .vivaha-laptop-lid {
+      width: min(62vw, 178px, 38svh) !important;
+    }
+
+    #story-start .vivaha-laptop-base {
+      width: min(65vw, 190px, 40svh) !important;
+    }
+
+    #story-start .vivaha-laptop-label {
+      bottom: clamp(50px, 8.4svh, 70px) !important;
+    }
+
+    #story-start .vivaha-laptop-meta {
+      max-width: min(250px, calc(100vw - 34px));
+      font-size: clamp(12px, min(4.1vw, 2.6svh), 16px) !important;
+      gap: 2px 7px;
+    }
+
+    #story-start .vivaha-laptop-scroll {
+      margin-top: 9px !important;
+      font-size: 8px !important;
+      letter-spacing: 0.18em !important;
+    }
+  }
+</style>
+<script id="wedding-config" type="application/json">{}</script>
+<script>
+(function () {
+  if (!window.EA_LEGACY) { document.documentElement.style.display = 'none'; return; }
+  var seed = {};
+  var guest = window.EA_LEGACY.init({ templateId: "vivaha", configKey: "everafter-vivaha-config", defaults: seed, selector: "#rsvp [data-ea-rsvp]" });
+  document.getElementById("wedding-config").textContent = JSON.stringify(guest.config);
+})();
+</script>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/vendor/framer-motion.js"></script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="vivaha"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Vivaha/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-classic.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="vivaha"></script>
+<div id="root"></div>
+
+<!-- vivaha-config.jsx MUST load first so window.VIVAHA_CFG / vget /
+     WEDDING_DATE are ready before any component references them.
+     The ?v=N query is a cache-buster â€” bump when you ship JSX changes. -->
+<script type="text/javascript" src="vivaha-config.jsx?v=18"></script>
+<script type="text/javascript" src="vivaha-components.jsx?v=15"></script>
+<script type="text/javascript" src="vivaha-effects.jsx?v=15"></script>
+<script type="text/javascript" src="vivaha-backgrounds.jsx?v=15"></script>
+<script type="text/javascript" src="vivaha-dynamic.jsx?v=16"></script>
+<script type="text/javascript" src="scenes.jsx?v=19"></script>
+<script type="text/javascript" src="vivaha-story.jsx?v=19"></script>
+<script type="text/javascript" src="vivaha-transitions.jsx?v=15"></script>
+<script type="text/javascript" src="vivaha-app.jsx?v=16"></script>
+<!-- RSVP is handled by shared/legacy-guest.js. -->
+<script>window.EverafterDemoMusic.installTrack("/wedding-invitations/uploads/builder-templates/Sargam/assets/music.mp3");</script>
+</body>
+</html>

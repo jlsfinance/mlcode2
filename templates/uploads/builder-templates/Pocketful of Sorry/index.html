@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta property="og:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Everafter E logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://everafter.makebiodata.shop/wedding-invitations/uploads/template-posters/share-everafter.jpg">
+  <meta name="twitter:image:alt" content="Everafter E logo">
+
+
+
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffedf4">
+  <meta name="description" content="A little apology, a warm cup of tea, and a pocketful of promises.">
+  <title>Pocketful of Sorry — a little note for you</title>
+  
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" type="image/png" href="/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png">
+
+
+
+
+
+
+
+
+</head>
+<body>
+<script>// Inlined before the first renderer dependency. Cards and builder previews have
+// their own loading surfaces. Published links use the parent guest-page loader.
+(() => {
+  const publishedReady = window.EA_PUBLIC_RENDER_READY;
+  if (window.parent !== window && !publishedReady) return;
+  const html = document.documentElement;
+  const body = document.body;
+  const wasInert = body.inert;
+  let cover, message, retry, slowTimer, pendingObserver, modalObserver, loadingDialog, finished = false;
+  let parsed = false, rendererReady = !publishedReady, checking = false, invalidateArtwork;
+  // Renderers register essential layers before signalling ready. Canvas frames
+  // and art behind a closed gate cannot be inferred from visible DOM images.
+  const requiredArtwork = [];
+  window.EA_REQUIRE_OPENING_ARTWORK = task => {
+    requiredArtwork.push(Promise.resolve(task).catch(fail));
+  };
+
+  if (!publishedReady) {
+    cover = document.createElement('div');
+    cover.id = 'ea-template-opening';
+    const shadow = cover.attachShadow({mode:'open'});
+    shadow.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;background:#fbf6ee;color:#654f47;text-align:center;visibility:visible}
+      section{display:grid;justify-items:center;gap:14px;padding:24px;font:500 15px/1.5 system-ui,sans-serif}
+      h1{margin:0 0 6px;font-size:1.2em}
+      i{width:38px;height:38px;border:2px solid #dfd1c5;border-top-color:#765050;border-radius:50%;animation:turn 1.2s linear infinite}
+      @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation:none}}
+      button{padding:8px 18px;border:1px solid #765050;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    </style><section><i aria-hidden="true"></i><div role="status">Opening your invitation…</div><button hidden type="button">Try again</button></section>`;
+    html.append(cover);
+    body.inert = true;
+    // A native modal escapes body.inert and outranks every z-index. Keep the
+    // loader (including Retry) above the invitation until its artwork settles.
+    modalObserver = new MutationObserver(() => {
+      if (loadingDialog || !body.querySelector('dialog[open]:modal')) return;
+      loadingDialog = document.createElement('dialog');
+      loadingDialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+      loadingDialog.addEventListener('cancel', event => event.preventDefault());
+      html.append(loadingDialog);
+      loadingDialog.append(cover);
+      loadingDialog.showModal();
+    });
+    modalObserver.observe(body, {subtree:true, attributes:true, attributeFilter:['open']});
+    message = shadow.querySelector('[role=status]');
+    retry = shadow.querySelector('button');
+    retry.addEventListener('click', () => location.reload());
+    slowTimer = setTimeout(() => {
+      message.textContent = 'Still opening your invitation. Please check your connection.';
+      retry.hidden = false;
+    }, 12000);
+  } else {
+    // A renderer can signal during parsing, before its first artwork is decoded.
+    window.EA_PUBLIC_RENDER_READY = () => { rendererReady = true; check(); };
+  }
+
+  function stop() {
+    finished = true;
+    invalidateArtwork?.();
+    delete window.EA_REQUIRE_OPENING_ARTWORK;
+    clearTimeout(slowTimer);
+    pendingObserver?.disconnect();
+    modalObserver?.disconnect();
+    window.removeEventListener('error', resourceError, true);
+  }
+  function fail() {
+    if (finished) return;
+    stop();
+    if (publishedReady) return window.EA_PUBLIC_RENDER_FAILED?.();
+    // The retry screen lives outside the body. Hide the failed renderer and
+    // its own alerts until the guest reloads the document.
+    body.style.display = 'none';
+    const title = document.createElement('h1');
+    title.textContent = 'This invitation could not open';
+    message.setAttribute('role', 'alert');
+    message.replaceChildren(title, 'Check your connection and try again.');
+    message.previousElementSibling.hidden = true;
+    retry.hidden = false;
+  }
+  function resourceError(event) {
+    const element = event.target;
+    if (!element.matches?.('script[src],link[rel="stylesheet"][href]')) return;
+    if (new URL(element.src || element.href, document.baseURI).origin === new URL(document.baseURI).origin) fail();
+  }
+  window.addEventListener('error', resourceError, true);
+
+  function openingSkipped() {
+    const query = new URLSearchParams(window.EA_RENDER_QUERY || location.search);
+    if (['skipIntro', 'skipGate', 'cardPreview'].some(key => query.has(key))) return true;
+    const config = window.EA_PUBLIC_PROJECT?.config;
+    return (typeof config === 'string' ? JSON.parse(config) : config)?.sections?.opening === false;
+  }
+
+  // A marked layer supplies the scene itself. Ordinary marks follow layout
+  // (including responsive variants). "opening" also covers hidden textures
+  // used by a canvas and preloads for CSS pseudo-elements.
+  function requiredLayers() {
+    const skipped = openingSkipped();
+    const images = new Set(), urls = new Set();
+    for (const el of document.querySelectorAll('[data-ea-required-art]')) {
+      if (el.dataset.eaRequiredArt === 'opening') {
+        if (skipped) continue;
+      } else if (el.closest('[hidden]') || !el.getClientRects().length) continue;
+      if (el.matches('img')) {
+        if (el.currentSrc || el.getAttribute('src') || el.srcset) images.add(el);
+      } else if (el.matches('video')) {
+        if (el.poster && (el.readyState < 2 || (el.paused && !el.currentTime))) urls.add(el.poster);
+      } else if (el.matches('link[as="image"][href]')) {
+        if (!el.media || matchMedia(el.media).matches) urls.add(el.href);
+      } else {
+        for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+    }
+    return { images, urls };
+  }
+
+  function collectVisibleArt(images, urls) {
+    for (const hint of document.querySelectorAll('link[rel="preload"][as="image"][href]')) {
+      if (!hint.media || matchMedia(hint.media).matches) urls.add(hint.href);
+    }
+    for (const image of document.images) {
+      const rect = image.getBoundingClientRect();
+      if ((!image.currentSrc && !image.getAttribute('src')) || !rect.width || !rect.height ||
+          rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth ||
+          getComputedStyle(image).visibility === 'hidden') continue;
+      images.add(image);
+    }
+    // Include painted CSS backdrops even on templates without a preload hint.
+    // Hit-test the scene synchronously, restoring keyboard isolation before yielding.
+    if (cover) body.inert = wasInert;
+    const sampled = new Set();
+    for (const y of [.2, .5, .8]) for (const x of [.2, .5, .8]) {
+      for (const el of document.elementsFromPoint(x * innerWidth, y * innerHeight)) {
+        if (sampled.has(el) || el === cover) continue;
+        sampled.add(el);
+        for (const url of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(url[1]);
+      }
+    }
+    if (cover) body.inert = true;
+  }
+
+  async function firstArtwork() {
+    const required = requiredLayers();
+    const images = new Set(required.images), urls = new Set(required.urls);
+    if (html.dataset.openingArtworkReady !== 'true') collectVisibleArt(images, urls);
+    // Use the browser's selected picture source, and don't decode it a second
+    // time just because a preload or CSS rule referenced the same resource.
+    for (const image of images) {
+      const url = image.currentSrc || image.src;
+      if (required.urls.has(url)) required.images.add(image);
+      urls.delete(url);
+    }
+    for (const url of urls) {
+      const image = new Image();
+      image.src = url;
+      images.add(image);
+      if (required.urls.has(url)) required.images.add(image);
+    }
+    // Decorative artwork may use its existing fallback. A failed essential
+    // layer goes through the same retry path as a missing renderer.
+    await Promise.all(Array.from(images, image => {
+      const decoded = image.decode();
+      return required.images.has(image) ? decoded : decoded.catch(() => {});
+    }));
+  }
+  const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function waitForArtwork() {
+    const registered = Promise.all(requiredArtwork);
+    while (!finished) {
+      // Rotating a phone can cancel decode() on a <picture> and leave the old
+      // preload pending. Only the art selected for the current layout matters.
+      const width = innerWidth, height = innerHeight;
+      let changed = false;
+      const resized = new Promise(resolve => {
+        invalidateArtwork = () => { changed = true; resolve(); };
+        window.addEventListener('resize', invalidateArtwork, { once: true });
+      });
+      try {
+        const loaded = Promise.all([firstArtwork(), registered]).then(() => true, () => false);
+        const ready = await Promise.race([loaded, resized]);
+        // The decode rejection can precede the resize event by one frame.
+        await paint();
+        if (changed || width !== innerWidth || height !== innerHeight) continue;
+        if (!ready) fail();
+        return;
+      } finally {
+        window.removeEventListener('resize', invalidateArtwork);
+        invalidateArtwork = undefined;
+      }
+    }
+  }
+  async function check() {
+    if (finished || !parsed) return;
+    if (html.dataset.invitationReady === 'error') return fail();
+    if (!rendererReady || checking || [...html.classList].some(name => /-(pending|loading)$/.test(name))) return;
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount && !mount.childElementCount) return;
+    checking = true;
+    try {
+      await paint();
+      // A renderer can confirm its own opening artwork after decoding it.
+      // Subsequent scenes behind an interactive cover can continue loading.
+      await waitForArtwork();
+      if (finished) return;
+      stop();
+      if (publishedReady) publishedReady();
+      else {
+        body.inert = wasInert;
+        loadingDialog?.close();
+        loadingDialog?.remove();
+        cover.remove();
+      }
+    } catch { fail(); }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (finished) return;
+    parsed = true;
+    pendingObserver = new MutationObserver(check);
+    pendingObserver.observe(html, {attributes:true, attributeFilter:['class','data-invitation-ready']});
+    const mount = document.getElementById('root') || document.getElementById('app');
+    if (mount) pendingObserver.observe(mount, {childList:true});
+    check();
+  }, {once:true});
+})();
+</script>
+<script src="/wedding-invitations/config/product.js"></script>
+<script src="../../../lib/music-config.js"></script>
+<script src="../../../lib/template-music.js"></script>
+<script src="../shared/music-controller.js?v=customer-music-1"></script>
+<script src="../shared/demo-music.js"></script>
+<script>(function(){var p=new URLSearchParams(window.EA_RENDER_QUERY||location.search);if(!p.has('cardPreview'))return;document.documentElement.classList.add('apology-card-preview');if(p.has('staticPreview')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(navigator.connection&&navigator.connection.saveData))document.documentElement.classList.add('apology-static-card');})();</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/card-preview.css">
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/story-copy.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="story-copy.css">
+<link rel="stylesheet" href="tea-pour.css?v=seamless-film-4">
+<link rel="stylesheet" href="memory-reel.css">
+<link rel="stylesheet" href="pocketful-details.css">
+<link rel="stylesheet" href="letter-ritual.css?v=tucked-note-5">
+<link rel="stylesheet" href="promise-ritual.css?v=always-playing-4">
+<link rel="stylesheet" href="closing-choice.css">
+<link rel="stylesheet" href="love-details.css?v=light-red-4">
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/opening.css?v=3">
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/pocketful-opening.css?v=curved-satin-4">
+<link rel="stylesheet" href="rose-chapters.css?v=pink-hearts-2">
+<link rel="stylesheet" href="background-hearts.css?v=soft-watercolor-3">
+<link rel="stylesheet" href="balloon-transition.css?v=1">
+<link rel="stylesheet" href="ink-writing.css?v=slow-spark-3">
+<link rel="stylesheet" href="background-music.css">
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/brand-credit.css">
+<link rel="stylesheet" href="/wedding-invitations/uploads/apology-shared/photo-film.css">
+<script>(function(){var p=new URLSearchParams(window.EA_RENDER_QUERY||location.search);if(!p.has('cardPreview')&&((!p.has('builder')&&!p.has('skipIntro'))||p.get('intro')==='1')){document.documentElement.classList.add('ap-opening-pending');setTimeout(function(){document.documentElement.classList.remove('ap-opening-pending');},2500);}})();</script>
+<link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="pocketful-of-sorry"></script>
+<script src="/wedding-invitations/config/apology-pocketful-copy.js"></script>
+<script src="/wedding-invitations/uploads/builder-templates/Pocketful%20of%20Sorry/editor/presentation.js"></script>
+<script src="/wedding-invitations/config/template-presentation-letters.js"></script>
+<script src="/wedding-invitations/config/template-presentation-slots.js"></script>
+<script src="/wedding-invitations/lib/template-presentation.js"></script>
+<script defer src="/wedding-invitations/uploads/builder-templates/shared/template-presentation.js" data-ea-presentation-template="pocketful-of-sorry"></script>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <main>
+    <section class="hero film-hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-poster" src="/wedding-invitations/uploads/apology-assets/pocketful/hero.webp" alt="" fetchpriority="high" width="1536" height="1024">
+        <video class="hero-film" data-opening-film data-ambient-video muted playsinline loop preload="metadata" poster="/wedding-invitations/uploads/apology-assets/pocketful/hero.webp"><source data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/opening.mp4" type="video/mp4"></video>
+      </div>
+      <div class="hero-dedication"><span class="dedication-flower" aria-hidden="true">✳</span><span data-story="heroDedication">For <strong data-copy="to">Aanya</strong>, with all my heart.</span><span class="hero-sender" data-story="heroSender">from <span data-copy="from">Rohan</span></span></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="short-rule"></span> <span data-story="heroKicker">A little sorry. A whole lot of us.</span></p>
+        <h1 id="hero-title" data-copy="headline">Thoda sa sorry.<br>Bahut saara pyaar.</h1>
+        <p class="hero-description" data-story="heroDescription">Meri baat thodi ulajh gayi thi.<br>Par tumhare liye pyaar, kabhi nahi.</p>
+        <a class="hero-note-link" href="#delivery"><span class="hero-note-arrow" aria-hidden="true">↓</span><span><span data-story="heroCue">There's a little note for you.</span><small data-story="heroCueDetail">Whenever you're ready.</small></span></a>
+      </div>
+      <span class="hero-keepsake hand" aria-hidden="true" data-story="heroKeepsake">a small world, just for us.</span>
+      <div class="floating-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="delivery section-width" data-love-garden id="delivery" aria-labelledby="delivery-title">
+      <img class="edge-botanical edge-left" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/botanical-corner.webp" alt="" aria-hidden="true" width="900" height="1200" loading="lazy" draggable="false">
+      <div class="section-intro reveal"><p class="eyebrow" data-story="deliveryKicker">01 / something I should have said</p><h2 id="delivery-title"><span data-story="deliveryHeading">Some words are better<br>said </span><em data-story="deliveryAccent">softly.</em></h2><p data-story="deliveryIntro">No grand excuse. Just a little honesty, folded with care.</p></div>
+      <div class="letter-layout">
+<div class="envelope-wrap paper-envelope reveal" data-letter-ritual>
+  <p class="envelope-label hand" data-story="envelopeLabel">A little note, sealed with love.</p>
+  <div class="envelope-stage">
+    <div class="envelope" id="pocket-envelope">
+      <div class="envelope-back" aria-hidden="true"></div>
+      <div class="envelope-lining" aria-hidden="true"></div>
+      <div class="envelope-flap" aria-hidden="true"></div>
+      <div class="envelope-paper-window">
+      <article class="little-letter" id="lifafa-letter" aria-label="Your little letter" aria-hidden="true" inert>
+        <div class="letter-face">
+        <p class="hand" data-story="letterGreeting">Dear <span data-copy="to">Aanya</span>,</p>
+        <p class="letter-message" data-ink data-ink-manual data-story="letterMessage">You're more important<br>than winning an argument.</p>
+        <div class="letter-closing">
+        <svg class="letter-heart" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 25S3 17 3 9a7 7 0 0 1 13-3A7 7 0 0 1 29 9c0 8-13 16-13 16Z"/></svg>
+        <p class="letter-sign"><span class="hand" data-story="letterSignature">With love, <span data-copy="from">Rohan</span></span></p>
+        </div>
+        </div>
+        <div class="letter-tucked" aria-hidden="true"></div>
+      </article>
+      </div>
+      <div class="envelope-front" aria-hidden="true"></div>
+      <img class="envelope-botanical" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/botanical-corner.webp" alt="" width="900" height="1200" loading="lazy" aria-hidden="true">
+      <span class="envelope-address" aria-hidden="true" data-story="envelopeAddress">for my favourite person</span>
+      <span class="envelope-wax" aria-hidden="true"><svg viewBox="0 0 32 30"><path d="M16 25S3 17 3 9a7 7 0 0 1 13-3A7 7 0 0 1 29 9c0 8-13 16-13 16Z"/></svg></span>
+      <button class="envelope-seal" type="button" aria-label="Open your little letter" aria-controls="lifafa-letter" aria-expanded="false"></button>
+    </div>
+  </div>
+  <div class="envelope-controls">
+    <p class="envelope-feedback" role="status" aria-live="polite" data-story="envelopeClosedHint">Tap the envelope. A little honesty is inside.</p>
+  </div>
+</div>
+        <div class="apology-note reveal"><span class="note-pin" aria-hidden="true"></span><p class="hand note-salutation" data-story="apologyGreeting">Hey, <span data-copy="to">Aanya</span>.</p><p class="apology-body" data-copy="message" data-ink>Jo maine kaha, usse tumhe hurt hua. Aur uske liye main dil se sorry hoon. Mujhe dheere bolna chahiye tha, aur zyada sunna chahiye tha. Tumhari feelings mere liye important hain. Main samajhna chahta hoon, jab tum ready ho.</p><div class="note-signature"><span class="hand" data-story="apologySignoff">with a softer heart,</span><span data-copy="from">Rohan</span></div><span class="note-flower" aria-hidden="true">✳</span></div>
+      </div>
+    </section>
+
+    <div class="chapter-seam seam-to-tea" aria-hidden="true"><svg viewBox="0 0 1440 68" preserveAspectRatio="none"><path class="seam-paper" d="M0 0H1440V10Q720 86 0 10Z"/><path class="seam-stitch" d="M0 10Q720 86 1440 10"/></svg><span><svg viewBox="0 0 24 24"><path d="M12 20S3 14 3 8.5A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 9 2.5C21 14 12 20 12 20Z"/></svg></span></div>
+    <section class="tea-pour-section" aria-labelledby="tea-title">
+      <div class="tea-pour-sticky" data-love-garden>
+        <div class="tea-pour-copy reveal">
+          <p class="eyebrow" data-story="teaKicker">02 / a little warmth, for us</p>
+          <h2 id="tea-title"><span data-story="teaHeading">Ek cup tumhara.<br>Ek cup </span><em data-story="teaAccent">mera.</em></h2>
+          <p data-ink><span data-story="teaIntro">We don't have to find all the right words at once.</span><br class="tea-desktop-break"> <span data-story="teaIntroSecond">Pehle chai. Phir, tumhari poori baat.</span></p>
+        </div>
+        <figure class="tea-pour-scene" aria-label="A sage ceramic cup gently tilts and pours warm tea into a little daisy cup as you scroll. Both cups settle together.">
+          <div class="tea-pour-media">
+            <img class="tea-pour-poster" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/tea-pour-poster.webp" alt="" width="1440" height="1080" loading="lazy">
+            <video class="tea-pour-film" data-tea-pour-film muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" data-full-poster="/wedding-invitations/uploads/apology-assets/pocketful/tea-pour-poster.webp">
+              <source data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/tea-pour.mp4" type="video/mp4">
+            </video>
+          </div>
+        </figure>
+        <div class="tea-pour-story">
+          <p class="tea-pour-note hand" data-story="teaCupNote">Your cup is right here.</p>
+          <div class="tea-pour-beats" aria-hidden="true">
+            <p data-tea-beat="0" class="is-current" data-story="teaBeatOne">Thoda sa sukoon.<br>Bas, tum aur main.</p>
+            <p data-tea-beat="1" data-story="teaBeatTwo">You talk. I'll listen.<br>Poore dil se.</p>
+            <p data-tea-beat="2" data-story="teaBeatThree">And if the chai goes cold,<br>we'll make another.</p>
+          </div>
+          <p class="tea-pour-accessible">You talk. I'll listen, poore dil se. And if the chai goes cold, we'll make another.</p>
+          <p class="tea-pour-cue"><svg viewBox="0 0 16 28" aria-hidden="true"><path d="M8 2v23m-5-5 5 5 5-5"/></svg><span data-story="teaCue">Scroll a little. Let me pour.</span></p>
+          <p class="tea-pour-still-note" data-story="teaStillNote">Some things deserve our time.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-seam seam-to-promises" aria-hidden="true"><svg viewBox="0 0 1440 68" preserveAspectRatio="none"><path class="seam-paper" d="M0 0H1440V10Q720 86 0 10Z"/><path class="seam-stitch" d="M0 10Q720 86 1440 10"/></svg><span><svg viewBox="0 0 24 24"><path d="M12 20S3 14 3 8.5A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 9 2.5C21 14 12 20 12 20Z"/></svg></span></div>
+    <section class="promise-ritual" data-love-garden id="little-promises" aria-labelledby="promises-title">
+      <img class="edge-botanical edge-right" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/botanical-corner.webp" alt="" aria-hidden="true" width="900" height="1200" loading="lazy" draggable="false">
+      <div class="ritual-intro reveal">
+        <p class="eyebrow" data-story="promisesKicker">03 / small things I can do better</p>
+        <h2 id="promises-title"><span data-story="promisesHeading">Little things.</span><br><em data-story="promisesAccent">Chosen with care.</em></h2>
+        <p data-story="promisesIntro">My time. A softer heart. A little more care.</p>
+      </div>
+      <div class="ritual-experience">
+        <article class="ritual-keepsake" aria-labelledby="promise-time-title">
+          <div class="ritual-keepsake-heading">
+            <span class="ritual-keepsake-number" aria-hidden="true"><i></i>01<i></i></span>
+            <h3 id="promise-time-title" data-story="promiseTitle1">Time</h3>
+            <span class="ritual-keepsake-whisper hand" data-story="promiseWhisper1">I'll listen.</span>
+          </div>
+          <p class="ritual-keepsake-promise" data-promise="0" data-ink>Pehle tumhari poori baat sununga. Reply dene ke liye nahi, samajhne ke liye.</p>
+          <div class="ritual-object ritual-object-time" data-ritual-scene="0" aria-hidden="true">
+            <img data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/promise-time.webp" alt="" width="960" height="720" loading="lazy">
+            <video muted loop playsinline preload="none" tabindex="-1" data-full-poster="/wedding-invitations/uploads/apology-assets/pocketful/promise-time.webp" data-ritual-film="0"><source data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/promise-time.mp4" type="video/mp4"></video>
+          </div>
+        </article>
+        <article class="ritual-keepsake" aria-labelledby="promise-heart-title">
+          <div class="ritual-keepsake-heading">
+            <span class="ritual-keepsake-number" aria-hidden="true"><i></i>02<i></i></span>
+            <h3 id="promise-heart-title" data-story="promiseTitle2">Softness</h3>
+            <span class="ritual-keepsake-whisper hand" data-story="promiseWhisper2">I'll put us first.</span>
+          </div>
+          <p class="ritual-keepsake-promise" data-promise="1" data-ink>Galti meri ho toh sorry ko kal tak nahi chhodunga. I can choose kindness, even when we disagree.</p>
+          <div class="ritual-object ritual-object-heart" data-ritual-scene="1" aria-hidden="true">
+            <img data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/promise-heart.webp" alt="" width="960" height="720" loading="lazy">
+            <video muted loop playsinline preload="none" tabindex="-1" data-full-poster="/wedding-invitations/uploads/apology-assets/pocketful/promise-heart.webp" data-ritual-film="1"><source data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/promise-heart.mp4" type="video/mp4"></video>
+          </div>
+        </article>
+        <article class="ritual-keepsake" aria-labelledby="promise-bloom-title">
+          <div class="ritual-keepsake-heading">
+            <span class="ritual-keepsake-number" aria-hidden="true"><i></i>03<i></i></span>
+            <h3 id="promise-bloom-title" data-story="promiseTitle3">Care</h3>
+            <span class="ritual-keepsake-whisper hand" data-story="promiseWhisper3">I'll be here.</span>
+          </div>
+          <p class="ritual-keepsake-promise" data-promise="2" data-ink>Tumhe space chahiye toh dunga. Aur jab hum baat karein, main sach mein present rahunga.</p>
+          <div class="ritual-object ritual-object-bloom" data-ritual-scene="2" aria-hidden="true">
+            <img data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/promise-bloom.webp" alt="" width="960" height="720" loading="lazy">
+            <video muted loop playsinline preload="none" tabindex="-1" data-full-poster="/wedding-invitations/uploads/apology-assets/pocketful/promise-bloom.webp" data-ritual-film="2"><source data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/promise-bloom.mp4" type="video/mp4"></video>
+          </div>
+        </article>
+      </div>
+      <p class="hand ritual-footer" data-story="promisesFooter">Not perfect overnight. A little better, every day.</p>
+    </section>
+
+    <div class="chapter-seam seam-to-memories" aria-hidden="true"><svg viewBox="0 0 1440 68" preserveAspectRatio="none"><path class="seam-paper" d="M0 0H1440V10Q720 86 0 10Z"/><path class="seam-stitch" d="M0 10Q720 86 1440 10"/></svg><span><svg viewBox="0 0 24 24"><path d="M12 20S3 14 3 8.5A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 9 2.5C21 14 12 20 12 20Z"/></svg></span></div>
+    <section class="memory-reel" data-love-garden id="memory-section" aria-labelledby="memory-title">
+      <img class="edge-botanical edge-left" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/botanical-corner.webp" alt="" aria-hidden="true" width="900" height="1200" loading="lazy" draggable="false">
+      <div class="memory-reel-copy reveal">
+        <p class="eyebrow" data-story="memoriesKicker">04 / room for the good bits</p>
+        <h2 id="memory-title"><span data-story="memoriesHeading">The good bits.</span><br><em data-story="memoriesAccent">On repeat.</em></h2>
+        <p data-ink data-story="memoriesIntro">The walks. The chai. The absolutely-nothing laughs.<br>My favourite moments always have a little you in them.</p>
+      </div>
+      <div class="memory-machine reveal">
+        <span class="memory-machine-note hand" data-story="mixtapeNote">a mixtape of our little things.</span>
+        <div class="memory-cassette" aria-hidden="true">
+          <i class="cassette-screw screw-tl"></i><i class="cassette-screw screw-tr"></i><i class="cassette-screw screw-bl"></i><i class="cassette-screw screw-br"></i>
+          <div class="cassette-label"><span data-story="cassetteSide">SIDE A</span><span class="hand" data-story="cassetteTitle">the good bits</span><span data-story="cassetteFavourite">FOREVER A FAVOURITE</span></div>
+          <div class="cassette-window">
+            <div class="cassette-spool"><i class="spool-tape"></i><i class="spool-wheel"></i><i class="spool-hub"></i></div>
+            <div class="cassette-middle"><span class="cassette-heart">♡</span><span data-story="cassetteCenter">little moments<br>worth keeping</span><span class="cassette-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="cassette-spool spool-right"><i class="spool-tape"></i><i class="spool-wheel"></i><i class="spool-hub"></i></div>
+          </div>
+          <div class="cassette-foot"><span data-story="cassetteVolume">LOVE / VOL. 01</span><span class="cassette-slots"><i></i><i></i><i></i></span><span data-story="cassetteMadeFor">MADE FOR US</span></div>
+        </div>
+        <svg class="memory-loose-tape" viewBox="0 0 620 65" fill="none" aria-hidden="true"><path d="M146 2C98 4 151 35 80 31S9 4 25 31s81 22 143 15 73-45 180-23S507 69 560 41s-39-30-88-37" stroke="currentColor" stroke-width="3"/><path d="M144 5C105 7 154 38 82 34S9 7 25 34s81 22 143 15 73-45 180-23S507 72 560 44s-39-30-88-37" stroke="#ead5b7" stroke-width="1"/></svg>
+      </div>
+      <div class="memory-film-window" role="group" aria-label="Our little moments. Drag sideways or use the photo controls.">
+        <div class="memory-film-track">
+          <div class="memory-film-group">
+            <figure class="memory-frame"><span class="memory-frame-count" aria-hidden="true">01 — <span data-story="memoryFrameLabel">OUR LITTLE THINGS</span></span><img data-photo="0" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/memory-chai.webp" alt="Two hands sharing a warm cup of chai" loading="lazy" width="640" height="480"><figcaption data-caption="0">Chai, with a side of you.</figcaption></figure>
+            <figure class="memory-frame"><span class="memory-frame-count" aria-hidden="true">02 — <span data-story="memoryFrameLabel">OUR LITTLE THINGS</span></span><img data-photo="1" data-full-src="/wedding-invitations/uploads/apology-assets/archive/detail.webp" alt="A golden evening by the sea" loading="lazy" width="640" height="480"><figcaption data-caption="1">Nowhere to be. Just us.</figcaption></figure>
+            <figure class="memory-frame"><span class="memory-frame-count" aria-hidden="true">03 — <span data-story="memoryFrameLabel">OUR LITTLE THINGS</span></span><img data-photo="2" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/memory-evening.webp" alt="A couple beneath warm fairground lights" loading="lazy" width="640" height="480"><figcaption data-caption="2">Those evenings we never wanted to end.</figcaption></figure>
+            <figure class="memory-frame"><span class="memory-frame-count" aria-hidden="true">04 — <span data-story="memoryFrameLabel">OUR LITTLE THINGS</span></span><img data-photo="3" data-full-src="/wedding-invitations/uploads/apology-assets/rain/detail.webp" alt="Two cups and a quiet rainy afternoon" loading="lazy" width="640" height="480"><figcaption data-caption="3">Room for so much more.</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="memory-reel-controls">
+        <button type="button" class="reel-step" data-reel-step="-1" aria-label="Previous memory"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></button>
+        <button type="button" class="reel-step" data-reel-step="1" aria-label="Next memory"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6M16 12H4"/></svg></button>
+      </div>
+      <p class="memory-reel-footer hand" data-story="memoriesFooter">Here's to all the little things still to come.</p>
+    </section>
+
+    <div class="chapter-seam seam-to-quiet" aria-hidden="true"><svg viewBox="0 0 1440 68" preserveAspectRatio="none"><path class="seam-paper" d="M0 0H1440V10Q720 86 0 10Z"/><path class="seam-stitch" d="M0 10Q720 86 1440 10"/></svg><span><svg viewBox="0 0 24 24"><path d="M12 20S3 14 3 8.5A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 9 2.5C21 14 12 20 12 20Z"/></svg></span></div>
+    <section class="almost-said" data-love-garden aria-labelledby="almost-title">
+      <div class="almost-said-inner">
+        <p class="eyebrow reveal" data-story="quietKicker">05 / jo kehna reh gaya</p>
+        <h2 class="reveal" id="almost-title"><span data-story="quietHeading">I miss the</span><br><em data-story="quietAccent">little things.</em></h2>
+        <p class="almost-line" data-ink data-story="quietLineOne">Tumhara “ghar pahunch gaye?” poochhna.<br>Bina wajah ek photo bhejna.</p>
+        <p class="almost-line" data-ink data-story="quietLineTwo">Din mein kuch bhi achha hota hai,<br>ab bhi sabse pehle tumhe batane ka mann karta hai.</p>
+        <p class="almost-line" data-ink data-story="quietLineThree">Ek aur shaam. Thodi si chai.<br>Aur tumhari poori baat.</p>
+      </div>
+    </section>
+    <div class="chapter-seam seam-to-love" aria-hidden="true"><svg viewBox="0 0 1440 68" preserveAspectRatio="none"><path class="seam-paper" d="M0 0H1440V10Q720 86 0 10Z"/><path class="seam-stitch" d="M0 10Q720 86 1440 10"/></svg><span><svg viewBox="0 0 24 24"><path d="M12 20S3 14 3 8.5A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 9 2.5C21 14 12 20 12 20Z"/></svg></span></div>
+    <section class="closing" data-love-garden id="with-love" aria-labelledby="closing-title">
+      <img class="edge-botanical edge-closing-left" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/botanical-corner.webp" alt="" aria-hidden="true" width="900" height="1200" loading="lazy" draggable="false">
+      <img class="edge-botanical edge-closing-right" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/botanical-corner.webp" alt="" aria-hidden="true" width="900" height="1200" loading="lazy" draggable="false">
+      <div class="closing-inner">
+        <p class="eyebrow reveal" data-story="closingKicker">06 / the rest can take its time</p>
+        <h2 class="reveal" id="closing-title"><span data-story="closingHeading">A little sorry.<br>A whole lot of </span><em data-story="closingAccent">pyaar.</em></h2>
+        <figure class="teddy-moment" aria-label="Two little teddy bears sharing a gentle hug">
+          <div class="teddy-stage" aria-hidden="true">
+            <img data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/teddy-hug.webp" alt="" width="960" height="720" loading="lazy">
+            <video muted playsinline loop preload="none" tabindex="-1" data-full-poster="/wedding-invitations/uploads/apology-assets/pocketful/teddy-hug.webp"><source data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/teddy-hug.mp4" type="video/mp4"></video>
+          </div>
+          <figcaption data-story="teddyCaption">Until the next real hug.</figcaption>
+          <div class="teddy-controls">
+            <button class="teddy-hug" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 15 2 8a5 5 0 0 1 10-2A5 5 0 0 1 22 8c0 7-10 13-10 13Z"/></svg><span data-story="teddyHugLabel">A little hug for you</span></button>
+          </div>
+          <span class="teddy-status" role="status" aria-live="polite" aria-atomic="true"></span>
+        </figure>
+        <p class="closing-message reveal" data-copy="closing" data-ink>You don't have to feel okay right away. Main yahin hoon. Jab tum ready ho, let's find our way back to a softer conversation.</p>
+        <div class="closing-buttons reveal"><button class="pill primary" type="button" data-choice="smile"><span data-story="choiceSmileLabel">A tiny smile for now</span> <span aria-hidden="true">&#9825;</span></button><button class="pill quiet" type="button" data-choice="time"><span data-story="choiceTimeLabel">I need a little time</span></button></div>
+        <div class="choice-result" id="choice-result" role="status" aria-live="polite" data-story="choiceInvitation">Whatever you feel, there's room for it here.</div>
+        <p class="hand closing-signature" data-story="closingSignature">from <span data-copy="from">Rohan</span>, with all the little things.</p>
+      </div>
+      <div id="petal-burst" aria-hidden="true"></div>
+    </section>
+  </main>
+  <footer class="footer apology-brand-footer"><span class="everafter-credit ea-brand-credit"><span>Made with <a href="/wedding-invitations/" target="_blank" rel="noopener noreferrer"><strong>Everafter</strong></a></span> <span>by <a href="https://makebiodata.shop/" target="_blank" rel="noopener noreferrer">Makebiodata.shop</a></span></span><a href="#home" aria-label="Back to top" data-story="backToTopLabel">back to the beginning ↑</a></footer>
+  <audio id="pocketful-music" data-full-src="/wedding-invitations/uploads/apology-assets/pocketful/background-music.mp3" loop preload="none"></audio>
+  <script src="/wedding-invitations/uploads/builder-templates/shared/card-preview.js"></script>
+  
+  <script src="editor/definition.js"></script>
+  <script src="../../../config/apology-defaults.js"></script>
+  <script src="../../../lib/template-options.js"></script>
+<script src="../../../lib/apology-model.js"></script>
+  <script src="/wedding-invitations/uploads/apology-shared/photo-film.js"></script>
+  <script src="../../apology-shared/dynamic-content.js"></script>
+<script src="/wedding-invitations/uploads/apology-shared/experience.js"></script>
+  <button class="pocketful-sound" type="button" data-sound="off" aria-pressed="false" aria-label="Turn on background music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-6 4H2v6h3l6 4Z"/><path class="music-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="music-slash" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound off</span></button>
+  <script src="script.js"></script>
+  <script src="ink-writing.js?v=slow-spark-3"></script>
+  <script src="letter-ritual.js?v=tucked-note-5"></script>
+  <script src="promise-ritual.js?v=always-playing-4"></script>
+  <script src="closing-choice.js"></script>
+  <script src="love-details.js?v=light-red-4"></script>
+  <script src="background-hearts.js?v=soft-watercolor-3"></script>
+  <script src="tea-pour.js"></script>
+  <script src="memory-reel.js"></script>
+  <script src="balloon-transition.js?v=1"></script>
+  <script src="/wedding-invitations/uploads/apology-shared/opening.js?v=balloon-celebration-4"></script>
+  <script src="/wedding-invitations/uploads/apology-shared/pocketful-opening.js?v=balloon-celebration-6"></script>
+  <script src="background-music.js"></script>
+</body>
+</html>
