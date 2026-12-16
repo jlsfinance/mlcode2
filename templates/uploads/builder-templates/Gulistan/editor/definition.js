@@ -13,7 +13,7 @@
     closing: { line: 500 }
   };
   const ceremonyList = {
-    events: { max: 3, fields: { id: 80, ceremony: 24, name: 180, date: 10, time: 5, venue: 180, desc: 2000, dress: 500, mapsLink: 2000 } }
+    events: { max: 12, fields: { id: 80, ceremony: 24, name: 180, date: 10, time: 5, venue: 180, desc: 2000, dress: 500, mapsLink: 2000 } }
   };
   return {
     id: "gulistan",
@@ -25,6 +25,7 @@
     linkedLayerWording: true,
     liveSectionNavigation: true,
     nativeMusic: { src: 'assets/garden-tones.mp3', name: 'Garden tones' },
+    repeatEventCeremonies: true,
     eventCeremonies: {
       mehndi: 'Mehndi garden scroll',
       nikah: 'Nikah garden scroll',

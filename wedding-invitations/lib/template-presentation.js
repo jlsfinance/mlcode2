@@ -216,6 +216,7 @@
   registerFonts('postmark', caslon, vibes, cormorant, 'jost');
   registerFonts('morbagh', caslon, vibes, cormorant, 'jost', 'cinzel');
   registerFonts('kudmai', caslon, pinyon, cormorant, 'jost', gurmukhi);
+  registerFonts('amrit-vela', caslon, pinyon, ['Poetry', 'elegant'], 'jost', ['Punjabi', 'noto-serif-gurmukhi']);
 
   function templateFonts(templateId) {
     return (palettes.get(templateId) || emptyPalette).ids;

@@ -67,7 +67,7 @@
     buildCalendar();
     $('closing').hidden = $('closing-message').hidden && $('rsvp').hidden && $('closing-calendar').hidden;
     const sourceEventIndexes = new Map(config.events.map((event, index) => [event, index]));
-    config.events = config.events.filter(e => e && typeof e === 'object' && e.name);
+    config.events = config.events.filter(e => e && typeof e === 'object' && String(e.name || '').trim());
     $('events').hidden = config.sections?.events === false || !config.events.length;
     window.EverafterLegacyOptions?.applyDOM(config,'sargam');
     $('gallery').hidden = config.gallery.show === false || !config.gallery.photos.some(photoSource);
@@ -82,8 +82,13 @@
         a.append(n, document.createTextNode(' ' + name)); a.addEventListener('click', closeMenu); return a;
       }));
     });
-    if (config.invite.show === false) document.querySelector('.hero-bottom a').href = '#' + (chapters.find(([id]) => id !== 'home') || ['home'])[0];
-    document.querySelector('#invitation-card a').href = '#' + (chapters.find(([id]) => !['home','invitation'].includes(id)) || ['home'])[0];
+    const nextChapter = (link, excluded) => {
+      const next = chapters.find(([id]) => !excluded.includes(id));
+      link.hidden = !next;
+      link.href = next ? '#' + next[0] : '#home';
+    };
+    nextChapter(document.querySelector('.hero-bottom a'), ['home']);
+    nextChapter(document.querySelector('#invitation-card a'), ['home', 'invitation']);
     const storyPhoto = safeUrl(config.story.photo, 'image');
     $('story-photo').hidden = !storyPhoto;
     if (storyPhoto) $('story-photo').src = storyPhoto;
@@ -401,7 +406,8 @@
     const note = !isPublic ? 'You are viewing a sample invitation. Try the RSVP form to preview the guest experience.' : config.rsvp.mode === 'whatsapp' ? 'Your reply opens in WhatsApp for you to review and send.' : config.rsvp.mode === 'form' ? 'Continue to our RSVP form to share your reply.' : 'Your reply goes directly to the couple.';
     text('rsvp-note',note); text('form-context',isPublic ? 'Please send one reply for your party.' : 'Preview only. This reply will not be sent to the couple.');
     $('rsvp-events').replaceChildren(); const legend = document.createElement('legend'); legend.textContent = 'Which celebrations will you attend?'; $('rsvp-events').append(legend);
-    (config.sections?.events === false ? [] : config.events).forEach(event => { const label = document.createElement('label'), input = document.createElement('input'); input.type = 'checkbox'; input.name = 'events'; input.value = event.name; input.checked = true; label.append(input, document.createTextNode(event.name)); $('rsvp-events').append(label); });
+    const events = config.sections?.events === false ? [] : config.events;
+    (globalThis.EA_RSVP_EVENTS?.choices(events) || events).forEach(event => { const label = document.createElement('label'), input = document.createElement('input'); input.type = 'checkbox'; input.name = 'events'; input.value = event.name; input.checked = true; label.append(input, document.createTextNode(event.name)); $('rsvp-events').append(label); });
     $('rsvp-events').hidden = config.sections?.events === false || !config.events.length;
     $('rsvp-events').disabled = config.sections?.events === false;
   }

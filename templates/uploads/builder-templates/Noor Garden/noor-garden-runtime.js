@@ -112,10 +112,10 @@
     return end > start ? end : new Date(+start + 3 * 3600000);
   }
 
-  function projectEvent(event) {
+  function projectEvent(event, sourceIndex) {
     const start = instant(event.date, event.time);
     return {
-      id: event.id, name: event.name, ceremony: event.ceremony, subtitle: event.subtitle,
+      id: event.id, sourceIndex, name: event.name, ceremony: event.ceremony, subtitle: event.subtitle,
       date: dayLabel(event.date), day: weekday(event.date), time: event.timeWording || timeLabel(start),
       start, end: endFor(event.date, event.time, event.endTime, start), allDay: M.validDay(event.date) ? event.date : '',
       venue: event.venue, description: event.desc, dress: event.dress,
@@ -129,7 +129,7 @@
     const { bride, groom, crestInitials, date, time, timezone } = config.couple;
     const weddingDay = enabled('date') ? date : '';
     const venue = enabled('venue') ? config.venue : {};
-    const events = enabled('events') ? config.events.filter(event => event.name).map(projectEvent) : [];
+    const events = enabled('events') ? config.events.map(projectEvent).filter(event => event.name) : [];
     const photos = enabled('photos') ? config.photos.map((photo, index) => ({
       index, src: mediaUrl(photo.src), caption: photo.caption, alt: photo.caption || 'Wedding album photo ' + (index + 1)
     })).filter(photo => photo.src) : [];
@@ -151,14 +151,15 @@
   }
 
   function syncRsvp() {
+    const replyNames = globalThis.EA_RSVP_EVENTS?.labels(config.events);
     const choices = $('#rsvp-choices-list');
     const selected = new Set($$('input:checked', choices).map(input => input.dataset.eventId));
     choices.replaceChildren();
     for (const event of nativeConfig.events) {
       const label = document.createElement('label'), check = document.createElement('input'), copy = document.createElement('span');
-      check.type = 'checkbox'; check.name = 'events'; check.value = event.name.slice(0, 120);
+      check.type = 'checkbox'; check.name = 'events'; check.value = replyNames?.[event.sourceIndex] || event.name;
       check.dataset.eventId = event.id; check.checked = selected.has(event.id);
-      copy.textContent = event.name;
+      copy.textContent = check.value;
       label.append(check, copy);
       choices.append(label);
     }

@@ -25,7 +25,7 @@
   "name": "Lilac Vows",
   "defaults": {
     "couple": {
-      "bride": "Shaurya",
+      "bride": "Meera",
       "groom": "Kabir",
       "date": "2027-03-13",
       "time": "17:00",

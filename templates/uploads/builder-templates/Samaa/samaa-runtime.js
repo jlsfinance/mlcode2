@@ -100,6 +100,7 @@
   }
 
   function syncEvents() {
+    const replyNames = globalThis.EA_RSVP_EVENTS?.labels(config.events);
     const configured = enabled('events') ? config.events.map((event, index) => ({ event, index })).filter(({ event }) => event.name) : [];
     eventsById.clear();
     const nextScenes = new Map();
@@ -152,11 +153,11 @@
       const choice = node('input');
       choice.type = 'checkbox';
       choice.name = 'events';
-      choice.value = event.name.slice(0, 120);
+      choice.value = replyNames?.[index] || event.name;
       choice.dataset.eventId = event.id;
       choice.checked = previousAttendance.has(event.id);
       const label = node('label');
-      label.append(choice, node('span', event.name));
+      label.append(choice, node('span', choice.value));
       $('#reply-event-choices').append(label);
     }
     for (const [id, scene] of activeScenes) {
@@ -253,7 +254,10 @@
     $('.scroll-cue').hidden = !firstChapter;
     $('.scroll-cue').href = firstChapter ? '#' + firstChapter : '#welcome';
     $('#open-invitation').setAttribute('aria-label', names() ? 'Open the wedding invitation for ' + names() : 'Open the wedding invitation');
-    $('.nikah-tableau').setAttribute('aria-label', names() ? 'Illustration of the Nikah of ' + names() : 'Illustrated Nikah ceremony');
+    for (const scene of activeScenes.values()) {
+      const tableau = $('.nikah-tableau', scene);
+      if (tableau) tableau.setAttribute('aria-label', [eventsById.get(scene.dataset.eventId)?.name, names()].filter(Boolean).join(' · '));
+    }
     $('meta[name="description"]').content = names() ? 'Wedding invitation for ' + names() : 'An EverAfter wedding invitation.';
     document.title = [names(), 'Samaa · The Jasmine Courtyard'].filter(Boolean).join(' — ');
     const sound = $('#sound-toggle');

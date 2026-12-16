@@ -59,7 +59,7 @@
 .invitation .family-names { max-width: 38rem; flex-wrap: wrap; }
 .invitation .family-names > span:not(.script) { min-width: min(100%, 9rem); }
 .invitation .event-list { max-width: 48rem; }
-.invitation .event summary { grid-template-columns: minmax(62px, 100px) minmax(0, 1fr); }
+.invitation .event .event-overview { grid-template-columns: minmax(62px, 100px) minmax(0, 1fr); }
 .invitation .event-details { padding-left: clamp(93px, 16cqw, 145px); }
 .invitation .venue-name { font-size: clamp(36px, 6cqw, 62px); }
 .invitation .folio-leaves {

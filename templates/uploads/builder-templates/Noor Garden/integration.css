@@ -161,6 +161,16 @@ html.noor-garden-loading body { visibility: hidden; }
 .portrait-tail { background: linear-gradient(transparent, var(--noor-next-background, transparent)); }
 .rsvp-section > .portrait-tail { background: linear-gradient(transparent, var(--noor-next-background, #07352c)); }
 
+/* Keep the same amount of reading time per scroll at every programme length. */
+.celebrations { height: calc(100svh + var(--noor-chapters, 3) * 140svh); }
+.ceremony-tabs {
+  justify-content: safe center;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+.ceremony-tabs button { flex: 0 0 auto; max-width: 80%; overflow-wrap: anywhere; }
+
 #rsvp-choices { margin: 12px 0 0; min-width: 0; }
 #rsvp-choices-list { display: grid; gap: 8px; }
 #rsvp-choices-list label { display: flex; align-items: flex-start; gap: 8px; margin: 0; min-width: 0; }

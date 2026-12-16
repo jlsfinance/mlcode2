@@ -12,6 +12,7 @@
   linkedLayerWording: true,
   liveSectionNavigation: true,
   nativeMusic: { src: 'assets/moonlight.wav', name: 'Moonlight' },
+  repeatEventCeremonies: true,
   eventCeremonies: { mehndi: 'Mehndi scroll', nikah: 'Nikah shutters', walima: 'Walima scroll' },
   schema: {
     couple: { bride: 80, groom: 80, date: 10, time: 5, timezone: 80 },
@@ -22,7 +23,7 @@
     closing: { line: 500 }
   },
   lists: {
-    events: { max: 3, fields: { id: 80, ceremony: 24, name: 180, subtitle: 180, date: 10, time: 5, endTime: 5, venue: 180, desc: 2000, dress: 500, mapsLink: 2000 } }
+    events: { max: 12, fields: { id: 80, ceremony: 24, name: 180, subtitle: 180, date: 10, time: 5, endTime: 5, venue: 180, desc: 2000, dress: 500, mapsLink: 2000 } }
   },
   sections: [
     { id: 'opening', label: 'Pearl clasp and rosewood entrance', target: 'cover-ui' },

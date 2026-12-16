@@ -111,7 +111,7 @@
       venue: {
         ...venue, name: 'Rambagh Palace', city: 'Jaipur', address: 'Bhawani Singh Road, Jaipur, Rajasthan',
         mapsLink: 'https://www.google.com/maps/dir/?api=1&destination=Rambagh+Palace%2C+Bhawani+Singh+Road%2C+Jaipur%2C+Rajasthan%2C+India',
-        note: 'All four celebrations are here. Please arrive by 4:30 pm on Saturday for the pheras.'
+        note: 'Our families look forward to welcoming you here.'
       },
       rsvp: { ...rsvp, deadline: '2028-01-20' },
       closing: { line: 'See you in Jaipur.' }

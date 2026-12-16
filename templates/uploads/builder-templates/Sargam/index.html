@@ -66,6 +66,7 @@
 
 
 
+
 </head>
 <body class="locked">
 <script>// Inlined before the first renderer dependency. Cards and builder previews have
@@ -331,6 +332,7 @@
 <script src="sargam.js?v=palace-flow-4" defer></script>
 <link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
 <script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="sargam"></script>
+<script src="/wedding-invitations/lib/rsvp-events.js"></script>
 <script defer src="/wedding-invitations/uploads/builder-templates/Sargam/editor/presentation.js"></script>
 <script defer src="/wedding-invitations/config/template-presentation-classic.js"></script>
 <script defer src="/wedding-invitations/config/template-presentation-slots.js"></script>
@@ -362,7 +364,7 @@
     <p class="sg-hint" data-bind="gate.hint">Or tap the keepsake</p>
     <p id="gate-status" class="sg-status" role="status">Preparing your invitation…</p>
   </div>
-  <button id="skip-opening" class="sg-skip" type="button" disabled>Enter Sargam invitation</button>
+  <button id="skip-opening" class="sg-skip" type="button" disabled>Enter invitation</button>
   <video id="opening-film" muted playsinline preload="none" hidden></video>
 </div>
 
@@ -387,7 +389,7 @@
           <p class="hero-date" data-date>14 December 2026</p>
           <p class="hero-venue" data-bind="couple.venue">Suvarna Haveli, Jaipur</p>
         </div>
-        <div class="hero-bottom"><a class="scroll-cue" href="#invitation" aria-label="Scroll to your invitation"><span>Scroll to discover</span><span aria-hidden="true">↓</span></a></div>
+        <div class="hero-bottom"><a class="scroll-cue" href="#invitation" data-next-section="home" aria-label="Scroll to your invitation"><span>Scroll to discover</span><span aria-hidden="true">↓</span></a></div>
       </section>
       <section id="invitation" class="invitation-section chapter" aria-label="Your invitation">
         <header class="section-heading"><p class="eyebrow">With love, from our families</p><h2>Your invitation</h2><span class="heading-ornament" aria-hidden="true"></span></header>
@@ -399,7 +401,7 @@
               <div class="families"><div><span class="label">Daughter of</span><p data-parents="bride"></p></div><div><span class="label">Son of</span><p data-parents="groom"></p></div></div>
               <p class="invite-request">Request the pleasure of your company<br>as they begin their forever.</p>
               <div class="date-block"><p data-date></p><p data-bind="couple.venue"></p></div>
-              <a class="text-button" href="#events">Let the celebrations begin ↓</a>
+              <a class="text-button" href="#events" data-next-section="invitation">Let the celebrations begin ↓</a>
             </article>
             <div class="folio-door folio-left" aria-hidden="true"><div class="folio-face"></div><div class="folio-back"></div></div>
             <div class="folio-door folio-right" aria-hidden="true"><div class="folio-face"></div><div class="folio-back"></div></div>

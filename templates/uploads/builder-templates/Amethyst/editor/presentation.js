@@ -1,7 +1,7 @@
 /* Text and photo layer definitions shared by the editor and renderer. */
 (function (root, create) {
   const presentation = { family: 'classic', create, events: {
-    "order": "name dateTime venue description dress dressLabel mapLabel photo"
+    "order": "name date dateTime venue description dress dressLabel mapLabel photo"
   } };
   if (typeof module === 'object' && module.exports) module.exports = presentation;
   else (root.EverafterTemplatePresentations ||= Object.create(null))['amethyst'] = presentation;

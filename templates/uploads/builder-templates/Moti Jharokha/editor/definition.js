@@ -79,7 +79,7 @@
       note: "Please arrive 15 minutes before the wedding ceremony.",
       mapsLink: "https://www.google.com/maps/search/?api=1&query=Rambagh+Palace+Bhawani+Singh+Road+Jaipur"
     },
-    copy: { eventsIntro: "Two days of ceremonies, music and time with the people we love." },
+    copy: { eventsIntro: "Join us for music and laughter with the people we love." },
     events: [
       { id: "event-1", name: "Haldi", date: "2027-02-19", time: "11:00 am", desc: "Join us for haldi and marigolds in the palace courtyard.", ceremony: "haldi" },
       { id: "event-2", name: "Mehendi & Sangeet", date: "2027-02-19", time: "5:00 pm", desc: "Mehendi on the terrace, followed by dinner and dancing.", ceremony: "mehendi" },

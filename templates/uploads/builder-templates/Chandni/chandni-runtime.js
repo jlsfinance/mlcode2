@@ -99,6 +99,7 @@
   }
 
   function syncEvents() {
+    const replyNames = globalThis.EA_RSVP_EVENTS?.labels(config.events);
     const configured = enabled('events') ? config.events.map((event, index) => ({ event, index })).filter(({ event }) => event.name) : [];
     eventsById.clear();
     const nextScenes = new Map(), counts = new Map();
@@ -176,11 +177,11 @@
       const choice = node('input');
       choice.type = 'checkbox';
       choice.name = 'events';
-      choice.value = event.name.slice(0, 120);
+      choice.value = replyNames?.[index] || event.name;
       choice.dataset.eventId = event.id;
       choice.checked = previousAttendance.has(event.id);
       const label = node('label');
-      label.append(choice, node('span', event.name));
+      label.append(choice, node('span', choice.value));
       $('#reply-event-choices').append(label);
     }
     for (const tab of [...tabs.children]) {

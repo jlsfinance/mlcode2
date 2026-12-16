@@ -84,7 +84,9 @@
   function replyHidden() {
     const config = state?.config || {};
     if (state?.templateId === 'dear-you') return config.contact?.show === false || config.visibility?.doors === false;
-    return config.rsvp?.show === false || config.visibility?.rsvp === false || state?.templateId === 'vivaha' && (config.closing?.show === false || config.visibility?.closing === false);
+    const replies = config.sections?.rsvp ?? (config.rsvp?.show !== false && config.visibility?.rsvp !== false);
+    const closing = config.sections?.closing ?? config.visibility?.closing !== false;
+    return !replies || state?.templateId === 'vivaha' && (!closing || config.closing?.show === false);
   }
   function previewActions() {
     return !state?.isPublic || !state.project || ['demo','builder','preview','cardPreview','staticPreview','silentPreview'].some(key => state.query.has(key));
@@ -183,6 +185,23 @@
     syncLinks();
     return state;
   }
+  function publishedCeremonies() {
+    // Use only the published list. Sample ceremonies in the artwork and an
+    // unpublished draft must never become RSVP choices for actual guests.
+    const config = state?.project?.config;
+    if (!Array.isArray(config?.events) || !(config.sections?.events ?? config.visibility?.events !== false)) return [];
+    if (globalThis.EA_RSVP_EVENTS) return globalThis.EA_RSVP_EVENTS.labels(config.events, state.templateId).filter(Boolean);
+    return config.events.map(row => {
+      const name = state.templateId === 'vivaha' ? row?.label?.trim() || row?.title : row?.name;
+      return typeof name === 'string' ? name.trim() : '';
+    }).filter(Boolean);
+  }
+  function ceremonyChoices() {
+    const names = publishedCeremonies();
+    if (!names.length) return '';
+    const options = names.map(name => '<label><input name="events" type="checkbox" value="' + escapeHTML(name) + '" checked>' + escapeHTML(name) + '</label>');
+    return '<fieldset class="ea-events"><legend>Which celebrations will you attend?</legend>' + options.join('') + '</fieldset>';
+  }
   function validateReply(input) {
     const guest_name = String(input.guest_name || '').trim();
     if (!guest_name || guest_name.length > 160) throw new Error('Please enter your name (up to 160 characters).');
@@ -191,7 +210,13 @@
     if (!Number.isInteger(headcount) || (input.response !== 'no' && (headcount < 1 || headcount > 20))) throw new Error('Please enter a guest count from 1 to 20.');
     const message = String(input.message || '').trim();
     if (message.length > 2000) throw new Error('Please keep your note under 2,000 characters.');
-    return { guest_name, response: input.response, headcount, message: message || null };
+    const payload = { guest_name, response: input.response, headcount, message: message || null };
+    if (input.response !== 'no' && input.events?.length) {
+      const available = new Set(publishedCeremonies());
+      if (!Array.isArray(input.events) || input.events.some(name => !available.has(name))) throw new Error('Please check your selected celebrations.');
+      payload.events = input.events;
+    }
+    return payload;
   }
   async function submit(input) {
     if (previewActions()) throw new Error('This is a preview. No RSVP will be sent.');
@@ -234,7 +259,10 @@
     overlay.id = 'ea-legacy-rsvp';
     overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-labelledby', 'ea-legacy-title');
     overlay.innerHTML = '<style>#ea-legacy-rsvp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(7,16,12,.82);backdrop-filter:blur(8px);box-sizing:border-box}#ea-legacy-rsvp *{box-sizing:border-box}#ea-legacy-rsvp .ea-box{position:relative;width:min(100%,390px);max-height:90vh;overflow:auto;padding:28px 24px;background:#18281f;color:#f7eddb;border:1px solid #ad9367;border-radius:18px;font:16px Georgia,serif;box-shadow:0 24px 80px #0008}#ea-legacy-rsvp h2{margin:0 24px 12px 0;font:28px Georgia,serif;color:inherit}#ea-legacy-rsvp p{font:14px/1.6 Georgia,serif;color:inherit}#ea-legacy-rsvp label{display:block;margin:14px 0 6px;font:14px Georgia,serif;color:inherit}#ea-legacy-rsvp input,#ea-legacy-rsvp select,#ea-legacy-rsvp textarea{display:block;width:100%;padding:11px;border:1px solid #aa9469;border-radius:8px;background:#24352b;color:#fff7e8;font:16px Georgia,serif}#ea-legacy-rsvp button{cursor:pointer;font:15px Georgia,serif}#ea-legacy-rsvp .ea-send{width:100%;margin-top:20px;padding:13px;border:0;border-radius:30px;background:#e6d8b4;color:#25342a}#ea-legacy-rsvp .ea-close{position:absolute;right:12px;top:10px;padding:8px;border:0;background:transparent;color:inherit;font-size:24px}#ea-legacy-rsvp :focus-visible{outline:2px solid #f5ce7b;outline-offset:3px}#ea-legacy-rsvp [hidden]{display:none!important}#ea-legacy-rsvp .ea-error{color:#ffb9a3}#ea-legacy-rsvp button:disabled{opacity:.6;cursor:wait}</style>' +
-      '<div class="ea-box"><button type="button" class="ea-close" aria-label="Close RSVP">×</button><h2 id="ea-legacy-title">Your reply</h2><p class="ea-note"></p><form><label for="ea-legacy-name">Your name</label><input id="ea-legacy-name" name="guest_name" maxlength="160" autocomplete="name" required><label for="ea-legacy-response">Will you join us?</label><select id="ea-legacy-response" name="response"><option value="yes">Joyfully yes</option><option value="maybe">Not sure yet</option><option value="no">Unable to attend</option></select><div class="ea-count"><label for="ea-legacy-count">Guests, including you</label><input id="ea-legacy-count" name="headcount" type="number" min="1" max="20" value="1" required></div><label for="ea-legacy-message">A note (optional)</label><textarea id="ea-legacy-message" name="message" maxlength="2000" rows="3"></textarea><p class="ea-error" role="alert"></p><button class="ea-send" type="submit">Send RSVP</button></form><p class="ea-success" role="status" hidden></p></div>';
+      '<style>#ea-legacy-rsvp .ea-events{min-width:0;border:0;margin:18px 0 0;padding:0}#ea-legacy-rsvp .ea-events legend{font-size:14px;color:inherit}#ea-legacy-rsvp .ea-events label{display:flex;align-items:center;gap:10px;min-height:42px;margin:0;overflow-wrap:anywhere;cursor:pointer}#ea-legacy-rsvp .ea-events input{appearance:auto;flex:none;width:18px;height:18px;accent-color:#ad9367;padding:0;margin:0}</style>' +
+      '<div class="ea-box"><button type="button" class="ea-close" aria-label="Close RSVP">×</button><h2 id="ea-legacy-title">Your reply</h2><p class="ea-note"></p><form><label for="ea-legacy-name">Your name</label><input id="ea-legacy-name" name="guest_name" maxlength="160" autocomplete="name" required><label for="ea-legacy-response">Will you join us?</label><select id="ea-legacy-response" name="response"><option value="yes">Joyfully yes</option><option value="maybe">Not sure yet</option><option value="no">Unable to attend</option></select><div class="ea-count"><label for="ea-legacy-count">Guests, including you</label><input id="ea-legacy-count" name="headcount" type="number" min="1" max="20" value="1" required>' +
+      (replying ? ceremonyChoices() : '') +
+      '</div><label for="ea-legacy-message">A note (optional)</label><textarea id="ea-legacy-message" name="message" maxlength="2000" rows="3"></textarea><p class="ea-error" role="alert"></p><button class="ea-send" type="submit">Send RSVP</button></form><p class="ea-success" role="status" hidden></p></div>';
     const current = overlay, form = current.querySelector('form'), button = current.querySelector('.ea-send');
     current.querySelector('.ea-note').textContent = replying ? 'Your reply will be saved for the couple.' : 'You are viewing a sample invitation. No reply will be sent.';
     if (!replying) { form.hidden = true; }
@@ -247,7 +275,8 @@
       if (button.disabled) return;
       const error = current.querySelector('.ea-error'); error.textContent = '';
       try {
-        const payload = validateReply({ guest_name: current.querySelector('[name="guest_name"]').value, response: response.value, headcount: count.value, message: current.querySelector('[name="message"]').value });
+        const events = Array.from(form.querySelectorAll('input[name="events"]:checked'), input => input.value);
+        const payload = validateReply({ guest_name: current.querySelector('[name="guest_name"]').value, response: response.value, headcount: count.value, events, message: current.querySelector('[name="message"]').value });
         button.disabled = true; button.textContent = 'Sending…';
         await submit(payload);
         form.hidden = true;

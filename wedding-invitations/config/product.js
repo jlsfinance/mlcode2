@@ -131,11 +131,11 @@ globalThis.EA_ROUTE_HOSTS = Object.freeze(["everafter.makebiodata.shop"]);
     return copy(config);
   }
   return Object.freeze({
-    name: '', brand: '',
+    name: 'Everafter', brand: 'Everafter by Makebiodata.shop',
     basePath, mountPath, apiBase: mountPath, path, asset, publicUrl, mediaUrl, resolveMediaConfig, studioNamePattern, validStudioName, parseIndividualAddress, individualLink,
     publicOrigin, parentOrigin: publicOrigin, invitationOrigin,
     brandMark: asset('/wedding-invitations/uploads/builder-templates/shared/everafter-mark.png'),
-    brandEmblem: '',
+    brandEmblem: asset('/wedding-invitations/uploads/builder-templates/shared/everafter-messenger.png'),
     brandUrl: invitationOrigin,
     brandDomain: 'everafter.makebiodata.shop',
     maxImageBytes: 2500000, maxImageDimension: 1600

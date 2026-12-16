@@ -93,7 +93,7 @@
     defaults: {
       couple: { ...couple, bride: 'Tara', groom: 'Veer', date, time: weddingTime, timezone: 'Asia/Kolkata' },
       invite: {
-        ...invite, text: 'Join us by Lake Pichola for two days of music and laughter. We’d love your blessings as we take our pheras.',
+        ...invite, text: 'Join us by Lake Pichola for music and laughter. We’d love your blessings as we take our pheras.',
         brideSurname: 'Mehta', groomSurname: 'Rathore',
         brideFamily: 'Leena & Anand Mehta', groomFamily: 'Asha & Dev Rathore'
       },

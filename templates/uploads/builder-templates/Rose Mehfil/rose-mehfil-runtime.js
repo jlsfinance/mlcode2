@@ -101,6 +101,7 @@
 
 
   function syncEvents() {
+    const replyNames = globalThis.EA_RSVP_EVENTS?.labels(config.events);
     const configured = enabled('events') ? config.events.map((event, index) => ({ event, index })).filter(({ event }) => event.name) : [];
     const links = $('.celebration-links');
     const existingLinks = new Map([...links.children].map(link => [link.dataset.eaEventKey, link]));
@@ -177,11 +178,11 @@
       const choice = node('input');
       choice.type = 'checkbox';
       choice.name = 'events';
-      choice.value = event.name.slice(0, 120);
+      choice.value = replyNames?.[index] || event.name;
       choice.dataset.eventId = event.id;
       choice.checked = checked.has(event.id);
       const label = node('label');
-      label.append(choice, node('span', event.name));
+      label.append(choice, node('span', choice.value));
       attendance.append(label);
     }
     for (const link of [...links.children]) if (!nextLinks.has(link)) link.remove();

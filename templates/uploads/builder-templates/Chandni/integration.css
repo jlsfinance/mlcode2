@@ -205,8 +205,15 @@ body[data-template=moon] #welcome.more-name-room { min-height: var(--chandni-her
 .event-when > p:last-child > span { font: inherit; letter-spacing: inherit; }
 .event-when > p:first-child:has(+ [hidden]) { border: 0; padding: 0; }
 .event-details .chandni-event-map { margin-inline: 7px; }
-.event-tabs { padding-block: 16px 6px; }
-.event-tabs > button { min-width: 0; overflow-wrap: anywhere; }
+.event-tabs {
+  justify-content: safe center;
+  padding-block: 16px 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.event-tabs > button { flex: 0 0 auto; max-width: 80%; overflow-wrap: anywhere; }
+.event-when { flex-wrap: wrap; row-gap: 8px; }
+.event-when > p:first-child { flex-shrink: 0; max-width: 100%; }
 .swipe-instruction {
   min-height: 28px;
   margin: 0 auto 8px;

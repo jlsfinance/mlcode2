@@ -10,7 +10,7 @@
       vows:{image:assets + 'ceremony-wedding-cutout.webp', alt:'An ivory and lilac wedding mandap with jasmine, lotus flowers and a sacred fire'}
     },
     defaults:{
-      couple:{bride:'Jenny', groom:'Priyansh', date:'2027-02-14', venue:'The Lilac Palace, Udaipur', whatsapp:'', hashtag:'#JennyAndPriyansh'},
+      couple:{bride:'Ishita', groom:'Vihaan', date:'2027-02-14', venue:'The Lilac Palace, Udaipur', whatsapp:'', hashtag:'#IshitaAndVihaan'},
       invite:{show:true, blessing:'Together with our families, we invite you to our forever', brideFather:'Mr. Sanjay Rao', brideMother:'Mrs. Priya Rao', groomFather:'Mr. Arvind Khanna', groomMother:'Mrs. Ritu Khanna'},
       gate:{wordmark:'A little wonder. A love without end.', hint:'Touch the doors to enter'},
       events:[

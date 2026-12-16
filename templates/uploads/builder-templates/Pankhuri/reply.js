@@ -41,7 +41,7 @@ window.startPankhuriReply = function startPankhuriReply(config, context) {
   // Keep the programme's order. A row can hold two celebrations on the same day.
   const programme = context.enabled('events') ? config.events.filter(event => event.name.trim()) : [];
   let row, day;
-  const options = programme.map(event => {
+  const options = (globalThis.EA_RSVP_EVENTS?.choices(programme) || programme).map(event => {
     if (!row || day !== event.date || row.childElementCount === 3) {
       day = event.date;
       row = document.createElement('div');
@@ -154,7 +154,7 @@ window.startPankhuriReply = function startPankhuriReply(config, context) {
     const reply = {
       guest_name: guest.value.trim(), response,
       headcount: response === 'yes' ? count.valueAsNumber : 0,
-      events: response === 'yes' ? options.filter(({ box }) => box.checked).map(({ name }) => name.slice(0, 120)) : [],
+      events: response === 'yes' ? options.filter(({ box }) => box.checked).map(({ name }) => name) : [],
       message: note.value.trim()
     };
     if (live) send(reply);

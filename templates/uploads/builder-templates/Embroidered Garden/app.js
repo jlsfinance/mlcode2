@@ -122,16 +122,58 @@ function markEventField(node, event, field) {
   }
 }
 
+// The art supplies five reusable layouts. Each event retains its own card,
+// field markers, directions and calendar even when layouts repeat.
+const originals = new Map($$('[data-function]').map(card => [card.dataset.function, card.cloneNode(true)]));
+let registerReveal = null;
+function syncEventCards() {
+  const cards = new Map([...originals.keys()].map(kind => [kind, $$('[data-function="' + kind + '"]')]));
+  const counts = new Map();
+  const festivities = [];
+  for (const event of config.events) {
+    const kind = event.ceremony;
+    if (!cards.has(kind)) continue;
+    const group = cards.get(kind), index = counts.get(kind) || 0;
+    counts.set(kind, index + 1);
+    let card = group[index];
+    if (!card) {
+      card = originals.get(kind).cloneNode(true);
+      if (card.id) card.id += '-' + (index + 1);
+      // The additional wedding wording belongs to the main ceremony only.
+      $('.ceremony-times', card)?.remove();
+      group[index - 1].after(card);
+      group.push(card);
+      for (const image of $$('img', card)) image.addEventListener('load', () => layout.update());
+      if (registerReveal) {
+        if (card.matches('[data-reveal]')) registerReveal(card);
+        for (const node of $$('[data-reveal]', card)) registerReveal(node);
+      }
+    }
+    if (!model.eventSections[kind]) festivities.push(card);
+  }
+  for (const [kind, group] of cards) {
+    for (const card of group.slice(counts.get(kind) || 1)) card.remove();
+  }
+  const grid = $('.festivity-grid');
+  let position = grid.firstElementChild;
+  for (const [index, card] of festivities.entries()) {
+    if (position !== card) grid.insertBefore(card, position);
+    position = card.nextElementSibling;
+    readValue($('.function-medallion > span', card), String(index + 1).padStart(2, '0'));
+  }
+}
+
 function renderEvents() {
-  const records = config.events.map(eventData);
+  const records = new Map([...originals.keys()].map(kind => [kind, []]));
+  config.events.forEach((event, index) => records.get(event.ceremony)?.push(eventData(event, index)));
   visibleEvents = [];
   for (const card of $$('[data-function]')) {
     const kind = card.dataset.function;
-    const section = ['wedding', 'reception'].includes(kind) ? kind : 'events';
-    const event = records.find(item => item.ceremony === kind);
-    const weddingVenue = kind === 'wedding' && enabled('venue') && hasContent(config.venue.name, config.venue.address, config.venue.city);
-    const weddingCard = kind === 'wedding' && enabled('wedding') && hasContent(config.wedding.ceremony, config.wedding.rituals);
-    const venueOnly = kind === 'wedding' && !enabled('wedding');
+    const section = model.eventSections[kind] || 'events';
+    const event = records.get(kind)?.shift();
+    const weddingVenue = card.id === 'wedding-events' && enabled('venue') && hasContent(config.venue.name, config.venue.address, config.venue.city);
+    const weddingCard = card.id === 'wedding-events' && enabled('wedding') && hasContent(config.wedding.ceremony, config.wedding.rituals);
+    const venueOnly = kind === 'wedding' && (!enabled('wedding') || (!event && !weddingCard));
     const show = Boolean((enabled(section) && event) || weddingVenue || weddingCard);
     card.hidden = !show;
     for (const node of $$('[data-ea-event-key]', card)) {
@@ -163,13 +205,11 @@ function renderEvents() {
       if (label && item.id) markEventField(label, item, isMap ? 'mapLabel' : 'calendarLabel');
     }
   }
-  const grid = $('.festivity-grid');
-  const cards = [...grid.children].filter(card => !card.hidden);
-  const order = records.map(item => cards.find(card => card.dataset.function === item.ceremony)).filter(Boolean);
-  if (order.some((card, index) => card !== cards[index])) grid.append(...order);
   visibleEvents.sort((a, b) => a.index - b.index);
-  $('[data-copy="events.subtitle"]').hidden = !enabled('wedding');
-  $('#festivities').hidden = !visibleEvents.some(event => !['wedding', 'reception'].includes(event.ceremony));
+  for (const subtitle of $$('[data-copy="events.subtitle"]')) {
+    subtitle.hidden = !enabled('wedding') || !visibleEvents.some(event => event.ceremony === 'wedding');
+  }
+  $('#festivities').hidden = !visibleEvents.some(event => !model.eventSections[event.ceremony]);
   renderRsvpEvents();
 }
 
@@ -216,6 +256,7 @@ function renderPortrait() {
 
 function apply(source) {
   config = model.forDisplay(source);
+  syncEventCards();
   const { couple, welcome, blessings, invite, venue, wedding, story, details, rsvp, closing } = config;
   const dateOn = enabled('date') && modelLibrary.validDay(couple.date);
   const bindings = {
@@ -336,7 +377,8 @@ function updateAttendance() {
 function renderRsvpEvents() {
   const container = $('#rsvp-functions');
   const selected = new Set($$('input:checked', container).map(input => input.value));
-  container.replaceChildren(...visibleEvents.map(event => {
+  const choices = globalThis.EA_RSVP_EVENTS?.choices(visibleEvents) || visibleEvents;
+  container.replaceChildren(...choices.map(event => {
     const label = document.createElement('label');
     const input = document.createElement('input');
     input.type = 'checkbox';
@@ -366,6 +408,7 @@ async function submitRsvp(event) {
   const field = key => String(data.get(key) || '').trim();
   const yes = field('attendance') === 'yes';
   const selected = new Set(data.getAll('functions'));
+  const choices = globalThis.EA_RSVP_EVENTS?.choices(visibleEvents) || visibleEvents;
   const dietary = yes ? [field('meal') && 'Meal: ' + field('meal'), field('dietary')].filter(Boolean).join('\n') : '';
   const logistics = yes ? [
     data.has('stay') && 'Accommodation help requested.',
@@ -374,7 +417,7 @@ async function submitRsvp(event) {
   const payload = {
     guest_name: field('fullName').slice(0, 120), guest_phone: field('phone').slice(0, 30),
     response: yes ? 'yes' : 'no', headcount: yes ? Math.max(1, Math.min(12, Math.floor(Number(field('guestCount'))) || 1)) : 0,
-    events: yes ? visibleEvents.filter(item => selected.has(item.id)).map(item => item.name.slice(0, 120)) : [],
+    events: yes ? choices.filter(item => selected.has(item.id)).map(item => item.name) : [],
     dietary: dietary.slice(0, 500),
     message: [field('message'), ...logistics].filter(Boolean).join('\n').slice(0, 2000)
   };
@@ -459,6 +502,7 @@ function launchSceneMotion() {
   const settle = node => node.classList.add('revealed');
   const nodes = $$('[data-reveal]');
   if (staticPreview || reducedMotion.matches || !('IntersectionObserver' in window)) {
+    registerReveal = settle;
     nodes.forEach(settle);
     return;
   }
@@ -474,9 +518,14 @@ function launchSceneMotion() {
     }
   }, { threshold: 0.08 });
   document.body.classList.add('motion-ready');
-  nodes.forEach(node => observer.observe(node));
+  registerReveal = node => observer.observe(node);
+  nodes.forEach(registerReveal);
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) { observer.disconnect(); nodes.forEach(settle); }
+    if (reducedMotion.matches) {
+      observer.disconnect();
+      registerReveal = settle;
+      $$('[data-reveal]').forEach(settle);
+    }
   });
   const pearl = $('#timeline-pearl');
   if (!pearl) return;

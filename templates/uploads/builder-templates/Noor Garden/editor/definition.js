@@ -12,6 +12,7 @@
   linkedLayerWording: true,
   liveSectionNavigation: true,
   nativeMusic: { src: 'assets/garden-ambience.mp3', name: 'Garden ambience' },
+  repeatEventCeremonies: true,
   eventCeremonies: {
     mehndi: 'Mehndi courtyard scroll',
     nikah: 'Nikah pavilion scroll',
@@ -27,7 +28,7 @@
     closing: { line: 500 }
   },
   lists: {
-    events: { max: 3, fields: { id: 80, ceremony: 24, name: 180, subtitle: 180, date: 10, time: 5, endTime: 5, venue: 180, desc: 2000, dress: 500, mapsLink: 2000 } }
+    events: { max: 12, fields: { id: 80, ceremony: 24, name: 180, subtitle: 180, date: 10, time: 5, endTime: 5, venue: 180, desc: 2000, dress: 500, mapsLink: 2000 } }
   },
   sections: [
     { id: 'opening', label: 'Palace doors and seal', target: 'cover' },

@@ -29,6 +29,8 @@
    let backdrop = backdrops.get(card);
    if (!backdrop) { backdrop=document.createElement('img');backdrop.loading='lazy';backdrop.alt='';backdrops.set(card,backdrop);atmosphere.insertBefore(backdrop,veil); }
    backdrop.className='chapter-backdrop chapter-backdrop-'+index;
+   // The original three backdrops use individually tuned CSS opacities.
+   backdrop.style.opacity=index < 3 ? '' : 'calc(var(--scene-'+index+',0) * .3)';
    const original=card.querySelector('[data-noor-garden-art="scene-backdrop"]');
    if (!original.dataset.initialSrc) original.dataset.initialSrc=original.src;
    const src=original.src!==original.dataset.initialSrc?original.src:card.querySelector('[data-ea-event-field=photo]').src;

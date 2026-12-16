@@ -8,6 +8,7 @@
   name: 'Embroidered Garden',
   maxPhotos: 1,
   linkedLayerWording: true,
+  repeatEventCeremonies: true,
   eventCeremonies: {
     haldi: 'Haldi', mehendi: 'Mehendi', sangeet: 'Sangeet', wedding: 'Wedding', reception: 'Reception'
   },
@@ -25,7 +26,7 @@
     closing: { line: 500 }
   },
   lists: {
-    events: { max: 5, fields: { id: 80, ceremony: 24, name: 180, date: 10, time: 5, venue: 180, address: 500,
+    events: { max: 12, fields: { id: 80, ceremony: 24, name: 180, date: 10, time: 5, venue: 180, address: 500,
       desc: 2000, dress: 500, mapsLink: 2000, durationMinutes: 4 } },
     timeline: { max: 5, fields: { time: 5, title: 180 } }
   },

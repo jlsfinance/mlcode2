@@ -7,11 +7,17 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const MAX_PHOTOS = 20, MAX_SECTIONS = 40;
+  // Optional programme on single-page invitations. Its time is guest-facing
+  // wording, independent of the main date and the card's calendar download.
+  const cardEvents = Object.freeze({ max: 12, fields: Object.freeze({
+    id: 80, name: 180, date: 10, time: 80, venue: 180, address: 500, desc: 2000, dress: 500, mapsLink: 2000
+  }) });
   // A name has no design-specific character cap. Numeric model schemas use
   // the entire server request budget as their ceiling (configObject, 1 MiB).
   const NAME_BUDGET = 1024 * 1024;
   function personalName(path) {
     if (!Array.isArray(path)) return false;
+    if (path.length === 2 && path[0] === 'couple' && path[1] === 'family') return true;
     return /^(?:from|to|couple\.(?:bride|groom)(?:Full(?:Name)?|Devanagari|Family)?|invite\.(?:bride|groom)(?:Surname|Parent\d*|Family)|contact\.(?:bride|groom)Name|(?:family\.(?:bride|groom)|families|contacts|wishes)\.\d+\.name)$/.test(path.join('.'));
   }
   function nameFields(path, fields) {
@@ -89,11 +95,11 @@
         externalReplies = reply.mode;
       }
     }
-    let date = known && (wedding || template.categories.includes('engagement')) && enabled('date');
+    let date = known && (wedding || template.categories.includes('engagement') || template.categories.includes('pray-to-god')) && enabled('date');
     if (id === 'save-the-date') date = known && enabled('opening');
     else if (['amethyst','patjhad','neelangan','moonlit-mehfil','vivaha'].includes(id)) date = wedding && enabled('countdown', visibility.countdown !== false);
     const collecting = known && project.status === 'published' && !project.moderation_blocked;
     return {guestList:wedding, rsvps:Boolean(collecting && replySection && !externalReplies), events, date, analytics, externalReplies};
   }
-  return Object.freeze({ MAX_PHOTOS, MAX_SECTIONS, NAME_BUDGET, personalName, nameFields, normalizeSections, validateSections, sectionEnabled, groomFirst, orderCouple, workspaceFeatures });
+  return Object.freeze({ MAX_PHOTOS, MAX_SECTIONS, NAME_BUDGET, cardEvents, personalName, nameFields, normalizeSections, validateSections, sectionEnabled, groomFirst, orderCouple, workspaceFeatures });
 });

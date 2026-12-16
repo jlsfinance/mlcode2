@@ -4,6 +4,9 @@
 
 .arrival-art-missing { visibility: hidden; }
 
+.celebration-links { flex-wrap: wrap; row-gap: 4px; }
+.celebration-links a { max-width: 100%; }
+
 .samaa-load-error {
   margin: 0 auto;
   max-width: 34rem;

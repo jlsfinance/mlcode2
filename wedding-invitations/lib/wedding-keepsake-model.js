@@ -245,7 +245,8 @@
     const isEveningMap = key => rangMahal && key === 'eveningMapsLink';
     const schema = Object.fromEntries(Object.entries(definition.schema || standardSchema)
       .map(([group, fields]) => [group, templateOptions.nameFields([group], fields)]));
-    const baseLists = Object.fromEntries(Object.entries(definition.lists || standardLists)
+    const definitionsForLists = definition.optionalCelebrations ? { events: templateOptions.cardEvents } : definition.lists || standardLists;
+    const baseLists = Object.fromEntries(Object.entries(definitionsForLists)
       .map(([key, list]) => [key, { ...list, fields: templateOptions.nameFields([key, 0], list.fields) }]));
     const lists = definition.eventAddress ? {
       ...baseLists, events: { ...baseLists.events, fields: { ...baseLists.events.fields, address: limits.address } }
@@ -294,7 +295,7 @@
       draft.photos = []; draft.sections = {};
       if (maxLogos) draft.logos = [];
       if (definition.authorDefaults) {
-        Object.entries(definition.authorDefaults).forEach(([group, fields]) => Object.assign(draft[group], fields));
+        Object.entries(definition.authorDefaults).forEach(([group, fields]) => Object.assign(draft[group], clone(fields)));
         return draft;
       }
       if (definition.blankInvitationLabel) draft.couple.invitationLabel = definition.blankInvitationLabel;
@@ -471,9 +472,9 @@
       const b = object(source.brunch) ? source.brunch : {};
       if (b.show && validDay(b.date) && validTime(b.time) && validZone(c.timezone) && !dateTime(b.date, b.time, c.timezone)) errors.push('That local brunch time does not exist because the clocks change. Choose another time.');
       if (options && options.required) {
-        const required = ['couple.bride', 'couple.groom'];
-        if (isSectionEnabled(source, 'date')) required.push('couple.date', 'couple.time', 'couple.timezone');
-        if (isSectionEnabled(source, 'venue')) required.push('venue.name', 'venue.address');
+        const required = definition.requiredFields ?? ['couple.bride', 'couple.groom'];
+        if (!definition.requiredFields && isSectionEnabled(source, 'date')) required.push('couple.date', 'couple.time', 'couple.timezone');
+        if (!definition.requiredFields && isSectionEnabled(source, 'venue')) required.push('venue.name', 'venue.address');
         required.forEach(path => { const v = read(source, path); if (typeof v !== 'string' || !v.trim()) errors.push('Please enter ' + fieldLabel(path) + ' before publishing.'); });
         if (definition.includeProgramme && isSectionEnabled(source, 'brunch')) ['date', 'time', 'place', 'address'].forEach(key => { if (typeof source.brunch?.[key] !== 'string' || !source.brunch[key].trim()) errors.push('Please enter ' + fieldLabel('brunch.' + key) + ' or hide the brunch.'); });
       }
@@ -502,6 +503,7 @@
       limits: maxPhotos === limits.photos ? limits : { ...limits, photos: maxPhotos }, schema, maxPhotos,
       optionalPhotos: true, nativeMusic: definition.nativeMusic, eventPhotos,
       eventFields: lists.events.fields,
+      optionalCelebrations: definition.optionalCelebrations === true,
       timeWordingPath,
       eventVenueMultiline: definition.eventVenueMultiline === true,
       linkedLayerWording: definition.linkedLayerWording === true,

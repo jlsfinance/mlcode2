@@ -21,7 +21,6 @@ html:has(#ea-preview-watermark[data-ea-watermark-compact])::-webkit-scrollbar { 
   transition: none !important;
 }
 :is(#ea-preview-watermark, [data-ea-watermark-dialog]).ea-preview-watermark {
-  display: none !important;
   position: fixed;
   inset: 0;
   z-index: 2147483002;

@@ -91,7 +91,7 @@
       invite: {
         ...invitation, brideSurname: 'Kapoor', groomSurname: 'Malhotra',
         brideFamily: 'Daughter of Naina & Vivek Kapoor', groomFamily: 'Son of Kavita & Rohit Malhotra',
-        note: 'Join us for two days of dancing, laughter\nand seven vows by the sea.'
+        note: 'Join us for dancing, laughter\nand seven vows by the sea.'
       },
       events: [
         {

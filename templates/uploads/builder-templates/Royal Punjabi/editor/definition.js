@@ -10,6 +10,7 @@
   linkedLayerWording: true,
   maxPhotos: 12,
   photoLabelLimit: 100,
+  repeatEventCeremonies: true,
   eventCeremonies: { haldi: "Haldi", mehndi: "Mehndi", sangeet: "Sangeet", wedding: "Wedding", reception: "Reception" },
   eventTimeInput: true,
   eventPhotos: true,
@@ -24,7 +25,7 @@
     closing: { line: 500 }
   },
   lists: {
-    events: { max: 5, fields: { id: 80, ceremony: 16, name: 180, punjabi: 100, date: 10, time: 5, venue: 180, address: 500, desc: 2000, dress: 500, mapsLink: 2000 }, key: "event" },
+    events: { max: 12, fields: { id: 80, ceremony: 16, name: 180, punjabi: 100, date: 10, time: 5, venue: 180, address: 500, desc: 2000, dress: 500, mapsLink: 2000 }, key: "event" },
     "story.items": { max: 3, fields: { year: 80, title: 180, text: 2000 } },
     "family.groom": { max: 3, fields: { name: 80, role: 100, image: 2000 }, imageFields: ["image"] },
     "family.bride": { max: 3, fields: { name: 80, role: 100, image: 2000 }, imageFields: ["image"] },

@@ -144,6 +144,7 @@
   }
 
   function syncEvents() {
+    const replyNames = globalThis.EA_RSVP_EVENTS?.labels(config.events);
     const attendance = $('#reply-event-choices');
     const checked = new Set($$('input:checked', attendance).map(input => input.dataset.eventId));
     const nav = $('#guide nav');
@@ -171,10 +172,10 @@
         link.dataset.gulistanEventLink = event.id;
         nav.insertBefore(link, $('#guide a[href="#memories"]'));
         const choice = element('input');
-        choice.type = 'checkbox'; choice.name = 'events'; choice.value = event.name.slice(0, 120);
+        choice.type = 'checkbox'; choice.name = 'events'; choice.value = replyNames?.[index] || event.name;
         choice.dataset.eventId = event.id; choice.checked = checked.has(event.id);
         const label = element('label');
-        label.append(choice, element('span', event.name));
+        label.append(choice, element('span', choice.value));
         attendance.append(label);
       }
     }

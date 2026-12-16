@@ -121,7 +121,17 @@
       const base = templates[selector]; if (!base || !nodes[0]?.parentNode) return;
       const parent = nodes[0].parentNode;
       while (nodes.length < items.length) { const node = base.cloneNode(true); node.removeAttribute('id'); $$('[id]', node).forEach(x => x.removeAttribute('id')); if (preview) node.classList.add('has-entered', 'is-in-view', 'revealed', 'is-visible'); parent.append(node); nodes.push(node); }
-      nodes.forEach((node, i) => { node.hidden = !items[i]; if (items[i]) fill(node, items[i], i); });
+      nodes.forEach((node, i) => {
+        node.hidden = !items[i];
+        if (items[i]) fill(node, items[i], i);
+        else if (selector === '.event') {
+          for (const el of node.querySelectorAll('[data-ea-event-name], [data-ea-event-index]')) {
+            for (const key of ['eaEventName', 'eaEventId', 'eaEventIndex', 'eaEventKey', 'eaEventField']) delete el.dataset[key];
+            if (el.tagName === 'A') el.removeAttribute('href');
+            else el.textContent = '';
+          }
+        }
+      });
     }
     function extra(parent, id, value, className) {
       if (!parent) return; let node = document.getElementById(id);
@@ -202,8 +212,10 @@
       if (templateId === 'ivory-reverie') {
         const list = $('#event-list'); list.replaceChildren();
         c.events.forEach((event, i) => {
-          const item = element('details', 'event'); item.dataset.scrollSurface = '';
-          const summary = element('summary'), when = element('span', 'event-when');
+          if (!event.name && !event.venue && !event.desc && !event.time && !event.date) return;
+          const expandable = Boolean(event.dress || event.mapsLink);
+          const item = element(expandable ? 'details' : 'article', 'event'); item.dataset.scrollSurface = '';
+          const summary = element(expandable ? 'summary' : 'div', 'event-overview'), when = element('span', 'event-when');
           const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); icon.setAttribute('class', 'event-icon'); icon.setAttribute('aria-hidden', 'true');
           const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', ['#ceremony-flower','#ceremony-rings','#ceremony-glasses'][i % 3]); icon.append(use);
           const mark = (node, field) => markEventField(node, field, event, i);
@@ -216,10 +228,10 @@
           const more = mark(element('span', 'event-more', 'Attire & details'), 'dressLabel');
           const toggle = element('span', 'event-toggle', '+');
           toggle.setAttribute('aria-hidden', 'true');
-          more.prepend(toggle); info.append(more);
+          more.prepend(toggle); if (expandable) info.append(more);
           const body = element('div', 'event-details'); body.append(mark(element('p', 'event-dress', event.dress), 'dress'));
           if (event.mapsLink) { const a = mark(element('a', 'event-maps', 'View this location'), 'mapLabel'); link(a, event.mapsLink); body.append(a); }
-          summary.append(when, info); item.append(summary, body); list.append(item);
+          summary.append(when, info); item.append(summary); if (expandable) item.append(body); list.append(item);
         });
         extra($('#guest-folio .guest-copy') || $('#guest-folio'), 'keepsake-gifts', details.gifts);
       } else {
@@ -345,7 +357,7 @@
       if (!form) return;
       const selected = new Set($$('input:checked', eventField).map(n => n.value));
       const availableEvents = model.isSectionEnabled(ctx.config, 'events') ? ctx.config.events.filter(e => e.name) : [];
-      eventField.replaceChildren(element('legend', '', 'Which celebrations will you join? (optional)'), ...availableEvents.map(event => { const label = element('label', 'keepsake-rsvp-event'); const input = element('input'); input.type = 'checkbox'; input.value = event.name; input.checked = selected.has(event.name); label.append(input, document.createTextNode(event.name)); return label; }));
+      eventField.replaceChildren(element('legend', '', 'Which celebrations will you join? (optional)'), ...(globalThis.EA_RSVP_EVENTS?.choices(availableEvents) || availableEvents).map(event => { const label = element('label', 'keepsake-rsvp-event'); const input = element('input'); input.type = 'checkbox'; input.value = event.name; input.checked = selected.has(event.name); label.append(input, document.createTextNode(event.name)); return label; }));
       eventField.hidden = availableEvents.length === 0;
       const submit = $('button[type="submit"]', form), label = $('#rsvp-action') || $('[data-submit-label]', submit);
       const value = ctx.projectId ? 'Send my reply' : 'Preview reply';

@@ -38,7 +38,7 @@
     "storyTitle": "Our Love Story",
     "familyEyebrow": "With love and blessings",
     "familyTitle": "Our Family",
-    "eventsEyebrow": "5 days of celebration",
+    "eventsEyebrow": "Celebrating with you",
     "eventsTitle": "The Royal Festivities",
     "galleryEyebrow": "Moments to treasure",
     "galleryTitle": "Royal Gallery",

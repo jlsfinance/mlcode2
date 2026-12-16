@@ -61,7 +61,15 @@
   });
   const tabs = [...events.querySelectorAll('[data-ceremony]')];
   const active = staticEvents ? requestedChapter >= 0 ? requestedChapter : index : index;
-  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===active)));
+  tabs.forEach((tab,i)=>{
+   if (tab.getAttribute('aria-pressed')===String(i===active)) return;
+   tab.setAttribute('aria-pressed',String(i===active));
+   const strip=tab.parentElement;
+   if (i===active && strip.scrollWidth>strip.clientWidth) {
+    const target=tab.getBoundingClientRect(), viewport=strip.getBoundingClientRect();
+    strip.scrollLeft+=target.left-viewport.left+(target.width-viewport.width)/2;
+   }
+  });
   const night = !staticEvents && cards[index]?.dataset.noorScene === 'walima';
   events.dataset.night=String(night);events.dataset.chapter=String(index);events.dataset.scrollDirection=direction>0?'forward':'reverse';events.dataset.navigationTarget=String(requestedChapter);events.style.color=night?'#fff0d2':'#294837';
   if(animate||requestedChapter>=0)raf=requestAnimationFrame(frame);
@@ -87,6 +95,7 @@
    papers.set(card,newPaper());
    visiblePaper.observe(card.querySelector('.ceremony-scroll'));
   }
+  events.style.setProperty('--noor-chapters', next.length);
   cards=next;requestedChapter=-1;schedule();
  }
  window.NoorGardenCeremonies = Object.freeze({show});

@@ -13,7 +13,7 @@
     closing: { line: 500 }
   };
   const ceremonyList = {
-    events: { max: 3, fields: { id: 80, ceremony: 24, name: 180, date: 10, time: 5, venue: 180, desc: 2000, dress: 500, mapsLink: 2000 } }
+    events: { max: 12, fields: { id: 80, ceremony: 24, name: 180, date: 10, time: 5, venue: 180, desc: 2000, dress: 500, mapsLink: 2000 } }
   };
   return {
     id: "samaa",
@@ -23,6 +23,7 @@
     eventPhotos: true,
     linkedLayerWording: true,
     liveSectionNavigation: true,
+    repeatEventCeremonies: true,
     eventCeremonies: {
       mehndi: 'Mehndi scroll',
       nikah: 'Nikah stationery',

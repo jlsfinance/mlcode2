@@ -28,7 +28,7 @@
   // Freeze the decision for this document. Late preview messages or restored
   // editor state cannot change its publication classification.
   const published = isPublishedContext();
-  const name = '';
+  const name = root.EA_APP?.name || 'Everafter';
   const mark = root.EA_APP?.brandEmblem || new URL('everafter-messenger.png', script?.src || doc.baseURI).href;
   // Only templates that bundle a local 4x watermark can use the smaller WebP.
   const hasLocalMark = ['neel-chhaap', 'patang', 'chiraag', 'aarsi', 'pankhi', 'resham', 'sarson', 'mogra', 'pankhuri', 'mayur', 'aangan', 'padma', 'toran', 'jaimala', 'dori', 'jhoola', 'kaleera'].includes(templateId);

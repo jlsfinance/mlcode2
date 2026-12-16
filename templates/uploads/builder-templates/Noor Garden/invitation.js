@@ -264,15 +264,15 @@
     tab.dataset.noorEventId = event.id;
     tab.dataset.eaEventField = 'tabLabel';
     tab.dataset.eaEventKey = event.id;
-    tab.dataset.eaEventIndex = String(index);
+    tab.dataset.eaEventIndex = String(event.sourceIndex ?? index);
     tab.setAttribute('aria-pressed', String(index === 0));
     text(tab, event.name);
     for (const field of $$('[data-ea-event-field]', card)) {
       field.dataset.eaEventKey = event.id;
-      field.dataset.eaEventIndex = String(index);
+      field.dataset.eaEventIndex = String(event.sourceIndex ?? index);
     }
     const title = $('[data-ea-event-field="name"]', card);
-    title.dataset.eaEventName = String(index);
+    title.dataset.eaEventName = String(event.sourceIndex ?? index);
     title.dataset.eaEventId = event.id;
     for (const key of ['name', 'subtitle', 'description', 'date', 'time', 'venue', 'dress']) {
       const element = $('[data-ea-event-field="' + key + '"]', card);

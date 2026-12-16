@@ -92,7 +92,7 @@ window.toranReply = function toranReply(config, context) {
 
   // Keep each celebration and its date together, in the host's programme order.
   const programme = context.enabled('events') ? config.events.filter(event => event.name.trim()) : [];
-  const options = programme.map(event => {
+  const options = (globalThis.EA_RSVP_EVENTS?.choices(programme) || programme).map(event => {
     const label = document.createElement('label'), box = document.createElement('input');
     box.type = 'checkbox';
     box.name = 'event';
@@ -205,7 +205,7 @@ window.toranReply = function toranReply(config, context) {
     const reply = {
       guest_name: guest.value.trim(), response,
       headcount: response === 'yes' ? count.valueAsNumber : 0,
-      events: response === 'yes' ? options.filter(({ box }) => box.checked).map(({ name }) => name.slice(0, 120)) : [],
+      events: response === 'yes' ? options.filter(({ box }) => box.checked).map(({ name }) => name) : [],
       message: note.value.trim()
     };
     if (live) send(reply);

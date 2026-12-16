@@ -28,6 +28,7 @@
   const timeLabel = instant => M.formatInstant(instant, config.couple.timezone, timeFormat);
   const eventButtons = new Map();
   const originalArt = new WeakMap();
+  const seeds = new Map(ceremonies.map(key => [key, document.getElementById(key).cloneNode(true)]));
   let config, projection, projectId = '', readySent = false, readyFrame = 0;
   let replyPending = false, replySent = false, lastReply = '', submissionKey = '';
 
@@ -147,7 +148,7 @@
       time: when ? join([weekday(event.date), when], ' · ') : weekday(event.date),
       venue: event.venue, description: event.desc, dress: event.dress,
       map: directions(event.mapsLink, event.venue), calendar: date ? {
-        key, title: join([event.name, projection.names], ' · '), start, end, day: event.date,
+        key: event.id, title: join([event.name, projection.names], ' · '), start, end, day: event.date,
         location: event.venue, description: event.desc
       } : null,
       image: mediaUrl(event.image)
@@ -173,13 +174,14 @@
     if (enabled('events')) {
       const named = config.events.map((event, index) => ({ event, index })).filter(({ event }) => event.name);
       const reserved = new Set(named.map(({ event }) => event.ceremony).filter(key => ceremonies.includes(key)));
-      const used = new Set();
+      const counts = new Map();
       for (const { event, index } of named) {
-        const key = ceremonies.includes(event.ceremony) && !used.has(event.ceremony)
-          ? event.ceremony : ceremonies.find(item => !reserved.has(item) && !used.has(item));
-        if (!key) continue;
-        used.add(key);
-        projection.events.push(projectEvent(event, index, key));
+        const theme = ceremonies.includes(event.ceremony) ? event.ceremony :
+          ceremonies.find(item => !reserved.has(item) && !counts.has(item)) || ceremonies[index % ceremonies.length];
+        const count = (counts.get(theme) || 0) + 1;
+        counts.set(theme, count);
+        const key = count === 1 ? theme : theme + '-' + count;
+        projection.events.push({ ...projectEvent(event, index, key), theme });
       }
     }
     if (enabled('photos')) {
@@ -196,11 +198,42 @@
     const contents = byId('contents');
     const eventMarker = '[data-ea-event-field]';
     const { events } = projection;
+    const keys = new Set(events.map(event => event.key));
     for (const key of ceremonies) {
       const scene = byId(key);
-      const event = events.find(item => item.key === key);
-      scene.hidden = !event;
-      if (!event) continue;
+      scene.hidden = !keys.has(key);
+      if (!scene.hidden) continue;
+      delete scene.dataset.eaEventKey;
+      for (const item of $$(eventMarker, scene)) {
+        delete item.dataset.eaEventName;
+        delete item.dataset.eaEventId;
+        delete item.dataset.eaEventKey;
+        delete item.dataset.eaEventIndex;
+      }
+    }
+    for (const node of $$('[data-extra-scene]')) {
+      if (!keys.has(node.dataset.extraScene)) node.remove();
+    }
+    const contentsEnd = $('a[href="#our-date"]', contents);
+    for (const event of events) {
+      const { key, theme } = event;
+      let scene = byId(key);
+      if (!scene) {
+        scene = seeds.get(theme).cloneNode(true);
+        scene.id = key;
+        scene.dataset.extraScene = key;
+        scene.setAttribute('aria-labelledby', key + '-title');
+        $('[data-ea-event-field="name"]', scene).id = key + '-title';
+        byId('our-date').before(scene);
+        for (const nav of [links, contents]) {
+          const link = document.createElement('a');
+          link.href = '#' + key;
+          link.dataset.extraScene = key;
+          if (nav === contents) contentsEnd.before(link);
+          else links.append(link);
+        }
+      }
+      scene.dataset.eaEventKey = event.id;
       for (const item of $$(eventMarker, scene)) {
         const field = item.dataset.eaEventField;
         item.dataset.eaEventKey = event.id;
@@ -228,7 +261,10 @@
         }
       }
       const calendar = $('[data-calendar]', scene);
-      if (calendar) calendar.hidden = !event.calendar;
+      if (calendar) {
+        calendar.hidden = !event.calendar;
+        calendar.dataset.calendar = key;
+      }
       for (const nav of [links, contents]) {
         const link = $('a[href="#' + key + '"]', nav);
         if (link) {
@@ -242,8 +278,20 @@
       const scene = byId(events[index].key);
       if (scene.nextElementSibling !== next) next.before(scene);
     }
-    // Position the original ornaments between visible ceremony links.
+    // Keep both menus in the same order as the guest's ceremony cards.
+    let nextLink = contentsEnd;
+    for (let i = events.length - 1; i >= 0; i--) {
+      const link = $('a[href="#' + events[i].key + '"]', contents);
+      if (link.nextElementSibling !== nextLink) nextLink.before(link);
+      nextLink = link;
+    }
     const separators = $$(':scope > span', links);
+    while (separators.length < events.length - 1) {
+      const separator = document.createElement('span');
+      separator.textContent = '✦';
+      separators.push(separator);
+      links.append(separator);
+    }
     for (const [index, ornament] of separators.entries()) ornament.hidden = index >= events.length - 1;
     let previous = null;
     events.forEach(({ key }, index) => {
@@ -257,7 +305,8 @@
     });
     const title = $('[data-samaa-moonlit-layer="celebrations-title"]');
     setText(title, config.presentation?.['celebrations-title']?.text ??
-      (events.length === 3 ? 'Three celebrations.' : events.length === 2 ? 'Two celebrations.' : 'Our celebration.'));
+      (events.length === 3 ? 'Three celebrations.' : events.length === 2 ? 'Two celebrations.' :
+        events.length > 3 ? 'Our celebrations.' : 'Our celebration.'));
   }
 
   function syncPhotos() {
@@ -284,6 +333,7 @@
   }
 
   function syncRsvp() {
+    const replyNames = globalThis.EA_RSVP_EVENTS?.labels(config.events);
     const fieldset = byId('rsvp-choices');
     const choices = $('[data-samaa-rsvp-choices]', fieldset) || fieldset;
     if (!eventButtons.size) for (const placeholder of $$('input[name="event"]', choices)) placeholder.closest('label')?.remove();
@@ -302,8 +352,8 @@
         row = { label, check, text };
         eventButtons.set(event.id, row);
       }
-      row.check.value = event.name.slice(0, 120);
-      setText(row.text, event.name);
+      row.check.value = replyNames?.[event.index] || event.name;
+      setText(row.text, row.check.value);
       if (previous && previous.nextElementSibling !== row.label) previous.after(row.label);
       else if (!previous && choices.firstElementChild !== row.label) choices.prepend(row.label);
       previous = row.label;
@@ -488,7 +538,8 @@
   }
 
   function downloadCalendar(event) {
-    const key = event.currentTarget.dataset.calendar;
+    const key = event.target.closest('[data-calendar]')?.dataset.calendar;
+    if (!key) return;
     const entries = getCalendarEntries(key);
     if (!entries.length) return;
     const href = URL.createObjectURL(new Blob([calendarText(entries)], { type: 'text/calendar;charset=utf-8' }));
@@ -556,7 +607,7 @@
     const coverPrompt = $('.cover-prompt');
     const claspButton = byId('enter');
     const heroCopy = $('.hero-copy');
-    const stories = $$('.illustrated-stage');
+    const stories = document.getElementsByClassName('illustrated-stage');
     let frame = 0;
 
     function fit() {
@@ -607,14 +658,20 @@
 
     function schedule() { if (!frame) frame = requestAnimationFrame(fit); }
     const observer = new ResizeObserver(schedule);
-    for (const node of [coverBrand, coverPrompt, heroCopy, ...$$('.letter-copy > *, .event-copy > *')]) observer.observe(node);
-    for (const stage of stories) {
-      const copy = $('.letter-copy,.event-copy', stage);
-      if (!copy) continue;
-      new MutationObserver(schedule).observe(copy, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style', 'hidden'] });
+    const copyObserver = new MutationObserver(schedule);
+    function observeCopies() {
+      observer.disconnect();
+      copyObserver.disconnect();
+      for (const node of [coverBrand, coverPrompt, heroCopy, ...$$('.letter-copy > *, .event-copy > *')]) observer.observe(node);
+      for (const stage of stories) {
+        const copy = $('.letter-copy,.event-copy', stage);
+        if (copy) copyObserver.observe(copy, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style', 'hidden'] });
+      }
+      schedule();
     }
+    observeCopies();
     addEventListener('resize', schedule, { passive: true });
-    addEventListener('samaa-moonlit:configuration', schedule);
+    addEventListener('samaa-moonlit:configuration', observeCopies);
     document.fonts?.ready.then(schedule);
     fit();
   }
@@ -731,7 +788,7 @@
   byId('attendance').addEventListener('change', syncAttendance);
   byId('rsvp-form').addEventListener('submit', sendReply);
   byId('guest-name').addEventListener('input', event => event.currentTarget.setCustomValidity(''));
-  for (const button of $$('[data-calendar]')) button.addEventListener('click', downloadCalendar);
+  document.addEventListener('click', downloadCalendar);
   window.addEventListener('message', event => {
     if (!builder || event.source !== parent || event.origin !== base.origin || event.data?.templateId !== id) return;
     if (event.data.type === 'everafter:keepsake-config' && draftKey && event.data.draftKey === draftKey &&

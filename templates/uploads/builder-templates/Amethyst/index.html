@@ -52,6 +52,7 @@
 
 
 
+
 </head>
 <body class="locked">
 <script>// Inlined before the first renderer dependency. Cards and builder previews have
@@ -307,6 +308,7 @@
 <script src="scene.js?v=amethyst-refinements-3" defer></script>
 <link rel="stylesheet" href="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.css" data-ea-watermark-style>
 <script defer src="/wedding-invitations/uploads/builder-templates/shared/preview-watermark.js" data-ea-watermark-template="amethyst"></script>
+<script src="/wedding-invitations/lib/rsvp-events.js"></script>
 <script defer src="/wedding-invitations/uploads/builder-templates/Amethyst/editor/presentation.js"></script>
 <script defer src="/wedding-invitations/config/template-presentation-classic.js"></script>
 <script defer src="/wedding-invitations/config/template-presentation-slots.js"></script>
@@ -322,8 +324,7 @@
     </div>
     <button id="gate-enter" type="button" aria-label="Touch the butterfly to open both doors"><span class="door-touch-mark" aria-hidden="true"></span><span data-bind="gate.hint">Touch the doors to enter</span></button>
     <p id="gate-status" role="status"></p>
-    <p style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;margin:0;color:#fff;font:600 13px/1.4 Georgia,serif;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.55)">Amethyst invitation</p>
-    <button id="skip-opening" type="button">Enter Amethyst invitation</button>
+    <button id="skip-opening" type="button">Enter invitation</button>
   </div>
   <div id="entry-veil" data-cover-time="4.5" data-reveal-time="5.25" aria-hidden="true" hidden>
     <video id="door-film" muted playsinline preload="none" data-full-poster="assets/door-hold.webp" data-src="assets/door-open.mp4"></video>

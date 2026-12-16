@@ -95,7 +95,7 @@
       invite: {
         ...invite, text: 'We’re getting married by Lake Pichola. Come dance with us and bless our first steps together.',
         brideSurname: 'Sharma', groomSurname: 'Rathore',
-        brideFamily: 'Kavita & Rajesh Sharma', groomFamily: 'Shaurya & Vikram Rathore'
+        brideFamily: 'Kavita & Rajesh Sharma', groomFamily: 'Meera & Vikram Rathore'
       },
       events: [
         event('mehendi', 'Mehendi', eve, '11:00', '150', 'Henna and lunch by the lake'),

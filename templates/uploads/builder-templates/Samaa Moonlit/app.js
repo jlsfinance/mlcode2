@@ -28,7 +28,7 @@
   entryPending.after(entryError);
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const motionKey = 'ea.samaa-moonlit.gentle';
-  const unfoldingScenes = selectAll('.unfolding-section', app);
+  const unfoldingScenes = app.getElementsByClassName('unfolding-section');
   const heroInk = selectAll('.hero-ink', hero);
   const arrivalArtwork = [select('.garden-art'), select('.couple-art')];
   const portalArtwork = select('.portal-frame');
@@ -282,21 +282,21 @@
     window.addEventListener(event, stopNavigation, { passive: true });
   }
 
-  for (const link of selectAll('a[href^="#"]')) {
-    link.addEventListener('click', event => {
-      const hash = link.getAttribute('href');
-      const target = document.getElementById(hash.slice(1));
-      if (!target || target.closest('[hidden]')) return;
-      event.preventDefault();
-      event.stopPropagation();
-      if (contents.open) contents.close();
-      showSection(target, { animate: link !== select('.skip-link'), focus: true });
-      // A guest document may be relayed from /p/<slug> with a different base href.
-      const locationHere = new URL(window.location.href);
-      locationHere.hash = hash;
-      try { history.replaceState(null, '', locationHere); } catch {}
-    });
-  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href');
+    const target = document.getElementById(hash.slice(1));
+    if (!target || target.closest('[hidden]')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (contents.open) contents.close();
+    showSection(target, { animate: link !== select('.skip-link'), focus: true });
+    // A guest document may be relayed from /p/<slug> with a different base href.
+    const locationHere = new URL(window.location.href);
+    locationHere.hash = hash;
+    try { history.replaceState(null, '', locationHere); } catch {}
+  });
 
   window.addEventListener('scroll', () => {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
@@ -312,7 +312,13 @@
       }
       prepareNearbyScenes();
     }, { rootMargin: '100% 0px' });
-    for (const scene of app.children) sceneObserver.observe(scene);
+    function observeScenes() {
+      sceneObserver.disconnect();
+      nearbyScenes.clear();
+      for (const scene of app.children) sceneObserver.observe(scene);
+    }
+    observeScenes();
+    window.addEventListener('samaa-moonlit:configuration', observeScenes);
   }
 
   for (let index = 0; index < 16; index++) {
@@ -322,15 +328,20 @@
     select('.sun-dust').append(particle);
   }
 
-  for (const [sceneIndex, host] of selectAll('.petals').entries()) {
-    for (let index = 0; index < 9; index++) {
-      const petal = document.createElement('i');
-      const left = index % 2 ? 85 + (index * 3 + sceneIndex) % 10 : 3 + (index * 7 + sceneIndex) % 9;
-      petal.style.cssText = 'left:' + left + '%;animation-delay:-' + (index * 2.1 + sceneIndex) +
-        's;animation-duration:' + (13 + index * 3 % 10) + 's';
-      host.append(petal);
+  function placePetals() {
+    for (const [sceneIndex, host] of selectAll('.petals').entries()) {
+      if (host.childElementCount) continue;
+      for (let index = 0; index < 9; index++) {
+        const petal = document.createElement('i');
+        const left = index % 2 ? 85 + (index * 3 + sceneIndex) % 10 : 3 + (index * 7 + sceneIndex) % 9;
+        petal.style.cssText = 'left:' + left + '%;animation-delay:-' + (index * 2.1 + sceneIndex) +
+          's;animation-duration:' + (13 + index * 3 % 10) + 's';
+        host.append(petal);
+      }
     }
   }
+  placePetals();
+  window.addEventListener('samaa-moonlit:configuration', placePetals);
 
   const audio = select('#music');
   const musicButton = select('#music-toggle');

@@ -167,7 +167,16 @@
         const heading = element('h3', '', event.name);
         heading.dataset.eaEventName = sourceIndex;
         if (typeof event.id === 'string' && event.id) heading.dataset.eaEventId = event.id;
-        copy.append(mark(element('p', 'ceremony-date', [prettyDate(event.date), event.time].filter(Boolean).join(' · ')), model.id === 'neelangan' ? 'date' : 'dateTime'), heading);
+        const when = element('p', 'ceremony-date');
+        const date = prettyDate(event.date);
+        if (model.id === 'neelangan') {
+          // Its scene splits the time onto a separate line below the date.
+          mark(when, 'date').textContent = [date, event.time].filter(Boolean).join(' · ');
+        } else {
+          mark(when, 'dateTime');
+          when.append(mark(element('span', '', date), 'date'), date && event.time ? ' · ' : '', event.time || '');
+        }
+        copy.append(when, heading);
         if (event.venue) copy.append(mark(element('p', 'ceremony-venue', event.venue), 'venue'));
         if (event.desc) copy.append(mark(element('p', 'ceremony-description', event.desc), 'description'));
         if (event.dress) {
@@ -367,7 +376,8 @@
       setText('rsvp-note', !isPublic ? 'You are viewing a sample invitation. Try the RSVP form to preview the guest experience.' : config.rsvp.mode === 'whatsapp' ? 'Your reply opens in WhatsApp for you to review and send.' : config.rsvp.mode === 'form' ? 'Continue to our RSVP form to share your reply.' : 'Your reply goes directly to the couple.');
       setText('form-context', isPublic ? 'Please send one reply for your party.' : 'Preview only. This reply will not be sent to the couple.');
       const choices = $('rsvp-events'); if (!choices) return;
-      choices.replaceChildren(element('legend', '', 'Which celebrations will you attend?'), ...(config.sections?.events === false ? [] : config.events).map(event => {
+      const events = config.sections?.events === false ? [] : config.events;
+      choices.replaceChildren(element('legend', '', 'Which celebrations will you attend?'), ...(globalThis.EA_RSVP_EVENTS?.choices(events) || events).map(event => {
         const label = element('label', 'event-choice'), input = element('input'); input.type = 'checkbox'; input.name = 'events'; input.value = event.name; input.checked = true;
         label.append(input, document.createTextNode(event.name)); return label;
       }));

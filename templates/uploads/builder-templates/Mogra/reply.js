@@ -20,7 +20,7 @@ window.bindMograReply = function bindMograReply(config, context) {
   // Keep the approved default of attending all celebrations. Use stable IDs
   // for selection and send full event names, independent of short tab labels.
   which.replaceChildren(which.querySelector('legend'));
-  const options = activities.map(item => {
+  const options = (globalThis.EA_RSVP_EVENTS?.choices(activities) || activities).map(item => {
     const label = document.createElement('label'), box = document.createElement('input');
     box.type = 'checkbox';
     box.name = 'events';
@@ -130,7 +130,7 @@ window.bindMograReply = function bindMograReply(config, context) {
     const reply = {
       guest_name: name, response: attendance,
       headcount: attendance === 'yes' ? Number(count.value) : 0,
-      events: attendance === 'yes' ? options.filter(({ box }) => box.checked).map(({ name }) => name.slice(0, 120)) : [],
+      events: attendance === 'yes' ? options.filter(({ box }) => box.checked).map(({ name }) => name) : [],
       message
     };
     if (live) return send(reply);

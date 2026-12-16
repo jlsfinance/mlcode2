@@ -1,7 +1,7 @@
 /* Text and photo layer definitions shared by the editor and renderer. */
 (function (root, create) {
   const presentation = { family: 'classic', create, events: {
-    "order": "name dateTime venue description mapLabel photo"
+    "order": "name date dateTime venue description mapLabel photo"
   } };
   if (typeof module === 'object' && module.exports) module.exports = presentation;
   else (root.EverafterTemplatePresentations ||= Object.create(null))['royal-pichwai'] = presentation;

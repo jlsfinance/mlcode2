@@ -471,7 +471,12 @@
     $$('[role=tab]', tabs).forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === selectedEvent));
       tab.tabIndex = i === selectedEvent ? 0 : -1;
-      if (focus && i === selectedEvent) tab.focus();
+      if (i !== selectedEvent) return;
+      if (focus) tab.focus({ preventScroll: true });
+      if (tabs.scrollWidth > tabs.clientWidth) {
+        const target = tab.getBoundingClientRect(), viewport = tabs.getBoundingClientRect();
+        tabs.scrollLeft += target.left - viewport.left + (target.width - viewport.width) / 2;
+      }
     });
     $('#event-position').textContent = count ? `${selectedEvent + 1} of ${count}` : '';
     eventHeightObserver.disconnect();
